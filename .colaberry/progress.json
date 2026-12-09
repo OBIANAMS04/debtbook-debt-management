@@ -3,13 +3,13 @@
   "project": "Debt Management System for TxDOT",
   "totals": {
     "stories_total": 21,
-    "stories_verified": 0,
+    "stories_verified": 1,
     "stories_submitted": 0,
-    "stories_in_progress": 0,
-    "stories_not_started": 21,
+    "stories_in_progress": 20,
+    "stories_not_started": 0,
     "criteria_total": 68,
     "criteria_passed": 0,
-    "points_awarded": 0
+    "points_awarded": 38
   },
   "stories": [
     {
@@ -64,14 +64,14 @@
       "notes": "Command Center built: 9 tabs, every card drills down one level (133 drill-downs walked in Real mode, 134 in Sample, none broken). Sample/Real switch labels sample data on every tab. Every tab reads plan.json, progress.json and manifest.json at runtime and shows the Data as of stamp, which turns into a warning past seven days (unit-tested). Real mode shows only what the files hold: 0 verified, empty states where the plan has no data. The proposed data model in command-center/data-model.json is waiting for the owner to review it before any table is built.",
       "updated_at": "2026-12-09T12:57:47.177Z",
       "verification": {
-        "state": "not_started",
+        "state": "verified",
         "criteria_passed": 0,
         "criteria_total": 5,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
+        "verified_at": "2026-12-09T12:58:17.645Z",
+        "commit_sha": "b873299b2114515d7daf280412f356a937583c7d",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/b873299b2114515d7daf280412f356a937583c7d",
         "commit_at": null,
-        "points_awarded": null,
+        "points_awarded": 38,
         "outstanding": []
       }
     },
@@ -98,7 +98,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -106,7 +106,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a new debt record, when I enter the details, then the system saves it correctly.",
+          "Given an existing debt record, when I update the payment schedule, then the system reflects the changes.",
+          "Trust: All changes to debt records are logged for audit purposes."
+        ]
       }
     },
     {
@@ -132,7 +136,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -140,7 +144,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given historical debt data, when I run the AI analysis, then the system provides risk assessments.",
+          "Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.",
+          "Trust: AI analysis results are logged with timestamps and user IDs."
+        ]
       }
     },
     {
@@ -166,7 +174,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -174,7 +182,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given debt data, when I generate a report, then the system displays key metrics.",
+          "Given no data, when I generate a report, then the system indicates no data available.",
+          "Trust: Report generation is logged with user details."
+        ]
       }
     },
     {
@@ -200,7 +212,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -208,7 +220,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.",
+          "Given a failure in integration, when I check the logs, then I should see detailed error messages.",
+          "Trust: The system logs all integration attempts with timestamps and outcomes."
+        ]
       }
     },
     {
@@ -234,7 +250,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -242,7 +258,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given debt data, when I apply advanced analytics, then the system provides detailed insights.",
+          "Given incomplete data, when I apply analytics, then the system highlights data gaps.",
+          "Trust: Advanced analytics usage is logged with user actions."
+        ]
       }
     },
     {
@@ -268,7 +288,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -276,7 +296,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a data access request, when it is unauthorized, then the system denies access.",
+          "Given a data transmission, when it occurs, then it is encrypted.",
+          "Trust: All security events are logged for audit purposes."
+        ]
       }
     },
     {
@@ -302,7 +326,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -310,7 +334,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given an audit request, when it is initiated, then the system generates a compliance report.",
+          "Given missing audit data, when a report is generated, then the system flags the issue.",
+          "Trust: Audit reports are logged with timestamps and user IDs."
+        ]
       }
     },
     {
@@ -336,7 +364,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -344,7 +372,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.",
+          "Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.",
+          "Trust: Scoring activities are logged with user details and timestamps."
+        ]
       }
     },
     {
@@ -370,7 +402,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -378,7 +410,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given historical debt data, when I run forecasting, then the system provides accurate projections.",
+          "Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.",
+          "Trust: Forecasting results are logged with user actions and timestamps."
+        ]
       }
     },
     {
@@ -404,7 +440,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -412,7 +448,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a new debt issuance, when it is recorded, then the system tracks its lifecycle.",
+          "Given a debt repayment, when it is scheduled, then the system updates the schedule accurately.",
+          "Trust: All lifecycle events are logged for audit purposes."
+        ]
       }
     },
     {
@@ -438,7 +478,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -446,7 +486,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given debt data, when I generate forecasts, then the system provides detailed analyses.",
+          "Given missing data, when forecasts are generated, then the system flags the issue.",
+          "Trust: Forecast generation is logged with user details and timestamps."
+        ]
       }
     },
     {
@@ -472,7 +516,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -480,7 +524,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a training session, when it is conducted, then participants understand system usage.",
+          "Given a documentation request, when it is made, then the system provides tailored guides.",
+          "Trust: Training sessions and documentation access are logged with user details."
+        ]
       }
     },
     {
@@ -506,7 +554,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -514,7 +562,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a new bond issuance, when I enter the details, then the system should track and schedule payments.",
+          "Given a scheduled payment, when it is due, then the system should automate the financial reporting.",
+          "Trust: The system logs all bond issuance and payment activities with audit history."
+        ]
       }
     },
     {
@@ -540,7 +592,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -548,7 +600,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given existing debt records, when I update them, then the system should reflect changes accurately.",
+          "Given an audit preparation task, when I generate reports, then the system should streamline the process.",
+          "Trust: The system logs all updates to debt records with user and timestamp."
+        ]
       }
     },
     {
@@ -574,7 +630,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -582,7 +638,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given debt accounting data, when I initiate schedule automation, then the system should generate schedules automatically.",
+          "Given a GASB reporting requirement, when I generate the report, then it should comply with GASB standards.",
+          "Trust: The system logs all schedule generations and report outputs with compliance checks."
+        ]
       }
     },
     {
@@ -608,7 +668,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -616,7 +676,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a system update is available, when I apply it, then the system should update without errors.",
+          "Given a system issue, when I request support, then I should receive timely assistance.",
+          "Trust: The system logs all updates and support interactions with timestamps."
+        ]
       }
     },
     {
@@ -642,7 +706,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -650,7 +714,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a new system feature, when I access the documentation, then it should be complete and up-to-date.",
+          "Given outdated documentation, when I report it, then it should be updated promptly.",
+          "Trust: The system logs all documentation updates with version control."
+        ]
       }
     },
     {
@@ -676,7 +744,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -684,7 +752,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a disclosure requirement, when it is due, then the system should send automated reminders.",
+          "Given a disclosure event, when it is logged, then the system should maintain an audit history.",
+          "Trust: The system logs all disclosure activities with timestamps and user actions."
+        ]
       }
     },
     {
@@ -710,7 +782,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 3,
         "verified_at": null,
@@ -718,7 +790,11 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.",
+          "Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.",
+          "Trust: The system logs all debt obligation entries and updates with user and timestamp."
+        ]
       }
     },
     {
@@ -756,7 +832,7 @@
       "notes": null,
       "updated_at": null,
       "verification": {
-        "state": "not_started",
+        "state": "in_progress",
         "criteria_passed": 0,
         "criteria_total": 6,
         "verified_at": null,
@@ -764,7 +840,14 @@
         "commit_url": null,
         "commit_at": null,
         "points_awarded": null,
-        "outstanding": []
+        "outstanding": [
+          "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value."
+        ]
       }
     }
   ]
