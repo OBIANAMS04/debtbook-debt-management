@@ -1,0 +1,10 @@
+{
+  "kind": "casefile",
+  "why": "Each debt obligation is a case that gathers its bond issues, payment schedule, payments, disclosure filings and risk reviews over its life, and the debt manager opens one to see where it has got to and what is due next.",
+  "evidence": [
+    { "entity": "payment_schedule", "field": "debt" },
+    { "entity": "disclosure_filing", "field": "debt" },
+    { "entity": "debt_obligation", "field": "issue_date" },
+    { "entity": "payment_schedule", "field": "due_date" }
+  ]
+}

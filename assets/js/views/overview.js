@@ -241,6 +241,19 @@ function home(m) {
       releaseTrack(releases, m.rows),
     ),
     section('Next story to build', nextCard(m)),
+    // STORY-900: a link to the demo and nothing more. No tab reads demo/demo-spec.json, so none of the
+    // demo's sample values can ever show here as this project's own.
+    section(
+      'Preview the finished app',
+      h(
+        'a',
+        { class: 'card card--wide', href: 'demo/index.html' },
+        h('span', { class: 'card__top' }, h('span', { class: 'card__label' }, 'Clickable preview, sample data only')),
+        h('span', { class: 'card__value' }, 'Preview the finished app'),
+        h('span', { class: 'card__note' }, 'What the finished system will look like, filled with made-up sample data. Nothing in it is a result this project has produced; this page is the record of that.'),
+        h('span', { class: 'card__more', 'aria-hidden': 'true' }, 'Open the preview →'),
+      ),
+    ),
     section('Where the build stands', h('div', { class: 'grid grid--3' }, counts)),
     section('Where you are in the plan', h('div', { class: 'grid grid--2' }, scheduleCard, focusCard)),
     section(

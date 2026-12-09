@@ -1,0 +1,2867 @@
+{
+  "schema_version": 2,
+  "environment": "demo",
+  "events": [
+    {
+      "trace_id": "trace-do106",
+      "parent_event_id": null,
+      "human_owner_id": "p101",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "audit_entry ae110"
+      ],
+      "policy_refs": [
+        "REQ-001"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "A draft debt record"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e101",
+      "occurred_at": "2026-11-30T20:00:00Z",
+      "work_id": "do106",
+      "actor": {
+        "type": "human",
+        "id": "p101",
+        "label": "Elena Ruiz, debt manager",
+        "verified": false
+      },
+      "action": "Created the Series 2027 bonds as a draft debt",
+      "status": "succeeded",
+      "reason_summary": "The planned 2027 issue needs a record before its schedule can be modelled."
+    },
+    {
+      "trace_id": "trace-do103",
+      "parent_event_id": null,
+      "human_owner_id": "p103",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "payment pay101"
+      ],
+      "policy_refs": [
+        "REQ-009",
+        "REQ-010"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "A payment record"
+      ],
+      "reversible": true,
+      "recovery_ref": "audit_entry ae109",
+      "environment": "demo",
+      "event_id": "e102",
+      "occurred_at": "2026-12-01T17:05:00Z",
+      "work_id": "do103",
+      "actor": {
+        "type": "human",
+        "id": "p103",
+        "label": "Marcus Bell, finance analyst",
+        "verified": false
+      },
+      "action": "Recorded the Dec 1 interest payment on Series 2021A",
+      "status": "succeeded",
+      "reason_summary": "The paying agent confirmed the wire."
+    },
+    {
+      "trace_id": "trace-do103",
+      "parent_event_id": "e102",
+      "human_owner_id": "p101",
+      "risk_level": "low",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "payment_schedule ps101"
+      ],
+      "policy_refs": [
+        "REQ-009",
+        "REQ-010"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e103",
+      "occurred_at": "2026-12-01T17:06:00Z",
+      "work_id": "do103",
+      "actor": {
+        "type": "system",
+        "id": "txdot-integration",
+        "label": "TxDOT integration job",
+        "verified": false
+      },
+      "action": "Marked the Dec 1 debt-service line paid",
+      "status": "succeeded",
+      "reason_summary": "A payment for the full amount now points at this line."
+    },
+    {
+      "trace_id": "trace-do101",
+      "parent_event_id": null,
+      "human_owner_id": "p104",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "disclosure_filing df101"
+      ],
+      "policy_refs": [
+        "REQ-014"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "The filing on the public disclosure record"
+      ],
+      "reversible": false,
+      "recovery_ref": "disclosure_filing df101",
+      "environment": "demo",
+      "event_id": "e104",
+      "occurred_at": "2026-12-04T21:20:00Z",
+      "work_id": "do101",
+      "actor": {
+        "type": "human",
+        "id": "p104",
+        "label": "Priya Nair, disclosure officer",
+        "verified": false
+      },
+      "action": "Filed the Series 2019 annual report",
+      "status": "succeeded",
+      "reason_summary": "Filed eleven days before it was due."
+    },
+    {
+      "trace_id": "trace-do102",
+      "parent_event_id": null,
+      "human_owner_id": "p101",
+      "risk_level": "low",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "disclosure_reminder dr102"
+      ],
+      "policy_refs": [
+        "REQ-014"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "A reminder to Priya Nair"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e105",
+      "occurred_at": "2026-12-07T15:00:00Z",
+      "work_id": "do102",
+      "actor": {
+        "type": "system",
+        "id": "disclosure-reminders",
+        "label": "Disclosure reminder job",
+        "verified": false
+      },
+      "action": "Sent the second reminder for the Series 2020B event notice",
+      "status": "succeeded",
+      "reason_summary": "The notice was due in one day and still not started."
+    },
+    {
+      "trace_id": "trace-do106",
+      "parent_event_id": "e101",
+      "human_owner_id": "p101",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "audit_entry ae106"
+      ],
+      "policy_refs": [
+        "REQ-001"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "audit_entry ae106",
+      "environment": "demo",
+      "event_id": "e106",
+      "occurred_at": "2026-12-08T22:10:00Z",
+      "work_id": "do106",
+      "actor": {
+        "type": "human",
+        "id": "p101",
+        "label": "Elena Ruiz, debt manager",
+        "verified": false
+      },
+      "action": "Set the Series 2027 par amount to 550,000,000 USD",
+      "status": "reverted",
+      "reason_summary": "Finance review kept the planned issue at 500,000,000 USD."
+    },
+    {
+      "trace_id": "trace-do102",
+      "parent_event_id": "e105",
+      "human_owner_id": "p101",
+      "risk_level": "medium",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "disclosure_filing df103"
+      ],
+      "policy_refs": [
+        "REQ-014"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e107",
+      "occurred_at": "2026-12-09T06:00:00Z",
+      "work_id": "do102",
+      "actor": {
+        "type": "system",
+        "id": "disclosure-reminders",
+        "label": "Disclosure reminder job",
+        "verified": false
+      },
+      "action": "Marked the Series 2020B event notice overdue",
+      "status": "succeeded",
+      "reason_summary": "Its due date, Dec 8, passed with nothing filed."
+    },
+    {
+      "trace_id": "trace-do101",
+      "parent_event_id": "e104",
+      "human_owner_id": "p101",
+      "risk_level": "low",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "system_integration si101"
+      ],
+      "policy_refs": [
+        "REQ-006",
+        "REQ-004",
+        "REQ-017"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [
+        "Lines posted to the general ledger"
+      ],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e108",
+      "occurred_at": "2026-12-09T12:00:00Z",
+      "work_id": "do101",
+      "actor": {
+        "type": "system",
+        "id": "txdot-integration",
+        "label": "TxDOT integration job",
+        "verified": false
+      },
+      "action": "Sent the Series 2019 debt-service lines to the TxDOT financial system",
+      "status": "succeeded",
+      "reason_summary": "The nightly exchange, over the secure channel."
+    },
+    {
+      "trace_id": "trace-do104",
+      "parent_event_id": null,
+      "human_owner_id": "p101",
+      "risk_level": "medium",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "system_integration si103"
+      ],
+      "policy_refs": [
+        "REQ-006",
+        "REQ-017"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": "system_integration si103",
+      "environment": "demo",
+      "event_id": "e109",
+      "occurred_at": "2026-12-09T12:00:00Z",
+      "work_id": "do104",
+      "actor": {
+        "type": "system",
+        "id": "txdot-integration",
+        "label": "TxDOT integration job",
+        "verified": false
+      },
+      "action": "Pulled the cash-management feed for the Dec 15 note payment",
+      "status": "failed",
+      "reason_summary": "The feed did not answer on its secure channel, and the job does not fall back to an unsecured one."
+    },
+    {
+      "trace_id": "trace-do102",
+      "parent_event_id": "e107",
+      "human_owner_id": "p101",
+      "risk_level": "high",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "risk_assessment ra101"
+      ],
+      "policy_refs": [
+        "REQ-002"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "assigned_to": "Elena Ruiz"
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e110",
+      "occurred_at": "2026-12-09T13:20:00Z",
+      "work_id": "do102",
+      "actor": {
+        "type": "system",
+        "id": "risk-assessment",
+        "label": "Risk assessment job (AI-assisted)",
+        "verified": false
+      },
+      "action": "Rated Series 2020B high risk and sent it for review",
+      "status": "proposed",
+      "reason_summary": "Rating watch, an overdue notice, and a forecast that assumes the current rating."
+    },
+    {
+      "trace_id": "trace-do102",
+      "parent_event_id": "e110",
+      "human_owner_id": "p101",
+      "risk_level": "medium",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "forecast fc101"
+      ],
+      "policy_refs": [
+        "REQ-019",
+        "REQ-002"
+      ],
+      "approval": {
+        "required": true,
+        "status": "pending",
+        "assigned_to": "Elena Ruiz"
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e111",
+      "occurred_at": "2026-12-09T13:25:00Z",
+      "work_id": "do102",
+      "actor": {
+        "type": "system",
+        "id": "forecasting",
+        "label": "Forecasting job (AI-assisted)",
+        "verified": false
+      },
+      "action": "Refreshed the 2027 forecast for Series 2020B and held it for the risk review",
+      "status": "queued",
+      "reason_summary": "A forecast counts only after a person has reviewed the risk behind it."
+    },
+    {
+      "trace_id": "trace-do103",
+      "parent_event_id": null,
+      "human_owner_id": "p104",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "disclosure_filing df102"
+      ],
+      "policy_refs": [
+        "REQ-014"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e112",
+      "occurred_at": "2026-12-09T15:40:00Z",
+      "work_id": "do103",
+      "actor": {
+        "type": "human",
+        "id": "p104",
+        "label": "Priya Nair, disclosure officer",
+        "verified": false
+      },
+      "action": "Started the Series 2021A annual report",
+      "status": "executing",
+      "reason_summary": "Due Dec 31; the reminder job will write again on Dec 17."
+    },
+    {
+      "trace_id": "trace-do104",
+      "parent_event_id": null,
+      "human_owner_id": "p101",
+      "risk_level": "high",
+      "autonomy_tier": "A3",
+      "evidence_refs": [
+        "audit_entry ae102"
+      ],
+      "policy_refs": [
+        "REQ-007",
+        "REQ-004",
+        "REQ-017"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": false,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e113",
+      "occurred_at": "2026-12-09T15:58:00Z",
+      "work_id": "do104",
+      "actor": {
+        "type": "system",
+        "id": "security",
+        "label": "Security protocols",
+        "verified": false
+      },
+      "action": "Refused a deactivated vendor account that asked for the Dec 15 note payment line",
+      "status": "succeeded",
+      "reason_summary": "TxDOT identity management reports the account as deactivated."
+    },
+    {
+      "trace_id": "trace-do102",
+      "parent_event_id": "e110",
+      "human_owner_id": "p101",
+      "risk_level": "low",
+      "autonomy_tier": "A0",
+      "evidence_refs": [
+        "audit_entry ae101"
+      ],
+      "policy_refs": [
+        "REQ-002"
+      ],
+      "approval": {
+        "required": false,
+        "status": "not_required",
+        "assigned_to": null
+      },
+      "side_effects": [],
+      "reversible": true,
+      "recovery_ref": null,
+      "environment": "demo",
+      "event_id": "e114",
+      "occurred_at": "2026-12-09T16:32:00Z",
+      "work_id": "do102",
+      "actor": {
+        "type": "human",
+        "id": "p101",
+        "label": "Elena Ruiz, debt manager",
+        "verified": false
+      },
+      "action": "Opened the Series 2020B risk review",
+      "status": "executing",
+      "reason_summary": "The review is hers, and the forecast waits on it."
+    }
+  ],
+  "source": {
+    "project": "Debt Management System for TxDOT",
+    "plan_version": "1",
+    "plan_sha256": "c2414f92edb11dc1385b8bc700ffbe10794e6e8e26355f4cbdecca2df4828fbf",
+    "generated_at": "2026-12-09T11:39:39.712Z",
+    "seed": "3259060114",
+    "kit_version": "d1db3c54d4c2",
+    "refined": true
+  },
+  "app": {
+    "name": "TxDOT Debt Book",
+    "descriptor": "A comprehensive Debt Management System for the Texas Department of Transportation, integrating AI for enhanced decision-making, robust reporting, and compliance with security and operational standards.",
+    "accent": "#1f4e79",
+    "persona": {
+      "name": "Elena Ruiz",
+      "role": "Debt manager"
+    },
+    "clock": "Wednesday, December 9, 2026 · 10:40 AM",
+    "command_center_href": "../index.html",
+    "operating_model": {
+      "kind": "casefile",
+      "why": "Each debt obligation is a case that gathers its bond issues, payment schedule, payments, disclosure filings and risk reviews over its life, and the debt manager opens one to see where it has got to and what is due next.",
+      "evidence": [
+        {
+          "entity": "payment_schedule",
+          "field": "debt"
+        },
+        {
+          "entity": "disclosure_filing",
+          "field": "debt"
+        },
+        {
+          "entity": "debt_obligation",
+          "field": "issue_date"
+        },
+        {
+          "entity": "payment_schedule",
+          "field": "due_date"
+        }
+      ]
+    },
+    "log": {
+      "entity": "audit_entry",
+      "time": "occurred_at",
+      "actor": "actor",
+      "kind": "actor_kind",
+      "text": "action"
+    }
+  },
+  "nav": [
+    {
+      "group": "Debt book",
+      "items": [
+        {
+          "screen": "case",
+          "label": "Case file",
+          "icon": "doc"
+        },
+        {
+          "screen": "today",
+          "label": "This morning",
+          "icon": "home"
+        },
+        {
+          "screen": "approvals",
+          "label": "Reviews",
+          "icon": "check",
+          "badge": {
+            "entity": "risk_assessment",
+            "where": {
+              "review_status": "awaiting review"
+            },
+            "tone": "attention"
+          }
+        },
+        {
+          "screen": "debt-obligations",
+          "label": "Debts",
+          "icon": "grid"
+        },
+        {
+          "screen": "payment-schedules",
+          "label": "Debt-service calendar",
+          "icon": "calendar"
+        },
+        {
+          "screen": "disclosure-filings",
+          "label": "Disclosures",
+          "icon": "calendar",
+          "badge": {
+            "entity": "disclosure_filing",
+            "where": {
+              "status": "overdue"
+            },
+            "tone": "attention",
+            "suffix": "overdue"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Analysis and reporting",
+      "items": [
+        {
+          "screen": "forecasts",
+          "label": "Forecasts",
+          "icon": "flow"
+        },
+        {
+          "screen": "risk-assessments",
+          "label": "Risk reviews",
+          "icon": "shield"
+        },
+        {
+          "screen": "reports",
+          "label": "Reports",
+          "icon": "doc"
+        },
+        {
+          "screen": "accounting-schedule-entries",
+          "label": "GASB accounting",
+          "icon": "list"
+        },
+        {
+          "screen": "bond-issues",
+          "label": "Bond issues",
+          "icon": "grid"
+        },
+        {
+          "screen": "proposal-scores",
+          "label": "Proposal scoring",
+          "icon": "check"
+        }
+      ]
+    },
+    {
+      "group": "Records",
+      "items": [
+        {
+          "screen": "activity",
+          "label": "Activity log",
+          "icon": "list"
+        },
+        {
+          "screen": "persons",
+          "label": "People",
+          "icon": "people"
+        },
+        {
+          "screen": "system-integrations",
+          "label": "Connections",
+          "icon": "flow"
+        },
+        {
+          "screen": "training-records",
+          "label": "Training",
+          "icon": "people"
+        },
+        {
+          "screen": "documentation-items",
+          "label": "Documentation",
+          "icon": "doc"
+        }
+      ]
+    },
+    {
+      "group": "How this works",
+      "items": [
+        {
+          "screen": "who-does-what",
+          "label": "Who does what",
+          "icon": "flow"
+        },
+        {
+          "screen": "rules",
+          "label": "Rules",
+          "icon": "shield"
+        }
+      ]
+    }
+  ],
+  "screens": {
+    "case": {
+      "type": "casefile",
+      "title": "Debt case file",
+      "entity": "debt_obligation",
+      "subject": "do102",
+      "from": [
+        "STORY-010",
+        "STORY-019"
+      ],
+      "release": "r2"
+    },
+    "approvals": {
+      "type": "queue",
+      "title": "Reviews waiting on you",
+      "subtitle": "An AI-assisted risk review counts only after a person accepts or overrides it.",
+      "from": [
+        "STORY-002",
+        "STORY-007"
+      ],
+      "release": "r0",
+      "entity": "risk_assessment",
+      "pending": {
+        "review_status": "awaiting review"
+      },
+      "card_title": "{debt}",
+      "summary": "{rationale}",
+      "facts": [
+        "risk_level",
+        "generated_on"
+      ],
+      "rule": "An AI risk rating is a proposal. It counts, and the forecast it feeds is released, only after a person reviews it.",
+      "columns": [
+        "debt",
+        "risk_level",
+        "review_status",
+        "reviewed_by"
+      ],
+      "actions": [
+        {
+          "label": "Accept the rating",
+          "tone": "primary",
+          "when": {
+            "review_status": "awaiting review"
+          },
+          "set": {
+            "review_status": "accepted",
+            "reviewed_by": "p101"
+          },
+          "also": [
+            {
+              "entity": "forecast",
+              "where": {
+                "debt": "{debt}",
+                "reviewed_by": null
+              },
+              "set": {
+                "reviewed_by": "p101"
+              }
+            }
+          ],
+          "log": "Accepted the {risk_level} risk rating for {debt}; the 2027 forecast for it is released.",
+          "toast": "Rating accepted. The 2027 forecast for this debt is now reviewed."
+        },
+        {
+          "label": "Override it",
+          "when": {
+            "review_status": "awaiting review"
+          },
+          "set": {
+            "review_status": "overridden",
+            "reviewed_by": "p101"
+          },
+          "also": [
+            {
+              "entity": "forecast",
+              "where": {
+                "debt": "{debt}",
+                "reviewed_by": null
+              },
+              "set": {
+                "reviewed_by": "p101"
+              }
+            }
+          ],
+          "log": "Overrode the AI risk rating for {debt}; the 2027 forecast for it is released with the override noted.",
+          "toast": "Overridden. The forecast is released with your rating."
+        }
+      ]
+    },
+    "today": {
+      "type": "home",
+      "title": "Good morning, Elena",
+      "subtitle": "What is due, what slipped, and what is waiting on you across the TxDOT debt book.",
+      "from": [
+        "STORY-003",
+        "STORY-019"
+      ],
+      "release": "r0",
+      "blocks": [
+        {
+          "type": "counts",
+          "items": [
+            {
+              "label": "Reviews waiting on you",
+              "hint": "AI risk ratings to accept or override",
+              "entity": "risk_assessment",
+              "where": {
+                "review_status": "awaiting review"
+              },
+              "to": "approvals",
+              "tone": "attention"
+            },
+            {
+              "label": "Disclosures overdue",
+              "hint": "Past their due date, not filed",
+              "entity": "disclosure_filing",
+              "where": {
+                "status": "overdue"
+              },
+              "to": "disclosure-filings",
+              "tone": "attention"
+            },
+            {
+              "label": "Debt-service lines coming due",
+              "hint": "Upcoming principal and interest",
+              "entity": "payment_schedule",
+              "where": {
+                "status": "upcoming"
+              },
+              "to": "payment-schedules"
+            },
+            {
+              "label": "Active debts",
+              "hint": "Bonds, notes and loans outstanding",
+              "entity": "debt_obligation",
+              "where": {
+                "status": "active"
+              },
+              "to": "debt-obligations"
+            }
+          ]
+        },
+        {
+          "type": "queue",
+          "queue": "approvals",
+          "limit": 3
+        },
+        {
+          "type": "list",
+          "title": "Disclosures still open",
+          "entity": "disclosure_filing",
+          "where": {
+            "status": [
+              "overdue",
+              "in progress",
+              "not started"
+            ]
+          },
+          "columns": [
+            "due_date",
+            "status"
+          ],
+          "limit": 5,
+          "more": "disclosure-filings"
+        },
+        {
+          "type": "feed",
+          "title": "What happened",
+          "feed": "activity",
+          "limit": 6,
+          "note": "People sign every line; jobs appear in the timeline above."
+        }
+      ]
+    },
+    "debt-obligations": {
+      "type": "list",
+      "title": "Debts",
+      "subtitle": "Every bond, note and loan, with its balance, maturity and owner.",
+      "entity": "debt_obligation",
+      "filter": "status",
+      "from": [
+        "STORY-001",
+        "STORY-010",
+        "STORY-019"
+      ],
+      "release": "r0",
+      "columns": [
+        "debt_type",
+        "outstanding_balance",
+        "maturity_date",
+        "status",
+        "owner"
+      ]
+    },
+    "payment-schedules": {
+      "type": "list",
+      "title": "Debt-service calendar",
+      "subtitle": "Each principal and interest line, and whether it has been paid.",
+      "entity": "payment_schedule",
+      "filter": "status",
+      "from": [
+        "STORY-001",
+        "STORY-010"
+      ],
+      "release": "r0"
+    },
+    "disclosure-filings": {
+      "type": "list",
+      "title": "Disclosure filings",
+      "subtitle": "Continuing disclosure: annual reports and event notices, with their due dates.",
+      "entity": "disclosure_filing",
+      "filter": "status",
+      "from": [
+        "STORY-013",
+        "STORY-018"
+      ],
+      "release": "r0"
+    },
+    "bond-issues": {
+      "type": "list",
+      "title": "Bond issues",
+      "subtitle": "Each series under a debt, with its par amount and rate.",
+      "entity": "bond_issue",
+      "from": [
+        "STORY-013"
+      ],
+      "release": "r0"
+    },
+    "payments": {
+      "type": "list",
+      "title": "Payments",
+      "subtitle": "Payments made against debt-service lines.",
+      "entity": "payment",
+      "from": [
+        "STORY-001",
+        "STORY-014"
+      ],
+      "release": "r0"
+    },
+    "disclosure-reminders": {
+      "type": "list",
+      "title": "Disclosure reminders",
+      "subtitle": "Reminders the system sends before a filing is due.",
+      "entity": "disclosure_reminder",
+      "filter": "sent",
+      "from": [
+        "STORY-018"
+      ],
+      "release": "r2"
+    },
+    "accounting-schedule-entries": {
+      "type": "list",
+      "title": "GASB accounting",
+      "subtitle": "Debt accounting lines generated each period for GASB reporting.",
+      "entity": "accounting_schedule_entry",
+      "filter": "accounting_line",
+      "from": [
+        "STORY-015"
+      ],
+      "release": "r2"
+    },
+    "forecasts": {
+      "type": "list",
+      "title": "Forecasts",
+      "subtitle": "Debt-service forecasts, AI-assisted or not; each counts once a person has reviewed it.",
+      "entity": "forecast",
+      "filter": "ai_assisted",
+      "from": [
+        "STORY-002",
+        "STORY-009",
+        "STORY-011"
+      ],
+      "release": "r0"
+    },
+    "risk-assessments": {
+      "type": "list",
+      "title": "Risk reviews",
+      "subtitle": "AI-assisted risk ratings and the person who reviewed each one.",
+      "entity": "risk_assessment",
+      "filter": "review_status",
+      "from": [
+        "STORY-002",
+        "STORY-007"
+      ],
+      "release": "r0"
+    },
+    "proposal-scores": {
+      "type": "list",
+      "title": "Proposal scoring",
+      "subtitle": "Weighted scores for vendor submissions, criterion by criterion.",
+      "entity": "proposal_score",
+      "filter": "submission_name",
+      "from": [
+        "STORY-008"
+      ],
+      "release": "r2"
+    },
+    "reports": {
+      "type": "list",
+      "title": "Reports",
+      "subtitle": "Portfolio, GASB, disclosure and audit-preparation reports.",
+      "entity": "report",
+      "filter": "report_type",
+      "from": [
+        "STORY-003",
+        "STORY-005",
+        "STORY-014"
+      ],
+      "release": "r0"
+    },
+    "training-records": {
+      "type": "list",
+      "title": "Training",
+      "subtitle": "Role-specific training for TxDOT staff and vendor staff.",
+      "entity": "training_record",
+      "from": [
+        "STORY-012"
+      ],
+      "release": "r2"
+    },
+    "documentation-items": {
+      "type": "list",
+      "title": "Documentation",
+      "subtitle": "User guides, the architecture summary and release notes, each with its version.",
+      "entity": "documentation_item",
+      "filter": "item_type",
+      "from": [
+        "STORY-016",
+        "STORY-017"
+      ],
+      "release": "r2"
+    },
+    "persons": {
+      "type": "list",
+      "title": "People",
+      "subtitle": "Everyone with access. All sign in through TxDOT identity management; no password is stored here.",
+      "entity": "person",
+      "filter": "role",
+      "from": [
+        "STORY-006"
+      ],
+      "release": "r0"
+    },
+    "system-integrations": {
+      "type": "list",
+      "title": "Connections",
+      "subtitle": "Links to TxDOT systems. Every exchange runs over a secure channel or not at all.",
+      "entity": "system_integration",
+      "filter": "status",
+      "from": [
+        "STORY-004",
+        "STORY-006"
+      ]
+    },
+    "activity": {
+      "type": "feed",
+      "title": "Activity log",
+      "subtitle": "Every change and every view of a debt record, signed by the person who made it. Never edited.",
+      "entity": "audit_entry",
+      "time": "occurred_at",
+      "actor": "actor",
+      "kind": "actor_kind",
+      "text": "action",
+      "from": [
+        "STORY-007",
+        "STORY-014"
+      ]
+    },
+    "who-does-what": {
+      "type": "roster",
+      "title": "Who does what",
+      "subtitle": "No AI agents are scoped in the plan yet, so this shows who owns which decisions. The jobs in the timeline are system jobs, and every AI-assisted result waits for a person."
+    },
+    "rules": {
+      "type": "rules",
+      "title": "Rules and connections",
+      "subtitle": "What the finished system must never do, and what it plugs into."
+    }
+  },
+  "entities": {
+    "person": {
+      "label": "Person",
+      "plural": "People",
+      "table": "person",
+      "title": "{display_name}",
+      "status": "role",
+      "columns": [
+        "role",
+        "organization",
+        "identity_reference",
+        "active"
+      ],
+      "fields": [
+        {
+          "key": "display_name",
+          "label": "Display name",
+          "type": "text"
+        },
+        {
+          "key": "role",
+          "label": "Role",
+          "type": "enum",
+          "values": [
+            "debt manager",
+            "finance analyst",
+            "disclosure officer",
+            "risk reviewer",
+            "auditor",
+            "administrator",
+            "vendor staff"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "organization",
+          "label": "Organization",
+          "type": "enum",
+          "values": [
+            "TxDOT",
+            "vendor"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "identity_reference",
+          "label": "Identity reference",
+          "type": "text"
+        },
+        {
+          "key": "active",
+          "label": "Active",
+          "type": "bool"
+        }
+      ],
+      "rows": [
+        {
+          "id": "p101",
+          "display_name": "Elena Ruiz",
+          "role": "debt manager",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40121",
+          "active": true
+        },
+        {
+          "id": "p102",
+          "display_name": "Noor Tanaka",
+          "role": "debt manager",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40138",
+          "active": true
+        },
+        {
+          "id": "p103",
+          "display_name": "Marcus Bell",
+          "role": "finance analyst",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40177",
+          "active": true
+        },
+        {
+          "id": "p104",
+          "display_name": "Priya Nair",
+          "role": "disclosure officer",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40190",
+          "active": true
+        },
+        {
+          "id": "p105",
+          "display_name": "Tomas Vega",
+          "role": "risk reviewer",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40212",
+          "active": true
+        },
+        {
+          "id": "p106",
+          "display_name": "Leah Okafor",
+          "role": "auditor",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40233",
+          "active": true
+        },
+        {
+          "id": "p107",
+          "display_name": "Wei Chen",
+          "role": "administrator",
+          "organization": "TxDOT",
+          "identity_reference": "idm-40250",
+          "active": true
+        },
+        {
+          "id": "p108",
+          "display_name": "Sam Quinn",
+          "role": "vendor staff",
+          "organization": "vendor",
+          "identity_reference": "idm-v-0071",
+          "active": true
+        },
+        {
+          "id": "p109",
+          "display_name": "Dara Flores",
+          "role": "vendor staff",
+          "organization": "vendor",
+          "identity_reference": "idm-v-0064",
+          "active": false
+        }
+      ],
+      "derived_from": [
+        "REQ-002",
+        "REQ-007",
+        "REQ-017",
+        "REQ-020"
+      ]
+    },
+    "debt_obligation": {
+      "label": "Debt",
+      "plural": "Debts",
+      "table": "debt_obligation",
+      "title": "name",
+      "status": "status",
+      "columns": [
+        "debt_type",
+        "outstanding_balance",
+        "maturity_date",
+        "status",
+        "owner"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text"
+        },
+        {
+          "key": "debt_type",
+          "label": "Debt type",
+          "type": "enum",
+          "values": [
+            "bond",
+            "note",
+            "loan",
+            "other"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "original_amount",
+          "label": "Original amount",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "outstanding_balance",
+          "label": "Outstanding balance",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "issue_date",
+          "label": "Issue date",
+          "type": "date"
+        },
+        {
+          "key": "maturity_date",
+          "label": "Maturity date",
+          "type": "date"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "draft",
+            "active",
+            "paid off",
+            "closed"
+          ],
+          "tones": {
+            "draft": "attention",
+            "active": "ok"
+          }
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "do101",
+          "name": "State Highway Fund Revenue Bonds, Series 2019",
+          "debt_type": "bond",
+          "original_amount": 940000000,
+          "outstanding_balance": 702150000,
+          "issue_date": "Mar 14, 2019",
+          "maturity_date": "Apr 1, 2044",
+          "status": "active",
+          "owner": "p101"
+        },
+        {
+          "id": "do102",
+          "name": "Mobility Fund Bonds, Series 2020B",
+          "debt_type": "bond",
+          "original_amount": 410000000,
+          "outstanding_balance": 356800000,
+          "issue_date": "Oct 6, 2020",
+          "maturity_date": "Oct 1, 2045",
+          "status": "active",
+          "owner": "p101"
+        },
+        {
+          "id": "do103",
+          "name": "State Highway Fund Revenue Bonds, Series 2021A",
+          "debt_type": "bond",
+          "original_amount": 1150000000,
+          "outstanding_balance": 1042300000,
+          "issue_date": "Jun 3, 2021",
+          "maturity_date": "Apr 1, 2046",
+          "status": "active",
+          "owner": "p101"
+        },
+        {
+          "id": "do104",
+          "name": "Commercial Paper Notes, Program 2023",
+          "debt_type": "note",
+          "original_amount": 300000000,
+          "outstanding_balance": 175000000,
+          "issue_date": "Feb 15, 2023",
+          "maturity_date": "Feb 15, 2028",
+          "status": "active",
+          "owner": "p102"
+        },
+        {
+          "id": "do105",
+          "name": "Central Texas Corridor Loan, 2016",
+          "debt_type": "loan",
+          "original_amount": 120000000,
+          "outstanding_balance": 0,
+          "issue_date": "Aug 1, 2016",
+          "maturity_date": "Aug 1, 2026",
+          "status": "paid off",
+          "owner": "p102"
+        },
+        {
+          "id": "do106",
+          "name": "Mobility Fund Bonds, Series 2027 (planned)",
+          "debt_type": "bond",
+          "original_amount": 500000000,
+          "outstanding_balance": 0,
+          "issue_date": "Mar 2, 2027",
+          "maturity_date": "Mar 1, 2052",
+          "status": "draft",
+          "owner": "p101"
+        }
+      ],
+      "derived_from": [
+        "REQ-001",
+        "REQ-008",
+        "REQ-010",
+        "REQ-013",
+        "REQ-016",
+        "REQ-018"
+      ]
+    },
+    "bond_issue": {
+      "label": "Bond issue",
+      "plural": "Bond issues",
+      "table": "bond_issue",
+      "title": "{series_name}",
+      "columns": [
+        "debt",
+        "par_amount",
+        "interest_rate",
+        "issued_on",
+        "final_maturity"
+      ],
+      "fields": [
+        {
+          "key": "debt",
+          "label": "Debt",
+          "type": "ref",
+          "ref": "debt_obligation",
+          "nullable": false
+        },
+        {
+          "key": "series_name",
+          "label": "Series name",
+          "type": "text"
+        },
+        {
+          "key": "par_amount",
+          "label": "Par amount",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "issued_on",
+          "label": "Issued on",
+          "type": "date",
+          "empty": "Not issued"
+        },
+        {
+          "key": "interest_rate",
+          "label": "Interest rate",
+          "type": "number",
+          "unit": "%"
+        },
+        {
+          "key": "final_maturity",
+          "label": "Final maturity",
+          "type": "date"
+        }
+      ],
+      "rows": [
+        {
+          "id": "bi101",
+          "debt": "do101",
+          "series_name": "Series 2019",
+          "par_amount": 940000000,
+          "issued_on": "Mar 14, 2019",
+          "interest_rate": 4,
+          "final_maturity": "Apr 1, 2044"
+        },
+        {
+          "id": "bi102",
+          "debt": "do102",
+          "series_name": "Series 2020B",
+          "par_amount": 410000000,
+          "issued_on": "Oct 6, 2020",
+          "interest_rate": 3.25,
+          "final_maturity": "Oct 1, 2045"
+        },
+        {
+          "id": "bi103",
+          "debt": "do103",
+          "series_name": "Series 2021A",
+          "par_amount": 1150000000,
+          "issued_on": "Jun 3, 2021",
+          "interest_rate": 3.5,
+          "final_maturity": "Apr 1, 2046"
+        },
+        {
+          "id": "bi104",
+          "debt": "do106",
+          "series_name": "Series 2027 (planned)",
+          "par_amount": 500000000,
+          "issued_on": null,
+          "interest_rate": null,
+          "final_maturity": "Mar 1, 2052"
+        }
+      ],
+      "derived_from": [
+        "REQ-009",
+        "REQ-018"
+      ]
+    },
+    "payment_schedule": {
+      "label": "Debt-service line",
+      "plural": "Debt-service calendar",
+      "table": "payment_schedule",
+      "title": "{debt} · {due_date}",
+      "status": "status",
+      "columns": [
+        "due_date",
+        "principal_due",
+        "interest_due",
+        "status"
+      ],
+      "fields": [
+        {
+          "key": "debt",
+          "label": "Debt",
+          "type": "ref",
+          "ref": "debt_obligation",
+          "nullable": false
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date"
+        },
+        {
+          "key": "principal_due",
+          "label": "Principal due",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "interest_due",
+          "label": "Interest due",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "upcoming",
+            "paid",
+            "late"
+          ],
+          "tones": {
+            "paid": "ok",
+            "late": "strong"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "ps101",
+          "debt": "do103",
+          "due_date": "Dec 1, 2026",
+          "principal_due": 0,
+          "interest_due": 18240625,
+          "status": "paid"
+        },
+        {
+          "id": "ps102",
+          "debt": "do101",
+          "due_date": "Oct 1, 2026",
+          "principal_due": 21500000,
+          "interest_due": 14043000,
+          "status": "paid"
+        },
+        {
+          "id": "ps103",
+          "debt": "do102",
+          "due_date": "Oct 1, 2026",
+          "principal_due": 9800000,
+          "interest_due": 5797750,
+          "status": "paid"
+        },
+        {
+          "id": "ps104",
+          "debt": "do104",
+          "due_date": "Dec 15, 2026",
+          "principal_due": 25000000,
+          "interest_due": 612500,
+          "status": "upcoming"
+        },
+        {
+          "id": "ps105",
+          "debt": "do101",
+          "due_date": "Apr 1, 2027",
+          "principal_due": 22400000,
+          "interest_due": 13613000,
+          "status": "upcoming"
+        },
+        {
+          "id": "ps106",
+          "debt": "do102",
+          "due_date": "Apr 1, 2027",
+          "principal_due": 0,
+          "interest_due": 5638500,
+          "status": "upcoming"
+        },
+        {
+          "id": "ps107",
+          "debt": "do103",
+          "due_date": "Apr 1, 2027",
+          "principal_due": 31700000,
+          "interest_due": 18240625,
+          "status": "upcoming"
+        },
+        {
+          "id": "ps108",
+          "debt": "do105",
+          "due_date": "Aug 1, 2026",
+          "principal_due": 12000000,
+          "interest_due": 240000,
+          "status": "paid"
+        }
+      ],
+      "derived_from": [
+        "REQ-001",
+        "REQ-009",
+        "REQ-018"
+      ]
+    },
+    "payment": {
+      "label": "Payment",
+      "plural": "Payments",
+      "table": "payment",
+      "title": "{schedule_line}",
+      "columns": [
+        "paid_on",
+        "amount_paid",
+        "recorded_by"
+      ],
+      "fields": [
+        {
+          "key": "schedule_line",
+          "label": "Schedule line",
+          "type": "ref",
+          "ref": "payment_schedule",
+          "nullable": false
+        },
+        {
+          "key": "paid_on",
+          "label": "Paid on",
+          "type": "date"
+        },
+        {
+          "key": "amount_paid",
+          "label": "Amount paid",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "recorded_by",
+          "label": "Recorded by",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "pay101",
+          "schedule_line": "ps101",
+          "paid_on": "Dec 1, 2026",
+          "amount_paid": 18240625,
+          "recorded_by": "p103"
+        },
+        {
+          "id": "pay102",
+          "schedule_line": "ps102",
+          "paid_on": "Oct 1, 2026",
+          "amount_paid": 35543000,
+          "recorded_by": "p103"
+        },
+        {
+          "id": "pay103",
+          "schedule_line": "ps103",
+          "paid_on": "Oct 1, 2026",
+          "amount_paid": 15597750,
+          "recorded_by": "p103"
+        },
+        {
+          "id": "pay104",
+          "schedule_line": "ps108",
+          "paid_on": "Aug 1, 2026",
+          "amount_paid": 12240000,
+          "recorded_by": "p103"
+        }
+      ],
+      "derived_from": [
+        "REQ-001",
+        "REQ-010"
+      ]
+    },
+    "disclosure_filing": {
+      "label": "Disclosure filing",
+      "plural": "Disclosure filings",
+      "table": "disclosure_filing",
+      "title": "{filing_type} · {debt}",
+      "status": "status",
+      "columns": [
+        "bond_issue",
+        "due_date",
+        "filed_on",
+        "status"
+      ],
+      "fields": [
+        {
+          "key": "debt",
+          "label": "Debt",
+          "type": "ref",
+          "ref": "debt_obligation",
+          "nullable": false
+        },
+        {
+          "key": "bond_issue",
+          "label": "Bond issue",
+          "type": "ref",
+          "ref": "bond_issue",
+          "nullable": true,
+          "empty": "Whole debt"
+        },
+        {
+          "key": "filing_type",
+          "label": "Filing type",
+          "type": "enum",
+          "values": [
+            "annual report",
+            "event notice",
+            "other"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "filed_on",
+          "label": "Filed on",
+          "type": "date",
+          "empty": "Not filed"
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "not started",
+            "in progress",
+            "filed",
+            "overdue"
+          ],
+          "tones": {
+            "filed": "ok",
+            "overdue": "strong"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "df101",
+          "debt": "do101",
+          "bond_issue": "bi101",
+          "filing_type": "annual report",
+          "filed_on": "Dec 4, 2026",
+          "due_date": "Dec 15, 2026",
+          "status": "filed"
+        },
+        {
+          "id": "df102",
+          "debt": "do103",
+          "bond_issue": "bi103",
+          "filing_type": "annual report",
+          "filed_on": null,
+          "due_date": "Dec 31, 2026",
+          "status": "in progress"
+        },
+        {
+          "id": "df103",
+          "debt": "do102",
+          "bond_issue": "bi102",
+          "filing_type": "event notice",
+          "filed_on": null,
+          "due_date": "Dec 8, 2026",
+          "status": "overdue"
+        },
+        {
+          "id": "df104",
+          "debt": "do104",
+          "bond_issue": null,
+          "filing_type": "other",
+          "filed_on": null,
+          "due_date": "Jan 15, 2027",
+          "status": "not started"
+        },
+        {
+          "id": "df105",
+          "debt": "do105",
+          "bond_issue": null,
+          "filing_type": "event notice",
+          "filed_on": "Aug 5, 2026",
+          "due_date": "Aug 14, 2026",
+          "status": "filed"
+        }
+      ],
+      "derived_from": [
+        "REQ-009",
+        "REQ-014"
+      ]
+    },
+    "disclosure_reminder": {
+      "label": "Reminder",
+      "plural": "Disclosure reminders",
+      "table": "disclosure_reminder",
+      "title": "{filing} · {send_at}",
+      "columns": [
+        "recipient",
+        "sent"
+      ],
+      "fields": [
+        {
+          "key": "filing",
+          "label": "Filing",
+          "type": "ref",
+          "ref": "disclosure_filing",
+          "nullable": false
+        },
+        {
+          "key": "send_at",
+          "label": "Send at",
+          "type": "datetime"
+        },
+        {
+          "key": "recipient",
+          "label": "Recipient",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        },
+        {
+          "key": "sent",
+          "label": "Sent",
+          "type": "bool"
+        }
+      ],
+      "rows": [
+        {
+          "id": "dr101",
+          "filing": "df103",
+          "send_at": "Dec 1, 2026, 9:00 AM",
+          "recipient": "p104",
+          "sent": true
+        },
+        {
+          "id": "dr102",
+          "filing": "df103",
+          "send_at": "Dec 7, 2026, 9:00 AM",
+          "recipient": "p104",
+          "sent": true
+        },
+        {
+          "id": "dr103",
+          "filing": "df101",
+          "send_at": "Dec 1, 2026, 9:00 AM",
+          "recipient": "p104",
+          "sent": true
+        },
+        {
+          "id": "dr104",
+          "filing": "df102",
+          "send_at": "Dec 17, 2026, 9:00 AM",
+          "recipient": "p104",
+          "sent": false
+        }
+      ],
+      "derived_from": [
+        "REQ-014"
+      ]
+    },
+    "accounting_schedule_entry": {
+      "label": "Accounting line",
+      "plural": "GASB accounting",
+      "table": "accounting_schedule_entry",
+      "title": "{accounting_line} · {debt}",
+      "columns": [
+        "period_end",
+        "amount",
+        "reporting_basis"
+      ],
+      "fields": [
+        {
+          "key": "debt",
+          "label": "Debt",
+          "type": "ref",
+          "ref": "debt_obligation",
+          "nullable": false
+        },
+        {
+          "key": "period_end",
+          "label": "Period end",
+          "type": "date"
+        },
+        {
+          "key": "accounting_line",
+          "label": "Accounting line",
+          "type": "text"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "reporting_basis",
+          "label": "Reporting basis",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ase101",
+          "debt": "do103",
+          "period_end": "Nov 30, 2026",
+          "accounting_line": "Interest expense",
+          "amount": 3040104,
+          "reporting_basis": "GASB, accrual basis"
+        },
+        {
+          "id": "ase102",
+          "debt": "do101",
+          "period_end": "Nov 30, 2026",
+          "accounting_line": "Interest expense",
+          "amount": 2340500,
+          "reporting_basis": "GASB, accrual basis"
+        },
+        {
+          "id": "ase103",
+          "debt": "do102",
+          "period_end": "Nov 30, 2026",
+          "accounting_line": "Interest expense",
+          "amount": 966292,
+          "reporting_basis": "GASB, accrual basis"
+        },
+        {
+          "id": "ase104",
+          "debt": "do101",
+          "period_end": "Oct 31, 2026",
+          "accounting_line": "Principal reduction",
+          "amount": 21500000,
+          "reporting_basis": "GASB, accrual basis"
+        }
+      ],
+      "derived_from": [
+        "REQ-015"
+      ]
+    },
+    "forecast": {
+      "label": "Forecast",
+      "plural": "Forecasts",
+      "table": "forecast",
+      "title": "{debt} · {period_start}",
+      "columns": [
+        "period_end",
+        "projected_debt_service",
+        "ai_assisted",
+        "reviewed_by"
+      ],
+      "fields": [
+        {
+          "key": "debt",
+          "label": "Debt",
+          "type": "ref",
+          "ref": "debt_obligation",
+          "nullable": true,
+          "empty": "Whole portfolio"
+        },
+        {
+          "key": "period_start",
+          "label": "Period start",
+          "type": "date"
+        },
+        {
+          "key": "period_end",
+          "label": "Period end",
+          "type": "date"
+        },
+        {
+          "key": "projected_debt_service",
+          "label": "Projected debt service",
+          "type": "money",
+          "currency": "USD"
+        },
+        {
+          "key": "generated_on",
+          "label": "Generated on",
+          "type": "datetime"
+        },
+        {
+          "key": "ai_assisted",
+          "label": "Ai assisted",
+          "type": "bool"
+        },
+        {
+          "key": "reviewed_by",
+          "label": "Reviewed by",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false,
+          "empty": "Held for review"
+        }
+      ],
+      "rows": [
+        {
+          "id": "fc101",
+          "debt": "do102",
+          "period_start": "Jan 1, 2027",
+          "period_end": "Dec 31, 2027",
+          "projected_debt_service": 31200000,
+          "generated_on": "Dec 9, 2026, 7:25 AM",
+          "ai_assisted": true,
+          "reviewed_by": null
+        },
+        {
+          "id": "fc102",
+          "debt": null,
+          "period_start": "Jan 1, 2027",
+          "period_end": "Dec 31, 2027",
+          "projected_debt_service": 214500000,
+          "generated_on": "Dec 8, 2026, 4:30 PM",
+          "ai_assisted": true,
+          "reviewed_by": "p103"
+        },
+        {
+          "id": "fc103",
+          "debt": "do101",
+          "period_start": "Jan 1, 2027",
+          "period_end": "Dec 31, 2027",
+          "projected_debt_service": 71500000,
+          "generated_on": "Dec 8, 2026, 4:30 PM",
+          "ai_assisted": false,
+          "reviewed_by": "p103"
+        }
+      ],
+      "derived_from": [
+        "REQ-002",
+        "REQ-019"
+      ]
+    },
+    "risk_assessment": {
+      "label": "Risk review",
+      "plural": "Risk reviews",
+      "table": "risk_assessment",
+      "title": "{debt} · {risk_level} risk",
+      "status": "review_status",
+      "columns": [
+        "risk_level",
+        "generated_on",
+        "review_status",
+        "reviewed_by"
+      ],
+      "fields": [
+        {
+          "key": "debt",
+          "label": "Debt",
+          "type": "ref",
+          "ref": "debt_obligation",
+          "nullable": false
+        },
+        {
+          "key": "risk_level",
+          "label": "Risk level",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "tones": {
+            "low": "ok",
+            "high": "strong"
+          }
+        },
+        {
+          "key": "rationale",
+          "label": "Rationale",
+          "type": "text"
+        },
+        {
+          "key": "generated_on",
+          "label": "Generated on",
+          "type": "datetime"
+        },
+        {
+          "key": "review_status",
+          "label": "Review status",
+          "type": "enum",
+          "values": [
+            "awaiting review",
+            "accepted",
+            "overridden"
+          ],
+          "tones": {
+            "awaiting review": "attention",
+            "accepted": "ok"
+          }
+        },
+        {
+          "key": "reviewed_by",
+          "label": "Reviewed by",
+          "type": "ref",
+          "ref": "person",
+          "nullable": true,
+          "empty": "Waiting on a person"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ra101",
+          "debt": "do102",
+          "risk_level": "high",
+          "rationale": "A rating agency placed Series 2020B on watch on Nov 24. The event notice for it was due Dec 8 and is not filed, and the 2027 forecast for this debt still assumes the current rating.",
+          "generated_on": "Dec 9, 2026, 7:20 AM",
+          "review_status": "awaiting review",
+          "reviewed_by": null
+        },
+        {
+          "id": "ra102",
+          "debt": "do101",
+          "risk_level": "low",
+          "rationale": "Fixed rate, level debt service, and pledged revenue well above the coverage the bond covenant requires.",
+          "generated_on": "Dec 2, 2026, 7:20 AM",
+          "review_status": "accepted",
+          "reviewed_by": "p105"
+        },
+        {
+          "id": "ra103",
+          "debt": "do104",
+          "risk_level": "medium",
+          "rationale": "Notes roll over every 90 days; a failed rollover would draw on the liquidity line. Reviewer lowered the AI rating from high after checking the line is in place.",
+          "generated_on": "Dec 2, 2026, 7:22 AM",
+          "review_status": "overridden",
+          "reviewed_by": "p105"
+        },
+        {
+          "id": "ra104",
+          "debt": "do103",
+          "risk_level": "low",
+          "rationale": "Fixed rate; the Dec 1 interest payment was made on time and the annual report is under way.",
+          "generated_on": "Dec 2, 2026, 7:24 AM",
+          "review_status": "accepted",
+          "reviewed_by": "p105"
+        }
+      ],
+      "derived_from": [
+        "REQ-002",
+        "REQ-004"
+      ]
+    },
+    "proposal_score": {
+      "label": "Proposal score",
+      "plural": "Proposal scoring",
+      "table": "proposal_score",
+      "title": "{submission_name} · {criterion}",
+      "columns": [
+        "weight",
+        "score",
+        "scored_by"
+      ],
+      "fields": [
+        {
+          "key": "submission_name",
+          "label": "Submission name",
+          "type": "text"
+        },
+        {
+          "key": "criterion",
+          "label": "Criterion",
+          "type": "text"
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "type": "number"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "type": "number"
+        },
+        {
+          "key": "scored_by",
+          "label": "Scored by",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "psc101",
+          "submission_name": "Financial advisor services, Firm A",
+          "criterion": "Texas transportation debt experience",
+          "weight": 30,
+          "score": 26,
+          "scored_by": "p103"
+        },
+        {
+          "id": "psc102",
+          "submission_name": "Financial advisor services, Firm A",
+          "criterion": "Disclosure support",
+          "weight": 20,
+          "score": 15,
+          "scored_by": "p103"
+        },
+        {
+          "id": "psc103",
+          "submission_name": "Financial advisor services, Firm B",
+          "criterion": "Texas transportation debt experience",
+          "weight": 30,
+          "score": 21,
+          "scored_by": "p103"
+        },
+        {
+          "id": "psc104",
+          "submission_name": "Financial advisor services, Firm B",
+          "criterion": "Disclosure support",
+          "weight": 20,
+          "score": 18,
+          "scored_by": "p103"
+        }
+      ],
+      "derived_from": [
+        "REQ-005"
+      ]
+    },
+    "report": {
+      "label": "Report",
+      "plural": "Reports",
+      "table": "report",
+      "title": "title",
+      "status": "report_type",
+      "columns": [
+        "report_type",
+        "generated_on",
+        "requested_by"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text"
+        },
+        {
+          "key": "report_type",
+          "label": "Report type",
+          "type": "enum",
+          "values": [
+            "dashboard",
+            "disclosure",
+            "GASB",
+            "audit preparation",
+            "portfolio"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "generated_on",
+          "label": "Generated on",
+          "type": "datetime"
+        },
+        {
+          "key": "requested_by",
+          "label": "Requested by",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "rp101",
+          "title": "Debt portfolio summary, November 2026",
+          "report_type": "portfolio",
+          "generated_on": "Dec 1, 2026, 8:00 AM",
+          "requested_by": "p101"
+        },
+        {
+          "id": "rp102",
+          "title": "GASB debt schedules, period ending Nov 30",
+          "report_type": "GASB",
+          "generated_on": "Dec 7, 2026, 2:10 PM",
+          "requested_by": "p103"
+        },
+        {
+          "id": "rp103",
+          "title": "Continuing disclosure status, Dec 9",
+          "report_type": "disclosure",
+          "generated_on": "Dec 9, 2026, 7:30 AM",
+          "requested_by": "p104"
+        },
+        {
+          "id": "rp104",
+          "title": "Audit preparation pack, FY2026",
+          "report_type": "audit preparation",
+          "generated_on": "Nov 20, 2026, 10:00 AM",
+          "requested_by": "p106"
+        }
+      ],
+      "derived_from": [
+        "REQ-003",
+        "REQ-009",
+        "REQ-010",
+        "REQ-015",
+        "REQ-019"
+      ]
+    },
+    "audit_entry": {
+      "label": "Log line",
+      "plural": "Activity log",
+      "table": "audit_entry",
+      "title": "{record_type} · {occurred_at}",
+      "status": "action",
+      "columns": [
+        "actor",
+        "action",
+        "record_id",
+        "before_after"
+      ],
+      "fields": [
+        {
+          "key": "occurred_at",
+          "label": "Occurred at",
+          "type": "datetime"
+        },
+        {
+          "key": "actor",
+          "label": "Actor",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        },
+        {
+          "key": "action",
+          "label": "Action",
+          "type": "enum",
+          "values": [
+            "create",
+            "update",
+            "delete",
+            "view",
+            "approve"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "record_type",
+          "label": "Record type",
+          "type": "text"
+        },
+        {
+          "key": "record_id",
+          "label": "Record",
+          "type": "text"
+        },
+        {
+          "key": "before_after",
+          "label": "Before after",
+          "type": "text"
+        },
+        {
+          "key": "actor_kind",
+          "label": "Done by",
+          "type": "who"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ae101",
+          "occurred_at": "Dec 9, 2026, 10:32 AM",
+          "actor": "p101",
+          "action": "view",
+          "record_type": "Risk review",
+          "record_id": "ra101",
+          "before_after": "Opened the Series 2020B risk review",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae102",
+          "occurred_at": "Dec 9, 2026, 9:58 AM",
+          "actor": "p109",
+          "action": "view",
+          "record_type": "Debt-service line",
+          "record_id": "ps104",
+          "before_after": "Refused: the account is deactivated in TxDOT identity management. Nothing was shown.",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae103",
+          "occurred_at": "Dec 9, 2026, 9:40 AM",
+          "actor": "p104",
+          "action": "update",
+          "record_type": "Disclosure filing",
+          "record_id": "df102",
+          "before_after": "Status: not started to in progress",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae104",
+          "occurred_at": "Dec 8, 2026, 5:05 PM",
+          "actor": "p103",
+          "action": "approve",
+          "record_type": "Forecast",
+          "record_id": "fc102",
+          "before_after": "Reviewed the 2027 portfolio forecast",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae105",
+          "occurred_at": "Dec 8, 2026, 9:10 AM",
+          "actor": "p104",
+          "action": "view",
+          "record_type": "Disclosure filing",
+          "record_id": "df103",
+          "before_after": "Opened after the second reminder",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae106",
+          "occurred_at": "Dec 8, 2026, 4:10 PM",
+          "actor": "p101",
+          "action": "update",
+          "record_type": "Debt",
+          "record_id": "do106",
+          "before_after": "Par amount: 550,000,000 back to 500,000,000 after finance review",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae107",
+          "occurred_at": "Dec 4, 2026, 3:20 PM",
+          "actor": "p104",
+          "action": "update",
+          "record_type": "Disclosure filing",
+          "record_id": "df101",
+          "before_after": "Status: in progress to filed; filed on Dec 4",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae108",
+          "occurred_at": "Dec 1, 2026, 11:06 AM",
+          "actor": "p103",
+          "action": "update",
+          "record_type": "Debt-service line",
+          "record_id": "ps101",
+          "before_after": "Status: upcoming to paid",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae109",
+          "occurred_at": "Dec 1, 2026, 11:05 AM",
+          "actor": "p103",
+          "action": "create",
+          "record_type": "Payment",
+          "record_id": "pay101",
+          "before_after": "Recorded 18,240,625.00 USD against the Dec 1 interest line",
+          "actor_kind": "human"
+        },
+        {
+          "id": "ae110",
+          "occurred_at": "Nov 30, 2026, 2:00 PM",
+          "actor": "p101",
+          "action": "create",
+          "record_type": "Debt",
+          "record_id": "do106",
+          "before_after": "Draft created: Mobility Fund Bonds, Series 2027",
+          "actor_kind": "human"
+        }
+      ],
+      "derived_from": [
+        "REQ-004",
+        "REQ-010",
+        "REQ-014"
+      ]
+    },
+    "system_integration": {
+      "label": "Connection",
+      "plural": "Connections",
+      "table": "system_integration",
+      "title": "system_name",
+      "status": "status",
+      "columns": [
+        "purpose",
+        "secure_transmission",
+        "last_exchange_at",
+        "status"
+      ],
+      "fields": [
+        {
+          "key": "system_name",
+          "label": "System name",
+          "type": "text"
+        },
+        {
+          "key": "purpose",
+          "label": "Purpose",
+          "type": "enum",
+          "values": [
+            "financial data exchange",
+            "identity management"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "secure_transmission",
+          "label": "Secure transmission",
+          "type": "bool"
+        },
+        {
+          "key": "last_exchange_at",
+          "label": "Last exchange at",
+          "type": "datetime"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "enum",
+          "values": [
+            "planned",
+            "active",
+            "failing"
+          ],
+          "tones": {
+            "active": "ok",
+            "failing": "strong"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "si101",
+          "system_name": "TxDOT financial system (general ledger)",
+          "purpose": "financial data exchange",
+          "secure_transmission": true,
+          "last_exchange_at": "Dec 9, 2026, 6:00 AM",
+          "status": "active"
+        },
+        {
+          "id": "si102",
+          "system_name": "TxDOT identity management",
+          "purpose": "identity management",
+          "secure_transmission": true,
+          "last_exchange_at": "Dec 9, 2026, 9:58 AM",
+          "status": "active"
+        },
+        {
+          "id": "si103",
+          "system_name": "Treasury cash-management feed",
+          "purpose": "financial data exchange",
+          "secure_transmission": true,
+          "last_exchange_at": "Dec 8, 2026, 6:00 AM",
+          "status": "failing"
+        }
+      ],
+      "derived_from": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-016",
+        "REQ-017"
+      ]
+    },
+    "training_record": {
+      "label": "Training record",
+      "plural": "Training",
+      "table": "training_record",
+      "title": "{person} · {course}",
+      "columns": [
+        "course",
+        "completed_on"
+      ],
+      "fields": [
+        {
+          "key": "person",
+          "label": "Person",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        },
+        {
+          "key": "course",
+          "label": "Course",
+          "type": "text"
+        },
+        {
+          "key": "completed_on",
+          "label": "Completed on",
+          "type": "date",
+          "empty": "Not completed"
+        }
+      ],
+      "rows": [
+        {
+          "id": "tr101",
+          "person": "p101",
+          "course": "Debt case files and risk reviews",
+          "completed_on": "Dec 2, 2026"
+        },
+        {
+          "id": "tr102",
+          "person": "p104",
+          "course": "Continuing disclosure tracking",
+          "completed_on": "Dec 3, 2026"
+        },
+        {
+          "id": "tr103",
+          "person": "p108",
+          "course": "Security and data handling for vendor staff",
+          "completed_on": "Nov 30, 2026"
+        },
+        {
+          "id": "tr104",
+          "person": "p106",
+          "course": "Audit preparation pack",
+          "completed_on": null
+        }
+      ],
+      "derived_from": [
+        "REQ-020"
+      ]
+    },
+    "documentation_item": {
+      "label": "Document",
+      "plural": "Documentation",
+      "table": "documentation_item",
+      "title": "title",
+      "status": "item_type",
+      "columns": [
+        "item_type",
+        "version",
+        "updated_on",
+        "owner"
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text"
+        },
+        {
+          "key": "item_type",
+          "label": "Item type",
+          "type": "enum",
+          "values": [
+            "user guide",
+            "architecture summary",
+            "release note"
+          ],
+          "tones": {}
+        },
+        {
+          "key": "version",
+          "label": "Version",
+          "type": "text"
+        },
+        {
+          "key": "updated_on",
+          "label": "Updated on",
+          "type": "date"
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "type": "ref",
+          "ref": "person",
+          "nullable": false
+        }
+      ],
+      "rows": [
+        {
+          "id": "doc101",
+          "title": "Debt book user guide",
+          "item_type": "user guide",
+          "version": "1.3",
+          "updated_on": "Dec 7, 2026",
+          "owner": "p107"
+        },
+        {
+          "id": "doc102",
+          "title": "Architecture summary",
+          "item_type": "architecture summary",
+          "version": "1.0",
+          "updated_on": "Nov 20, 2026",
+          "owner": "p107"
+        },
+        {
+          "id": "doc103",
+          "title": "Release note: disclosure reminders",
+          "item_type": "release note",
+          "version": "1.3.0",
+          "updated_on": "Dec 7, 2026",
+          "owner": "p107"
+        },
+        {
+          "id": "doc104",
+          "title": "Disclosure officer quick guide",
+          "item_type": "user guide",
+          "version": "1.1",
+          "updated_on": "Dec 3, 2026",
+          "owner": "p104"
+        }
+      ],
+      "derived_from": [
+        "REQ-011",
+        "REQ-012"
+      ]
+    }
+  },
+  "agents": [],
+  "people": [
+    {
+      "role": "Financial officer",
+      "decides": [
+        "Create debt record in Debt Management Dashboard",
+        "Generate report in Reporting Dashboard",
+        "Apply analytics in Advanced Reporting Dashboard"
+      ]
+    },
+    {
+      "role": "Data analyst",
+      "decides": [
+        "Run analysis in AI Analytics Dashboard"
+      ]
+    },
+    {
+      "role": "Compliance officer",
+      "decides": [
+        "Conduct audit in Compliance Dashboard",
+        "Track disclosures in Disclosure tracking"
+      ]
+    },
+    {
+      "role": "Procurement officer",
+      "decides": [
+        "Evaluate submission in Scoring Dashboard"
+      ]
+    },
+    {
+      "role": "Financial analyst",
+      "decides": [
+        "Run forecasting in Forecasting Dashboard"
+      ]
+    },
+    {
+      "role": "Debt manager",
+      "decides": [
+        "Manage lifecycle in Debt Lifecycle Dashboard",
+        "Manage obligations in Debt management platform"
+      ]
+    },
+    {
+      "role": "Financial planner",
+      "decides": [
+        "Generate forecasts in Forecasting Dashboard"
+      ]
+    },
+    {
+      "role": "Training coordinator",
+      "decides": [
+        "Conduct training in Training Portal"
+      ]
+    },
+    {
+      "role": "Bond manager",
+      "decides": [
+        "Manage bonds in Bond management dashboard"
+      ]
+    },
+    {
+      "role": "Financial auditor",
+      "decides": [
+        "Update records in Debt records management"
+      ]
+    },
+    {
+      "role": "Accountant",
+      "decides": [
+        "Generate schedules in Accounting dashboard"
+      ]
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "REQ-004",
+      "statement": "The system must implement security measures to protect sensitive financial data and ensure compliance with contract terms.",
+      "shown_as": "Activity log, Dec 9 at 9:58 AM: a deactivated vendor account asked for the Dec 15 note payment line and was refused. Nothing was shown, and the refusal is on the record."
+    },
+    {
+      "id": "REQ-017",
+      "statement": "The system must operate within TxDOT’s security requirements, including authentication and secure data transmission.",
+      "shown_as": "Connections: every TxDOT link sends over a secure channel, and when the cash-management feed failed on Dec 9 the job stopped rather than use an unsecured one. People: everyone signs in through TxDOT identity management."
+    }
+  ],
+  "systems": [
+    "TxDOT",
+    "User"
+  ],
+  "coverage": [
+    {
+      "story": "STORY-001",
+      "title": "Create and manage debt records",
+      "screen": "debt-obligations",
+      "label": "Debts"
+    },
+    {
+      "story": "STORY-002",
+      "title": "Integrate AI for predictive analytics",
+      "screen": "risk-assessments",
+      "label": "Risk reviews"
+    },
+    {
+      "story": "STORY-003",
+      "title": "Basic reporting and dashboard setup",
+      "screen": "reports",
+      "label": "Reports"
+    },
+    {
+      "story": "STORY-004",
+      "title": "Integrate TxDOT financial systems for debt management",
+      "screen": "system-integrations",
+      "label": "Connections"
+    },
+    {
+      "story": "STORY-005",
+      "title": "Enhance reporting with advanced analytics",
+      "screen": "reports",
+      "label": "Reports"
+    },
+    {
+      "story": "STORY-006",
+      "title": "Implement security measures for data protection",
+      "screen": "system-integrations",
+      "label": "Connections"
+    },
+    {
+      "story": "STORY-007",
+      "title": "Compliance audit and reporting",
+      "screen": "activity",
+      "label": "Activity log"
+    },
+    {
+      "story": "STORY-008",
+      "title": "Implement AI-driven scoring mechanism",
+      "screen": "proposal-scores",
+      "label": "Proposal scoring"
+    },
+    {
+      "story": "STORY-009",
+      "title": "Enhance AI analytics for debt forecasting",
+      "screen": "forecasts",
+      "label": "Forecasts"
+    },
+    {
+      "story": "STORY-010",
+      "title": "Complete lifecycle management of debt obligations",
+      "screen": "case",
+      "label": "Debt case file"
+    },
+    {
+      "story": "STORY-011",
+      "title": "Generate debt-service forecasts and analyses",
+      "screen": "forecasts",
+      "label": "Forecasts"
+    },
+    {
+      "story": "STORY-012",
+      "title": "Deliver training and documentation tailored for TxDOT",
+      "screen": "training-records",
+      "label": "Training"
+    },
+    {
+      "story": "STORY-013",
+      "title": "Manage municipal bond issuances and disclosures",
+      "screen": "bond-issues",
+      "label": "Bond issues"
+    },
+    {
+      "story": "STORY-014",
+      "title": "Enhance debt record accuracy and audit preparation",
+      "screen": "activity",
+      "label": "Activity log"
+    },
+    {
+      "story": "STORY-015",
+      "title": "Automate debt accounting schedules and GASB reporting",
+      "screen": "accounting-schedule-entries",
+      "label": "GASB accounting"
+    },
+    {
+      "story": "STORY-016",
+      "title": "Provide standard product maintenance and support services",
+      "screen": "documentation-items",
+      "label": "Documentation"
+    },
+    {
+      "story": "STORY-017",
+      "title": "Provide complete and up-to-date documentation",
+      "screen": "documentation-items",
+      "label": "Documentation"
+    },
+    {
+      "story": "STORY-018",
+      "title": "Provide native continuing disclosure tracking",
+      "screen": "disclosure-filings",
+      "label": "Disclosure filings"
+    },
+    {
+      "story": "STORY-019",
+      "title": "Provide a purpose-built debt management platform",
+      "screen": "case",
+      "label": "Debt case file"
+    }
+  ]
+}
