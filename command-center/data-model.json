@@ -1,0 +1,801 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "status_note": "Proposed from the 20 requirements, not created: no table exists yet, and the model awaits the owner's review before any table is built.",
+  "entities": [
+    {
+      "name": "Person",
+      "purpose": "Anyone who uses or works on the system: TxDOT debt managers, finance staff, disclosure officers, reviewers, administrators and vendor staff. Drives access control.",
+      "from_requirements": [
+        "REQ-002",
+        "REQ-007",
+        "REQ-017",
+        "REQ-020"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "display_name",
+          "text",
+          ""
+        ],
+        [
+          "role",
+          "choice",
+          "debt manager, finance analyst, disclosure officer, risk reviewer, auditor, administrator, vendor staff"
+        ],
+        [
+          "organization",
+          "choice",
+          "TxDOT or vendor"
+        ],
+        [
+          "identity_reference",
+          "text",
+          "link to the TxDOT identity management account; no password is stored here (REQ-007)"
+        ],
+        [
+          "active",
+          "yes or no",
+          ""
+        ]
+      ],
+      "relations": []
+    },
+    {
+      "name": "DebtObligation",
+      "purpose": "One debt incurred by TxDOT. The system of record for every outstanding obligation.",
+      "from_requirements": [
+        "REQ-001",
+        "REQ-008",
+        "REQ-010",
+        "REQ-013",
+        "REQ-016",
+        "REQ-018"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "name",
+          "text",
+          ""
+        ],
+        [
+          "debt_type",
+          "choice",
+          "bond, note, loan, other"
+        ],
+        [
+          "original_amount",
+          "money",
+          ""
+        ],
+        [
+          "outstanding_balance",
+          "money",
+          ""
+        ],
+        [
+          "issue_date",
+          "date",
+          ""
+        ],
+        [
+          "maturity_date",
+          "date",
+          ""
+        ],
+        [
+          "status",
+          "choice",
+          "draft, active, paid off, closed"
+        ],
+        [
+          "owner",
+          "Person",
+          "debt manager responsible"
+        ]
+      ],
+      "relations": [
+        [
+          "owner",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "BondIssue",
+      "purpose": "A municipal bond issuance tied to a debt obligation.",
+      "from_requirements": [
+        "REQ-009",
+        "REQ-018"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "debt",
+          "DebtObligation",
+          ""
+        ],
+        [
+          "series_name",
+          "text",
+          ""
+        ],
+        [
+          "par_amount",
+          "money",
+          ""
+        ],
+        [
+          "issued_on",
+          "date",
+          ""
+        ],
+        [
+          "interest_rate",
+          "number",
+          "percent"
+        ],
+        [
+          "final_maturity",
+          "date",
+          ""
+        ]
+      ],
+      "relations": [
+        [
+          "debt",
+          "DebtObligation",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "PaymentSchedule",
+      "purpose": "One scheduled repayment line (principal and interest) for a debt.",
+      "from_requirements": [
+        "REQ-001",
+        "REQ-009",
+        "REQ-018"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "debt",
+          "DebtObligation",
+          ""
+        ],
+        [
+          "due_date",
+          "date",
+          ""
+        ],
+        [
+          "principal_due",
+          "money",
+          ""
+        ],
+        [
+          "interest_due",
+          "money",
+          ""
+        ],
+        [
+          "status",
+          "choice",
+          "upcoming, paid, late"
+        ]
+      ],
+      "relations": [
+        [
+          "debt",
+          "DebtObligation",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "Payment",
+      "purpose": "A payment actually made against a schedule line, so timely payment can be checked.",
+      "from_requirements": [
+        "REQ-001",
+        "REQ-010"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "schedule_line",
+          "PaymentSchedule",
+          ""
+        ],
+        [
+          "paid_on",
+          "date",
+          ""
+        ],
+        [
+          "amount_paid",
+          "money",
+          ""
+        ],
+        [
+          "recorded_by",
+          "Person",
+          ""
+        ]
+      ],
+      "relations": [
+        [
+          "schedule_line",
+          "PaymentSchedule",
+          "many to one"
+        ],
+        [
+          "recorded_by",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "DisclosureFiling",
+      "purpose": "A required continuing disclosure filing for a debt or bond issue.",
+      "from_requirements": [
+        "REQ-009",
+        "REQ-014"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "debt",
+          "DebtObligation",
+          ""
+        ],
+        [
+          "bond_issue",
+          "BondIssue",
+          "optional"
+        ],
+        [
+          "filing_type",
+          "choice",
+          "annual report, event notice, other"
+        ],
+        [
+          "due_date",
+          "date",
+          ""
+        ],
+        [
+          "filed_on",
+          "date",
+          "optional"
+        ],
+        [
+          "status",
+          "choice",
+          "not started, in progress, filed, overdue"
+        ]
+      ],
+      "relations": [
+        [
+          "debt",
+          "DebtObligation",
+          "many to one"
+        ],
+        [
+          "bond_issue",
+          "BondIssue",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "DisclosureReminder",
+      "purpose": "An automated reminder that a disclosure filing is coming due.",
+      "from_requirements": [
+        "REQ-014"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "filing",
+          "DisclosureFiling",
+          ""
+        ],
+        [
+          "send_at",
+          "date and time",
+          ""
+        ],
+        [
+          "recipient",
+          "Person",
+          ""
+        ],
+        [
+          "sent",
+          "yes or no",
+          ""
+        ]
+      ],
+      "relations": [
+        [
+          "filing",
+          "DisclosureFiling",
+          "many to one"
+        ],
+        [
+          "recipient",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "AccountingScheduleEntry",
+      "purpose": "One automated debt accounting line supporting GASB-compliant reporting.",
+      "from_requirements": [
+        "REQ-015"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "debt",
+          "DebtObligation",
+          ""
+        ],
+        [
+          "period_end",
+          "date",
+          ""
+        ],
+        [
+          "accounting_line",
+          "text",
+          "for example interest expense or principal reduction"
+        ],
+        [
+          "amount",
+          "money",
+          ""
+        ],
+        [
+          "reporting_basis",
+          "text",
+          "GASB reporting reference"
+        ]
+      ],
+      "relations": [
+        [
+          "debt",
+          "DebtObligation",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "Forecast",
+      "purpose": "A future debt-service forecast or portfolio-level analysis, possibly produced with AI assistance.",
+      "from_requirements": [
+        "REQ-002",
+        "REQ-019"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "debt",
+          "DebtObligation",
+          "optional; empty for a portfolio-level forecast"
+        ],
+        [
+          "period_start",
+          "date",
+          ""
+        ],
+        [
+          "period_end",
+          "date",
+          ""
+        ],
+        [
+          "projected_debt_service",
+          "money",
+          ""
+        ],
+        [
+          "generated_on",
+          "date and time",
+          ""
+        ],
+        [
+          "ai_assisted",
+          "yes or no",
+          ""
+        ],
+        [
+          "reviewed_by",
+          "Person",
+          "human-in-the-loop reviewer"
+        ]
+      ],
+      "relations": [
+        [
+          "debt",
+          "DebtObligation",
+          "many to one"
+        ],
+        [
+          "reviewed_by",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "RiskAssessment",
+      "purpose": "An AI-assisted risk assessment of a debt that a person must review before it counts.",
+      "from_requirements": [
+        "REQ-002",
+        "REQ-004"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "debt",
+          "DebtObligation",
+          ""
+        ],
+        [
+          "risk_level",
+          "choice",
+          "low, medium, high"
+        ],
+        [
+          "rationale",
+          "text",
+          ""
+        ],
+        [
+          "generated_on",
+          "date and time",
+          ""
+        ],
+        [
+          "review_status",
+          "choice",
+          "awaiting review, accepted, overridden"
+        ],
+        [
+          "reviewed_by",
+          "Person",
+          "optional"
+        ]
+      ],
+      "relations": [
+        [
+          "debt",
+          "DebtObligation",
+          "many to one"
+        ],
+        [
+          "reviewed_by",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "ProposalScore",
+      "purpose": "A weighted score for a submission or proposal under the scoring framework.",
+      "from_requirements": [
+        "REQ-005"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "submission_name",
+          "text",
+          ""
+        ],
+        [
+          "criterion",
+          "text",
+          ""
+        ],
+        [
+          "weight",
+          "number",
+          ""
+        ],
+        [
+          "score",
+          "number",
+          ""
+        ],
+        [
+          "scored_by",
+          "Person",
+          ""
+        ]
+      ],
+      "relations": [
+        [
+          "scored_by",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "Report",
+      "purpose": "A generated report or dashboard snapshot on debt management performance.",
+      "from_requirements": [
+        "REQ-003",
+        "REQ-009",
+        "REQ-010",
+        "REQ-015",
+        "REQ-019"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "title",
+          "text",
+          ""
+        ],
+        [
+          "report_type",
+          "choice",
+          "dashboard, disclosure, GASB, audit preparation, portfolio"
+        ],
+        [
+          "generated_on",
+          "date and time",
+          ""
+        ],
+        [
+          "requested_by",
+          "Person",
+          ""
+        ]
+      ],
+      "relations": [
+        [
+          "requested_by",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "AuditEntry",
+      "purpose": "Append-only log of every change to debt records and disclosures; never edited or deleted.",
+      "from_requirements": [
+        "REQ-004",
+        "REQ-010",
+        "REQ-014"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "occurred_at",
+          "date and time",
+          ""
+        ],
+        [
+          "actor",
+          "Person",
+          ""
+        ],
+        [
+          "action",
+          "choice",
+          "create, update, delete, view, approve"
+        ],
+        [
+          "record_type",
+          "text",
+          "which kind of record changed"
+        ],
+        [
+          "record_id",
+          "text",
+          ""
+        ],
+        [
+          "before_after",
+          "text",
+          "what changed"
+        ]
+      ],
+      "relations": [
+        [
+          "actor",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "SystemIntegration",
+      "purpose": "A link to an existing TxDOT financial or identity system, and its secure data exchange.",
+      "from_requirements": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "system_name",
+          "text",
+          "TxDOT system exchanged with"
+        ],
+        [
+          "purpose",
+          "choice",
+          "financial data exchange, identity management"
+        ],
+        [
+          "secure_transmission",
+          "yes or no",
+          ""
+        ],
+        [
+          "last_exchange_at",
+          "date and time",
+          "optional"
+        ],
+        [
+          "status",
+          "choice",
+          "planned, active, failing"
+        ]
+      ],
+      "relations": []
+    },
+    {
+      "name": "TrainingRecord",
+      "purpose": "Training given to TxDOT users, tailored to their role.",
+      "from_requirements": [
+        "REQ-020"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "person",
+          "Person",
+          ""
+        ],
+        [
+          "course",
+          "text",
+          ""
+        ],
+        [
+          "completed_on",
+          "date",
+          "optional"
+        ]
+      ],
+      "relations": [
+        [
+          "person",
+          "Person",
+          "many to one"
+        ]
+      ]
+    },
+    {
+      "name": "DocumentationItem",
+      "purpose": "A user guide, architecture summary or maintenance release note that must be kept up to date.",
+      "from_requirements": [
+        "REQ-011",
+        "REQ-012"
+      ],
+      "fields": [
+        [
+          "id",
+          "identifier",
+          ""
+        ],
+        [
+          "title",
+          "text",
+          ""
+        ],
+        [
+          "item_type",
+          "choice",
+          "user guide, architecture summary, release note"
+        ],
+        [
+          "version",
+          "text",
+          ""
+        ],
+        [
+          "updated_on",
+          "date",
+          ""
+        ],
+        [
+          "owner",
+          "Person",
+          ""
+        ]
+      ],
+      "relations": [
+        [
+          "owner",
+          "Person",
+          "many to one"
+        ]
+      ]
+    }
+  ]
+}
