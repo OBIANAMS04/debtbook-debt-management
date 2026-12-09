@@ -3,13 +3,13 @@
   "project": "Debt Management System for TxDOT",
   "totals": {
     "stories_total": 21,
-    "stories_verified": 1,
+    "stories_verified": 2,
     "stories_submitted": 0,
-    "stories_in_progress": 20,
+    "stories_in_progress": 19,
     "stories_not_started": 0,
     "criteria_total": 68,
-    "criteria_passed": 0,
-    "points_awarded": 38
+    "criteria_passed": 5,
+    "points_awarded": 76
   },
   "stories": [
     {
@@ -65,12 +65,12 @@
       "updated_at": "2026-12-09T12:57:47.177Z",
       "verification": {
         "state": "verified",
-        "criteria_passed": 0,
+        "criteria_passed": 5,
         "criteria_total": 5,
         "verified_at": "2026-12-09T12:58:17.645Z",
         "commit_sha": "b873299b2114515d7daf280412f356a937583c7d",
         "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/b873299b2114515d7daf280412f356a937583c7d",
-        "commit_at": null,
+        "commit_at": "2026-12-09T11:44:11Z",
         "points_awarded": 38,
         "outstanding": []
       }
@@ -845,22 +845,15 @@
       "notes": "Connected demo in demo/: the kit engine unedited, demo-spec.json scaffolded from the plan and the approved data model and refined into one day (Elena Ruiz, debt manager, Wed 9 Dec 2026 10:40 AM; casefile operating model). Walked: 26 navigation items, a record opened from every list, the risk-review decision releases the held forecast and signs the log, Reset restores it. Every plan story has a coverage row; both guardrails hold in the rows (REQ-004: a deactivated vendor account refused and logged; REQ-017: every connection secure, the failed feed stops rather than fall back). The plan has no agents, which the roster screen says. The Overview links to the demo and reads nothing from it. 26 unit tests pass.",
       "updated_at": "2026-12-09T13:55:45.795Z",
       "verification": {
-        "state": "in_progress",
+        "state": "verified",
         "criteria_passed": 0,
         "criteria_total": 6,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
+        "verified_at": "2026-12-09T13:56:09.097Z",
+        "commit_sha": "2ab018bbb152b096c91b4d0c59b1a93f1d3466bb",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/2ab018bbb152b096c91b4d0c59b1a93f1d3466bb",
         "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
-          "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
-          "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
-          "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
-          "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
-          "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value."
-        ]
+        "points_awarded": 38,
+        "outstanding": []
       }
     }
   ]
