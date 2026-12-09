@@ -1,0 +1,750 @@
+{
+  "schema_version": 2,
+  "project": "Debt Management System for TxDOT",
+  "totals": {
+    "stories_total": 21,
+    "stories_verified": 0,
+    "stories_submitted": 0,
+    "stories_in_progress": 0,
+    "stories_not_started": 21,
+    "criteria_total": 68,
+    "criteria_passed": 0,
+    "points_awarded": 0
+  },
+  "stories": [
+    {
+      "id": "STORY-000",
+      "release": null,
+      "acceptance_total": 5,
+      "criteria": [
+        {
+          "text": "Given the Command Center, when it is opened, then every tab is reachable and every card drills down one level.",
+          "passed": false
+        },
+        {
+          "text": "Given sample mode, when any tab is shown, then the sample data is visibly labelled as sample.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab renders, then .colaberry/plan.json and .colaberry/progress.json are both committed in this repo and every tab reads its content from them at runtime rather than from hard-coded values.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when any tab is shown, then .colaberry/manifest.json is committed in this repo and every tab shows how old that data is and warns when the age exceeds a week.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no tab shows a number, a connection or a result the project has not actually produced.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 5,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-001",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a new debt record, when I enter the details, then the system saves it correctly.",
+          "passed": false
+        },
+        {
+          "text": "Given an existing debt record, when I update the payment schedule, then the system reflects the changes.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All changes to debt records are logged for audit purposes.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-002",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given historical debt data, when I run the AI analysis, then the system provides risk assessments.",
+          "passed": false
+        },
+        {
+          "text": "Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.",
+          "passed": false
+        },
+        {
+          "text": "Trust: AI analysis results are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-003",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given debt data, when I generate a report, then the system displays key metrics.",
+          "passed": false
+        },
+        {
+          "text": "Given no data, when I generate a report, then the system indicates no data available.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Report generation is logged with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-004",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.",
+          "passed": false
+        },
+        {
+          "text": "Given a failure in integration, when I check the logs, then I should see detailed error messages.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all integration attempts with timestamps and outcomes.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-005",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given debt data, when I apply advanced analytics, then the system provides detailed insights.",
+          "passed": false
+        },
+        {
+          "text": "Given incomplete data, when I apply analytics, then the system highlights data gaps.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Advanced analytics usage is logged with user actions.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-006",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a data access request, when it is unauthorized, then the system denies access.",
+          "passed": false
+        },
+        {
+          "text": "Given a data transmission, when it occurs, then it is encrypted.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All security events are logged for audit purposes.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-007",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given an audit request, when it is initiated, then the system generates a compliance report.",
+          "passed": false
+        },
+        {
+          "text": "Given missing audit data, when a report is generated, then the system flags the issue.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Audit reports are logged with timestamps and user IDs.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-008",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.",
+          "passed": false
+        },
+        {
+          "text": "Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Scoring activities are logged with user details and timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-009",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given historical debt data, when I run forecasting, then the system provides accurate projections.",
+          "passed": false
+        },
+        {
+          "text": "Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Forecasting results are logged with user actions and timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-010",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a new debt issuance, when it is recorded, then the system tracks its lifecycle.",
+          "passed": false
+        },
+        {
+          "text": "Given a debt repayment, when it is scheduled, then the system updates the schedule accurately.",
+          "passed": false
+        },
+        {
+          "text": "Trust: All lifecycle events are logged for audit purposes.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-011",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given debt data, when I generate forecasts, then the system provides detailed analyses.",
+          "passed": false
+        },
+        {
+          "text": "Given missing data, when forecasts are generated, then the system flags the issue.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Forecast generation is logged with user details and timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-012",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a training session, when it is conducted, then participants understand system usage.",
+          "passed": false
+        },
+        {
+          "text": "Given a documentation request, when it is made, then the system provides tailored guides.",
+          "passed": false
+        },
+        {
+          "text": "Trust: Training sessions and documentation access are logged with user details.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-013",
+      "release": "r0",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a new bond issuance, when I enter the details, then the system should track and schedule payments.",
+          "passed": false
+        },
+        {
+          "text": "Given a scheduled payment, when it is due, then the system should automate the financial reporting.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all bond issuance and payment activities with audit history.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-014",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given existing debt records, when I update them, then the system should reflect changes accurately.",
+          "passed": false
+        },
+        {
+          "text": "Given an audit preparation task, when I generate reports, then the system should streamline the process.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all updates to debt records with user and timestamp.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-015",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given debt accounting data, when I initiate schedule automation, then the system should generate schedules automatically.",
+          "passed": false
+        },
+        {
+          "text": "Given a GASB reporting requirement, when I generate the report, then it should comply with GASB standards.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all schedule generations and report outputs with compliance checks.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-016",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a system update is available, when I apply it, then the system should update without errors.",
+          "passed": false
+        },
+        {
+          "text": "Given a system issue, when I request support, then I should receive timely assistance.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all updates and support interactions with timestamps.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-017",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a new system feature, when I access the documentation, then it should be complete and up-to-date.",
+          "passed": false
+        },
+        {
+          "text": "Given outdated documentation, when I report it, then it should be updated promptly.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all documentation updates with version control.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-018",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a disclosure requirement, when it is due, then the system should send automated reminders.",
+          "passed": false
+        },
+        {
+          "text": "Given a disclosure event, when it is logged, then the system should maintain an audit history.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all disclosure activities with timestamps and user actions.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-019",
+      "release": "r2",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.",
+          "passed": false
+        },
+        {
+          "text": "Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.",
+          "passed": false
+        },
+        {
+          "text": "Trust: The system logs all debt obligation entries and updates with user and timestamp.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-900",
+      "release": null,
+      "acceptance_total": 6,
+      "criteria": [
+        {
+          "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
+          "passed": false
+        },
+        {
+          "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
+          "passed": false
+        },
+        {
+          "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
+          "passed": false
+        },
+        {
+          "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
+          "passed": false
+        },
+        {
+          "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
+          "passed": false
+        },
+        {
+          "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.",
+          "passed": false
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": null,
+      "updated_at": null,
+      "verification": {
+        "state": "not_started",
+        "criteria_passed": 0,
+        "criteria_total": 6,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
+    }
+  ]
+}

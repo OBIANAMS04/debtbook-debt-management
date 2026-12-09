@@ -1,0 +1,1031 @@
+{
+  "schema_version": 2,
+  "project_name": "Debt Management System for TxDOT",
+  "descriptor": "A comprehensive Debt Management System for the Texas Department of Transportation, integrating AI for enhanced decision-making, robust reporting, and compliance with security and operational standards.",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must track, manage, and report on all debts incurred by TxDOT, including creating debt records and tracking payment schedules.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-001"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "kind": "FUNC",
+      "cluster": "AI Integration",
+      "priority": "must",
+      "statement": "The system must integrate AI capabilities for predictive analytics and risk assessment with a Human-in-the-Loop approach.",
+      "from_dimensions": [
+        "ai_opportunities"
+      ],
+      "fulfilled_by": [
+        "STORY-002"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "kind": "FUNC",
+      "cluster": "Reporting and Analytics",
+      "priority": "must",
+      "statement": "The system must provide dashboards for visualizing key metrics and trends in debt management performance.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-003",
+        "STORY-005"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "kind": "SAFE",
+      "cluster": "Compliance and Security",
+      "priority": "must",
+      "statement": "The system must implement security measures to protect sensitive financial data and ensure compliance with contract terms.",
+      "from_dimensions": [
+        "security_context"
+      ],
+      "fulfilled_by": [
+        "STORY-006",
+        "STORY-007"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "kind": "FUNC",
+      "cluster": "Scoring and Evaluation Framework",
+      "priority": "must",
+      "statement": "The system must include a scoring mechanism to evaluate submissions and proposals based on a weighted system.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-008"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "kind": "CONSTRAINT",
+      "cluster": "Data and Integration",
+      "priority": "must",
+      "statement": "The system must integrate with existing TxDOT financial systems for seamless data exchange.",
+      "from_dimensions": [
+        "integrations"
+      ],
+      "fulfilled_by": [
+        "STORY-004"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "kind": "CONSTRAINT",
+      "cluster": "Compliance and Security",
+      "priority": "must",
+      "statement": "User authentication and access control must be integrated with TxDOT’s existing identity management systems.",
+      "from_dimensions": [
+        "integrations"
+      ],
+      "fulfilled_by": []
+    },
+    {
+      "id": "REQ-008",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must be a cloud-based platform designed to centralize, organize, and maintain all outstanding debt obligations.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-001"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must provide tools for managing municipal bond issuances, tracking payment schedules, automating financial reporting, and supporting required disclosures.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-013"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must enhance the agency's ability to maintain accurate debt records, ensure timely payments, streamline audit preparation, and improve financial transparency.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-014"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "kind": "NFR",
+      "cluster": "Maintenance and Support",
+      "priority": "must",
+      "statement": "The system must provide standard product maintenance and support services, including updates, patches, and fixes.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-016"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "kind": "NFR",
+      "cluster": "Documentation",
+      "priority": "must",
+      "statement": "The system must provide complete and up-to-date documentation, including user guides and system architecture summaries.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-017"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must provide a purpose-built debt management platform that serves as the system of record for all debt obligations.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-019"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "kind": "FUNC",
+      "cluster": "Compliance and Security",
+      "priority": "must",
+      "statement": "The system must provide native continuing disclosure tracking, including automated reminders and audit history.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-018"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "kind": "FUNC",
+      "cluster": "Debt Accounting and Reporting",
+      "priority": "must",
+      "statement": "The system must provide automated debt accounting schedules and GASB-compliant reporting support.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-015"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must perform all required debt-management functions in accordance with TxDOT business rules.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-004"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "kind": "SAFE",
+      "cluster": "Compliance and Security",
+      "priority": "must",
+      "statement": "The system must operate within TxDOT’s security requirements, including authentication and secure data transmission.",
+      "from_dimensions": [
+        "security_context"
+      ],
+      "fulfilled_by": [
+        "STORY-006"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must demonstrate complete lifecycle management of debt obligations, including issuance and repayment schedules.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-010"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "kind": "FUNC",
+      "cluster": "Debt Management Module",
+      "priority": "must",
+      "statement": "The system must generate future debt-service forecasts and portfolio-level debt analyses.",
+      "from_dimensions": [
+        "desired_outcome"
+      ],
+      "fulfilled_by": [
+        "STORY-009",
+        "STORY-011"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "kind": "NFR",
+      "cluster": "Training",
+      "priority": "must",
+      "statement": "Vendor must provide standard functional and system user training tailored for TxDOT use.",
+      "from_dimensions": [
+        "constraints"
+      ],
+      "fulfilled_by": [
+        "STORY-012"
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "key": "r0",
+      "demo": "A running Command Center and a connected demo of the system.",
+      "goal": "The walking skeleton. A running Command Center, a connected demo, and the trust spine, proven end to end.",
+      "name": "Foundation",
+      "week_end": 1,
+      "week_start": 1,
+      "story_ids": [
+        "STORY-001",
+        "STORY-002",
+        "STORY-003",
+        "STORY-004",
+        "STORY-013"
+      ],
+      "starts_on": "2026-12-04",
+      "ends_on": "2026-12-05",
+      "is_demo_target": false,
+      "is_roadmap": false
+    },
+    {
+      "key": "r1",
+      "demo": "A complete, human-reviewed proposal package ready to submit.",
+      "goal": "Produce the submission-ready proposal for this solicitation.",
+      "name": "Proposal",
+      "week_end": 5,
+      "week_start": 5,
+      "story_ids": [],
+      "starts_on": null,
+      "ends_on": null,
+      "is_demo_target": false,
+      "is_roadmap": false
+    },
+    {
+      "key": "r2",
+      "demo": "The delivered system meeting every requirement.",
+      "goal": "The full system build, delivered after the proposal is submitted.",
+      "name": "Full build-out",
+      "week_end": 2,
+      "week_start": 1,
+      "story_ids": [
+        "STORY-005",
+        "STORY-006",
+        "STORY-007",
+        "STORY-008",
+        "STORY-009",
+        "STORY-010",
+        "STORY-011",
+        "STORY-012",
+        "STORY-014",
+        "STORY-015",
+        "STORY-016",
+        "STORY-017",
+        "STORY-018",
+        "STORY-019"
+      ],
+      "starts_on": "2026-12-07",
+      "ends_on": "2026-12-15",
+      "is_demo_target": true,
+      "is_roadmap": false
+    }
+  ],
+  "stories": [
+    {
+      "id": "STORY-001",
+      "title": "Create and manage debt records",
+      "release": "r0",
+      "fulfills": [
+        "REQ-001",
+        "REQ-008"
+      ],
+      "narrative": "As a financial officer, I want to create and manage debt records so that I can track TxDOT's financial obligations accurately.",
+      "workspace": {
+        "ref": "Debt Management Dashboard",
+        "kind": "workspace",
+        "action": "create debt record"
+      },
+      "acceptance": [
+        "Given a new debt record, when I enter the details, then the system saves it correctly.",
+        "Given an existing debt record, when I update the payment schedule, then the system reflects the changes.",
+        "Trust: All changes to debt records are logged for audit purposes."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Financial Officer",
+      "failure_paths": [
+        "Invalid debt record data",
+        "Database connection failure",
+        "Unauthorized access attempt"
+      ],
+      "task_guidance": "Implement debt record creation and management in the Debt Management Module. Ensure data is stored securely and changes are logged.",
+      "due_on": "2026-12-04",
+      "due_baseline_on": "2026-12-04"
+    },
+    {
+      "id": "STORY-002",
+      "title": "Integrate AI for predictive analytics",
+      "release": "r0",
+      "fulfills": [
+        "REQ-002"
+      ],
+      "narrative": "As a data analyst, I want AI-driven predictive analytics so that I can assess debt repayment risks.",
+      "workspace": {
+        "ref": "AI Analytics Dashboard",
+        "kind": "workspace",
+        "action": "run analysis"
+      },
+      "acceptance": [
+        "Given historical debt data, when I run the AI analysis, then the system provides risk assessments.",
+        "Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.",
+        "Trust: AI analysis results are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Data Analyst",
+      "failure_paths": [
+        "AI model failure",
+        "Data input errors",
+        "Unauthorized AI access"
+      ],
+      "task_guidance": "Integrate AI components for predictive analytics in the AI Module. Ensure compliance with Human-in-the-Loop requirements.",
+      "due_on": "2026-12-04",
+      "due_baseline_on": "2026-12-04"
+    },
+    {
+      "id": "STORY-003",
+      "title": "Basic reporting and dashboard setup",
+      "release": "r0",
+      "fulfills": [
+        "REQ-003"
+      ],
+      "narrative": "As a financial officer, I want basic reporting capabilities so that I can visualize debt metrics.",
+      "workspace": {
+        "ref": "Reporting Dashboard",
+        "kind": "workspace",
+        "action": "generate report"
+      },
+      "acceptance": [
+        "Given debt data, when I generate a report, then the system displays key metrics.",
+        "Given no data, when I generate a report, then the system indicates no data available.",
+        "Trust: Report generation is logged with user details."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Financial Officer",
+      "failure_paths": [
+        "Report generation failure",
+        "Data retrieval errors",
+        "Unauthorized report access"
+      ],
+      "task_guidance": "Develop basic reporting features in the Reporting Module. Set up initial dashboards for key metrics.",
+      "due_on": "2026-12-04",
+      "due_baseline_on": "2026-12-04"
+    },
+    {
+      "id": "STORY-004",
+      "title": "Integrate TxDOT financial systems for debt management",
+      "release": "r0",
+      "fulfills": [
+        "REQ-006",
+        "REQ-016"
+      ],
+      "narrative": "As a financial officer, I want to integrate TxDOT financial systems, so that I can manage debt records and ensure compliance with business rules.",
+      "workspace": {
+        "ref": "TxDOT integration job",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.",
+        "Given a failure in integration, when I check the logs, then I should see detailed error messages.",
+        "Trust: The system logs all integration attempts with timestamps and outcomes."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Financial Officer",
+      "failure_paths": [
+        "Integration endpoint unavailable",
+        "Data mismatch during sync",
+        "Authentication failure",
+        "Network timeout",
+        "Unexpected data format"
+      ],
+      "task_guidance": "Ensure integration endpoints are configured for TxDOT systems. Validate data synchronization and error handling.",
+      "due_on": "2026-12-05",
+      "due_baseline_on": "2026-12-05"
+    },
+    {
+      "id": "STORY-005",
+      "title": "Enhance reporting with advanced analytics",
+      "release": "r2",
+      "fulfills": [
+        "REQ-003"
+      ],
+      "narrative": "As a financial officer, I want advanced analytics in reports so that I can gain deeper insights into debt trends.",
+      "workspace": {
+        "ref": "Advanced Reporting Dashboard",
+        "kind": "workspace",
+        "action": "apply analytics"
+      },
+      "acceptance": [
+        "Given debt data, when I apply advanced analytics, then the system provides detailed insights.",
+        "Given incomplete data, when I apply analytics, then the system highlights data gaps.",
+        "Trust: Advanced analytics usage is logged with user actions."
+      ],
+      "blocked_by": [
+        "STORY-003"
+      ],
+      "owner_agent": "Financial Officer",
+      "failure_paths": [
+        "Analytics processing failure",
+        "Data inconsistency",
+        "Unauthorized analytics access"
+      ],
+      "task_guidance": "Enhance reporting module with advanced analytics features. Implement new dashboards for detailed insights.",
+      "due_on": "2026-12-07",
+      "due_baseline_on": "2026-12-07"
+    },
+    {
+      "id": "STORY-006",
+      "title": "Implement security measures for data protection",
+      "release": "r2",
+      "fulfills": [
+        "REQ-004",
+        "REQ-017"
+      ],
+      "narrative": "As a security officer, I want robust security measures so that sensitive financial data is protected.",
+      "workspace": {
+        "ref": "Security Protocols",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given a data access request, when it is unauthorized, then the system denies access.",
+        "Given a data transmission, when it occurs, then it is encrypted.",
+        "Trust: All security events are logged for audit purposes."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Security Officer",
+      "failure_paths": [
+        "Unauthorized data access",
+        "Encryption failure",
+        "Security breach"
+      ],
+      "task_guidance": "Implement security protocols including encryption and access control. Ensure compliance with TxDOT security standards.",
+      "due_on": "2026-12-07",
+      "due_baseline_on": "2026-12-07"
+    },
+    {
+      "id": "STORY-007",
+      "title": "Compliance audit and reporting",
+      "release": "r2",
+      "fulfills": [
+        "REQ-004"
+      ],
+      "narrative": "As a compliance officer, I want to conduct audits so that the system adheres to contract terms and security standards.",
+      "workspace": {
+        "ref": "Compliance Dashboard",
+        "kind": "workspace",
+        "action": "conduct audit"
+      },
+      "acceptance": [
+        "Given an audit request, when it is initiated, then the system generates a compliance report.",
+        "Given missing audit data, when a report is generated, then the system flags the issue.",
+        "Trust: Audit reports are logged with timestamps and user IDs."
+      ],
+      "blocked_by": [
+        "STORY-006"
+      ],
+      "owner_agent": "Compliance Officer",
+      "failure_paths": [
+        "Audit report generation failure",
+        "Data access errors",
+        "Unauthorized audit access"
+      ],
+      "task_guidance": "Develop audit reporting features in the Compliance Module. Ensure all compliance data is accessible for audits.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-008",
+      "title": "Implement AI-driven scoring mechanism",
+      "release": "r2",
+      "fulfills": [
+        "REQ-005"
+      ],
+      "narrative": "As a procurement officer, I want an AI-driven scoring mechanism so that I can evaluate submissions effectively.",
+      "workspace": {
+        "ref": "Scoring Dashboard",
+        "kind": "workspace",
+        "action": "evaluate submission"
+      },
+      "acceptance": [
+        "Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.",
+        "Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.",
+        "Trust: Scoring activities are logged with user details and timestamps."
+      ],
+      "blocked_by": [
+        "STORY-002"
+      ],
+      "owner_agent": "Procurement Officer",
+      "failure_paths": [
+        "Scoring algorithm failure",
+        "Data input errors",
+        "Unauthorized scoring access"
+      ],
+      "task_guidance": "Develop AI-driven scoring features in the Scoring Module. Ensure compliance with evaluation criteria.",
+      "due_on": "2026-12-08",
+      "due_baseline_on": "2026-12-08"
+    },
+    {
+      "id": "STORY-009",
+      "title": "Enhance AI analytics for debt forecasting",
+      "release": "r2",
+      "fulfills": [
+        "REQ-019"
+      ],
+      "narrative": "As a financial analyst, I want enhanced AI analytics so that I can forecast debt trends accurately.",
+      "workspace": {
+        "ref": "Forecasting Dashboard",
+        "kind": "workspace",
+        "action": "run forecasting"
+      },
+      "acceptance": [
+        "Given historical debt data, when I run forecasting, then the system provides accurate projections.",
+        "Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.",
+        "Trust: Forecasting results are logged with user actions and timestamps."
+      ],
+      "blocked_by": [
+        "STORY-002"
+      ],
+      "owner_agent": "Financial Analyst",
+      "failure_paths": [
+        "Forecasting algorithm failure",
+        "Data inconsistency",
+        "Unauthorized forecasting access"
+      ],
+      "task_guidance": "Enhance AI analytics module for debt forecasting. Implement new algorithms for trend analysis.",
+      "due_on": "2026-12-09",
+      "due_baseline_on": "2026-12-09"
+    },
+    {
+      "id": "STORY-010",
+      "title": "Complete lifecycle management of debt obligations",
+      "release": "r2",
+      "fulfills": [
+        "REQ-018"
+      ],
+      "narrative": "As a debt manager, I want to manage the complete lifecycle of debt obligations so that I can ensure accurate tracking and reporting.",
+      "workspace": {
+        "ref": "Debt Lifecycle Dashboard",
+        "kind": "workspace",
+        "action": "manage lifecycle"
+      },
+      "acceptance": [
+        "Given a new debt issuance, when it is recorded, then the system tracks its lifecycle.",
+        "Given a debt repayment, when it is scheduled, then the system updates the schedule accurately.",
+        "Trust: All lifecycle events are logged for audit purposes."
+      ],
+      "blocked_by": [
+        "STORY-001"
+      ],
+      "owner_agent": "Debt Manager",
+      "failure_paths": [
+        "Lifecycle tracking failure",
+        "Data entry errors",
+        "Unauthorized lifecycle access"
+      ],
+      "task_guidance": "Implement lifecycle management features in the Debt Management Module. Ensure all stages of debt are tracked and logged.",
+      "due_on": "2026-12-09",
+      "due_baseline_on": "2026-12-09"
+    },
+    {
+      "id": "STORY-011",
+      "title": "Generate debt-service forecasts and analyses",
+      "release": "r2",
+      "fulfills": [
+        "REQ-019"
+      ],
+      "narrative": "As a financial planner, I want to generate debt-service forecasts so that I can plan future financial strategies.",
+      "workspace": {
+        "ref": "Forecasting Dashboard",
+        "kind": "workspace",
+        "action": "generate forecasts"
+      },
+      "acceptance": [
+        "Given debt data, when I generate forecasts, then the system provides detailed analyses.",
+        "Given missing data, when forecasts are generated, then the system flags the issue.",
+        "Trust: Forecast generation is logged with user details and timestamps."
+      ],
+      "blocked_by": [
+        "STORY-009"
+      ],
+      "owner_agent": "Financial Planner",
+      "failure_paths": [
+        "Forecast generation failure",
+        "Data retrieval errors",
+        "Unauthorized forecast access"
+      ],
+      "task_guidance": "Develop forecasting features in the Debt Management Module. Implement tools for detailed financial analyses.",
+      "due_on": "2026-12-10",
+      "due_baseline_on": "2026-12-10"
+    },
+    {
+      "id": "STORY-012",
+      "title": "Deliver training and documentation tailored for TxDOT",
+      "release": "r2",
+      "fulfills": [
+        "REQ-020"
+      ],
+      "narrative": "As a training coordinator, I want to deliver tailored training and documentation so that TxDOT users can effectively use the system.",
+      "workspace": {
+        "ref": "Training Portal",
+        "kind": "workspace",
+        "action": "conduct training"
+      },
+      "acceptance": [
+        "Given a training session, when it is conducted, then participants understand system usage.",
+        "Given a documentation request, when it is made, then the system provides tailored guides.",
+        "Trust: Training sessions and documentation access are logged with user details."
+      ],
+      "blocked_by": [
+        "STORY-011"
+      ],
+      "owner_agent": "Training Coordinator",
+      "failure_paths": [
+        "Training session cancellation",
+        "Documentation errors",
+        "Unauthorized documentation access"
+      ],
+      "task_guidance": "Develop and deliver training sessions. Create comprehensive documentation tailored for TxDOT use.",
+      "due_on": "2026-12-11",
+      "due_baseline_on": "2026-12-11"
+    },
+    {
+      "id": "STORY-013",
+      "title": "Manage municipal bond issuances and disclosures",
+      "release": "r0",
+      "fulfills": [
+        "REQ-009"
+      ],
+      "narrative": "As a bond manager, I want tools to manage municipal bond issuances, track payment schedules, and automate disclosures, so that I can ensure compliance and transparency.",
+      "workspace": {
+        "ref": "Bond management dashboard",
+        "kind": "workspace",
+        "action": "manage bonds"
+      },
+      "acceptance": [
+        "Given a new bond issuance, when I enter the details, then the system should track and schedule payments.",
+        "Given a scheduled payment, when it is due, then the system should automate the financial reporting.",
+        "Trust: The system logs all bond issuance and payment activities with audit history."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Bond Manager",
+      "failure_paths": [
+        "Incorrect bond details entered",
+        "Payment schedule not generated",
+        "Reporting automation fails",
+        "Disclosure reminders not sent",
+        "Audit log not updated"
+      ],
+      "task_guidance": "Develop interfaces for bond issuance entry and payment scheduling. Implement automated reporting triggers.",
+      "due_on": "2026-12-05",
+      "due_baseline_on": "2026-12-05"
+    },
+    {
+      "id": "STORY-014",
+      "title": "Enhance debt record accuracy and audit preparation",
+      "release": "r2",
+      "fulfills": [
+        "REQ-010"
+      ],
+      "narrative": "As a financial auditor, I want enhanced tools for maintaining accurate debt records and preparing audits, so that I can ensure financial transparency and compliance.",
+      "workspace": {
+        "ref": "Debt records management",
+        "kind": "workspace",
+        "action": "update records"
+      },
+      "acceptance": [
+        "Given existing debt records, when I update them, then the system should reflect changes accurately.",
+        "Given an audit preparation task, when I generate reports, then the system should streamline the process.",
+        "Trust: The system logs all updates to debt records with user and timestamp."
+      ],
+      "blocked_by": [
+        "STORY-005"
+      ],
+      "owner_agent": "Financial Auditor",
+      "failure_paths": [
+        "Data entry errors",
+        "Audit report generation fails",
+        "Record update not logged",
+        "Inaccurate debt records",
+        "System downtime during audit prep"
+      ],
+      "task_guidance": "Implement validation checks for debt record updates. Develop streamlined audit report generation features.",
+      "due_on": "2026-12-11",
+      "due_baseline_on": "2026-12-11"
+    },
+    {
+      "id": "STORY-015",
+      "title": "Automate debt accounting schedules and GASB reporting",
+      "release": "r2",
+      "fulfills": [
+        "REQ-015"
+      ],
+      "narrative": "As an accountant, I want automated debt accounting schedules and GASB-compliant reporting, so that I can ensure accurate financial reporting.",
+      "workspace": {
+        "ref": "Accounting dashboard",
+        "kind": "workspace",
+        "action": "generate schedules"
+      },
+      "acceptance": [
+        "Given debt accounting data, when I initiate schedule automation, then the system should generate schedules automatically.",
+        "Given a GASB reporting requirement, when I generate the report, then it should comply with GASB standards.",
+        "Trust: The system logs all schedule generations and report outputs with compliance checks."
+      ],
+      "blocked_by": [
+        "STORY-011"
+      ],
+      "owner_agent": "Accountant",
+      "failure_paths": [
+        "Schedule automation fails",
+        "Non-compliance with GASB standards",
+        "Report generation errors",
+        "Data inconsistency",
+        "Audit trail missing"
+      ],
+      "task_guidance": "Develop automation for debt accounting schedules. Ensure GASB compliance in report generation.",
+      "due_on": "2026-12-12",
+      "due_baseline_on": "2026-12-12"
+    },
+    {
+      "id": "STORY-016",
+      "title": "Provide standard product maintenance and support services",
+      "release": "r2",
+      "fulfills": [
+        "REQ-011"
+      ],
+      "narrative": "As a system administrator, I want standard product maintenance and support services, so that I can ensure system reliability and performance.",
+      "workspace": {
+        "ref": "Maintenance job",
+        "kind": "headless",
+        "action": null
+      },
+      "acceptance": [
+        "Given a system update is available, when I apply it, then the system should update without errors.",
+        "Given a system issue, when I request support, then I should receive timely assistance.",
+        "Trust: The system logs all updates and support interactions with timestamps."
+      ],
+      "blocked_by": [
+        "STORY-012"
+      ],
+      "owner_agent": "System Administrator",
+      "failure_paths": [
+        "Update fails",
+        "Support request not logged",
+        "Delayed support response",
+        "System downtime during update",
+        "Patch not applied correctly"
+      ],
+      "task_guidance": "Set up automated update mechanisms. Develop support request tracking and resolution workflows.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-13"
+    },
+    {
+      "id": "STORY-017",
+      "title": "Provide complete and up-to-date documentation",
+      "release": "r2",
+      "fulfills": [
+        "REQ-012"
+      ],
+      "narrative": "As a user, I want complete and up-to-date documentation, so that I can understand and use the system effectively.",
+      "workspace": {
+        "ref": "Documentation portal",
+        "kind": "workspace",
+        "action": "view documentation"
+      },
+      "acceptance": [
+        "Given a new system feature, when I access the documentation, then it should be complete and up-to-date.",
+        "Given outdated documentation, when I report it, then it should be updated promptly.",
+        "Trust: The system logs all documentation updates with version control."
+      ],
+      "blocked_by": [
+        "STORY-016"
+      ],
+      "owner_agent": "Documentation Specialist",
+      "failure_paths": [
+        "Documentation not updated",
+        "Version control errors",
+        "User unable to access documentation",
+        "Outdated information persists",
+        "Feedback not logged"
+      ],
+      "task_guidance": "Develop a documentation portal. Implement version control for documentation updates.",
+      "due_on": "2026-12-13",
+      "due_baseline_on": "2026-12-13"
+    },
+    {
+      "id": "STORY-018",
+      "title": "Provide native continuing disclosure tracking",
+      "release": "r2",
+      "fulfills": [
+        "REQ-014"
+      ],
+      "narrative": "As a compliance officer, I want native continuing disclosure tracking, so that I can ensure timely disclosures and maintain audit history.",
+      "workspace": {
+        "ref": "Disclosure tracking",
+        "kind": "workspace",
+        "action": "track disclosures"
+      },
+      "acceptance": [
+        "Given a disclosure requirement, when it is due, then the system should send automated reminders.",
+        "Given a disclosure event, when it is logged, then the system should maintain an audit history.",
+        "Trust: The system logs all disclosure activities with timestamps and user actions."
+      ],
+      "blocked_by": [
+        "STORY-007"
+      ],
+      "owner_agent": "Compliance Officer",
+      "failure_paths": [
+        "Reminder not sent",
+        "Disclosure not logged",
+        "Audit history incomplete",
+        "User not notified",
+        "System error during logging"
+      ],
+      "task_guidance": "Implement automated reminder system for disclosures. Develop audit history tracking for disclosures.",
+      "due_on": "2026-12-14",
+      "due_baseline_on": "2026-12-14"
+    },
+    {
+      "id": "STORY-019",
+      "title": "Provide a purpose-built debt management platform",
+      "release": "r2",
+      "fulfills": [
+        "REQ-013"
+      ],
+      "narrative": "As a debt manager, I want a purpose-built debt management platform, so that I can manage all debt obligations effectively.",
+      "workspace": {
+        "ref": "Debt management platform",
+        "kind": "workspace",
+        "action": "manage obligations"
+      },
+      "acceptance": [
+        "Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.",
+        "Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.",
+        "Trust: The system logs all debt obligation entries and updates with user and timestamp."
+      ],
+      "blocked_by": [
+        "STORY-010"
+      ],
+      "owner_agent": "Debt Manager",
+      "failure_paths": [
+        "Debt obligation not recorded",
+        "Update not reflected",
+        "System of record inconsistency",
+        "User unable to access platform",
+        "Audit trail missing"
+      ],
+      "task_guidance": "Develop a centralized platform for debt obligation management. Ensure accurate record-keeping and update mechanisms.",
+      "due_on": "2026-12-15",
+      "due_baseline_on": "2026-12-15"
+    }
+  ],
+  "agents": [],
+  "project": {
+    "name": "Debt Management System for TxDOT",
+    "descriptor": "A comprehensive Debt Management System for the Texas Department of Transportation, integrating AI for enhanced decision-making, robust reporting, and compliance with security and operational standards.",
+    "repo_url": null,
+    "plan_version": 1,
+    "plan_sha256": "c2414f92edb11dc1385b8bc700ffbe10794e6e8e26355f4cbdecca2df4828fbf"
+  },
+  "schedule": {
+    "build_start": "2026-12-04",
+    "build_end": "2026-12-15",
+    "demo_day": "2026-12-15",
+    "build_weeks": 2,
+    "demo_release_key": "r2",
+    "roadmap_release_keys": [],
+    "prep": [
+      {
+        "key": "PREP-1",
+        "title": "Record Your Project Introduction",
+        "due_on": "2026-12-15"
+      },
+      {
+        "key": "PREP-2",
+        "title": "Record Your Working-System Demo",
+        "due_on": "2026-12-15"
+      },
+      {
+        "key": "PREP-3",
+        "title": "Record Your AI Visual Presentation",
+        "due_on": "2026-12-15"
+      },
+      {
+        "key": "PREP-4",
+        "title": "Record Your Stakeholder Update",
+        "due_on": "2026-12-15"
+      },
+      {
+        "key": "PREP-5",
+        "title": "Record Your Final Showcase",
+        "due_on": "2026-12-15"
+      },
+      {
+        "key": "PREP-6",
+        "title": "Present at Demo Day",
+        "due_on": "2026-12-15"
+      }
+    ]
+  },
+  "derived": {
+    "measures": [],
+    "guardrails": [
+      {
+        "id": "REQ-004",
+        "statement": "The system must implement security measures to protect sensitive financial data and ensure compliance with contract terms.",
+        "kind": "hard_rule",
+        "approver": null
+      },
+      {
+        "id": "REQ-017",
+        "statement": "The system must operate within TxDOT’s security requirements, including authentication and secure data transmission.",
+        "kind": "hard_rule",
+        "approver": null
+      }
+    ],
+    "systems": [
+      "TxDOT",
+      "User"
+    ],
+    "roles": [
+      "financial officer",
+      "data analyst",
+      "security officer",
+      "compliance officer",
+      "procurement officer",
+      "financial analyst",
+      "debt manager",
+      "financial planner",
+      "training coordinator",
+      "bond manager",
+      "financial auditor",
+      "accountant"
+    ],
+    "counts": {
+      "requirements_total": 20,
+      "requirements_by_kind": {
+        "CONSTRAINT": 2,
+        "FUNC": 13,
+        "NFR": 3,
+        "SAFE": 2
+      },
+      "stories_total": 19,
+      "releases_total": 3,
+      "agents_total": 0,
+      "failure_paths_total": 67,
+      "agents_by_autonomy": {}
+    },
+    "understanding": {
+      "entries": [],
+      "unanswered": []
+    },
+    "handoffs": [],
+    "artifacts": []
+  }
+}
