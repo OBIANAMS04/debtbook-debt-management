@@ -130,23 +130,23 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     <p class="claim">Working in the demo, on proposed data. Nothing here is running in production, and nothing is connected to a TxDOT system.</p>
   </header>
 
-  <section aria-labelledby="now-h" data-tour="Four numbers that say where the build is today. A story counts only once the portal verifies it from the repo." data-tour-script="OBI: Here is where the build stands. STORY-000, the Command Center, was verified by the portal this morning, for 38 points. || OGE: So one story in? || OBI: One of 21. It was checked with 13 unit tests and a walk through all nine tabs and every drill-down. Demo day is in six days.">
+  <section aria-labelledby="now-h" data-tour="Four numbers that say where the build is today. A story counts only once the portal verifies it from the repo." data-tour-script="OBI: Here is where the build stands. The portal has verified two stories today: the Command Center and the connected demo, for 76 points. || OGE: And the project introduction? || OBI: Handed in, and the portal marked it complete. Twenty-six tests pass. Demo day is in six days.">
     <h2 id="now-h">Where it stands</h2>
     <div class="strip">
-      <div><span class="k">Milestone 0</span><span class="v">Verified</span><span class="n">STORY-000, the Command Center, verified by the portal on 9 Dec, 38 points</span></div>
-      <div><span class="k">Stories verified</span><span class="v">1 of 21</span><span class="n">19 plan stories, plus STORY-000 and STORY-900</span></div>
-      <div><span class="k">Checks</span><span class="v">13 + walk</span><span class="n">13 unit tests; 9 tabs and 267 drill-downs walked in Real and Sample mode, none broken</span></div>
+      <div><span class="k">Points</span><span class="v">76</span><span class="n">STORY-000 and STORY-900, both verified by the portal on 9 Dec</span></div>
+      <div><span class="k">Stories verified</span><span class="v">2 of 21</span><span class="n">19 plan stories, plus STORY-000 and STORY-900</span></div>
+      <div><span class="k">Checks</span><span class="v">26 + walk</span><span class="n">26 unit tests pass; the demo's 26 screens and the Command Center's 9 tabs walked, none broken</span></div>
       <div><span class="k">Days to demo day</span><span class="v">6</span><span class="n">Demo day and proposal due date: Tuesday 15 December 2026</span></div>
     </div>
   </section>
 
-  <section aria-labelledby="you-h" data-tour="What the build is waiting on, and who has to act. This list changes after every milestone." data-tour-script="OBI: This list says who has to act. First, me: I review the proposed data model before any table is built. || OGE: And Ali's first step? || OBI: Record the project introduction. Then the connected demo, STORY-900, and after that the proposal stories, P1 to P8.">
+  <section aria-labelledby="you-h" data-tour="What the build is waiting on, and who has to act. This list changes after every milestone." data-tour-script="OBI: This list says who has to act. Next for me: P1, Orient to the pursuit, which the portal has now opened. || OGE: Anything for Obi? || OBI: Record the introduction in a practice room, by hand, because Zoom blocks automated joins. And the platform's demo-link button is broken, so that goes to Ali.">
     <h2 id="you-h">Waiting on</h2>
     <ol class="steps">
-      <li><div><strong>OBI: review the proposed data model</strong><span>16 proposed entities covering all 20 requirements, in <code>command-center/data-model.json</code> and the Data model tab. No table is built until it is reviewed.</span></div></li>
-      <li><div><strong>OBI: record the project introduction</strong><span>Step 1 in Ali's kickoff (PREP-1, due 15 Dec). The kit is built when STORY-900 is under way.</span></div></li>
-      <li><div><strong>Claude: STORY-900, the connected demo</strong><span>Next in the chain. P1 ("Orient to the pursuit") and the rest of the proposal stories follow it.</span></div></li>
-      <li><div><strong>Ali, if the next sync does not fix it: the Proposal release is empty</strong><span>Release r1 (Proposal) has no stories in <code>plan.json</code>, and P1 to P8 are not in <code>progress.json</code>. If they do not arrive, it goes to Ali from the Tab Board, not by email.</span></div></li>
+      <li><div><strong>Claude: P1, Orient to the pursuit</strong><span>Open on the portal now. P1 to P8 arrived with the sync, so no Tab Board request is needed.</span></div></li>
+      <li><div><strong>OBI: record the introduction in a practice room</strong><span>The PREP-1 hand-in is complete on the portal. The 90-second recording still has to go in through a practice room (Practice stage), by hand: Zoom blocks automated joins. The take to share is in <code>framework/recordings/videos/</code>.</span></div></li>
+      <li><div><strong>Ali: the "Your demo link" button</strong><span>The portal's demo-link panel says "Could not read your demo settings just now": its request returns "Authentication required" while every other portal request works, so the button stays disabled. The demo itself is live on GitHub Pages.</span></div></li>
+      <li><div><strong>OBI, optional: natural voices</strong><span>The recording uses the built-in Windows voices (David, Zira). An Azure AI Speech key in OBI's own environment switches it to natural voices (Andrew, Ava) on the next take.</span></div></li>
       <li><div><strong>OBI, optional: the push webhook</strong><span>Without it, press "Sync from GitHub" after each push. Setting it up needs OBI's GitHub password in the browser.</span></div></li>
     </ol>
   </section>
@@ -179,16 +179,17 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     <p class="legend"><span><i class="late"></i>Past its dates, nothing verified</span><span><i class="todo"></i>Not started</span><span><i class="done"></i>Verified</span></p>
   </section>
 
-  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000 is done. || OGE: What comes next? || OBI: STORY-900, the connected demo. Then the Foundation stories, which are already past their dates, and the fourteen in the full build-out.">
+  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000 and STORY-900 are done. || OGE: What comes next? || OBI: P1, then the rest of the proposal stories. The Foundation stories are already past their dates, and fourteen more follow in the full build-out.">
     <h2 id="status-h">Stories and status</h2>
     <div class="scroll">
       <table>
         <thead><tr><th>Release</th><th>Stories</th><th>Dates in the plan</th><th>Status</th></tr></thead>
         <tbody>
           <tr class="is-done"><td class="id">first</td><td><strong>STORY-000</strong> Build your Command Center</td><td>Before anything else</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. Live on GitHub Pages</td></tr>
-          <tr class="is-active"><td class="id">next</td><td><strong>STORY-900</strong> Build your connected demo</td><td>After STORY-000</td><td><span class="pill warn">Next</span> 0 of 6 criteria</td></tr>
+          <tr class="is-done"><td class="id">second</td><td><strong>STORY-900</strong> Build your connected demo</td><td>After STORY-000</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. 6 of 6 criteria. <a href="https://obianams04.github.io/debtbook-debt-management/demo/">Open the demo</a></td></tr>
+          <tr class="is-done"><td class="id">prep</td><td><strong>PREP-1</strong> Record your project introduction</td><td>Due 15 Dec</td><td><span class="pill ok">Handed in</span> 9 Dec, marked complete by the portal. Practice-room take still to do</td></tr>
           <tr class="is-late"><td class="id">r0</td><td>001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill bad">Past due</span> not started</td></tr>
-          <tr><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (named at kickoff, not in the plan file yet)</td><td>None in the plan</td><td><span class="pill idle">Waiting</span> on STORY-900</td></tr>
+          <tr class="is-active"><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done)</td><td>None in the plan</td><td><span class="pill warn">Next</span> P1 is open on the portal</td></tr>
           <tr><td class="id">r2</td><td>005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform</td><td>7 to 15 Dec</td><td><span class="pill idle">Not started</span></td></tr>
         </tbody>
       </table>
@@ -220,7 +221,7 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
         <thead><tr><th>Milestone</th><th>Contents</th><th>Target</th></tr></thead>
         <tbody>
           <tr class="is-done"><td class="id">M0</td><td>STORY-000: the Command Center, all nine tabs, verified by the portal</td><td>Done 9 Dec</td></tr>
-          <tr class="is-active"><td class="id">M1</td><td>STORY-900, the connected demo; P1 Orient to the pursuit; the project introduction recording</td><td>10 Dec</td></tr>
+          <tr class="is-active"><td class="id">M1</td><td>STORY-900, the connected demo (<strong>verified 9 Dec</strong>); the project introduction (<strong>handed in 9 Dec</strong>); P1 Orient to the pursuit (next)</td><td>10 Dec</td></tr>
           <tr><td class="id">M2</td><td>The proposal stories, P2 to P8, each reviewed by a person</td><td>11 to 13 Dec</td></tr>
           <tr><td class="id">M3</td><td>The Foundation stories (001 to 004, 013) and the demo recordings</td><td>14 Dec</td></tr>
           <tr><td class="id">M4</td><td>Demo day and final sign-off to Ali</td><td>15 Dec</td></tr>
@@ -243,6 +244,9 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
           <tr><td class="id">2026-12-09</td><td>The Overview was reviewed; "build the rest"</td><td>OBI</td></tr>
           <tr><td class="id">2026-12-09</td><td>Progress posts go to the "Proposal: DebtBook's-Debt Management" ticket on Basecamp; pricing and approvals are never posted there</td><td>OBI</td></tr>
           <tr><td class="id">2026-12-09</td><td>On the Enterprise portal, every clickable tab and panel is opened and its text read before working</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The proposed data model is approved (16 tables, 100 fields); the demo kit reads tables derived from it, with a test that stops them drifting apart</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The demo's operating model is a case file per debt; its sample day is 9 Dec 2026 at 10:40 AM, with Elena Ruiz (fictional) as the debt manager</td><td>Claude</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The introduction says the cost is "not yet measured", because the solicitation gives no figure; the question goes to the contract manager in P2</td><td>Claude</td></tr>
         </tbody>
       </table>
     </div>
@@ -255,7 +259,8 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
         <thead><tr><th>Risk</th><th>Action</th></tr></thead>
         <tbody>
           <tr class="is-late"><td>20 stories and the proposal in 6 days; Foundation is already past its dates</td><td>The proposal first (it is what is due); milestones of three to five stories; the build continues after submission as the plan says</td></tr>
-          <tr class="is-active"><td>The Proposal release is empty in the plan file</td><td>Re-sync; if still empty, ask Ali from the Tab Board</td></tr>
+          <tr class="is-active"><td>The portal's "Your demo link" button is disabled (its request returns "Authentication required")</td><td>The demo is public on GitHub Pages meanwhile; reported to Ali with the evidence</td></tr>
+          <tr class="is-active"><td>The demo engine shows a few odd labels (dates without times read "12:00 AM", system jobs show as "AGENT", "oldest has waited" counts from the issue date)</td><td>The engine is the platform's kit and is not edited here; noted for the platform team</td></tr>
           <tr class="is-active"><td>The owner's own words (intake) are not in the plan yet</td><td>Overview and Outcomes show an empty state that says so, rather than inventing them</td></tr>
           <tr class="is-active"><td>The stories name systems this project cannot reach: TxDOT financial systems and its identity provider</td><td>Labelled stand-ins behind a clear interface; every connection stays "not checked from here" until a real system answers</td></tr>
           <tr><td>The repo is public</td><td>No secrets, keys or <code>.env</code> files; a webhook secret is typed once and never saved</td></tr>
@@ -264,10 +269,14 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     </div>
   </section>
 
-  <section aria-labelledby="shots-h" data-tour="Current screenshots of the Command Center, 9 December. They are replaced at every milestone." data-tour-script="OBI: Finally, current screenshots of the Command Center. || OGE: What do they show? || OBI: The Overview with its release track, the guardrail matrix, the data flow, the Gantt chart, the owner workflow, the traceability matrix and the proposed data model. That is the tour. Thanks for listening.">
-    <h2 id="shots-h">Screens, 9 December: Milestone 0</h2>
+  <section aria-labelledby="shots-h" data-tour="Current screenshots, 9 December: the connected demo, the introduction recording and the Command Center. They are replaced at every milestone." data-tour-script="OBI: Finally, current screenshots. First the connected demo: the case file for the 2020B bonds, with the overdue notice and the forecast held for review. || OGE: And the recording? || OBI: Two frames from the ninety-second introduction, then the Command Center tabs. That is the tour. Thanks for listening.">
+    <h2 id="shots-h">Screens, 9 December: the connected demo, the introduction, the Command Center</h2>
     <div class="shots">
-      <figure><img src="screens/overview-real.png" width="1280" height="1960" alt="Command Center Overview: release track, 1 of 21 stories verified, 38 points" loading="lazy"><figcaption><strong>Overview</strong>The release track, where the build stands, and what is live.</figcaption></figure>
+      <figure><img src="screens/demo-01-case-file.png" width="1406" height="1965" alt="Demo case file for Series 2020B: overdue event notice and a forecast held for review" loading="lazy"><figcaption><strong>Demo: case file</strong>One debt with its payments, filings and forecast. Sample data.</figcaption></figure>
+      <figure><img src="screens/demo-03-reviews.png" width="1406" height="1236" alt="Demo reviews queue: the high-risk rating waiting on a person" loading="lazy"><figcaption><strong>Demo: reviews</strong>The AI's rating waits for a person to accept or override it.</figcaption></figure>
+      <figure><img src="screens/prep1-slide.png" width="1280" height="720" alt="Introduction recording: the one slide, with the first beat ringed and OBI's line as a footnote" loading="lazy"><figcaption><strong>Introduction: the slide</strong>Spot-zoom on the beat being said; the line as a footnote.</figcaption></figure>
+      <figure><img src="screens/prep1-demo.png" width="1280" height="720" alt="Introduction recording: the overdue event notice ringed in the live demo" loading="lazy"><figcaption><strong>Introduction: the moment</strong>The overdue notice, ringed in the live demo.</figcaption></figure>
+      <figure><img src="screens/overview-real.png" width="1280" height="2447" alt="Command Center Overview: release track, 2 of 21 stories verified, 76 points" loading="lazy"><figcaption><strong>Overview</strong>The release track, where the build stands, and what is live.</figcaption></figure>
       <figure><img src="screens/guardrails.png" width="1280" height="1600" alt="Guardrails tab: enforcement matrix" loading="lazy"><figcaption><strong>Guardrails</strong>Each rule against the stories that enforce it.</figcaption></figure>
       <figure><img src="screens/systems.png" width="1280" height="1600" alt="Systems tab: how data flows" loading="lazy"><figcaption><strong>Systems</strong>How data flows, and what is not connected.</figcaption></figure>
       <figure><img src="screens/project.png" width="1280" height="1600" alt="Project management tab: Gantt and tasks" loading="lazy"><figcaption><strong>Project management</strong>The releases on dates, every task and what waits on what.</figcaption></figure>
@@ -283,7 +292,9 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     <ul class="links">
       <li>Command Center, live: <a href="https://obianams04.github.io/debtbook-debt-management/">obianams04.github.io/debtbook-debt-management</a></li>
       <li>Milestone 0 presentation: <a href="https://obianams04.github.io/debtbook-debt-management/framework/presentations/m0/">obianams04.github.io/debtbook-debt-management/framework/presentations/m0</a></li>
-      <li>Portal: <a href="https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-000">STORY-000 in Project Studio</a></li>
+      <li>Connected demo (sample data): <a href="https://obianams04.github.io/debtbook-debt-management/demo/">obianams04.github.io/debtbook-debt-management/demo</a></li>
+      <li>Introduction recording (1:29): <a href="https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction">play it</a>; kit in <span class="mono">framework/recordings/01-project-introduction/</span></li>
+      <li>Portal: <a href="https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-900">STORY-900</a> · <a href="https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/PREP-1">PREP-1</a> in Project Studio</li>
       <li>GitHub repo: <a href="https://github.com/OBIANAMS04/debtbook-debt-management">OBIANAMS04/debtbook-debt-management</a></li>
       <li>Basecamp: <a href="https://app.basecamp.com/3945211/buckets/24865175/todos/10572722813">Proposal: DebtBook's-Debt Management</a></li>
       <li>This framework as an artifact: <a href="https://claude.ai/artifact/7PvuX4tmbiTKb7YZxeHEkw">claude.ai/artifact/7PvuX4tmbiTKb7YZxeHEkw</a> (pinned); Milestone 0 deck: <a href="https://claude.ai/artifact/TgSbwz22viKssSbzsyTjRB">claude.ai/artifact/TgSbwz22viKssSbzsyTjRB</a></li>
