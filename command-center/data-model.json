@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "proposed",
-  "status_note": "Proposed from the 20 requirements, not created: no table exists yet, and the model awaits the owner's review before any table is built.",
+  "status": "approved",
+  "status_note": "Approved by the owner on 9 December 2026, unchanged from the proposal. No table is created yet: the tables are built with the stories that need them. The demo (STORY-900) takes its sample data shape from this model.",
   "entities": [
     {
       "name": "Person",
@@ -795,6 +795,679 @@
           "Person",
           "many to one"
         ]
+      ]
+    }
+  ],
+  "approved_on": "2026-12-09",
+  "approved_by": "OBI",
+  "tables": [
+    {
+      "name": "person",
+      "purpose": "Anyone who uses or works on the system: TxDOT debt managers, finance staff, disclosure officers, reviewers, administrators and vendor staff. Drives access control.",
+      "derived_from": [
+        "REQ-002",
+        "REQ-007",
+        "REQ-017",
+        "REQ-020"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "role",
+          "type": "enum",
+          "note": "debt manager|finance analyst|disclosure officer|risk reviewer|auditor|administrator|vendor staff"
+        },
+        {
+          "name": "organization",
+          "type": "enum",
+          "note": "TxDOT|vendor"
+        },
+        {
+          "name": "identity_reference",
+          "type": "text",
+          "note": "link to the TxDOT identity management account; no password is stored here (REQ-007)"
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "debt_obligation",
+      "purpose": "One debt incurred by TxDOT. The system of record for every outstanding obligation.",
+      "derived_from": [
+        "REQ-001",
+        "REQ-008",
+        "REQ-010",
+        "REQ-013",
+        "REQ-016",
+        "REQ-018"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "debt_type",
+          "type": "enum",
+          "note": "bond|note|loan|other"
+        },
+        {
+          "name": "original_amount",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "outstanding_balance",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "issue_date",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "maturity_date",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "note": "draft|active|paid off|closed"
+        },
+        {
+          "name": "owner",
+          "type": "ref",
+          "note": "person, debt manager responsible"
+        }
+      ]
+    },
+    {
+      "name": "bond_issue",
+      "purpose": "A municipal bond issuance tied to a debt obligation.",
+      "derived_from": [
+        "REQ-009",
+        "REQ-018"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "debt",
+          "type": "ref",
+          "note": "debt_obligation"
+        },
+        {
+          "name": "series_name",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "par_amount",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "issued_on",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "interest_rate",
+          "type": "number",
+          "note": "percent"
+        },
+        {
+          "name": "final_maturity",
+          "type": "date",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "payment_schedule",
+      "purpose": "One scheduled repayment line (principal and interest) for a debt.",
+      "derived_from": [
+        "REQ-001",
+        "REQ-009",
+        "REQ-018"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "debt",
+          "type": "ref",
+          "note": "debt_obligation"
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "principal_due",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "interest_due",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "note": "upcoming|paid|late"
+        }
+      ]
+    },
+    {
+      "name": "payment",
+      "purpose": "A payment actually made against a schedule line, so timely payment can be checked.",
+      "derived_from": [
+        "REQ-001",
+        "REQ-010"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "schedule_line",
+          "type": "ref",
+          "note": "payment_schedule"
+        },
+        {
+          "name": "paid_on",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "amount_paid",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "recorded_by",
+          "type": "ref",
+          "note": "person"
+        }
+      ]
+    },
+    {
+      "name": "disclosure_filing",
+      "purpose": "A required continuing disclosure filing for a debt or bond issue.",
+      "derived_from": [
+        "REQ-009",
+        "REQ-014"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "debt",
+          "type": "ref",
+          "note": "debt_obligation"
+        },
+        {
+          "name": "bond_issue",
+          "type": "ref",
+          "note": "bond_issue, nullable, optional"
+        },
+        {
+          "name": "filing_type",
+          "type": "enum",
+          "note": "annual report|event notice|other"
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "filed_on",
+          "type": "date",
+          "note": "optional"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "note": "not started|in progress|filed|overdue"
+        }
+      ]
+    },
+    {
+      "name": "disclosure_reminder",
+      "purpose": "An automated reminder that a disclosure filing is coming due.",
+      "derived_from": [
+        "REQ-014"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "filing",
+          "type": "ref",
+          "note": "disclosure_filing"
+        },
+        {
+          "name": "send_at",
+          "type": "timestamp",
+          "note": ""
+        },
+        {
+          "name": "recipient",
+          "type": "ref",
+          "note": "person"
+        },
+        {
+          "name": "sent",
+          "type": "boolean",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "accounting_schedule_entry",
+      "purpose": "One automated debt accounting line supporting GASB-compliant reporting.",
+      "derived_from": [
+        "REQ-015"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "debt",
+          "type": "ref",
+          "note": "debt_obligation"
+        },
+        {
+          "name": "period_end",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "accounting_line",
+          "type": "text",
+          "note": "for example interest expense or principal reduction"
+        },
+        {
+          "name": "amount",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "reporting_basis",
+          "type": "text",
+          "note": "GASB reporting reference"
+        }
+      ]
+    },
+    {
+      "name": "forecast",
+      "purpose": "A future debt-service forecast or portfolio-level analysis, possibly produced with AI assistance.",
+      "derived_from": [
+        "REQ-002",
+        "REQ-019"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "debt",
+          "type": "ref",
+          "note": "debt_obligation, nullable, optional; empty for a portfolio-level forecast"
+        },
+        {
+          "name": "period_start",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "period_end",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "projected_debt_service",
+          "type": "money",
+          "note": "USD"
+        },
+        {
+          "name": "generated_on",
+          "type": "timestamp",
+          "note": ""
+        },
+        {
+          "name": "ai_assisted",
+          "type": "boolean",
+          "note": ""
+        },
+        {
+          "name": "reviewed_by",
+          "type": "ref",
+          "note": "person, human-in-the-loop reviewer"
+        }
+      ]
+    },
+    {
+      "name": "risk_assessment",
+      "purpose": "An AI-assisted risk assessment of a debt that a person must review before it counts.",
+      "derived_from": [
+        "REQ-002",
+        "REQ-004"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "debt",
+          "type": "ref",
+          "note": "debt_obligation"
+        },
+        {
+          "name": "risk_level",
+          "type": "enum",
+          "note": "low|medium|high"
+        },
+        {
+          "name": "rationale",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "generated_on",
+          "type": "timestamp",
+          "note": ""
+        },
+        {
+          "name": "review_status",
+          "type": "enum",
+          "note": "awaiting review|accepted|overridden"
+        },
+        {
+          "name": "reviewed_by",
+          "type": "ref",
+          "note": "person, nullable, optional"
+        }
+      ]
+    },
+    {
+      "name": "proposal_score",
+      "purpose": "A weighted score for a submission or proposal under the scoring framework.",
+      "derived_from": [
+        "REQ-005"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "submission_name",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "criterion",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "weight",
+          "type": "number",
+          "note": ""
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "note": ""
+        },
+        {
+          "name": "scored_by",
+          "type": "ref",
+          "note": "person"
+        }
+      ]
+    },
+    {
+      "name": "report",
+      "purpose": "A generated report or dashboard snapshot on debt management performance.",
+      "derived_from": [
+        "REQ-003",
+        "REQ-009",
+        "REQ-010",
+        "REQ-015",
+        "REQ-019"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "report_type",
+          "type": "enum",
+          "note": "dashboard|disclosure|GASB|audit preparation|portfolio"
+        },
+        {
+          "name": "generated_on",
+          "type": "timestamp",
+          "note": ""
+        },
+        {
+          "name": "requested_by",
+          "type": "ref",
+          "note": "person"
+        }
+      ]
+    },
+    {
+      "name": "audit_entry",
+      "purpose": "Append-only log of every change to debt records and disclosures; never edited or deleted.",
+      "derived_from": [
+        "REQ-004",
+        "REQ-010",
+        "REQ-014"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamp",
+          "note": ""
+        },
+        {
+          "name": "actor",
+          "type": "ref",
+          "note": "person"
+        },
+        {
+          "name": "action",
+          "type": "enum",
+          "note": "create|update|delete|view|approve"
+        },
+        {
+          "name": "record_type",
+          "type": "text",
+          "note": "which kind of record changed"
+        },
+        {
+          "name": "record_id",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "before_after",
+          "type": "text",
+          "note": "what changed"
+        }
+      ]
+    },
+    {
+      "name": "system_integration",
+      "purpose": "A link to an existing TxDOT financial or identity system, and its secure data exchange.",
+      "derived_from": [
+        "REQ-006",
+        "REQ-007",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "system_name",
+          "type": "text",
+          "note": "TxDOT system exchanged with"
+        },
+        {
+          "name": "purpose",
+          "type": "enum",
+          "note": "financial data exchange|identity management"
+        },
+        {
+          "name": "secure_transmission",
+          "type": "boolean",
+          "note": ""
+        },
+        {
+          "name": "last_exchange_at",
+          "type": "timestamp",
+          "note": "optional"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "note": "planned|active|failing"
+        }
+      ]
+    },
+    {
+      "name": "training_record",
+      "purpose": "Training given to TxDOT users, tailored to their role.",
+      "derived_from": [
+        "REQ-020"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "person",
+          "type": "ref",
+          "note": "person"
+        },
+        {
+          "name": "course",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "completed_on",
+          "type": "date",
+          "note": "optional"
+        }
+      ]
+    },
+    {
+      "name": "documentation_item",
+      "purpose": "A user guide, architecture summary or maintenance release note that must be kept up to date.",
+      "derived_from": [
+        "REQ-011",
+        "REQ-012"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "id",
+          "note": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "item_type",
+          "type": "enum",
+          "note": "user guide|architecture summary|release note"
+        },
+        {
+          "name": "version",
+          "type": "text",
+          "note": ""
+        },
+        {
+          "name": "updated_on",
+          "type": "date",
+          "note": ""
+        },
+        {
+          "name": "owner",
+          "type": "ref",
+          "note": "person"
+        }
       ]
     }
   ]

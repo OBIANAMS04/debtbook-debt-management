@@ -12,7 +12,7 @@ export function renderDataModel(tab, data, ctx, rest) {
   if (!dm?.entities?.length) {
     return h('div', {}, ...tabHead(tab, null), empty({ title: 'No data model yet', body: 'The model is read from command-center/data-model.json, which could not be read or holds no entities.', next: 'A model is proposed from the requirements and committed.' }));
   }
-  const status = dm.status === 'proposed' ? pill('Proposed, not built', 'in_progress') : dm.status === 'created' ? pill('Created', 'verified') : pill(dm.status, 'unknown');
+  const status = dm.status === 'proposed' ? pill('Proposed, not built', 'in_progress') : dm.status === 'approved' ? pill('Approved, not built yet', 'in_progress') : dm.status === 'created' ? pill('Created', 'verified') : pill(dm.status, 'unknown');
 
   if (kind === 'entity') {
     const e = dm.entities.find((x) => slug(x.name) === id);
