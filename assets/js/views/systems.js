@@ -5,6 +5,7 @@
 import { h, card, empty, section, source, table, link, sampleTag } from '../ui.js';
 import { tabHead, subPage, notFound, slug, model, storiesTable, storyPage, requirementsNaming } from './common.js';
 import { formatDate } from '../data.js';
+import { dataFlow } from './pictures.js';
 
 const STATUS = {
   unknown: { label: 'Not checked from here', cls: 'dot--unknown' },
@@ -54,6 +55,13 @@ export function renderSystems(tab, data, ctx, rest) {
     'div',
     {},
     ...tabHead(tab, 'What this system connects to. An indicator turns colour only when the system itself reports; grey means nobody has checked.'),
+    systems.length
+      ? section(
+          'How data flows',
+          h('p', { class: 'block__lede' }, 'Where data enters (the systems the plan names), which stories build each connection, and who owns that work. The plan has no agent inputs or outputs yet, so the flow is drawn from which requirements name a system and which stories fulfil them.'),
+          dataFlow(plan, rows, (n) => `systems/system/${slug(n)}`, requirementsNaming),
+        )
+      : null,
     systems.length
       ? [
           section(

@@ -4,7 +4,7 @@
  * STORY-000 asks for the Overview first, then a stop for review. While this is true the Overview carries a
  * banner and the other eight tabs say they are not built yet. Set to false when the rest is built.
  */
-export const BUILD_PAUSED_AT_OVERVIEW = true; // waiting for the owner's review of the Overview
+export const BUILD_PAUSED_AT_OVERVIEW = false; // the owner said "build the rest" on 2026-12-09
 
 export const TABS = [
   { id: 'overview', label: 'Overview', built: true },
@@ -54,6 +54,6 @@ export const TABS = [
     id: 'data-model',
     label: 'Data model',
     summary: 'The tables behind the system, with their fields and relationships, derived from the requirements.',
-    reads: 'plan.requirements',
+    reads: 'command-center/data-model.json and plan.requirements',
   },
 ];

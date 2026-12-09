@@ -60,6 +60,11 @@ export async function loadReal(fetchImpl = (...args) => globalThis.fetch(...args
     if (results[i].error) data.errors.push(results[i].error);
   });
   data.notes = data.notes?.notes ?? null;
+  // Decisions and limits each story recorded: .colaberry/enrichment/<story id>.json, one per story. A missing file
+  // only means that story has recorded nothing yet, so it is skipped, not reported.
+  const ids = (data.progress?.stories ?? data.plan?.stories ?? []).map((s) => s.id);
+  const found = await Promise.all(ids.map((id) => readJson(`.colaberry/enrichment/${id}.json`, fetchImpl, true)));
+  data.enrichment = ids.map((id, i) => [id, found[i].value]).filter(([, v]) => v);
   return data;
 }
 

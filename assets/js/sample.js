@@ -120,6 +120,7 @@ export function buildSample(real, now = new Date()) {
     plan,
     progress,
     notes: real.notes ?? null,
+    enrichment: real.enrichment ?? [],
     dataModel: real.dataModel ?? null,
     systemStatus,
     manifest: { generated_at: new Date(now.getTime() - 3 * 3600000).toISOString(), sample: true },

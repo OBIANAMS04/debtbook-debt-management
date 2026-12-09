@@ -3,6 +3,7 @@
 // those are read from plan.json at runtime, so a requirement removed from the plan shows up here as missing.
 import { h, card, empty, section, source, table, link, pill } from '../ui.js';
 import { tabHead, subPage, notFound, slug } from './common.js';
+import { entityDiagram } from './pictures.js';
 
 export function renderDataModel(tab, data, ctx, rest) {
   const dm = data.dataModel;
@@ -11,7 +12,7 @@ export function renderDataModel(tab, data, ctx, rest) {
   if (!dm?.entities?.length) {
     return h('div', {}, ...tabHead(tab, null), empty({ title: 'No data model yet', body: 'The model is read from command-center/data-model.json, which could not be read or holds no entities.', next: 'A model is proposed from the requirements and committed.' }));
   }
-  const status = dm.status === 'proposed' ? pill('Proposed, not created', 'in_progress') : dm.status === 'created' ? pill('Created', 'verified') : pill(dm.status, 'unknown');
+  const status = dm.status === 'proposed' ? pill('Proposed, not built', 'in_progress') : dm.status === 'created' ? pill('Created', 'verified') : pill(dm.status, 'unknown');
 
   if (kind === 'entity') {
     const e = dm.entities.find((x) => slug(x.name) === id);
@@ -39,6 +40,7 @@ export function renderDataModel(tab, data, ctx, rest) {
     {},
     ...tabHead(tab, 'The tables the system will need, with their fields and how they relate, derived from the requirements. Named for what this system stores, not for any vendor.'),
     h('p', { class: 'paused', role: 'note' }, status, ' ', dm.status_note ?? ''),
+    section('Entity diagram', h('p', { class: 'block__lede' }, 'A box per entity with its first fields; a line wherever one entity points to another. Each box opens its fields, relationships and the requirements it serves.'), entityDiagram(dm, tab.id)),
     section(
       `Entities (${dm.entities.length})`,
       dm.status === 'created' ? h('p', {}, h('a', { href: 'workspace/#/tables' }, 'See the tables in the workspace'), ', with how many rows each holds there.') : null,

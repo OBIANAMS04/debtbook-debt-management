@@ -47,6 +47,15 @@ export function renderOutcomes(tab, data, ctx, rest) {
             card({ to: 'outcomes/measures', label: 'Measures', value: 'None in the plan yet', note: 'The plan names no numeric target, so there is nothing to track here yet. Open for what will appear and what has to happen first.', tone: 'empty', wide: true }),
           ),
     ),
-    source('.colaberry/plan.json → derived.measures'),
+    section(
+      'In your words',
+      (() => {
+        const said = (data.plan?.derived?.understanding?.entries ?? []).filter((e) => e.dimension === 'success_definition' || e.dimension === 'pain_points');
+        return said.length
+          ? h('ul', {}, said.map((e) => h('li', {}, h('strong', {}, e.dimension === 'success_definition' ? 'What good looks like: ' : 'What it costs today: '), `“${e.statement}”`, ' ', h('em', {}, 'as you stated it, not yet a measured target'))))
+          : empty({ title: 'Nothing stated yet', body: 'What you said good looks like, and what the problem costs today, are quoted here once they are in the plan (plan.derived.understanding, success_definition and pain_points). This copy of the plan has none, so nothing is quoted.', next: 'Your intake answers are synced into plan.json.' });
+      })(),
+    ),
+    source('.colaberry/plan.json → derived.measures and derived.understanding'),
   );
 }

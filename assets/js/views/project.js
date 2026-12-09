@@ -5,6 +5,7 @@
 import { h, card, empty, section, source, table, link, statePill, pill } from '../ui.js';
 import { tabHead, subPage, notFound, model, storyPage, storyCell } from './common.js';
 import { releaseRows, releaseWindow, formatDate } from '../data.js';
+import { dependencyView, sortableTable } from './pictures.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const DAY = 86400000;
@@ -23,13 +24,14 @@ function barTone(r) {
 
 /** Draws the releases as bars. Returns null when there is no timing at all. */
 function gantt(releases, schedule, now) {
-  const dated = releases.length && releases.every((r) => r.starts_on && r.ends_on);
+  const dated = releases.some((r) => r.starts_on && r.ends_on);
   const weeks = releases.length && releases.every((r) => Number.isFinite(r.week_start) && Number.isFinite(r.week_end));
   if (!dated && !weeks) return null;
   const startOf = (r) => (dated ? Date.parse(r.starts_on) : r.week_start - 1);
   const endOf = (r) => (dated ? Date.parse(r.ends_on) + DAY : r.week_end);
-  let lo = Math.min(...releases.map(startOf));
-  let hi = Math.max(...releases.map(endOf));
+  const timed = dated ? releases.filter((r) => r.starts_on && r.ends_on) : releases;
+  let lo = Math.min(...timed.map(startOf));
+  let hi = Math.max(...timed.map(endOf));
   const demo = dated && schedule?.demo_day ? Date.parse(schedule.demo_day) : null;
   if (demo) hi = Math.max(hi, demo + DAY);
   const W = 800, L = 260, R = 20, rowH = 34, top = 30, H = top + releases.length * rowH + 34;
@@ -48,7 +50,12 @@ function gantt(releases, schedule, now) {
     const label = `${r.key} · ${r.name}`;
     g.append(s('text', { x: 0, y: y + 18, class: 'gantt__label' }, label.length > 38 ? `${label.slice(0, 36)}…` : label, s('title', {}, label)));
     const a = s('a', { href: link(`project/release/${r.key}`) });
-    a.append(s('rect', { x: x(startOf(r)), y: y + 4, width: Math.max(4, x(endOf(r)) - x(startOf(r))), height: 20, rx: 3, class: `gantt__bar ${barTone(r)}` }, s('title', {}, `${r.key}: ${releaseWindow(r).text ?? ''}`)));
+    if (dated && !(r.starts_on && r.ends_on)) {
+      a.append(s('text', { x: L + 4, y: y + 18, class: 'gantt__tick' }, 'No dates in the plan for this release yet'));
+    } else {
+      const demoTag = r.is_demo_target ? ' gantt__bar--demo' : '';
+      a.append(s('rect', { x: x(startOf(r)), y: y + 4, width: Math.max(4, x(endOf(r)) - x(startOf(r))), height: 20, rx: 3, class: `gantt__bar ${barTone(r)}${demoTag}${r.is_roadmap ? ' gantt__bar--roadmap' : ''}` }, s('title', {}, `${r.key}: ${releaseWindow(r).text ?? ''}${r.is_demo_target ? ' · demo target' : ''}`)));
+    }
     g.append(a);
   });
   if (dated) {
@@ -63,6 +70,11 @@ function gantt(releases, schedule, now) {
     }
   }
   return { svg: g, dated };
+}
+
+function slipDays(row) {
+  if (!row.due_on || !row.due_baseline_on) return null;
+  return Math.round((Date.parse(row.due_on) - Date.parse(row.due_baseline_on)) / DAY);
 }
 
 function slipText(row) {
@@ -128,7 +140,18 @@ export function renderProject(tab, data, ctx, rest) {
         card({ to: 'project/schedule', label: 'Schedule', value: plan?.schedule?.demo_day ? formatDate(plan.schedule.demo_day) : 'Not in the plan yet', note: plan?.schedule ? 'Demo day.' : 'Build start, build end and demo day are empty in the plan file.', tone: plan?.schedule ? null : 'empty' }),
       ),
     ),
-    section(`Every task (${tasks.length})`, taskTable(tab, tasks)),
+    section(
+      `Every task (${tasks.length})`,
+      sortableTable(
+        ['Task', 'Release', 'Due', 'First given', 'Slippage', 'State'],
+        tasks.map((r) => ({
+          cells: [storyCell(tab, r), r.release ?? '—', formatDate(r.due_on) ?? 'No date yet', formatDate(r.due_baseline_on) ?? 'No date yet', slipText(r) ?? '—', statePill(r.state)],
+          keys: [r.id, r.release ?? '', r.due_on ?? '9999', r.due_baseline_on ?? '9999', slipDays(r) ?? -9999, r.state ?? ''],
+        })),
+        'Tasks with their due dates',
+      ),
+    ),
+    section('What waits on what', h('p', { class: 'block__lede' }, 'From each story’s blocked_by in the plan. Arrows run from the story that has to finish first to the one waiting on it; colour is the verification state.'), dependencyView(plan, rows, tab.id)),
     source('.colaberry/plan.json → releases, schedule, stories[].due_on and due_baseline_on; .colaberry/progress.json → verification.state'),
   );
 }

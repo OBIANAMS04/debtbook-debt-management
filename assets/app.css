@@ -244,3 +244,66 @@ i.gantt__bar--done { background: var(--ok); } i.gantt__bar--active { background:
 .track__note { fill: var(--muted); font: 13px var(--font); }
 .track__demo { fill: var(--warn); font: 600 13px var(--font); }
 .track__here { fill: var(--info); font: 700 13px var(--font); }
+
+/* Pills added for the matrices. */
+.pill--info { color: var(--info); background: var(--info-bg); }
+.pill--bad { color: var(--bad); background: var(--bad-bg); }
+.warn-text { color: var(--warn); font-weight: 600; }
+
+/* Pictures drawn from the plan (views/pictures.js). */
+.pic { display: block; width: 100%; height: auto; min-width: 640px; }
+.pic--deps { min-width: 560px; }
+.pic__node { cursor: pointer; }
+.pic__node:hover rect, .pic__node:focus-visible rect { stroke: var(--focus); stroke-width: 2; }
+.pic__label { font: 600 12.5px var(--font); fill: var(--ink); }
+.pic__label--head { fill: var(--brand-contrast); }
+.pic__sub, .pic__field { font: 11.5px var(--font); fill: var(--muted); }
+.pic__field { font-family: var(--mono); font-size: 11px; }
+.pic__col { font: 700 12px var(--font); fill: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.pic__arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.pic__arrow--soft { stroke-dasharray: 5 4; opacity: 0.8; }
+.pic__head { fill: var(--muted); }
+.pic__rel { stroke: var(--brand); stroke-width: 1.4; opacity: 0.55; }
+.pic__badge { fill: var(--brand); }
+.pic__badge-text { font: 700 11px var(--font); fill: var(--brand-contrast); }
+.box { stroke: var(--rule); stroke-width: 1; }
+.box--system { fill: var(--info-bg); }
+.box--owner { fill: var(--surface); stroke: var(--brand); stroke-dasharray: 4 3; }
+.box--entity { fill: var(--surface); }
+.box__head { fill: var(--brand); }
+.fill--ok { fill: var(--ok-bg); background: var(--ok-bg); }
+.fill--info { fill: var(--info-bg); background: var(--info-bg); }
+.fill--warn { fill: var(--warn-bg); background: var(--warn-bg); }
+.fill--todo { fill: var(--unknown-bg); background: var(--unknown-bg); }
+.fill--unknown { fill: var(--surface); background: var(--surface); }
+.pic-key { font-size: 0.9rem; color: var(--muted); }
+.pic-stack { display: none; }
+@media (max-width: 700px) { .pic-wide { display: none; } .pic-stack { display: block; } }
+
+/* Matrices. */
+.matrix tr.is-gap td, .tm tr.is-gap th, .tm tr.is-gap td { background: var(--bad-bg); }
+.tm { border-collapse: collapse; }
+.tm th, .tm td { padding: 4px 6px; text-align: center; border: 1px solid var(--rule); }
+.tm tbody th { text-align: left; white-space: nowrap; }
+.tm td:last-child { text-align: left; }
+.tm__kind { color: var(--muted); font-size: 0.8rem; }
+.tm__story { font-size: 0.8rem; }
+.tm__cell a { text-decoration: none; color: var(--ink); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.filters select, .filters input { font: inherit; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.legend .key { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--rule); margin-right: 4px; vertical-align: -1px; }
+button.sort { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+th[aria-sort="ascending"] button.sort::after { content: " ▲"; }
+th[aria-sort="descending"] button.sort::after { content: " ▼"; }
+.panels { align-items: start; margin-top: 24px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 16px; overflow-wrap: anywhere; }
+.panel h2 { margin-top: 0; font-size: 1.05rem; }
+.gantt__bar--demo { stroke: var(--warn); stroke-width: 2; }
+.gantt__bar--roadmap { opacity: 0.35; }
+
+/* The owner workflow has six columns; its text is set larger so it stays readable once scaled to the page. */
+.pic--flow { min-width: 0; }
+.pic--flow .pic__label { font-size: 15.5px; }
+.pic--flow .pic__sub { font-size: 13px; }
+.pic--flow .pic__col { font-size: 13px; }
+.pic--flow .pic__badge-text { font-size: 11px; }

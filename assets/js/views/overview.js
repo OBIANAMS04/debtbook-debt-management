@@ -109,12 +109,15 @@ function releaseTrack(releases, rows) {
     const x = i * (segW + gap);
     const frac = r.stories.length ? r.verified / r.stories.length : 0;
     const a = s('a', { href: link(`overview/release/${r.key}`), class: 'track__seg' });
+    // null parts are dropped: DOM append would print them as the word null.
     a.append(
-      s('title', {}, `${r.key} · ${r.name}: ${r.verified} of ${r.stories.length} stories verified. Open.`),
-      s('rect', { x, y: top, width: segW, height: barH, rx: 6, class: r.stories.length ? 'track__bg' : 'track__bg track__bg--none' }),
-      frac > 0 ? s('rect', { x, y: top, width: segW * frac, height: barH, rx: 6, class: 'track__fill' }) : null,
-      s('text', { x: x + 10, y: top + 20, class: 'track__label' }, `${r.key} · ${r.name}`),
-      s('text', { x: x + 10, y: top + barH + 20, class: 'track__note' }, r.stories.length ? `${r.verified} of ${r.stories.length} verified` : 'No stories in the plan yet'),
+      ...[
+        s('title', {}, `${r.key} · ${r.name}: ${r.verified} of ${r.stories.length} stories verified. Open.`),
+        s('rect', { x, y: top, width: segW, height: barH, rx: 6, class: r.stories.length ? 'track__bg' : 'track__bg track__bg--none' }),
+        frac > 0 ? s('rect', { x, y: top, width: segW * frac, height: barH, rx: 6, class: 'track__fill' }) : null,
+        s('text', { x: x + 10, y: top + 20, class: 'track__label' }, `${r.key} · ${r.name}`),
+        s('text', { x: x + 10, y: top + barH + 20, class: 'track__note' }, r.stories.length ? `${r.verified} of ${r.stories.length} verified` : 'No stories in the plan yet'),
+      ].filter(Boolean),
     );
     if (r.is_demo_target) a.append(s('text', { x: x + segW - 8, y: top - 10, 'text-anchor': 'end', class: 'track__demo' }, '★ Demo target'));
     if (r.key === here) a.append(s('text', { x: x + 2, y: top - 10, class: 'track__here' }, '▼ You are here'));
