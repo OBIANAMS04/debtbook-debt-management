@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "projectId": "344e2c49-ef38-4917-9782-13cfc9876236",
+  "storyId": "STORY-000",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-09T12:57:47.177Z",
+  "sourceCommitSha": "b873299b2114515d7daf280412f356a937583c7d",
+  "factProposals": [
+    {
+      "dimension": "data",
+      "value": "A proposed data model of 16 entities (debt obligations, bond issues, payment schedules, payments, disclosure filings, risk assessments, forecasts, reports, audit entries and others) covers all 20 requirements; it is proposed, not built, and waits for the owner to review it.",
+      "evidence": "command-center/data-model.json"
+    },
+    {
+      "dimension": "unknowns",
+      "value": "Release r1 (Proposal) has no stories in plan.json, and the P1 to P8 proposal stories named at kickoff are not in progress.json yet.",
+      "evidence": ".colaberry/plan.json"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "The Command Center is a static page with no build step that reads .colaberry/*.json at runtime, hosted on GitHub Pages.",
+      "rationale": "one data source and nothing hard-coded, so the tabs follow the plan as it changes",
+      "evidence": "assets/js/data.js"
+    },
+    {
+      "statement": "Both guardrails are shown as hard rules with no human approval point, because the plan names none.",
+      "rationale": "showing an approval step the plan does not contain would be inventing data",
+      "evidence": "assets/js/views/guardrails.js"
+    },
+    {
+      "statement": "Requirements of kind CONSTRAINT are shown as built with, not built, and are left out of the coverage gaps.",
+      "rationale": "a constraint shapes how stories are built rather than being a feature one story delivers",
+      "evidence": "assets/js/views/knowledge.js"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "The Outcomes and Overview tabs cannot quote the owner yet: plan.derived.understanding is empty in this copy of the plan, so they show an empty state.",
+      "evidence": "assets/js/views/outcomes.js"
+    },
+    {
+      "statement": "The page shows the files as they were last committed; nothing on it is live.",
+      "evidence": "assets/js/views/overview.js"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "tests/data.test.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "command-center/screens/overview-real.png"
+    },
+    {
+      "kind": "url",
+      "ref": "https://obianams04.github.io/debtbook-debt-management/"
+    }
+  ],
+  "measurementEvents": []
+}
