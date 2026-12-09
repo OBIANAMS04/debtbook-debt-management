@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<title>DebtBook Debt Management Framework</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&family=Overpass+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a status report for a dated bid. What needs the owner comes first, then the release timeline, then the record. */
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --ink: #16201b;
+  --muted: #55625b;
+  --rule: #d5ddd8;
+  --sign: #1f4e79;        /* ledger navy: the one accent */
+  --sign-soft: #e3ecf5;
+  --ok: #17663f;     --ok-bg: #dff0e6;
+  --warn: #7a4a00;   --warn-bg: #fcefcf;
+  --bad: #9a2228;    --bad-bg: #fae3e4;
+  --idle: #55625b;   --idle-bg: #e7ece9;
+  --display: "Overpass", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "Overpass Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111613; --surface: #19201c; --ink: #e8eeea; --muted: #a2b0a8; --rule: #2f3a34;
+    --sign: #8db8e6; --sign-soft: #17263a;
+    --ok: #7fd3a5; --ok-bg: #153023; --warn: #f0c36a; --warn-bg: #3a2c0e; --bad: #f2a0a3; --bad-bg: #3d1b1d; --idle: #a2b0a8; --idle-bg: #232c27;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111613; --surface: #19201c; --ink: #e8eeea; --muted: #a2b0a8; --rule: #2f3a34;
+  --sign: #8db8e6; --sign-soft: #17263a;
+  --ok: #7fd3a5; --ok-bg: #153023; --warn: #f0c36a; --warn-bg: #3a2c0e; --bad: #f2a0a3; --bad-bg: #3d1b1d; --idle: #a2b0a8; --idle-bg: #232c27;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin-inline: auto; display: grid; gap: 36px; }
+a { color: var(--sign); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.15; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+.mast { padding-top: 32px; display: grid; gap: 10px; }
+.eyebrow { font-family: var(--display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sign); }
+h1 { font-size: clamp(1.9rem, 4.2vw, 2.7rem); font-weight: 800; letter-spacing: -0.01em; }
+.lede { color: var(--muted); max-width: 66ch; font-size: 1.05rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.meta strong { color: var(--ink); }
+.claim { border-left: 4px solid var(--sign); background: var(--sign-soft); padding: 10px 14px; max-width: 78ch; font-size: 0.95rem; }
+
+section { display: grid; gap: 14px; }
+h2 { font-size: 1.3rem; font-weight: 700; }
+.sub { color: var(--muted); max-width: 72ch; font-size: 0.95rem; }
+
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--surface); }
+.strip div { padding: 14px 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; display: grid; gap: 2px; min-width: 0; }
+.strip .k { font-family: var(--display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.strip .v { font-family: var(--display); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.strip .n { font-size: 0.88rem; color: var(--muted); }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; background: var(--surface); border: 1px solid var(--rule); padding: 12px 14px; }
+.steps li::before { content: counter(step); font-family: var(--display); font-weight: 800; color: var(--sign); font-size: 1.2rem; }
+.steps strong { display: block; }
+.steps span { color: var(--muted); font-size: 0.93rem; }
+
+.pill { display: inline-block; white-space: nowrap; font-size: 0.76rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+.pill.idle { color: var(--idle); background: var(--idle-bg); }
+
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 620px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 13px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td.id { font-family: var(--mono); white-space: nowrap; color: var(--muted); }
+/* Conditional formatting: a row takes its edge colour from its state. */
+tr.is-late td:first-child { box-shadow: inset 4px 0 0 var(--bad); }
+tr.is-active td:first-child { box-shadow: inset 4px 0 0 var(--warn); }
+tr.is-done td:first-child { box-shadow: inset 4px 0 0 var(--ok); }
+
+.chart { background: var(--surface); border: 1px solid var(--rule); padding: 14px; overflow-x: auto; }
+.chart svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.chart text { font-family: var(--body); fill: var(--ink); font-size: 12px; }
+.chart .tick { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .bar-late { fill: var(--bad); }
+.chart .bar-todo { fill: var(--idle); opacity: 0.55; }
+.chart .bar-done { fill: var(--ok); }
+.chart .bar-part { fill: var(--warn); }
+.chart .today { stroke: var(--sign); stroke-width: 2; stroke-dasharray: 4 3; }
+.chart .today-label { fill: var(--sign); font-weight: 700; }
+.chart .ship { stroke: var(--ink); stroke-width: 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.88rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.legend .late { background: var(--bad); }
+.legend .todo { background: var(--idle); opacity: 0.55; }
+.legend .done { background: var(--ok); }
+.legend .part { background: var(--warn); }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.shots figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); display: grid; align-content: start; min-width: 0; }
+.shots img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--rule); }
+.shots figcaption { padding: 10px 12px; font-size: 0.88rem; color: var(--muted); }
+.shots figcaption strong { color: var(--ink); display: block; }
+.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.links li { overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--rule); padding-top: 14px; }
+</style>
+
+<div class="wrap">
+  <header class="mast" data-tour-title="The project" data-tour="What this project is: the TxDOT Debt Management System proposal, its due date and who decides. Everything is shown working in the demo, on proposed data." data-tour-script="OBI: Hi, I am OBI. This is the framework for DebtBook's Debt Management build: the TxDOT Debt Management System proposal, due on Bonfire on 15 December 2026. || OGE: And who decides on it? || OBI: Ali and Kes decide; Ram is on the ticket, and I own the build. Everything here works in the demo, on proposed data, and nothing is connected to a TxDOT system.">
+    <p class="eyebrow">Colaberry · TxDOT solicitation · proposal due 15 December 2026, 3:00 PM CT</p>
+    <h1>DebtBook Debt Management Framework</h1>
+    <p class="lede">The TxDOT Debt Management System build: 20 requirements, 19 plan stories in three releases, plus STORY-000 (the Command Center) and STORY-900 (the connected demo). One page for every track: the proposal and the build.</p>
+    <div class="meta">
+      <span>Last updated <strong>9 December 2026</strong></span>
+      <span>Owner <strong>OBI</strong></span>
+      <span>Decision makers <strong>Ali, Kes</strong></span>
+      <span>Also on the ticket <strong>Ram</strong></span>
+    </div>
+    <p class="claim">Working in the demo, on proposed data. Nothing here is running in production, and nothing is connected to a TxDOT system.</p>
+  </header>
+
+  <section aria-labelledby="now-h" data-tour="Four numbers that say where the build is today. A story counts only once the portal verifies it from the repo." data-tour-script="OBI: Here is where the build stands. STORY-000, the Command Center, was verified by the portal this morning, for 38 points. || OGE: So one story in? || OBI: One of 21. It was checked with 13 unit tests and a walk through all nine tabs and every drill-down. Demo day is in six days.">
+    <h2 id="now-h">Where it stands</h2>
+    <div class="strip">
+      <div><span class="k">Milestone 0</span><span class="v">Verified</span><span class="n">STORY-000, the Command Center, verified by the portal on 9 Dec, 38 points</span></div>
+      <div><span class="k">Stories verified</span><span class="v">1 of 21</span><span class="n">19 plan stories, plus STORY-000 and STORY-900</span></div>
+      <div><span class="k">Checks</span><span class="v">13 + walk</span><span class="n">13 unit tests; 9 tabs and 267 drill-downs walked in Real and Sample mode, none broken</span></div>
+      <div><span class="k">Days to demo day</span><span class="v">6</span><span class="n">Demo day and proposal due date: Tuesday 15 December 2026</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="you-h" data-tour="What the build is waiting on, and who has to act. This list changes after every milestone." data-tour-script="OBI: This list says who has to act. First, me: I review the proposed data model before any table is built. || OGE: And Ali's first step? || OBI: Record the project introduction. Then the connected demo, STORY-900, and after that the proposal stories, P1 to P8.">
+    <h2 id="you-h">Waiting on</h2>
+    <ol class="steps">
+      <li><div><strong>OBI: review the proposed data model</strong><span>16 proposed entities covering all 20 requirements, in <code>command-center/data-model.json</code> and the Data model tab. No table is built until it is reviewed.</span></div></li>
+      <li><div><strong>OBI: record the project introduction</strong><span>Step 1 in Ali's kickoff (PREP-1, due 15 Dec). The kit is built when STORY-900 is under way.</span></div></li>
+      <li><div><strong>Claude: STORY-900, the connected demo</strong><span>Next in the chain. P1 ("Orient to the pursuit") and the rest of the proposal stories follow it.</span></div></li>
+      <li><div><strong>Ali, if the next sync does not fix it: the Proposal release is empty</strong><span>Release r1 (Proposal) has no stories in <code>plan.json</code>, and P1 to P8 are not in <code>progress.json</code>. If they do not arrive, it goes to Ali from the Tab Board, not by email.</span></div></li>
+      <li><div><strong>OBI, optional: the push webhook</strong><span>Without it, press "Sync from GitHub" after each push. Setting it up needs OBI's GitHub password in the browser.</span></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="time-h" data-tour="The three releases on one timeline. Red means past its dates with nothing verified; the dashed line is today." data-tour-script="OBI: The three releases on one timeline, with the dates in the plan file. || OGE: The first bar is red. || OBI: Foundation was due on 4 and 5 December and none of its five stories is verified yet, so the work is behind the calendar. The Proposal release has no dates in the plan.">
+    <h2 id="time-h">Release timeline</h2>
+    <p class="sub">Dates as <code>plan.json</code> gives them. Release r1 (Proposal) has no dates and no stories in the plan yet.</p>
+    <div class="chart">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Three releases from 4 to 15 December 2026. Foundation, 4 to 5 December, is past its dates with nothing verified. Proposal has no dates. Full build-out runs 7 to 15 December. Today is 9 December; demo day is 15 December.">
+        <line class="grid" x1="178" y1="24" x2="178" y2="130"></line>
+        <line class="grid" x1="331" y1="24" x2="331" y2="130"></line>
+        <line class="grid" x1="484" y1="24" x2="484" y2="130"></line>
+        <line class="grid" x1="636" y1="24" x2="636" y2="130"></line>
+        <text x="0" y="48">r0 · Foundation</text>
+        <rect class="bar-late" x="178" y="34" width="102" height="20"></rect>
+        <text x="0" y="82">r1 · Proposal</text>
+        <text class="tick" x="178" y="82">No dates in the plan yet</text>
+        <text x="0" y="116">r2 · Full build-out</text>
+        <rect class="bar-todo" x="331" y="102" width="407" height="20"></rect>
+        <line class="today" x1="433" y1="14" x2="433" y2="134"></line>
+        <text class="today-label" x="439" y="22">Today, 9 Dec</text>
+        <line class="ship" x1="738" y1="24" x2="738" y2="134"></line>
+        <text x="734" y="22" text-anchor="end">Demo day, 15 Dec</text>
+        <text class="tick" x="178" y="152">4 Dec</text>
+        <text class="tick" x="331" y="152">7 Dec</text>
+        <text class="tick" x="484" y="152">10 Dec</text>
+        <text class="tick" x="636" y="152">13 Dec</text>
+      </svg>
+    </div>
+    <p class="legend"><span><i class="late"></i>Past its dates, nothing verified</span><span><i class="todo"></i>Not started</span><span><i class="done"></i>Verified</span></p>
+  </section>
+
+  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000 is done. || OGE: What comes next? || OBI: STORY-900, the connected demo. Then the Foundation stories, which are already past their dates, and the fourteen in the full build-out.">
+    <h2 id="status-h">Stories and status</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Release</th><th>Stories</th><th>Dates in the plan</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="is-done"><td class="id">first</td><td><strong>STORY-000</strong> Build your Command Center</td><td>Before anything else</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. Live on GitHub Pages</td></tr>
+          <tr class="is-active"><td class="id">next</td><td><strong>STORY-900</strong> Build your connected demo</td><td>After STORY-000</td><td><span class="pill warn">Next</span> 0 of 6 criteria</td></tr>
+          <tr class="is-late"><td class="id">r0</td><td>001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill bad">Past due</span> not started</td></tr>
+          <tr><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (named at kickoff, not in the plan file yet)</td><td>None in the plan</td><td><span class="pill idle">Waiting</span> on STORY-900</td></tr>
+          <tr><td class="id">r2</td><td>005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform</td><td>7 to 15 Dec</td><td><span class="pill idle">Not started</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="crit-h" data-tour="Milestone 0 checked line by line: STORY-000's five criteria and what proves each one." data-tour-script="OBI: Milestone 0, checked against its five criteria. || OGE: Give me one. || OBI: Trust. In Real mode, the page shows only what the files hold: zero where nothing is verified, and an empty state where the plan has no data. Nothing is invented.">
+    <h2 id="crit-h">Milestone 0 against its five criteria</h2>
+    <p class="sub">Verified by the portal on 9 December after the push of commit 4ba383c.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Criterion</th><th>What passes</th><th>Proof</th></tr></thead>
+        <tbody>
+          <tr class="is-done"><td><strong>1</strong> Reachable</td><td>Every tab opens, and every card drills down one level</td><td><span class="pill ok">Pass</span> walk: 9 tabs, 133 + 134 drill-downs</td></tr>
+          <tr class="is-done"><td><strong>2</strong> Sample labelled</td><td>Sample mode is labelled as sample on every tab</td><td><span class="pill ok">Pass</span> walk, Sample mode</td></tr>
+          <tr class="is-done"><td><strong>3</strong> Read at runtime</td><td>Every tab reads plan.json and progress.json when the page loads; nothing is hard-coded</td><td><span class="pill ok">Pass</span> assets/js/data.js · unit tests</td></tr>
+          <tr class="is-done"><td><strong>4</strong> Data age</td><td>Every tab shows "Data as of" and warns once the data is more than a week old</td><td><span class="pill ok">Pass</span> unit test: data age</td></tr>
+          <tr class="is-done"><td><strong>5</strong> Trust</td><td>No number, connection or result the project has not produced</td><td><span class="pill ok">Pass</span> Real-mode walk, empty states</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="ms-h" data-tour="The plan of work: three to five stories per milestone, each ending with a pushed commit, new screenshots and a short presentation." data-tour-script="OBI: The plan of work, three to five stories at a time. || OGE: Is it realistic in six days? || OBI: It is tight. M0 is done. M1 is the connected demo and the proposal, because the proposal is what is due on the fifteenth.">
+    <h2 id="ms-h">Milestones</h2>
+    <p class="sub">Each milestone ends with a summary, links, everything pushed, this framework updated with new screenshots, a short HTML presentation and a Basecamp post.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Milestone</th><th>Contents</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr class="is-done"><td class="id">M0</td><td>STORY-000: the Command Center, all nine tabs, verified by the portal</td><td>Done 9 Dec</td></tr>
+          <tr class="is-active"><td class="id">M1</td><td>STORY-900, the connected demo; P1 Orient to the pursuit; the project introduction recording</td><td>10 Dec</td></tr>
+          <tr><td class="id">M2</td><td>The proposal stories, P2 to P8, each reviewed by a person</td><td>11 to 13 Dec</td></tr>
+          <tr><td class="id">M3</td><td>The Foundation stories (001 to 004, 013) and the demo recordings</td><td>14 Dec</td></tr>
+          <tr><td class="id">M4</td><td>Demo day and final sign-off to Ali</td><td>15 Dec</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="dec-h" data-tour="Who decided what, and when. New decisions are added at the bottom as they are made." data-tour-script="OBI: Every decision, with its date and who made it. || OGE: Which matters most? || OBI: Two. The guardrails are hard rules, because the plan names no human approval step. And the data model waits for my review before any table exists.">
+    <h2 id="dec-h">Decisions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Decision</th><th>By</th></tr></thead>
+        <tbody>
+          <tr><td class="id">2026-12-09</td><td>Order of work: record the project introduction, STORY-000, then the Release 1 proposal stories P1 to P8</td><td>Ali</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The repo is public, under OBI's GitHub account, connected to the portal read-only, and published on GitHub Pages</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The Command Center is a static page with no build step that reads <code>.colaberry/*.json</code> at runtime</td><td>Claude</td></tr>
+          <tr><td class="id">2026-12-09</td><td>Both guardrails (REQ-004, REQ-017) are hard rules with no human approval point, because the plan names none</td><td>Claude</td></tr>
+          <tr><td class="id">2026-12-09</td><td>CONSTRAINT requirements are shown as "built with, not built" and left out of the coverage gaps</td><td>Claude</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The Overview was reviewed; "build the rest"</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>Progress posts go to the "Proposal: DebtBook's-Debt Management" ticket on Basecamp; pricing and approvals are never posted there</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>On the Enterprise portal, every clickable tab and panel is opened and its text read before working</td><td>OBI</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="risk-h" data-tour="What could stop the due date or mislead a reviewer, and what is being done about each." data-tour-script="OBI: What could stop the due date or mislead a reviewer. || OGE: The biggest one? || OBI: Time. Twenty stories and the proposal in six days, so the proposal comes first, because that is what is submitted on the fifteenth.">
+    <h2 id="risk-h">Risks</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Risk</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr class="is-late"><td>20 stories and the proposal in 6 days; Foundation is already past its dates</td><td>The proposal first (it is what is due); milestones of three to five stories; the build continues after submission as the plan says</td></tr>
+          <tr class="is-active"><td>The Proposal release is empty in the plan file</td><td>Re-sync; if still empty, ask Ali from the Tab Board</td></tr>
+          <tr class="is-active"><td>The owner's own words (intake) are not in the plan yet</td><td>Overview and Outcomes show an empty state that says so, rather than inventing them</td></tr>
+          <tr class="is-active"><td>The stories name systems this project cannot reach: TxDOT financial systems and its identity provider</td><td>Labelled stand-ins behind a clear interface; every connection stays "not checked from here" until a real system answers</td></tr>
+          <tr><td>The repo is public</td><td>No secrets, keys or <code>.env</code> files; a webhook secret is typed once and never saved</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="shots-h" data-tour="Current screenshots of the Command Center, 9 December. They are replaced at every milestone." data-tour-script="OBI: Finally, current screenshots of the Command Center. || OGE: What do they show? || OBI: The Overview with its release track, the guardrail matrix, the data flow, the Gantt chart, the owner workflow, the traceability matrix and the proposed data model. That is the tour. Thanks for listening.">
+    <h2 id="shots-h">Screens, 9 December: Milestone 0</h2>
+    <div class="shots">
+      <figure><img src="screens/overview-real.png" width="1280" height="1960" alt="Command Center Overview: release track, 1 of 21 stories verified, 38 points" loading="lazy"><figcaption><strong>Overview</strong>The release track, where the build stands, and what is live.</figcaption></figure>
+      <figure><img src="screens/guardrails.png" width="1280" height="1600" alt="Guardrails tab: enforcement matrix" loading="lazy"><figcaption><strong>Guardrails</strong>Each rule against the stories that enforce it.</figcaption></figure>
+      <figure><img src="screens/systems.png" width="1280" height="1600" alt="Systems tab: how data flows" loading="lazy"><figcaption><strong>Systems</strong>How data flows, and what is not connected.</figcaption></figure>
+      <figure><img src="screens/project.png" width="1280" height="1600" alt="Project management tab: Gantt and tasks" loading="lazy"><figcaption><strong>Project management</strong>The releases on dates, every task and what waits on what.</figcaption></figure>
+      <figure><img src="screens/agents.png" width="1280" height="1600" alt="AI agents tab: owner workflow" loading="lazy"><figcaption><strong>Owners and workflow</strong>Who hands work to whom.</figcaption></figure>
+      <figure><img src="screens/knowledge.png" width="1280" height="1600" alt="Knowledge base: traceability matrix" loading="lazy"><figcaption><strong>Knowledge base</strong>Requirements against stories.</figcaption></figure>
+      <figure><img src="screens/data-model.png" width="1280" height="1600" alt="Data model tab: 16 proposed entities" loading="lazy"><figcaption><strong>Data model</strong>Proposed, not built: waiting for review.</figcaption></figure>
+      <figure><img src="screens/overview-sample.png" width="1280" height="1960" alt="Overview in Sample mode, labelled sample" loading="lazy"><figcaption><strong>Sample mode</strong>Labelled as sample everywhere it shows.</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="links-h">
+    <h2 id="links-h">Links</h2>
+    <ul class="links">
+      <li>Command Center, live: <a href="https://obianams04.github.io/debtbook-debt-management/">obianams04.github.io/debtbook-debt-management</a></li>
+      <li>Milestone 0 presentation: <a href="https://obianams04.github.io/debtbook-debt-management/framework/presentations/m0/">obianams04.github.io/debtbook-debt-management/framework/presentations/m0</a></li>
+      <li>Portal: <a href="https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-000">STORY-000 in Project Studio</a></li>
+      <li>GitHub repo: <a href="https://github.com/OBIANAMS04/debtbook-debt-management">OBIANAMS04/debtbook-debt-management</a></li>
+      <li>Basecamp: <a href="https://app.basecamp.com/3945211/buckets/24865175/todos/10572722813">Proposal: DebtBook's-Debt Management</a></li>
+      <li>Text version: <span class="mono">framework/PROJECT-FRAMEWORK.md</span> in the repo</li>
+    </ul>
+  </section>
+
+  <footer>Updated after every milestone, together with the text version in the repo.</footer>
+</div>
+
+<!-- Guided tour. Standing rules (Obi): 2026-11-10 every framework page, artifact and presentation carries a red
+     "Take the guided tour" button (fixed, bottom-right); 2026-11-11 a play icon on it; 2026-11-11 a male voice narrator;
+     2026-11-12 OBI two-host narration, docked side panel, gauge synced to the voice, pointer synced to the voice;
+     2026-11-14 the co-host is Oge, a fixed control bar that never covers the dialogue, and pointer pacing that keeps moving
+     with the voice even when the browser sends no word 'boundary' events.
+     Use: paste this block at the end of a page. Mark each stop with data-tour="short description" (optional
+     data-tour-title="Short title") and its dialogue in data-tour-script="OBI: line || OGE: line || OBI: line" (2 to 4 short
+     lines, OBI first; the first stop opens "Hi, I am OBI."). Without data-tour-script, OBI reads the data-tour text. Stops run
+     in document order. No libraries; light and dark; safe in a sandboxed iframe (no alert/confirm, storage in try/catch).
+     Voices (Web Speech API; 2026-11-14 Obi: deeper, human-sounding, Oge said natively): OBI = first neural male (Abeo,
+     Nigerian English, then Christopher, Guy, Andrew, Davis, Brian, Eric, Roger, Steffan, Ryan, Thomas), else Google UK English
+     Male, else Microsoft David/Mark; pitch 0.88 and rate 0.93 (0.8 and 0.92 for built-in voices). Oge = Ezinne (Nigerian
+     English), else Ava/Jenny/Aria/Emma neural, else Google US English, else Zira, pitch 1.0, rate 1.0. Neural voices come
+     with Microsoft Edge; when the browser has none, the panel says so. Names are spoken natively: Obi "OH-bee", Oge
+     "OH-geh" (hard g; spoken text says Ogheh). Voice on/off is remembered.
+     Layout: the panel docks to the left (clamp(260px, 26vw, 360px)) and html.tour-on pads the page so it reflows beside it;
+     under 700px it is a strip at the top that pushes the page down. Inside the panel everything is one vertical column in
+     normal flow: a two-line header, the title, the gauge, the dialogue (current line, then the transcript) which takes the
+     remaining height and scrolls inside itself, and a control bar at the bottom that wraps onto two rows when narrow. Nothing
+     is absolutely positioned, so the buttons can never sit on top of the text at any browser zoom.
+     Pacing: one clock per line drives the gauge and the pointer. It follows the voice's 'boundary' events when they arrive,
+     else a word-timing estimate (2.6 words a second at rate 0.95, re-measured from each spoken line). The pointer goes where
+     the words point: each line is matched to the boxes on the page that it names (shared words, rarer words weigh more;
+     spoken numbers match digits), and the pointer leaves for each box about 0.45 s before the voice reaches its word, clicks
+     as it lands, and sweeps along it. A line that names nothing on the page keeps the pointer where it is, drifting. The gauge reaches 100% only on the last line's 'end'; voice off,
+     it runs at 15 characters a second. Pause freezes both. Keys: Left/Right move, Space pauses, Esc closes.
+     2026-11-24 standing rule (Obi): no moving pointer. SPOT-ZOOM follows the words instead: when the voice reaches a box
+     the line names, the page zooms in on that box (up to 1.35x, kept whole and inside the content area) and an amber ring
+     marks it; the next named box takes over, and the zoom eases out between stops. FOOTNOTE CAPTIONS: the line being said
+     is shown across the bottom of the content area with an OBI / Oge badge; the footnote grows to fit the whole sentence,
+     however many lines, and the page is padded by its height so nothing is ever hidden under it. Oge is always a female
+     voice: if a browser offers no female voice at all, Oge takes OBI's voice at a raised pitch, never another male voice. -->
+<style>
+/* tour-launch: page only (start) */
+.tour-launch { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  display: inline-flex; align-items: center; gap: 9px; font: 700 15px/1 system-ui, "Segoe UI", sans-serif; color: var(--tp-red-ink); background: var(--tp-red);
+  border: 0; border-radius: 999px; padding: 13px 20px; min-height: 44px; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+.tour-launch:hover { filter: brightness(1.08); }
+.tour-launch:focus-visible { outline: 3px solid var(--tp-ink); outline-offset: 3px; }
+.tour-play { width: 16px; height: 16px; flex: none; }
+[data-tour] { scroll-margin-top: 72px; }
+/* tour-launch: page only (end) */
+:root { --tp-w: clamp(260px, 26vw, 360px); --tp-red: #c8102e; --tp-red-ink: #ffffff; --tp-bg: #ffffff; --tp-ink: #1b1d21; --tp-muted: #5a606b; --tp-line: #d9dde3; --tp-soft: #eef0f3; --tp-obi: #b00d28; --tp-oge: #1d5fa8; --tp-now: #fdf1f3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tp-red: #ff5a6e; --tp-red-ink: #1a0a0d; --tp-bg: #1b1f25; --tp-ink: #eceef2; --tp-muted: #a3aab6; --tp-line: #343b45; --tp-soft: #262b33; --tp-obi: #ff8796; --tp-oge: #8ab9ff; --tp-now: #2e2024; } }
+:root[data-theme="dark"] { --tp-red: #ff5a6e; --tp-red-ink: #1a0a0d; --tp-bg: #1b1f25; --tp-ink: #eceef2; --tp-muted: #a3aab6; --tp-line: #343b45; --tp-soft: #262b33; --tp-obi: #ff8796; --tp-oge: #8ab9ff; --tp-now: #2e2024; }
+.tour-launch[hidden], .tour-panel[hidden], .tour-cursor[hidden], .tour-desc[hidden] { display: none !important; }
+/* Docked: the page reflows beside the panel instead of under it. */
+html.tour-on { padding-left: var(--tp-w) !important; }
+html.tour-on .tour-target { outline: 3px solid var(--tp-red) !important; outline-offset: 4px; }
+/* The panel is one vertical column in normal flow; only the dialogue area scrolls, the control bar is always last. */
+.tour-panel { position: fixed; z-index: 2147483001; top: 0; left: 0; bottom: 0; width: var(--tp-w); margin: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; text-align: left;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  background: var(--tp-bg); color: var(--tp-ink); border-right: 1px solid var(--tp-line); border-top: 5px solid var(--tp-red); box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+  font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; text-transform: none; }
+.tour-panel * { box-sizing: border-box; }
+.tour-panel > * { flex: none; min-width: 0; margin: 0; }
+.tour-panel p, .tour-panel ol { margin: 0; max-width: none; }
+.tour-head { display: flex; flex-direction: column; gap: 1px; font-size: 11.5px; line-height: 1.3; color: var(--tp-muted); }
+.tour-head > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tour-brand { color: var(--tp-red); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.tour-brand svg { width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.tour-hosts { color: var(--tp-muted); font-weight: 700; }
+.tour-count { font-weight: 600; }
+.tour-panel h2.tour-title { margin: 0; font: 700 17px/1.25 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--tp-ink); letter-spacing: normal; text-transform: none;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.tour-desc { font-size: 13px; line-height: 1.4; color: var(--tp-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.tour-gauge { height: 8px; border-radius: 999px; background: var(--tp-soft); border: 1px solid var(--tp-line); overflow: hidden; }
+.tour-gauge i { display: block; height: 100%; background: var(--tp-red); transform: scaleX(0); transform-origin: left center; }
+.tour-panel .tour-dialog { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.tour-dialog > * { flex: none; }
+.tour-caption { padding: 8px 10px; border-radius: 10px; background: var(--tp-now); border-left: 4px solid var(--tp-red); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.tour-who { margin-right: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; }
+.tour-who.is-obi, .tour-script .is-obi b { color: var(--tp-obi); }
+.tour-who.is-oge, .tour-script .is-oge b { color: var(--tp-oge); }
+.tour-script { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.4; color: var(--tp-muted); }
+.tour-script li { padding: 5px 8px; border-radius: 8px; border: 0; overflow-wrap: anywhere; }
+.tour-script li.is-now { background: var(--tp-soft); color: var(--tp-ink); }
+.tour-script b { font-size: 11px; letter-spacing: 0.05em; }
+.tour-keys { font-size: 11.5px; color: var(--tp-muted); }
+.tour-ctrl { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--tp-line); }
+.tour-panel .tour-ctrl button { flex: 1 1 auto; }
+.tour-panel button { font: 600 13.5px/1.1 system-ui, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; text-transform: none; white-space: nowrap; border-radius: 8px; padding: 8px 10px; min-height: 36px; min-width: 0; margin: 0; cursor: pointer;
+  border: 1px solid var(--tp-muted); background: transparent; color: var(--tp-ink); box-shadow: none; position: static; }
+.tour-panel button:disabled { opacity: 0.45; cursor: default; }
+.tour-panel button.tour-next { background: var(--tp-red); border-color: var(--tp-red); color: var(--tp-red-ink); }
+.tour-panel button.tour-voice[aria-pressed="true"] { border-color: var(--tp-red); }
+.tour-panel button:focus-visible { outline: 3px solid var(--tp-ink); outline-offset: 2px; }
+.tour-panel.is-paused .tour-gauge i { opacity: 0.55; }
+.tour-hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--tp-muted); }
+@media (min-width: 700px) and (max-height: 560px) { .tour-desc { display: none !important; } .tour-panel h2.tour-title { -webkit-line-clamp: 2; } .tour-panel { gap: 8px; } }
+/* Narrow screens: a compact strip at the top; the page is pushed down by its measured height. */
+@media (max-width: 699.98px) {
+  html.tour-on { padding-left: 0 !important; padding-top: var(--tour-strip, 168px) !important; scroll-padding-top: calc(var(--tour-strip, 168px) + 12px); }
+  .tour-panel { right: 0; bottom: auto; width: auto; max-height: min(55vh, 360px); gap: 6px; padding: 8px max(12px, env(safe-area-inset-right, 0px)) 10px max(12px, env(safe-area-inset-left, 0px));
+    border-right: 0; border-bottom: 1px solid var(--tp-line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); }
+  .tour-head { flex-direction: row; justify-content: space-between; gap: 8px; }
+  .tour-panel h2.tour-title { font-size: 15px; -webkit-line-clamp: 1; }
+  .tour-desc, .tour-script, .tour-keys { display: none !important; }
+  .tour-caption { font-size: 14px; padding: 6px 10px; }
+  .tour-gauge { height: 6px; }
+  .tour-ctrl { padding-top: 6px; }
+  .tour-panel button { min-height: 32px; padding: 6px 8px; font-size: 13px; }
+}
+/* The synced pointer: drawn above the page, never over the panel, never clickable. */
+.tour-cursor { position: fixed; left: 0; top: 0; z-index: 2147483000; width: 24px; height: 30px; pointer-events: none; will-change: transform; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); }
+.tour-cursor svg { display: block; width: 24px; height: 30px; transform-origin: 3px 3px; }
+.tour-cursor.is-click svg { animation: tp-press 0.35s ease; }
+.tour-ripple { position: fixed; z-index: 2147482999; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid var(--tp-red); pointer-events: none; animation: tp-ripple 0.7s ease-out forwards; }
+@keyframes tp-press { 50% { transform: scale(0.8); } }
+@keyframes tp-ripple { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes tp-fade { from { opacity: 0.9; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tour-ripple { animation: tp-fade 0.7s linear forwards; transform: none; } .tour-cursor.is-click svg { animation: none; } }
+/* 2026-11-24: spot-zoom replaces the pointer; footnote captions grow to fit the sentence. */
+.tour-cursor, .tour-ripple { display: none !important; }
+.tour-zoomed { transform-origin: 0 0 !important; transition: transform 0.6s ease !important; }
+.tour-spot { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2147482999; border: 4px solid #f2a900; border-radius: 10px; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 9999px rgba(11, 31, 58, 0.14), 0 0 18px rgba(242, 169, 0, 0.85); transition: left 0.6s ease, top 0.6s ease, width 0.6s ease, height 0.6s ease, opacity 0.3s ease; }
+.tour-foot { position: fixed; left: var(--tp-w); right: 0; bottom: 0; z-index: 2147483001; display: flex; gap: 12px; align-items: flex-start; box-sizing: border-box; margin: 0;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); background: #0b1f3a; color: #f4f6fb; border-top: 3px solid #f2a900; font: 500 17px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+.tour-foot[hidden] { display: none; }
+.tour-foot b { flex: none; min-width: 44px; text-align: center; padding: 3px 9px; border-radius: 999px; background: #e5242b; color: #fff; font: 800 13px/1.5 system-ui, "Segoe UI", sans-serif; letter-spacing: 0.04em; }
+.tour-foot b.is-oge { background: #f2a900; color: #0b1f3a; }
+.tour-foot span { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-bottom: calc(var(--tour-foot, 0px) + 12px); }
+@media (max-width: 699.98px) { .tour-foot { left: 0; font-size: 15px; padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { .tour-zoomed, .tour-spot { transition: none !important; } }
+</style>
+<button type="button" class="tour-launch" id="tour-launch" aria-haspopup="dialog"><svg class="tour-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.6v10.8L13.6 8z" fill="currentColor"></path></svg>Take the guided tour</button>
+<aside class="tour-panel" id="tour-panel" data-mode="page" role="dialog" aria-modal="false" aria-labelledby="tour-title" hidden>
+  <div class="tour-head"><span class="tour-brand"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.6v10.8L13.6 8z" fill="currentColor"></path></svg>Guided tour <span class="tour-hosts">· OBI and Oge</span></span><span class="tour-count" id="tour-count"></span></div>
+  <h2 class="tour-title" id="tour-title"></h2>
+  <p class="tour-desc" id="tour-desc"></p>
+  <div class="tour-gauge" id="tour-gauge" role="progressbar" aria-label="Progress through this part of the tour" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="tour-fill"></i></div>
+  <div class="tour-dialog" id="tour-dialog">
+    <p class="tour-caption" id="tour-caption" aria-live="polite"><b class="tour-who is-obi" id="tour-who">OBI</b><span id="tour-line"></span></p>
+    <ol class="tour-script" id="tour-script" aria-label="What OBI and Oge say here"></ol>
+    <p class="tour-keys">Left and right arrows move, Space pauses, Esc closes.</p>
+    <p class="tour-hint" id="tour-hint" hidden>These are your browser's built-in voices. For natural, human-sounding voices, open this page in Microsoft Edge.</p>
+  </div>
+  <div class="tour-ctrl" id="tour-ctrl">
+    <button type="button" id="tour-back">Back</button>
+    <button type="button" id="tour-pause" aria-pressed="false">Pause</button>
+    <button type="button" class="tour-next" id="tour-next">Next</button>
+    <button type="button" class="tour-voice" id="tour-voice" aria-pressed="true">Voice on</button>
+    <button type="button" id="tour-close" aria-label="Close the tour">Close</button>
+  </div>
+</aside>
+<div class="tour-cursor" id="tour-cursor" aria-hidden="true" hidden><svg viewBox="0 0 24 30" focusable="false"><path d="M3 2.5v21.5l5.6-5.3 3.9 8.6 3.6-1.6-3.8-8.4h7.7z" fill="#ffffff" stroke="#111418" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+<script>
+(() => {
+  'use strict';
+  const panel = document.getElementById('tour-panel');
+  if (!panel || panel.dataset.ready) return;
+  panel.dataset.ready = '1';
+  const mode = panel.getAttribute('data-mode') || 'page';
+  const $ = (id) => document.getElementById(id);
+  const html = document.documentElement;
+  const launch = $('tour-launch'), cursor = $('tour-cursor'), gauge = $('tour-gauge'), fill = $('tour-fill');
+  const capWho = $('tour-who'), capLine = $('tour-line'), scriptList = $('tour-script'), dialog = $('tour-dialog');
+  const btnBack = $('tour-back'), btnPause = $('tour-pause'), btnNext = $('tour-next'), btnClose = $('tour-close'), btnVoice = $('tour-voice');
+  const PAUSE_AFTER = 600, READ_CPS = 15, START_DELAY = 350, GLIDE = 380;
+  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
+  const reduce = () => mq('(prefers-reduced-motion: reduce)');
+  const isTop = () => mq('(max-width: 699.98px)');
+
+  // ---- Voices: OBI leads (male, natural, low), Oge answers (a different, preferably natural voice).
+  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance === 'function';
+  // Neural ("Natural"/"Online") voices sound human; Microsoft Edge has them, Chrome on Windows does not. First choice is
+  // the Nigerian English pair, Abeo for OBI and Ezinne for Oge; then deep US baritones for OBI.
+  const MALE = ['abeo', 'christopher', 'guy', 'andrew', 'davis', 'brian', 'eric', 'roger', 'steffan', 'ryan', 'thomas'];
+  const OGE_NAMES = ['ezinne', 'ava', 'jenny', 'aria', 'emma'];
+  const FEMALE = /\b(ezinne|zira|susan|hazel|samantha|victoria|karen|aria|jenny|libby|sonia|emma|michelle|catherine|ava|emily|female)\b/i;
+  const NATURAL = /natural|online/i;
+  const named = (v, n) => new RegExp('\\b' + n + '\\b', 'i').test(v.name || '');
+  let cast = { obi: null, oge: null, natural: false, obiPitch: 0.8, ogePitch: 1.15, obiRate: 0.92 };
+  function pickVoices() {
+    let all = [];
+    try { all = (synth && synth.getVoices()) || []; } catch (e) { all = []; }
+    const en = all.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
+    const pool = en.length ? en : all;
+    let obi = null, natural = false;
+    for (const n of MALE) { obi = pool.find((v) => NATURAL.test(v.name) && named(v, n)); if (obi) { natural = true; break; } }
+    obi = obi || pool.find((v) => /google uk english male/i.test(v.name)) || pool.find((v) => /microsoft (david|mark)\b/i.test(v.name))
+      || pool.find((v) => !FEMALE.test(v.name)) || pool[0] || null;
+    let oge = null, ogeNatural = false;
+    for (const n of OGE_NAMES) { oge = pool.find((v) => v !== obi && NATURAL.test(v.name) && named(v, n)); if (oge) { ogeNatural = true; break; } }
+    oge = oge || pool.find((v) => v !== obi && /google us english/i.test(v.name)) || pool.find((v) => v !== obi && /zira/i.test(v.name))
+      || pool.find((v) => v !== obi && FEMALE.test(v.name)) || obi;
+    // Oge is always a female voice (standing rule 2026-11-24): with no female voice in the browser she takes OBI's voice
+    // at a raised pitch rather than another male voice.
+    // Deeper for OBI without sounding processed: neural voices take a small drop, built-in ones a larger one.
+    cast = { obi, oge, natural: natural && ogeNatural, obiPitch: natural ? 0.88 : 0.8, ogePitch: oge === obi ? 1.45 : 1.0, obiRate: natural ? 0.93 : 0.92 };
+    const hint = $('tour-hint');
+    if (hint) hint.hidden = !canSpeak || !all.length || cast.natural;
+  }
+  // Say the names as they are said natively: Obi is "OH-bee"; Oge (Igbo, "time") is "OH-geh" with a hard g, which
+  // English voices read correctly from "Ogheh". Each swap keeps one word for one word, so word counts stay aligned.
+  const SAY = [[/\bOBI\b/g, 'Obi'], [/\bOGE\b|\bOge\b/g, 'Ogheh'], [/\bTxDOT\b/g, 'Tex-Dot']];
+  const speakable = (s) => SAY.reduce((t, r) => t.replace(r[0], r[1]), String(s || ''));
+  if (canSpeak) {
+    pickVoices();
+    try { if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoices); else synth.onvoiceschanged = pickVoices; } catch (e) {}
+  }
+  let voiceOn = true;
+  try { voiceOn = localStorage.getItem('tour-voice') !== 'off'; } catch (e) {}
+  const paintVoice = () => {
+    if (!canSpeak) { btnVoice.textContent = 'No voice'; btnVoice.disabled = true; btnVoice.setAttribute('aria-pressed', 'false'); return; }
+    btnVoice.textContent = voiceOn ? 'Voice on' : 'Voice off';
+    btnVoice.setAttribute('aria-pressed', String(voiceOn));
+  };
+  paintVoice();
+
+  // ---- Stops. Dialogue: "OBI: text || OGE: text || ...". Without a script, OBI reads the short description.
+  function parse(script, fallback) {
+    const out = [];
+    String(script || '').split('||').forEach((raw) => {
+      const s = raw.trim();
+      if (!s) return;
+      const m = /^(OBI|OGE)\s*:\s*([\s\S]*)$/i.exec(s);
+      out.push(m ? { who: m[1].toUpperCase(), text: m[2].trim() } : { who: 'OBI', text: s });
+    });
+    if (!out.length && fallback && fallback.trim()) out.push({ who: 'OBI', text: fallback.trim() });
+    return out.filter((l) => l.text);
+  }
+  const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const wordCount = (s) => (String(s || '').match(/\S+/g) || []).length;
+  let bringing = false;
+  const adapter = mode === 'deck' ? {
+    noun: 'Slide',
+    stops() {
+      const D = window.__deck;
+      if (!D) return [];
+      return D.slides.map((s, k) => {
+        const h = s.querySelector('h1, h2');
+        const title = clean(h && h.textContent) || 'Slide ' + (k + 1);
+        return { title, desc: '', lines: parse(s.getAttribute('data-say-script'), s.getAttribute('data-say') || title) };
+      });
+    },
+    bring(stop, k) {
+      const D = window.__deck;
+      bringing = true;
+      try { if (D.index() !== k) D.go(k); } finally { bringing = false; }
+      return D.stage;
+    }
+  } : {
+    noun: 'Stop',
+    stops() {
+      return Array.prototype.filter.call(document.querySelectorAll('[data-tour]'), (el) => el.getClientRects().length && !panel.contains(el))
+        .map((el) => {
+          const h = el.querySelector('h1, h2, h3');
+          const desc = el.getAttribute('data-tour') || '';
+          return { el, title: el.getAttribute('data-tour-title') || clean(h && h.textContent) || '', desc, lines: parse(el.getAttribute('data-tour-script'), desc) };
+        });
+    },
+    bring(stop) { return stop.el; }
+  };
+
+  // ---- State. Every async callback carries the token it was started with; a newer token cancels it.
+  let running = false, paused = false, list = [], idx = 0, lines = [], lineIdx = 0, phase = 'line', tok = 0;
+  let target = null, items = null, anchor = null, speechBroken = false, keepUtt = null;
+  const timers = new Set();
+  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
+  const clearTimers = () => { timers.forEach((id) => clearTimeout(id)); timers.clear(); };
+  const cancelSpeech = () => { keepUtt = null; if (canSpeak) { try { synth.cancel(); } catch (e) {} } };
+
+  // ---- Pacing. One clock per line (L) drives both the gauge and the pointer. Progress p (0..1) follows 'boundary'
+  // events when the voice sends them, else a word-timing estimate: wpr words a second per unit of rate (2.6 at 0.95),
+  // re-measured from every line that is spoken to its end. p never goes back and stays below 0.97 until 'end'.
+  let wpr = 2.6 / 0.95;
+  let L = { mode: 'idle', words: 1, len: 1, text: '', rate: 1, t0: 0, spoke: 0, started: false, bw: -1, bt: 0, dur: 1, p: 0, subs: [], sub: -1 };
+  let g = { shown: 0, done: 0, total: 1, final: false };
+  function setFill(p) {
+    g.shown = p;
+    fill.style.transform = 'scaleX(' + p + ')';
+    gauge.setAttribute('aria-valuenow', String(Math.floor(p * 100)));
+    gauge.dataset.progress = String(p);
+  }
+  function lineProgress(now) {
+    if (L.mode === 'timer') return Math.min(1, (now - L.t0) / L.dur);
+    if (L.mode !== 'speech' || now < L.t0) return 0;
+    const wps = wpr * L.rate;
+    const w = L.bw >= 0 ? L.bw + Math.min(1.5, (now - L.bt) / 1000 * wps) : (now - L.t0) / 1000 * wps;
+    return Math.min(0.97, w / Math.max(1, L.words));
+  }
+  function tickPace(now) {
+    if (!running || paused || g.final || phase !== 'line') return;
+    L.p = Math.max(L.p, lineProgress(now));
+    const p = Math.min(0.995, (g.done + L.p * L.len) / g.total);
+    if (p > g.shown) setFill(p);
+  }
+
+  // ---- Content area (everything right of the docked panel, or below the top strip) and the synced pointer.
+  function area() {
+    const r = panel.getBoundingClientRect(), w = html.clientWidth || innerWidth, h = innerHeight;
+    const fb = foot && !foot.hidden ? foot.getBoundingClientRect().height : 0;
+    return isTop() ? { l: 0, t: Math.max(0, r.bottom), r: w, b: h - fb } : { l: Math.max(0, r.right), t: 0, r: w, b: h - fb };
+  }
+  // A point on el: u (0..1) sweeps along the element as its words are spoken, like a finger following the text.
+  function pointOn(el, u) {
+    const a = area(), r = el.getBoundingClientRect();
+    const span = Math.max(40, Math.min(r.width * 0.6, 240));
+    let x = r.left + Math.min(28, r.width * 0.2) + span * u;
+    let y = r.top + Math.min(22, r.height * 0.5) + (r.height > 80 ? Math.min(r.height * 0.25, 36) * u : 0);
+    x = Math.max(a.l + 8, Math.min(x, a.r - 30));
+    y = Math.max(a.t + 8, Math.min(y, a.b - 34));
+    return [x, y];
+  }
+  // ---- Spot-zoom (2026-11-24). The page's own top-level boxes are scaled about one point so the named box fills the
+  // content area (at most 1.35x), and a ring marks it. Positions are worked out from layout, not from the zoomed view,
+  // so a zoom that is still easing does not skew the next one.
+  const foot = document.createElement('p'), footWho = document.createElement('b'), footLine = document.createElement('span');
+  foot.className = 'tour-foot'; foot.hidden = true; foot.setAttribute('aria-hidden', 'true'); foot.append(footWho, footLine);
+  const ring = document.createElement('div'); ring.className = 'tour-spot'; ring.setAttribute('aria-hidden', 'true');
+  document.body.append(foot, ring);
+  try { new ResizeObserver(() => { if (running) html.style.setProperty('--tour-foot', Math.ceil(foot.getBoundingClientRect().height) + 'px'); }).observe(foot); } catch (e) {}
+  let spotted = null, zoomRoots = [], spotTimer = 0;
+  const OWN = (e) => e === panel || e === launch || e === cursor || e === foot || e === ring || /^(SCRIPT|STYLE|TEMPLATE|LINK|META|NOSCRIPT)$/.test(e.tagName);
+  function rootsFor() {
+    return Array.prototype.filter.call(document.body.children, (e) => !OWN(e) && e.offsetParent !== null && getComputedStyle(e).position !== 'fixed');
+  }
+  function unspot() {
+    zoomRoots.forEach((e) => { e.style.transform = ''; e.classList.remove('tour-zoomed'); });
+    zoomRoots = []; spotted = null; ring.style.opacity = '0';
+  }
+  function spot(el) {
+    spotted = el;
+    if (!el || !el.isConnected) { unspot(); return; }
+    const roots = rootsFor(), root = roots.find((r) => r.contains(el));
+    if (!root) { ring.style.opacity = '0'; return; }
+    // Layout position of a top-level box in the viewport. With a static body, offsetLeft/Top are document coordinates.
+    const br = document.body.getBoundingClientRect(), staticBody = getComputedStyle(document.body).position === "static";
+    const lay = (r) => (staticBody ? { x: r.offsetLeft - scrollX, y: r.offsetTop - scrollY } : { x: br.left + document.body.clientLeft + r.offsetLeft, y: br.top + document.body.clientTop + r.offsetTop });
+    const rr = root.getBoundingClientRect(), s = rr.width / Math.max(1, root.offsetWidth) || 1, L0 = lay(root), er = el.getBoundingClientRect();
+    const p = { x: L0.x + (er.left - rr.left) / s, y: L0.y + (er.top - rr.top) / s, w: er.width / s, h: er.height / s };
+    const a = area(), aw = a.r - a.l, ah = a.b - a.t;
+    const k = reduce() ? 1 : Math.max(1, Math.min(1.35, (aw * 0.8) / Math.max(1, p.w), (ah * 0.72) / Math.max(1, p.h)));
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const T = { x: clamp((a.l + a.r) / 2 - k * (p.x + p.w / 2), a.r - k * a.r, a.l - k * a.l), y: clamp((a.t + a.b) / 2 - k * (p.y + p.h / 2), a.b - k * a.b, a.t - k * a.t) };
+    zoomRoots.filter((e) => !roots.includes(e)).forEach((e) => { e.style.transform = ''; e.classList.remove('tour-zoomed'); });
+    zoomRoots = roots;
+    roots.forEach((e) => { const o = lay(e); e.classList.add('tour-zoomed'); e.style.transform = k === 1 ? '' : 'translate(' + (T.x - o.x * (1 - k)).toFixed(1) + 'px, ' + (T.y - o.y * (1 - k)).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')'; });
+    const pad = 6, X = k === 1 ? p.x : T.x + k * p.x, Y = k === 1 ? p.y : T.y + k * p.y;
+    Object.assign(ring.style, { left: (X - pad) + 'px', top: (Y - pad) + 'px', width: (p.w * k + pad * 2) + 'px', height: (p.h * k + pad * 2) + 'px', opacity: '1' });
+    ring.dataset.spots = String((+ring.dataset.spots || 0) + 1);
+  }
+  addEventListener('scroll', () => { if (!running || !spotted) return; clearTimeout(spotTimer); spotTimer = setTimeout(() => spot(spotted), 160); }, { passive: true });
+  addEventListener('resize', () => { if (running && spotted) spot(spotted); });
+  let cx = 0, cy = 0, raf = 0, glide = null, lastU = 0;
+  const ease = (k) => 1 - Math.pow(1 - k, 3);
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    now = performance.now();
+    tickPace(now);
+    if (!L.subs.length) return;
+    const live = running && !paused && phase === 'line' && L.mode !== 'idle';
+    // Which word the voice has reached; the pointer leaves for the next named box about 0.45 s early, so it lands
+    // (and clicks) as the word is spoken, then sweeps along the box until the next one is named.
+    let u = lastU;
+    if (live) {
+      const wi = L.p * L.words, lead = 0.45 * wpr * L.rate;
+      let j = 0;
+      for (let k = 1; k < L.subs.length; k++) if (L.subs[k].at <= wi + lead) j = k;
+      const at = L.subs[j].at, nx = j + 1 < L.subs.length ? L.subs[j + 1].at : L.words;
+      u = Math.max(0, Math.min(1, (wi - at) / Math.max(1, nx - at)));
+      if (j !== L.sub) { L.sub = j; anchor = L.subs[j].el; glide = { x: cx, y: cy, t0: now, click: true }; if (!isTop()) reveal(anchor); }
+      lastU = u;
+    }
+    if (!anchor || !anchor.isConnected) return;
+    if (live && anchor !== spotted) spot(anchor);
+    const p = pointOn(anchor, u);
+    // A small drift while someone is talking, so the pointer is never frozen even when the estimate runs ahead.
+    if (running && !paused && !reduce()) { p[0] += 4 * Math.sin(now / 480); p[1] += 2.5 * Math.cos(now / 640); } // also while the first line is about to start
+    if (glide && !reduce()) {
+      const k = Math.min(1, (now - glide.t0) / GLIDE), e = ease(k);
+      cx = glide.x + (p[0] - glide.x) * e; cy = glide.y + (p[1] - glide.y) * e;
+      if (k >= 1) { const c = glide.click; glide = null; if (c) click(); }
+    } else if (reduce()) { cx = p[0]; cy = p[1]; glide = null; }
+    else { cx += (p[0] - cx) * 0.35; cy += (p[1] - cy) * 0.35; }
+    const a = area();
+    cx = Math.max(a.l + 8, cx); cy = Math.max(a.t + 8, cy);
+    cursor.style.transform = 'translate(' + cx.toFixed(1) + 'px, ' + cy.toFixed(1) + 'px)';
+  }
+  function click() {
+    if (!anchor) return;
+    const p = pointOn(anchor, 0), r = document.createElement('span');
+    r.className = 'tour-ripple';
+    r.setAttribute('aria-hidden', 'true');
+    r.style.left = p[0] + 'px'; r.style.top = p[1] + 'px';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 800);
+    cursor.classList.remove('is-click'); void cursor.offsetWidth; cursor.classList.add('is-click');
+    cursor.dataset.clicks = String((+cursor.dataset.clicks || 0) + 1);
+  }
+  // ---- What each line talks about (2026-11-14 fix: the pointer used to share out the stop's boxes in page order,
+  // whatever was being said). Now each line is matched to the boxes it names, by the words they share, rarer words
+  // counting more ("sixteen of sixteen" -> the 16 / 16 tile; "Riley passes the check" -> the row about Riley). The plan
+  // is a list of {at: word index, el}: the pointer moves to el just before the voice reaches word `at`. A line that
+  // names nothing on the page, such as a question, keeps the pointer where it is.
+  const UNIT = 'li, tbody tr, figure, .tile, .step, .cell, .card, [class*="card"], article, dl > div, p, h1, h2, h3, h4, h5, td, th, dt, dd, figcaption, blockquote, label, button';
+  const STOP = new Set(('a an the and or but of to in on at by for from with as is are was were be been being it its this that these those there here ' +
+    'we you i our your their they he she his her them me my so do does did not no yes than then too very can will would just also into over under about ' +
+    'what which who whom how when where why all any each every has have had if hi am let now get gets got say says said tell okay oh well right really ' +
+    'thing things way much more most some only even still yet ok sure exactly so lot').split(' '));
+  const ONES = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13,
+    fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, first: 1, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7,
+    eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, fifteenth: 15, sixteenth: 16, twentieth: 20 };
+  const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  const MONTHS = { january: 'jan', february: 'feb', march: 'mar', april: 'apr', june: 'jun', july: 'jul', august: 'aug', september: 'sep', october: 'oct', november: 'nov', december: 'dec' };
+  function stem(w) {
+    w = w.replace(/['’]s$/, '');
+    if (MONTHS[w]) return MONTHS[w];
+    if (/^\d+$/.test(w)) return String(parseInt(w, 10));
+    if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 4 && /(ss|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
+    if (w.length > 6 && /ing$/.test(w)) w = w.slice(0, -3);
+    else if (w.length > 5 && /ed$/.test(w)) w = w.slice(0, -2);
+    else if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+    if (/([b-df-hj-km-np-tv-z])\1$/.test(w) && !/(ss|ll)$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 4 && /e$/.test(w)) w = w.slice(0, -1);
+    return w;
+  }
+  // Words to tokens, each tagged with the index of the spoken word it came from; "eight hundred" -> 800, "STORY-011" -> story, 11.
+  function tokens(text) {
+    const out = [];
+    let num = null, numPos = 0;
+    const flush = () => { if (num) { out.push({ pos: numPos, tok: String(num.total + num.cur) }); num = null; } };
+    (String(text || '').match(/\S+/g) || []).forEach((w, pos) => {
+      w.toLowerCase().split(/[^a-z0-9'’]+/).forEach((p) => {
+        p = p.replace(/^['’]+|['’]+$/g, '');
+        if (!p) return;
+        if (p in ONES || p in TENS || p === 'hundred' || p === 'thousand') {
+          if (!num) { num = { total: 0, cur: 0 }; numPos = pos; }
+          if (p === 'hundred') num.cur = (num.cur || 1) * 100;
+          else if (p === 'thousand') { num.total += (num.cur || 1) * 1000; num.cur = 0; }
+          else num.cur += p in ONES ? ONES[p] : TENS[p];
+          return;
+        }
+        if (p === 'and' && num) return;
+        flush();
+        const mr = /^([mr])(\d{1,2})$/.exec(p);
+        if (mr) { out.push({ pos, tok: mr[1] === 'm' ? 'milestone' : 'release' }, { pos, tok: String(+mr[2]) }); return; }
+        if (STOP.has(p)) return;
+        const t = stem(p);
+        if (t.length > 1 || /\d/.test(t)) out.push({ pos, tok: t });
+      });
+    });
+    flush();
+    return out;
+  }
+  function headOf(el) { const h = el.querySelector('h1, h2, h3'); return h && h.getClientRects().length ? h : el; }
+  // The boxes worth pointing at inside a stop, with their words. Never a box that fills most of the stop.
+  function unitsOf(root) {
+    const rr = root.getBoundingClientRect(), big = rr.width * rr.height * 0.6;
+    // Plus plain boxes with no class to go by (a stat such as <div><span>Stories verified</span><span>16 of 16</span></div>):
+    // any div holding only short inline text.
+    const plain = Array.prototype.filter.call(root.querySelectorAll('div'), (d) => !d.querySelector('div, p, ul, ol, table, section, h1, h2, h3, figure') && clean(d.textContent).length <= 300);
+    let els = Array.prototype.filter.call(root.querySelectorAll(UNIT), (e) => !plain.includes(e)).concat(plain)
+      .filter((e) => !panel.contains(e) && e.getClientRects().length && e.closest('[hidden]') === null);
+    els = els.filter((e) => { const r = e.getBoundingClientRect(); return r.width * r.height < big && r.width > 4 && r.height > 4; });
+    if (isTop()) {
+      // On the top strip, never scroll the stop up under the strip: only point at boxes already in view.
+      const a = area();
+      els = els.filter((e) => { const r = e.getBoundingClientRect(); return r.top >= a.t && r.top < a.b - 40; });
+    }
+    const units = els.map((el) => {
+      const alts = Array.prototype.map.call(el.querySelectorAll('img[alt]'), (i) => i.alt).join(' ');
+      // innerText keeps the space between "800" and "points" when they are separate elements; textContent runs them together.
+      const toks = tokens(clean(el.innerText || el.textContent) + ' ' + alts + ' ' + (el.getAttribute('aria-label') || ''));
+      const set = new Set(toks.map((t) => t.tok));
+      return { el, set, norm: 1 / (1 + 0.15 * Math.log2(1 + toks.length / 12)) };
+    }).filter((u) => u.set.size);
+    const df = new Map();
+    units.forEach((u) => u.set.forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
+    units.df = df;
+    return units;
+  }
+  function planFor(n) {
+    const head = headOf(target);
+    const start = n === 0 || !anchor || !anchor.isConnected || !target.contains(anchor) ? head : anchor;
+    if (!items) items = unitsOf(target);
+    const toks = tokens(lines[n].text), N = items.length;
+    if (!N || !toks.length) return [{ at: 0, el: start }];
+    const idf = (t) => Math.log(1 + N / items.df.get(t));
+    let scored = items.map((u) => {
+      let s = 0, pos = Infinity, any = Infinity;
+      const seen = new Set();
+      toks.forEach((x) => {
+        if (!u.set.has(x.tok)) return;
+        const w = idf(x.tok);
+        any = Math.min(any, x.pos);
+        if (w >= 1) pos = Math.min(pos, x.pos);
+        if (!seen.has(x.tok)) { seen.add(x.tok); s += w; }
+      });
+      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any };
+    }).filter((x) => x.s > 0);
+    if (!scored.length) return [{ at: 0, el: start }];
+    const best = Math.max.apply(null, scored.map((x) => x.s));
+    let q = scored.filter((x) => x.s >= Math.max(1.5, best * 0.45));
+    // Prefer the tighter box when it carries most of the match; otherwise the box that holds all of it.
+    q = q.filter((x) => !q.some((y) => y !== x && x.el.contains(y.el) && y.s >= 0.7 * x.s));
+    q = q.filter((x) => !q.some((y) => y !== x && y.el.contains(x.el)));
+    q.sort((a, b) => a.pos - b.pos || b.s - a.s);
+    // At most four moves a line, at least three words apart (else the stronger match wins), never back to a box already shown.
+    const plan = [];
+    q.forEach((x) => {
+      if (plan.length >= 4 || plan.some((p) => p.el === x.el)) return;
+      const last = plan[plan.length - 1];
+      if (last && x.pos - last.at < 3) { if (x.s > last.s) { last.el = x.el; last.s = x.s; } return; }
+      plan.push({ at: x.pos, el: x.el, s: x.s });
+    });
+    if (!plan.length) return [{ at: 0, el: start }];
+    if (plan[0].at > 1 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    return plan;
+  }
+  function reveal(el) {
+    const a = area(), r = el.getBoundingClientRect();
+    if (r.top < a.t + 4 || r.bottom > a.b - 4) {
+      try { el.scrollIntoView({ block: r.height > a.b - a.t ? 'start' : 'nearest', behavior: reduce() ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  // ---- Panel rendering.
+  const label = (who) => (who === 'OGE' ? 'OGE' : 'OBI');
+  function renderStop(stop) {
+    $('tour-count').textContent = adapter.noun + ' ' + (idx + 1) + ' of ' + list.length;
+    $('tour-title').textContent = stop.title || adapter.noun + ' ' + (idx + 1);
+    const d = $('tour-desc');
+    d.textContent = stop.desc && stop.lines.length > 1 ? stop.desc : '';
+    d.hidden = !d.textContent;
+    scriptList.replaceChildren(...lines.map((l) => {
+      const li = document.createElement('li'), b = document.createElement('b');
+      li.className = 'is-' + l.who.toLowerCase();
+      b.textContent = label(l.who);
+      li.append(b, ' ', l.text);
+      return li;
+    }));
+    btnBack.disabled = idx === 0;
+    btnNext.textContent = idx === list.length - 1 ? 'Finish' : 'Next';
+  }
+  function renderLine(n) {
+    const l = lines[n];
+    footWho.textContent = l.who === 'OGE' ? 'Oge' : 'OBI'; footWho.className = 'is-' + l.who.toLowerCase();
+    footLine.textContent = l.text; foot.hidden = false;
+    capWho.textContent = label(l.who);
+    capWho.className = 'tour-who is-' + l.who.toLowerCase();
+    capLine.textContent = l.text;
+    Array.prototype.forEach.call(scriptList.children, (li, k) => { li.classList.toggle('is-now', k === n); if (k === n) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); });
+    dialog.scrollTop = 0;
+  }
+
+  // ---- Playback.
+  function startStop(k) {
+    if (!list.length) return;
+    k = Math.max(0, Math.min(list.length - 1, k));
+    tok++; clearTimers(); cancelSpeech();
+    idx = k;
+    const stop = list[k];
+    lines = stop.lines.length ? stop.lines : [{ who: 'OBI', text: stop.title || adapter.noun + ' ' + (k + 1) }];
+    g = { shown: 0, done: 0, total: Math.max(1, lines.reduce((s, l) => s + l.text.length, 0)), final: false };
+    setFill(0);
+    renderStop(stop);
+    renderLine(0);
+    if (target) target.classList.remove('tour-target');
+    unspot();
+    target = adapter.bring(stop, k);
+    target.classList.add('tour-target');
+    items = null; lineIdx = 0; phase = 'line';
+    L = { mode: 'idle', words: 1, len: 1, text: '', rate: 1, t0: 0, spoke: 0, started: false, bw: -1, bt: 0, dur: 1, p: 0, subs: [{ at: 0, el: headOf(target) }], sub: 0 };
+    anchor = L.subs[0].el; lastU = 0; glide = { x: cx, y: cy, t0: performance.now() };
+    try { target.scrollIntoView({ block: 'start', behavior: reduce() ? 'auto' : 'smooth' }); } catch (e) { target.scrollIntoView(); }
+    const t = tok;
+    if (!paused) later(() => settle(t, () => playLine(0)), reduce() ? 200 : START_DELAY);
+  }
+  // Wait until the page has stopped scrolling (smooth scrolls on long pages), so later scrolls do not cut it short.
+  function settle(t, fn) {
+    let last = -1, still = 0;
+    const t0 = performance.now();
+    const step = () => {
+      if (t !== tok) return;
+      const key = Math.round(window.scrollY) + ':' + (target ? Math.round(target.getBoundingClientRect().top) : 0);
+      still = key === last ? still + 1 : 0;
+      last = key;
+      if (still >= 4 || performance.now() - t0 > 900) fn(); else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function playLine(n) {
+    clearTimers();
+    const t = ++tok;
+    lineIdx = n; phase = 'line';
+    const line = lines[n];
+    renderLine(n);
+    L = { mode: 'idle', words: wordCount(line.text), len: line.text.length, text: line.text, rate: 1, t0: 0, spoke: 0, started: false, bw: -1, bt: 0, dur: 1, p: 0, subs: planFor(n), sub: 0 };
+    lastU = 0; g.final = false;
+    // Glide (under 400 ms) to what the line names first; the click comes when the voice starts.
+    L.sub = 0; anchor = L.subs[0].el; glide = { x: cx, y: cy, t0: performance.now() };
+    if (!isTop() && n > 0) reveal(anchor);
+    if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
+  }
+  function timerLine(t, n, line) {
+    L.mode = 'timer'; L.t0 = performance.now(); L.dur = Math.max(1200, line.text.length / READ_CPS * 1000); L.p = 0; L.bw = -1;
+    click();
+    later(() => lineDone(t, n), L.dur);
+  }
+  function speakLine(t, n, line) {
+    let u;
+    const said = speakable(line.text);
+    try { u = new SpeechSynthesisUtterance(said); } catch (e) { timerLine(t, n, line); return; }
+    pickVoices();
+    const oge = line.who === 'OGE', v = oge ? cast.oge : cast.obi;
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.pitch = oge ? cast.ogePitch : cast.obiPitch;
+    u.rate = oge ? 1.0 : cast.obiRate;
+    L.rate = u.rate;
+    const begin = () => {
+      if (L.started) return;
+      const now = performance.now();
+      L.started = true; L.spoke = now; L.t0 = now; L.mode = 'speech';
+      click();
+    };
+    u.onstart = () => { if (t === tok) begin(); };
+    u.onboundary = (e) => {
+      if (t !== tok) return;
+      begin();
+      const ci = Math.max(0, Math.min(said.length, e.charIndex || 0));
+      L.bw = Math.max(L.bw, wordCount(said.slice(0, ci)));
+      L.bt = performance.now();
+    };
+    u.onend = () => {
+      if (t !== tok) return;
+      // Learn the voice's real pace from this line, so the estimate fits the next one.
+      const secs = (performance.now() - (L.spoke || performance.now())) / 1000;
+      if (L.started && secs > 0.8 && L.words >= 4) { const m = L.words / secs / L.rate; if (m > 0.8 && m < 6) wpr = wpr * 0.5 + m * 0.5; }
+      lineDone(t, n);
+    };
+    u.onerror = (e) => {
+      if (t !== tok) return;
+      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+      const t2 = ++tok; timerLine(t2, n, line);
+    };
+    keepUtt = u;
+    try { synth.cancel(); } catch (e) {}
+    later(() => {
+      if (t !== tok) return;
+      // The estimate starts with the request; 'start' (or the first boundary) re-times it to the real start.
+      L.mode = 'speech'; L.t0 = performance.now() + 150;
+      try { synth.speak(u); } catch (e) { const t2 = ++tok; timerLine(t2, n, line); }
+    }, 40);
+    // Some browsers expose speechSynthesis but never speak (no voices, blocked audio): fall back to reading time.
+    later(() => {
+      if (t !== tok || L.started) return;
+      speechBroken = true;
+      const t2 = ++tok; cancelSpeech(); timerLine(t2, n, line);
+    }, 3500);
+  }
+  function lineDone(t, n) {
+    if (t !== tok) return;
+    clearTimers();
+    g.done += L.len;
+    L.len = 0; L.p = 0; L.mode = 'idle'; // counted once: the gap before the next line must not add it again
+    const t2 = ++tok;
+    if (n + 1 < lines.length) {
+      lineIdx = n + 1;
+      later(() => { if (t2 === tok) playLine(n + 1); }, 120);
+    } else {
+      g.final = true; setFill(1); phase = 'after';
+      later(() => { if (t2 === tok) advance(); }, PAUSE_AFTER);
+    }
+  }
+  const advance = () => (idx + 1 < list.length ? startStop(idx + 1) : end());
+  function go(k) { if (k >= list.length) end(); else startStop(Math.max(0, k)); }
+  function setPaused(p) {
+    paused = p;
+    btnPause.textContent = p ? 'Resume' : 'Pause';
+    btnPause.setAttribute('aria-pressed', String(p));
+    panel.classList.toggle('is-paused', p);
+    if (p) { tok++; clearTimers(); cancelSpeech(); }
+    else if (phase === 'after') advance();
+    else playLine(lineIdx);
+  }
+
+  // ---- Docking: the panel is a fixed left column and the page reflows beside it (html.tour-on adds the padding);
+  // under 700px it is a strip at the top and the page is pushed down by its measured height.
+  function syncStrip() { if (running) html.style.setProperty('--tour-strip', Math.ceil(panel.getBoundingClientRect().height) + 'px'); }
+  let ro = null;
+  try { ro = new ResizeObserver(syncStrip); } catch (e) { ro = null; }
+  function start() {
+    list = adapter.stops();
+    if (!list.length) return;
+    running = true; speechBroken = false;
+    panel.hidden = false; cursor.hidden = false;
+    if (launch) launch.hidden = true;
+    html.classList.add('tour-on');
+    syncStrip();
+    if (ro) ro.observe(panel);
+    paused = false;
+    btnPause.textContent = 'Pause';
+    btnPause.setAttribute('aria-pressed', 'false');
+    panel.classList.remove('is-paused');
+    const a = area();
+    cx = a.l + 24; cy = isTop() ? a.t + 24 : innerHeight * 0.45;
+    if (!raf) raf = requestAnimationFrame(frame);
+    startStop(0);
+    try { btnPause.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function end() {
+    if (!running) return;
+    running = false; paused = false; tok++;
+    clearTimers(); cancelSpeech();
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    if (ro) ro.disconnect();
+    html.classList.remove('tour-on');
+    html.style.removeProperty('--tour-strip');
+    unspot(); foot.hidden = true; html.style.removeProperty('--tour-foot');
+    if (target) target.classList.remove('tour-target');
+    target = null; anchor = null; items = null; L.subs = []; glide = null;
+    panel.hidden = true; cursor.hidden = true;
+    if (launch) { launch.hidden = false; try { launch.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  if (launch) launch.addEventListener('click', () => (running ? end() : start()));
+  btnBack.addEventListener('click', () => go(idx - 1));
+  btnNext.addEventListener('click', () => go(idx + 1));
+  btnPause.addEventListener('click', () => setPaused(!paused));
+  btnClose.addEventListener('click', end);
+  btnVoice.addEventListener('click', () => {
+    if (!canSpeak) return;
+    voiceOn = !voiceOn; speechBroken = false; paintVoice();
+    try { localStorage.setItem('tour-voice', voiceOn ? 'on' : 'off'); } catch (e) {}
+    if (running && !paused && phase === 'line') { tok++; clearTimers(); cancelSpeech(); playLine(lineIdx); }
+  });
+  const typing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || ''));
+  window.addEventListener('keydown', (e) => {
+    if (!running || typing(e.target) || e.altKey || e.ctrlKey || e.metaKey) return;
+    let used = true;
+    if (e.key === 'ArrowRight') go(idx + 1);
+    else if (e.key === 'ArrowLeft') go(idx - 1);
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (!e.repeat) setPaused(!paused); }
+    else if (e.key === 'Escape') end();
+    else used = false;
+    if (used) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.addEventListener('keyup', (e) => { if (running && (e.key === ' ' || e.key === 'Spacebar') && !typing(e.target)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('resize', syncStrip);
+  if (mode === 'deck') window.__deckOnShow = (n) => { if (running && !bringing && n !== idx) startStop(n); };
+  window.__tour = { start, end, go: (k) => { if (running) go(k); }, state: () => ({ running, paused, idx, lineIdx, phase, count: list.length, lines: lines.length, p: L.p, sub: L.sub, subs: L.subs.length, wps: wpr * 0.95, voice: cast.obi && cast.obi.name, oge: cast.oge && cast.oge.name, obiPitch: cast.obiPitch, ogePitch: cast.ogePitch, natural: cast.natural, anchor: anchor ? clean(anchor.textContent).slice(0, 80) : '' }),
+    // For checks: what each line of the current stop points at, and when.
+    plan: () => lines.map((l, n) => ({ who: l.who, text: l.text, said: speakable(l.text), plan: planFor(n).map((p) => ({ at: p.at, el: clean(p.el.textContent).slice(0, 70) || p.el.tagName })) })) };
+})();
+</script>

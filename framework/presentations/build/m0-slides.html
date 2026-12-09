@@ -1,0 +1,92 @@
+<template id="slides">
+<section class="slide" data-say="Milestone zero. The Command Center is built and the portal has verified it." data-say-script="OBI: Hi, I am OBI. This is Milestone zero of the DebtBook Debt Management build, for the TxDOT proposal due on the fifteenth of December.||OGE: What got done?||OBI: The Command Center. All nine tabs, verified by the portal this morning, for thirty eight points.">
+  <p class="kicker">Milestone 0 · 9 December 2026</p>
+  <h1>One page that tells the truth about the build</h1>
+  <div class="lane"></div>
+  <p class="lede">STORY-000 builds the Command Center for the TxDOT Debt Management System. Every number on it comes from the project's own files, read when the page loads.</p>
+  <div class="tiles">
+    <div class="tile ok"><b>Verified</b><span>STORY-000, by the portal</span></div>
+    <div class="tile ok"><b>38</b><span>points awarded</span></div>
+    <div class="tile"><b>1 / 21</b><span>stories verified</span></div>
+    <div class="tile warn"><b>6 days</b><span>to demo day and the proposal</span></div>
+  </div>
+</section>
+
+<section class="slide" data-say="The plan has three releases. Only the Command Center is verified so far." data-say-script="OBI: Here is the whole plan: three releases, plus the Command Center and the connected demo.||OGE: The Proposal row is empty.||OBI: Yes. The plan file has no stories in the Proposal release yet, so the chart shows none. We do not invent them.">
+  <p class="kicker">Where it stands</p>
+  <h2>One of twenty-one stories verified</h2>
+  <div class="chart" data-chart="releases" aria-label="Stories verified per release"></div>
+  <p class="legend"><span><i style="background:var(--s1)"></i>Verified, from the portal's own record. Grey is the stories still to do.</span></p>
+</section>
+
+<section class="slide" data-say="The Overview shows the release track, the next story, and where the build stands, honestly behind the calendar." data-say-script="OBI: The Overview tab. A release track, the next story to build, and where the build stands.||OGE: It says the work is behind the calendar.||OBI: It is. The Foundation stories were due on the fourth and fifth, and none is verified yet. The page says so rather than hiding it.">
+  <p class="kicker">Overview</p>
+  <h2>The release track, and you are here</h2>
+  <div class="two">
+    <ul class="beats">
+      <li>One segment per release, filled by verified stories.</li>
+      <li><span class="pill warn">Next</span> STORY-900, the connected demo.</li>
+      <li>"Release by today's date" says plainly that the work is behind.</li>
+      <li>A "Data as of" stamp on every tab, a warning past seven days.</li>
+    </ul>
+    <figure class="shot"><img src="screens/overview-real.png" alt="The Command Center Overview: release track, 1 of 21 stories verified, 38 points" width="1280" height="1960"><figcaption>Real mode, 9 December</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Every tab draws its data as a picture: the guardrail matrix and the data flow." data-say-script="OBI: Every tab draws its data as a picture, with the detail one click below.||OGE: What are the guardrails here?||OBI: Two hard rules: protect sensitive financial data under the contract terms, and work within TxDOT's security requirements, like sign-in and secure transmission. The matrix shows which stories enforce each one, and that none is verified yet.">
+  <p class="kicker">Guardrails and systems</p>
+  <h2>Promises made, and not yet kept</h2>
+  <div class="two">
+    <figure class="shot"><img src="screens/guardrails.png" alt="Guardrails tab: the enforcement matrix" width="1280" height="1600"><figcaption>Enforcement matrix</figcaption></figure>
+    <figure class="shot"><img src="screens/systems.png" alt="Systems tab: how data flows" width="1280" height="1600"><figcaption>How data flows; nothing connected yet</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Eleven stories were due on or before today. Six days remain for the rest and the proposal." data-say-script="OBI: This is the load. Eleven stories were due on or before today, and eight more by the fifteenth.||OGE: That is a lot for six days.||OBI: It is. So the proposal comes first, because that is what is submitted on the fifteenth.">
+  <p class="kicker">Project management</p>
+  <h2>The calendar is ahead of the build</h2>
+  <div class="two">
+    <div class="chart" data-chart="load" aria-label="Stories due by date range"></div>
+    <figure class="shot"><img src="screens/project.png" alt="Project management tab: the Gantt chart and the task table" width="1280" height="1600"><figcaption>Gantt and tasks, from the plan's own dates</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Sixteen entities are proposed for the data model. None is built until it is reviewed." data-say-script="OBI: The data model. Sixteen entities, from debt obligations and bond issues to disclosure filings and audit entries.||OGE: Are those tables built?||OBI: No. They are proposed, and they cover all twenty requirements. Nothing gets built until the model is reviewed.">
+  <p class="kicker">Data model</p>
+  <h2>Proposed, not built: waiting for review</h2>
+  <div class="two">
+    <div class="chart" data-chart="kinds" aria-label="Requirements by kind"></div>
+    <figure class="shot"><img src="screens/data-model.png" alt="Data model tab: 16 proposed entities" width="1280" height="1600"><figcaption>16 entities covering all 20 requirements</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Each of the five criteria was checked before it was ticked." data-say-script="OBI: Each of the five criteria was checked before it was ticked.||OGE: How?||OBI: Thirteen unit tests, and a walk through all nine tabs and two hundred sixty seven drill-downs, in Real and in Sample mode. None broken.">
+  <p class="kicker">How it was checked</p>
+  <h2>Five criteria, five proofs</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Criterion</th><th>Proof</th></tr></thead>
+    <tbody>
+      <tr><td>Every tab reachable, every card drills down</td><td><span class="pill ok">Pass</span> 9 tabs, 267 drill-downs</td></tr>
+      <tr><td>Sample data labelled as sample</td><td><span class="pill ok">Pass</span> walk in Sample mode</td></tr>
+      <tr><td>Read from plan and progress at runtime</td><td><span class="pill ok">Pass</span> data layer and unit tests</td></tr>
+      <tr><td>Data age shown, warning past a week</td><td><span class="pill ok">Pass</span> unit test</td></tr>
+      <tr><td>Trust: nothing the project has not produced</td><td><span class="pill ok">Pass</span> Real mode shows zeros and empty states</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="slide" data-say="Next: the connected demo, then the proposal, starting with P1." data-say-script="OBI: What comes next. STORY-900, the connected demo, then P1, orient to the pursuit.||OGE: And what do you need to do?||OBI: Review the data model, and record the project introduction. That is Milestone zero. Thanks for listening.">
+  <p class="kicker">Next</p>
+  <h2>Milestone 1: the demo and the proposal</h2>
+  <div class="flow">
+    <div class="step ok"><b>STORY-000</b><span>Command Center · verified</span></div>
+    <div class="step"><b>STORY-900</b><span>the connected demo</span></div>
+    <div class="step"><b>P1</b><span>Orient to the pursuit</span></div>
+    <div class="step"><b>P2 to P8</b><span>the proposal, due 15 Dec</span></div>
+  </div>
+  <ul class="beats">
+    <li>OBI: review the 16 proposed entities.</li>
+    <li>OBI: record the project introduction (Ali's step 1).</li>
+  </ul>
+</section>
+</template>

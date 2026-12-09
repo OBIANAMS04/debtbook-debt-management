@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DebtBook Milestone 0: the Command Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+</head>
+<body>
+<style>
+/* Layout: one slide at a time on a road-sign field: navy panel, safety-amber accent, a lane line under the title. */
+:root {
+  --bg: #eef1f5; --panel: #ffffff; --ink: #121a26; --muted: #4d5a6c; --rule: #d3d9e2;
+  --navy: #14365e; --amber: #c27a00; --amber-soft: #fbefd6;
+  --ok: #1f6b45; --ok-bg: #e2f1e7; --bad: #a3262a; --bad-bg: #fbe4e4; --idle: #b8c1cd;
+  --s1: #2a78d6; --tour: #c8102e; --tour-ink: #ffffff;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e141c; --panel: #17202b; --ink: #edf1f6; --muted: #a6b1c0; --rule: #2c3846;
+  --navy: #9cc0ea; --amber: #f2b441; --amber-soft: #3a2c10;
+  --ok: #86d4a6; --ok-bg: #163222; --bad: #f2a0a3; --bad-bg: #3d1b1d; --idle: #4a5666;
+  --s1: #3987e5; --tour: #e5383b; --tour-ink: #ffffff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e141c; --panel: #17202b; --ink: #edf1f6; --muted: #a6b1c0; --rule: #2c3846;
+  --navy: #9cc0ea; --amber: #f2b441; --amber-soft: #3a2c10;
+  --ok: #86d4a6; --ok-bg: #163222; --bad: #f2a0a3; --bad-bg: #3d1b1d; --idle: #4a5666;
+  --s1: #3987e5; --tour: #e5383b; --tour-ink: #ffffff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 14px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { font: 800 0.8rem/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: 600 0.95rem var(--body); cursor: pointer; border-radius: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.tour-launch { display: inline-flex; align-items: center; gap: 9px; background: var(--tour); color: var(--tour-ink); border-color: var(--tour); }
+.tour-play { width: 16px; height: 16px; flex: none; }
+.count { font: 500 0.85rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(18px, 4vw, 44px); min-height: 560px; display: grid; }
+.slide { display: grid; gap: 18px; align-content: start; }
+.kicker { font: 600 0.8rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.08; margin: 0; text-wrap: balance; color: var(--navy); }
+h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+.lane { height: 6px; width: 120px; background: repeating-linear-gradient(90deg, var(--amber) 0 26px, transparent 26px 40px); }
+p { margin: 0; max-width: 64ch; }
+.lede { font-size: 1.2rem; color: var(--muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } .stage { min-height: 0; } }
+.shot { margin: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--bg); }
+.shot img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: top; }
+.shot figcaption { font-size: 0.85rem; color: var(--muted); padding: 8px 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.tile b { font: 800 2.1rem/1 var(--display); color: var(--navy); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.9rem; color: var(--muted); }
+.tile.ok { border-color: var(--ok); background: var(--ok-bg); }
+.tile.warn { border-color: var(--amber); background: var(--amber-soft); }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.step { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; position: relative; }
+.step b { font: 800 1.05rem var(--display); color: var(--navy); }
+.step span { font-size: 0.9rem; color: var(--muted); }
+.step.ok { background: var(--ok-bg); border-color: var(--ok); }
+.step.bad { background: var(--bad-bg); border-color: var(--bad); }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.cell { border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; border: 1px solid var(--rule); }
+.cell b { font: 600 0.8rem var(--mono); }
+.cell span { font-size: 0.88rem; }
+.cell em { font-style: normal; font-size: 0.78rem; font-weight: 600; }
+.cell.pass { background: var(--ok-bg); border-color: var(--ok); }
+.cell.pass em { color: var(--ok); }
+.cell.na { background: var(--panel); border-style: dashed; }
+.cell.na em { color: var(--muted); }
+.cell.fail { background: var(--bad-bg); border-color: var(--bad); }
+.cell.fail em { color: var(--bad); }
+.heatgrid { display: grid; grid-template-columns: auto repeat(3, minmax(56px, 1fr)); gap: 6px; max-width: 420px; }
+.hg-head { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; justify-content: center; text-transform: capitalize; }
+.hg-cell { border-radius: 8px; min-height: 52px; display: grid; place-items: center; font: 800 1.3rem var(--display); border: 1px solid var(--rule); }
+.hg-cell.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.hg-cell.warn { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.hg-cell.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.hg-cell.empty { opacity: 0.45; font-weight: 400; }
+.cell:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+ul.beats { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+ul.beats li { padding-left: 16px; border-left: 4px solid var(--amber); }
+.pill { display: inline-block; font: 600 0.78rem var(--body); padding: 2px 10px; border-radius: 999px; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+.quote { font: 600 1.25rem/1.4 var(--body); border-left: 4px solid var(--navy); padding-left: 14px; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.chart text { font-family: var(--body); font-size: 13px; fill: var(--ink); }
+.chart .muted { fill: var(--muted); }
+.chart .num { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.chart .track { fill: var(--idle); opacity: 0.45; }
+.chart .fill { fill: var(--s1); }
+.chart .hit:hover + .fill, .chart g:hover .fill { opacity: 0.8; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 0.85rem; padding: 6px 10px; border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tbl { overflow-x: auto; }
+.foot { font-size: 0.85rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .slide { animation: in 0.35s ease-out; } @keyframes in { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: none; } } }
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <span class="brand">DebtBook Debt Management · TxDOT</span>
+    <div class="controls">
+      <button type="button" class="tour-launch" id="tour-launch" aria-haspopup="dialog"><svg class="tour-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.6v10.8L13.6 8z" fill="currentColor"></path></svg>Take the guided tour</button>
+      <button type="button" id="prev" aria-label="Previous slide">← Back</button>
+      <span class="count" id="count" aria-live="polite">1 / 12</span>
+      <button type="button" id="next" aria-label="Next slide">Next →</button>
+    </div>
+  </div>
+  <main class="stage" id="stage"></main>
+  <p class="foot">Arrow keys or the buttons move between slides. Everything shown was produced by the project on 9 December 2026. It is working in the demo on proposed data; nothing is connected to a TxDOT system.</p>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+
+<template id="slides">
+<section class="slide" data-say="Milestone zero. The Command Center is built and the portal has verified it." data-say-script="OBI: Hi, I am OBI. This is Milestone zero of the DebtBook Debt Management build, for the TxDOT proposal due on the fifteenth of December.||OGE: What got done?||OBI: The Command Center. All nine tabs, verified by the portal this morning, for thirty eight points.">
+  <p class="kicker">Milestone 0 · 9 December 2026</p>
+  <h1>One page that tells the truth about the build</h1>
+  <div class="lane"></div>
+  <p class="lede">STORY-000 builds the Command Center for the TxDOT Debt Management System. Every number on it comes from the project's own files, read when the page loads.</p>
+  <div class="tiles">
+    <div class="tile ok"><b>Verified</b><span>STORY-000, by the portal</span></div>
+    <div class="tile ok"><b>38</b><span>points awarded</span></div>
+    <div class="tile"><b>1 / 21</b><span>stories verified</span></div>
+    <div class="tile warn"><b>6 days</b><span>to demo day and the proposal</span></div>
+  </div>
+</section>
+
+<section class="slide" data-say="The plan has three releases. Only the Command Center is verified so far." data-say-script="OBI: Here is the whole plan: three releases, plus the Command Center and the connected demo.||OGE: The Proposal row is empty.||OBI: Yes. The plan file has no stories in the Proposal release yet, so the chart shows none. We do not invent them.">
+  <p class="kicker">Where it stands</p>
+  <h2>One of twenty-one stories verified</h2>
+  <div class="chart" data-chart="releases" aria-label="Stories verified per release"></div>
+  <p class="legend"><span><i style="background:var(--s1)"></i>Verified, from the portal's own record. Grey is the stories still to do.</span></p>
+</section>
+
+<section class="slide" data-say="The Overview shows the release track, the next story, and where the build stands, honestly behind the calendar." data-say-script="OBI: The Overview tab. A release track, the next story to build, and where the build stands.||OGE: It says the work is behind the calendar.||OBI: It is. The Foundation stories were due on the fourth and fifth, and none is verified yet. The page says so rather than hiding it.">
+  <p class="kicker">Overview</p>
+  <h2>The release track, and you are here</h2>
+  <div class="two">
+    <ul class="beats">
+      <li>One segment per release, filled by verified stories.</li>
+      <li><span class="pill warn">Next</span> STORY-900, the connected demo.</li>
+      <li>"Release by today's date" says plainly that the work is behind.</li>
+      <li>A "Data as of" stamp on every tab, a warning past seven days.</li>
+    </ul>
+    <figure class="shot"><img src="screens/overview-real.png" alt="The Command Center Overview: release track, 1 of 21 stories verified, 38 points" width="1280" height="1960"><figcaption>Real mode, 9 December</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Every tab draws its data as a picture: the guardrail matrix and the data flow." data-say-script="OBI: Every tab draws its data as a picture, with the detail one click below.||OGE: What are the guardrails here?||OBI: Two hard rules: protect sensitive financial data under the contract terms, and work within TxDOT's security requirements, like sign-in and secure transmission. The matrix shows which stories enforce each one, and that none is verified yet.">
+  <p class="kicker">Guardrails and systems</p>
+  <h2>Promises made, and not yet kept</h2>
+  <div class="two">
+    <figure class="shot"><img src="screens/guardrails.png" alt="Guardrails tab: the enforcement matrix" width="1280" height="1600"><figcaption>Enforcement matrix</figcaption></figure>
+    <figure class="shot"><img src="screens/systems.png" alt="Systems tab: how data flows" width="1280" height="1600"><figcaption>How data flows; nothing connected yet</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Eleven stories were due on or before today. Six days remain for the rest and the proposal." data-say-script="OBI: This is the load. Eleven stories were due on or before today, and eight more by the fifteenth.||OGE: That is a lot for six days.||OBI: It is. So the proposal comes first, because that is what is submitted on the fifteenth.">
+  <p class="kicker">Project management</p>
+  <h2>The calendar is ahead of the build</h2>
+  <div class="two">
+    <div class="chart" data-chart="load" aria-label="Stories due by date range"></div>
+    <figure class="shot"><img src="screens/project.png" alt="Project management tab: the Gantt chart and the task table" width="1280" height="1600"><figcaption>Gantt and tasks, from the plan's own dates</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Sixteen entities are proposed for the data model. None is built until it is reviewed." data-say-script="OBI: The data model. Sixteen entities, from debt obligations and bond issues to disclosure filings and audit entries.||OGE: Are those tables built?||OBI: No. They are proposed, and they cover all twenty requirements. Nothing gets built until the model is reviewed.">
+  <p class="kicker">Data model</p>
+  <h2>Proposed, not built: waiting for review</h2>
+  <div class="two">
+    <div class="chart" data-chart="kinds" aria-label="Requirements by kind"></div>
+    <figure class="shot"><img src="screens/data-model.png" alt="Data model tab: 16 proposed entities" width="1280" height="1600"><figcaption>16 entities covering all 20 requirements</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide" data-say="Each of the five criteria was checked before it was ticked." data-say-script="OBI: Each of the five criteria was checked before it was ticked.||OGE: How?||OBI: Thirteen unit tests, and a walk through all nine tabs and two hundred sixty seven drill-downs, in Real and in Sample mode. None broken.">
+  <p class="kicker">How it was checked</p>
+  <h2>Five criteria, five proofs</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Criterion</th><th>Proof</th></tr></thead>
+    <tbody>
+      <tr><td>Every tab reachable, every card drills down</td><td><span class="pill ok">Pass</span> 9 tabs, 267 drill-downs</td></tr>
+      <tr><td>Sample data labelled as sample</td><td><span class="pill ok">Pass</span> walk in Sample mode</td></tr>
+      <tr><td>Read from plan and progress at runtime</td><td><span class="pill ok">Pass</span> data layer and unit tests</td></tr>
+      <tr><td>Data age shown, warning past a week</td><td><span class="pill ok">Pass</span> unit test</td></tr>
+      <tr><td>Trust: nothing the project has not produced</td><td><span class="pill ok">Pass</span> Real mode shows zeros and empty states</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="slide" data-say="Next: the connected demo, then the proposal, starting with P1." data-say-script="OBI: What comes next. STORY-900, the connected demo, then P1, orient to the pursuit.||OGE: And what do you need to do?||OBI: Review the data model, and record the project introduction. That is Milestone zero. Thanks for listening.">
+  <p class="kicker">Next</p>
+  <h2>Milestone 1: the demo and the proposal</h2>
+  <div class="flow">
+    <div class="step ok"><b>STORY-000</b><span>Command Center · verified</span></div>
+    <div class="step"><b>STORY-900</b><span>the connected demo</span></div>
+    <div class="step"><b>P1</b><span>Orient to the pursuit</span></div>
+    <div class="step"><b>P2 to P8</b><span>the proposal, due 15 Dec</span></div>
+  </div>
+  <ul class="beats">
+    <li>OBI: review the 16 proposed entities.</li>
+    <li>OBI: record the project introduction (Ali's step 1).</li>
+  </ul>
+</section>
+</template>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.getElementById('slides').content.querySelectorAll('.slide'))
+    .filter(function (s) { return s.parentNode && s.parentNode.nodeType === 11; });
+  var stage = document.getElementById('stage'), count = document.getElementById('count');
+  var i = 0;
+  var NS = 'http://www.w3.org/2000/svg';
+  var tip = document.getElementById('tip');
+  function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  function showTip(evt, text) { tip.textContent = text; tip.hidden = false; tip.style.left = (evt.clientX + 12) + 'px'; tip.style.top = (evt.clientY + 12) + 'px'; }
+  function hbars(host, rows, max, fmt) {
+    var labelW = 190, w = 560, rowH = 34, h = rows.length * rowH + 10, plot = w - labelW - 60;
+    var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': host.getAttribute('aria-label') });
+    rows.forEach(function (r, k) {
+      var y = 6 + k * rowH, g = el('g', {});
+      g.appendChild(el('text', { x: 0, y: y + 15 }, r.label));
+      if (r.total != null) g.appendChild(el('rect', { class: 'track', x: labelW, y: y + 3, width: plot * r.total / max, height: 16, rx: 4 }));
+      if (r.value > 0) g.appendChild(el('rect', { class: 'fill', x: labelW, y: y + 3, width: plot * r.value / max, height: 16, rx: 4 }));
+      g.appendChild(el('text', { class: 'num', x: labelW + plot * Math.max(r.value, r.total || 0) / max + 8, y: y + 15 }, fmt(r)));
+      var hit = el('rect', { x: 0, y: y, width: w, height: rowH, fill: 'transparent' });
+      hit.addEventListener('mousemove', function (e) { showTip(e, r.label + ': ' + fmt(r)); });
+      hit.addEventListener('mouseleave', function () { tip.hidden = true; });
+      g.appendChild(hit);
+      svg.appendChild(g);
+    });
+    host.appendChild(svg);
+  }
+  var charts = {
+    releases: function (h) { hbars(h, [{ label: 'STORY-000 Command Center', value: 1, total: 1 }, { label: 'STORY-900 Connected demo', value: 0, total: 1 }, { label: 'r0 Foundation', value: 0, total: 5 }, { label: 'r1 Proposal (none in plan)', value: 0, total: 0 }, { label: 'r2 Full build-out', value: 0, total: 14 }], 14, function (r) { return r.value + ' of ' + r.total; }); },
+    load: function (h) { hbars(h, [{ label: 'Due 4 to 5 Dec (past)', value: 0, total: 5 }, { label: 'Due 7 to 9 Dec (to today)', value: 0, total: 6 }, { label: 'Due 10 to 12 Dec', value: 0, total: 4 }, { label: 'Due 13 to 15 Dec', value: 0, total: 4 }], 6, function (r) { return r.total + ' due'; }); },
+    kinds: function (h) { hbars(h, [{ label: 'Functional', value: 13, total: 13 }, { label: 'Non-functional', value: 3, total: 3 }, { label: 'Safety (guardrails)', value: 2, total: 2 }, { label: 'Constraints', value: 2, total: 2 }], 13, function (r) { return String(r.total); }); }
+  };
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    var s = slides[i].cloneNode(true);
+    stage.replaceChildren(s);
+    s.querySelectorAll('[data-chart]').forEach(function (h) { charts[h.getAttribute('data-chart')](h); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    if (location.hash !== '#s' + (i + 1)) history.replaceState(null, '', '#s' + (i + 1));
+    if (window.__deckOnShow) window.__deckOnShow(i);
+  }
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+  });
+  window.addEventListener('hashchange', function () { var m = /^#s(\d+)$/.exec(location.hash); if (m) show(+m[1] - 1); });
+
+  // The deck tour (the deck-tour block below) drives the slides through this handle.
+  window.__deck = { slides: slides, stage: stage, go: show, index: function () { return i; } };
+
+  var m = /^#s(\d+)$/.exec(location.hash);
+  show(m ? +m[1] - 1 : 0);
+})();
+</script>
+
+<!-- deck-tour start -->
+<!-- Deck tour (same engine as framework/tour-snippet.html, deck mode). Standing rules (Obi): 2026-11-10 red tour button,
+     2026-11-11 play icon and male narrator, 2026-11-12 OBI two-host narration, docked left panel (the stage reflows beside
+     it), gauge synced to the voice, pointer synced to the voice; 2026-11-14 co-host Oge, fixed control bar that never covers
+     the dialogue, pointer pacing on boundary events or a word-timing estimate. Each slide carries
+     data-say-script="OBI: ... || OGE: ..."; the deck script exposes window.__deck = { slides, stage, go(n), index() } and calls
+     window.__deckOnShow(i) from show(). The deck's own toolbar holds the red tour button (id tour-launch).
+     Reuse: copy everything between deck-tour start and deck-tour end into a deck built the same way. -->
+<style>
+:root { --tp-w: clamp(260px, 26vw, 360px); --tp-red: #c8102e; --tp-red-ink: #ffffff; --tp-bg: #ffffff; --tp-ink: #1b1d21; --tp-muted: #5a606b; --tp-line: #d9dde3; --tp-soft: #eef0f3; --tp-obi: #b00d28; --tp-oge: #1d5fa8; --tp-now: #fdf1f3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tp-red: #ff5a6e; --tp-red-ink: #1a0a0d; --tp-bg: #1b1f25; --tp-ink: #eceef2; --tp-muted: #a3aab6; --tp-line: #343b45; --tp-soft: #262b33; --tp-obi: #ff8796; --tp-oge: #8ab9ff; --tp-now: #2e2024; } }
+:root[data-theme="dark"] { --tp-red: #ff5a6e; --tp-red-ink: #1a0a0d; --tp-bg: #1b1f25; --tp-ink: #eceef2; --tp-muted: #a3aab6; --tp-line: #343b45; --tp-soft: #262b33; --tp-obi: #ff8796; --tp-oge: #8ab9ff; --tp-now: #2e2024; }
+.tour-launch[hidden], .tour-panel[hidden], .tour-cursor[hidden], .tour-desc[hidden] { display: none !important; }
+/* Docked: the page reflows beside the panel instead of under it. */
+html.tour-on { padding-left: var(--tp-w) !important; }
+html.tour-on .tour-target { outline: 3px solid var(--tp-red) !important; outline-offset: 4px; }
+/* The panel is one vertical column in normal flow; only the dialogue area scrolls, the control bar is always last. */
+.tour-panel { position: fixed; z-index: 2147483001; top: 0; left: 0; bottom: 0; width: var(--tp-w); margin: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; text-align: left;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  background: var(--tp-bg); color: var(--tp-ink); border-right: 1px solid var(--tp-line); border-top: 5px solid var(--tp-red); box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+  font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; text-transform: none; }
+.tour-panel * { box-sizing: border-box; }
+.tour-panel > * { flex: none; min-width: 0; margin: 0; }
+.tour-panel p, .tour-panel ol { margin: 0; max-width: none; }
+.tour-head { display: flex; flex-direction: column; gap: 1px; font-size: 11.5px; line-height: 1.3; color: var(--tp-muted); }
+.tour-head > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tour-brand { color: var(--tp-red); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.tour-brand svg { width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.tour-hosts { color: var(--tp-muted); font-weight: 700; }
+.tour-count { font-weight: 600; }
+.tour-panel h2.tour-title { margin: 0; font: 700 17px/1.25 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--tp-ink); letter-spacing: normal; text-transform: none;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.tour-desc { font-size: 13px; line-height: 1.4; color: var(--tp-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.tour-gauge { height: 8px; border-radius: 999px; background: var(--tp-soft); border: 1px solid var(--tp-line); overflow: hidden; }
+.tour-gauge i { display: block; height: 100%; background: var(--tp-red); transform: scaleX(0); transform-origin: left center; }
+.tour-panel .tour-dialog { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.tour-dialog > * { flex: none; }
+.tour-caption { padding: 8px 10px; border-radius: 10px; background: var(--tp-now); border-left: 4px solid var(--tp-red); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.tour-who { margin-right: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; }
+.tour-who.is-obi, .tour-script .is-obi b { color: var(--tp-obi); }
+.tour-who.is-oge, .tour-script .is-oge b { color: var(--tp-oge); }
+.tour-script { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.4; color: var(--tp-muted); }
+.tour-script li { padding: 5px 8px; border-radius: 8px; border: 0; overflow-wrap: anywhere; }
+.tour-script li.is-now { background: var(--tp-soft); color: var(--tp-ink); }
+.tour-script b { font-size: 11px; letter-spacing: 0.05em; }
+.tour-keys { font-size: 11.5px; color: var(--tp-muted); }
+.tour-ctrl { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--tp-line); }
+.tour-panel .tour-ctrl button { flex: 1 1 auto; }
+.tour-panel button { font: 600 13.5px/1.1 system-ui, "Segoe UI", Roboto, sans-serif; letter-spacing: normal; text-transform: none; white-space: nowrap; border-radius: 8px; padding: 8px 10px; min-height: 36px; min-width: 0; margin: 0; cursor: pointer;
+  border: 1px solid var(--tp-muted); background: transparent; color: var(--tp-ink); box-shadow: none; position: static; }
+.tour-panel button:disabled { opacity: 0.45; cursor: default; }
+.tour-panel button.tour-next { background: var(--tp-red); border-color: var(--tp-red); color: var(--tp-red-ink); }
+.tour-panel button.tour-voice[aria-pressed="true"] { border-color: var(--tp-red); }
+.tour-panel button:focus-visible { outline: 3px solid var(--tp-ink); outline-offset: 2px; }
+.tour-panel.is-paused .tour-gauge i { opacity: 0.55; }
+.tour-hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--tp-muted); }
+@media (min-width: 700px) and (max-height: 560px) { .tour-desc { display: none !important; } .tour-panel h2.tour-title { -webkit-line-clamp: 2; } .tour-panel { gap: 8px; } }
+/* Narrow screens: a compact strip at the top; the page is pushed down by its measured height. */
+@media (max-width: 699.98px) {
+  html.tour-on { padding-left: 0 !important; padding-top: var(--tour-strip, 168px) !important; scroll-padding-top: calc(var(--tour-strip, 168px) + 12px); }
+  .tour-panel { right: 0; bottom: auto; width: auto; max-height: min(55vh, 360px); gap: 6px; padding: 8px max(12px, env(safe-area-inset-right, 0px)) 10px max(12px, env(safe-area-inset-left, 0px));
+    border-right: 0; border-bottom: 1px solid var(--tp-line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); }
+  .tour-head { flex-direction: row; justify-content: space-between; gap: 8px; }
+  .tour-panel h2.tour-title { font-size: 15px; -webkit-line-clamp: 1; }
+  .tour-desc, .tour-script, .tour-keys { display: none !important; }
+  .tour-caption { font-size: 14px; padding: 6px 10px; }
+  .tour-gauge { height: 6px; }
+  .tour-ctrl { padding-top: 6px; }
+  .tour-panel button { min-height: 32px; padding: 6px 8px; font-size: 13px; }
+}
+/* The synced pointer: drawn above the page, never over the panel, never clickable. */
+.tour-cursor { position: fixed; left: 0; top: 0; z-index: 2147483000; width: 24px; height: 30px; pointer-events: none; will-change: transform; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); }
+.tour-cursor svg { display: block; width: 24px; height: 30px; transform-origin: 3px 3px; }
+.tour-cursor.is-click svg { animation: tp-press 0.35s ease; }
+.tour-ripple { position: fixed; z-index: 2147482999; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid var(--tp-red); pointer-events: none; animation: tp-ripple 0.7s ease-out forwards; }
+@keyframes tp-press { 50% { transform: scale(0.8); } }
+@keyframes tp-ripple { from { transform: scale(0.2); opacity: 0.95; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes tp-fade { from { opacity: 0.9; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tour-ripple { animation: tp-fade 0.7s linear forwards; transform: none; } .tour-cursor.is-click svg { animation: none; } }
+/* 2026-11-24: spot-zoom replaces the pointer; footnote captions grow to fit the sentence. */
+.tour-cursor, .tour-ripple { display: none !important; }
+.tour-zoomed { transform-origin: 0 0 !important; transition: transform 0.6s ease !important; }
+.tour-spot { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2147482999; border: 4px solid #f2a900; border-radius: 10px; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 9999px rgba(11, 31, 58, 0.14), 0 0 18px rgba(242, 169, 0, 0.85); transition: left 0.6s ease, top 0.6s ease, width 0.6s ease, height 0.6s ease, opacity 0.3s ease; }
+.tour-foot { position: fixed; left: var(--tp-w); right: 0; bottom: 0; z-index: 2147483001; display: flex; gap: 12px; align-items: flex-start; box-sizing: border-box; margin: 0;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); background: #0b1f3a; color: #f4f6fb; border-top: 3px solid #f2a900; font: 500 17px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+.tour-foot[hidden] { display: none; }
+.tour-foot b { flex: none; min-width: 44px; text-align: center; padding: 3px 9px; border-radius: 999px; background: #e5242b; color: #fff; font: 800 13px/1.5 system-ui, "Segoe UI", sans-serif; letter-spacing: 0.04em; }
+.tour-foot b.is-oge { background: #f2a900; color: #0b1f3a; }
+.tour-foot span { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-bottom: calc(var(--tour-foot, 0px) + 12px); }
+@media (max-width: 699.98px) { .tour-foot { left: 0; font-size: 15px; padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { .tour-zoomed, .tour-spot { transition: none !important; } }
+</style>
+<aside class="tour-panel" id="tour-panel" data-mode="deck" role="dialog" aria-modal="false" aria-labelledby="tour-title" hidden>
+  <div class="tour-head"><span class="tour-brand"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.6v10.8L13.6 8z" fill="currentColor"></path></svg>Guided tour <span class="tour-hosts">· OBI and Oge</span></span><span class="tour-count" id="tour-count"></span></div>
+  <h2 class="tour-title" id="tour-title"></h2>
+  <p class="tour-desc" id="tour-desc"></p>
+  <div class="tour-gauge" id="tour-gauge" role="progressbar" aria-label="Progress through this part of the tour" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="tour-fill"></i></div>
+  <div class="tour-dialog" id="tour-dialog">
+    <p class="tour-caption" id="tour-caption" aria-live="polite"><b class="tour-who is-obi" id="tour-who">OBI</b><span id="tour-line"></span></p>
+    <ol class="tour-script" id="tour-script" aria-label="What OBI and Oge say here"></ol>
+    <p class="tour-keys">Left and right arrows move, Space pauses, Esc closes.</p>
+    <p class="tour-hint" id="tour-hint" hidden>These are your browser's built-in voices. For natural, human-sounding voices, open this page in Microsoft Edge.</p>
+  </div>
+  <div class="tour-ctrl" id="tour-ctrl">
+    <button type="button" id="tour-back">Back</button>
+    <button type="button" id="tour-pause" aria-pressed="false">Pause</button>
+    <button type="button" class="tour-next" id="tour-next">Next</button>
+    <button type="button" class="tour-voice" id="tour-voice" aria-pressed="true">Voice on</button>
+    <button type="button" id="tour-close" aria-label="Close the tour">Close</button>
+  </div>
+</aside>
+<div class="tour-cursor" id="tour-cursor" aria-hidden="true" hidden><svg viewBox="0 0 24 30" focusable="false"><path d="M3 2.5v21.5l5.6-5.3 3.9 8.6 3.6-1.6-3.8-8.4h7.7z" fill="#ffffff" stroke="#111418" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+<script>
+(() => {
+  'use strict';
+  const panel = document.getElementById('tour-panel');
+  if (!panel || panel.dataset.ready) return;
+  panel.dataset.ready = '1';
+  const mode = panel.getAttribute('data-mode') || 'page';
+  const $ = (id) => document.getElementById(id);
+  const html = document.documentElement;
+  const launch = $('tour-launch'), cursor = $('tour-cursor'), gauge = $('tour-gauge'), fill = $('tour-fill');
+  const capWho = $('tour-who'), capLine = $('tour-line'), scriptList = $('tour-script'), dialog = $('tour-dialog');
+  const btnBack = $('tour-back'), btnPause = $('tour-pause'), btnNext = $('tour-next'), btnClose = $('tour-close'), btnVoice = $('tour-voice');
+  const PAUSE_AFTER = 600, READ_CPS = 15, START_DELAY = 350, GLIDE = 380;
+  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
+  const reduce = () => mq('(prefers-reduced-motion: reduce)');
+  const isTop = () => mq('(max-width: 699.98px)');
+
+  // ---- Voices: OBI leads (male, natural, low), Oge answers (a different, preferably natural voice).
+  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance === 'function';
+  // Neural ("Natural"/"Online") voices sound human; Microsoft Edge has them, Chrome on Windows does not. First choice is
+  // the Nigerian English pair, Abeo for OBI and Ezinne for Oge; then deep US baritones for OBI.
+  const MALE = ['abeo', 'christopher', 'guy', 'andrew', 'davis', 'brian', 'eric', 'roger', 'steffan', 'ryan', 'thomas'];
+  const OGE_NAMES = ['ezinne', 'ava', 'jenny', 'aria', 'emma'];
+  const FEMALE = /\b(ezinne|zira|susan|hazel|samantha|victoria|karen|aria|jenny|libby|sonia|emma|michelle|catherine|ava|emily|female)\b/i;
+  const NATURAL = /natural|online/i;
+  const named = (v, n) => new RegExp('\\b' + n + '\\b', 'i').test(v.name || '');
+  let cast = { obi: null, oge: null, natural: false, obiPitch: 0.8, ogePitch: 1.15, obiRate: 0.92 };
+  function pickVoices() {
+    let all = [];
+    try { all = (synth && synth.getVoices()) || []; } catch (e) { all = []; }
+    const en = all.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
+    const pool = en.length ? en : all;
+    let obi = null, natural = false;
+    for (const n of MALE) { obi = pool.find((v) => NATURAL.test(v.name) && named(v, n)); if (obi) { natural = true; break; } }
+    obi = obi || pool.find((v) => /google uk english male/i.test(v.name)) || pool.find((v) => /microsoft (david|mark)\b/i.test(v.name))
+      || pool.find((v) => !FEMALE.test(v.name)) || pool[0] || null;
+    let oge = null, ogeNatural = false;
+    for (const n of OGE_NAMES) { oge = pool.find((v) => v !== obi && NATURAL.test(v.name) && named(v, n)); if (oge) { ogeNatural = true; break; } }
+    oge = oge || pool.find((v) => v !== obi && /google us english/i.test(v.name)) || pool.find((v) => v !== obi && /zira/i.test(v.name))
+      || pool.find((v) => v !== obi && FEMALE.test(v.name)) || obi;
+    // Oge is always a female voice (standing rule 2026-11-24): with no female voice in the browser she takes OBI's voice
+    // at a raised pitch rather than another male voice.
+    // Deeper for OBI without sounding processed: neural voices take a small drop, built-in ones a larger one.
+    cast = { obi, oge, natural: natural && ogeNatural, obiPitch: natural ? 0.88 : 0.8, ogePitch: oge === obi ? 1.45 : 1.0, obiRate: natural ? 0.93 : 0.92 };
+    const hint = $('tour-hint');
+    if (hint) hint.hidden = !canSpeak || !all.length || cast.natural;
+  }
+  // Say the names as they are said natively: Obi is "OH-bee"; Oge (Igbo, "time") is "OH-geh" with a hard g, which
+  // English voices read correctly from "Ogheh". Each swap keeps one word for one word, so word counts stay aligned.
+  const SAY = [[/\bOBI\b/g, 'Obi'], [/\bOGE\b|\bOge\b/g, 'Ogheh'], [/\bTxDOT\b/g, 'Tex-Dot']];
+  const speakable = (s) => SAY.reduce((t, r) => t.replace(r[0], r[1]), String(s || ''));
+  if (canSpeak) {
+    pickVoices();
+    try { if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoices); else synth.onvoiceschanged = pickVoices; } catch (e) {}
+  }
+  let voiceOn = true;
+  try { voiceOn = localStorage.getItem('tour-voice') !== 'off'; } catch (e) {}
+  const paintVoice = () => {
+    if (!canSpeak) { btnVoice.textContent = 'No voice'; btnVoice.disabled = true; btnVoice.setAttribute('aria-pressed', 'false'); return; }
+    btnVoice.textContent = voiceOn ? 'Voice on' : 'Voice off';
+    btnVoice.setAttribute('aria-pressed', String(voiceOn));
+  };
+  paintVoice();
+
+  // ---- Stops. Dialogue: "OBI: text || OGE: text || ...". Without a script, OBI reads the short description.
+  function parse(script, fallback) {
+    const out = [];
+    String(script || '').split('||').forEach((raw) => {
+      const s = raw.trim();
+      if (!s) return;
+      const m = /^(OBI|OGE)\s*:\s*([\s\S]*)$/i.exec(s);
+      out.push(m ? { who: m[1].toUpperCase(), text: m[2].trim() } : { who: 'OBI', text: s });
+    });
+    if (!out.length && fallback && fallback.trim()) out.push({ who: 'OBI', text: fallback.trim() });
+    return out.filter((l) => l.text);
+  }
+  const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const wordCount = (s) => (String(s || '').match(/\S+/g) || []).length;
+  let bringing = false;
+  const adapter = mode === 'deck' ? {
+    noun: 'Slide',
+    stops() {
+      const D = window.__deck;
+      if (!D) return [];
+      return D.slides.map((s, k) => {
+        const h = s.querySelector('h1, h2');
+        const title = clean(h && h.textContent) || 'Slide ' + (k + 1);
+        return { title, desc: '', lines: parse(s.getAttribute('data-say-script'), s.getAttribute('data-say') || title) };
+      });
+    },
+    bring(stop, k) {
+      const D = window.__deck;
+      bringing = true;
+      try { if (D.index() !== k) D.go(k); } finally { bringing = false; }
+      return D.stage;
+    }
+  } : {
+    noun: 'Stop',
+    stops() {
+      return Array.prototype.filter.call(document.querySelectorAll('[data-tour]'), (el) => el.getClientRects().length && !panel.contains(el))
+        .map((el) => {
+          const h = el.querySelector('h1, h2, h3');
+          const desc = el.getAttribute('data-tour') || '';
+          return { el, title: el.getAttribute('data-tour-title') || clean(h && h.textContent) || '', desc, lines: parse(el.getAttribute('data-tour-script'), desc) };
+        });
+    },
+    bring(stop) { return stop.el; }
+  };
+
+  // ---- State. Every async callback carries the token it was started with; a newer token cancels it.
+  let running = false, paused = false, list = [], idx = 0, lines = [], lineIdx = 0, phase = 'line', tok = 0;
+  let target = null, items = null, anchor = null, speechBroken = false, keepUtt = null;
+  const timers = new Set();
+  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
+  const clearTimers = () => { timers.forEach((id) => clearTimeout(id)); timers.clear(); };
+  const cancelSpeech = () => { keepUtt = null; if (canSpeak) { try { synth.cancel(); } catch (e) {} } };
+
+  // ---- Pacing. One clock per line (L) drives both the gauge and the pointer. Progress p (0..1) follows 'boundary'
+  // events when the voice sends them, else a word-timing estimate: wpr words a second per unit of rate (2.6 at 0.95),
+  // re-measured from every line that is spoken to its end. p never goes back and stays below 0.97 until 'end'.
+  let wpr = 2.6 / 0.95;
+  let L = { mode: 'idle', words: 1, len: 1, text: '', rate: 1, t0: 0, spoke: 0, started: false, bw: -1, bt: 0, dur: 1, p: 0, subs: [], sub: -1 };
+  let g = { shown: 0, done: 0, total: 1, final: false };
+  function setFill(p) {
+    g.shown = p;
+    fill.style.transform = 'scaleX(' + p + ')';
+    gauge.setAttribute('aria-valuenow', String(Math.floor(p * 100)));
+    gauge.dataset.progress = String(p);
+  }
+  function lineProgress(now) {
+    if (L.mode === 'timer') return Math.min(1, (now - L.t0) / L.dur);
+    if (L.mode !== 'speech' || now < L.t0) return 0;
+    const wps = wpr * L.rate;
+    const w = L.bw >= 0 ? L.bw + Math.min(1.5, (now - L.bt) / 1000 * wps) : (now - L.t0) / 1000 * wps;
+    return Math.min(0.97, w / Math.max(1, L.words));
+  }
+  function tickPace(now) {
+    if (!running || paused || g.final || phase !== 'line') return;
+    L.p = Math.max(L.p, lineProgress(now));
+    const p = Math.min(0.995, (g.done + L.p * L.len) / g.total);
+    if (p > g.shown) setFill(p);
+  }
+
+  // ---- Content area (everything right of the docked panel, or below the top strip) and the synced pointer.
+  function area() {
+    const r = panel.getBoundingClientRect(), w = html.clientWidth || innerWidth, h = innerHeight;
+    const fb = foot && !foot.hidden ? foot.getBoundingClientRect().height : 0;
+    return isTop() ? { l: 0, t: Math.max(0, r.bottom), r: w, b: h - fb } : { l: Math.max(0, r.right), t: 0, r: w, b: h - fb };
+  }
+  // A point on el: u (0..1) sweeps along the element as its words are spoken, like a finger following the text.
+  function pointOn(el, u) {
+    const a = area(), r = el.getBoundingClientRect();
+    const span = Math.max(40, Math.min(r.width * 0.6, 240));
+    let x = r.left + Math.min(28, r.width * 0.2) + span * u;
+    let y = r.top + Math.min(22, r.height * 0.5) + (r.height > 80 ? Math.min(r.height * 0.25, 36) * u : 0);
+    x = Math.max(a.l + 8, Math.min(x, a.r - 30));
+    y = Math.max(a.t + 8, Math.min(y, a.b - 34));
+    return [x, y];
+  }
+  // ---- Spot-zoom (2026-11-24). The page's own top-level boxes are scaled about one point so the named box fills the
+  // content area (at most 1.35x), and a ring marks it. Positions are worked out from layout, not from the zoomed view,
+  // so a zoom that is still easing does not skew the next one.
+  const foot = document.createElement('p'), footWho = document.createElement('b'), footLine = document.createElement('span');
+  foot.className = 'tour-foot'; foot.hidden = true; foot.setAttribute('aria-hidden', 'true'); foot.append(footWho, footLine);
+  const ring = document.createElement('div'); ring.className = 'tour-spot'; ring.setAttribute('aria-hidden', 'true');
+  document.body.append(foot, ring);
+  try { new ResizeObserver(() => { if (running) html.style.setProperty('--tour-foot', Math.ceil(foot.getBoundingClientRect().height) + 'px'); }).observe(foot); } catch (e) {}
+  let spotted = null, zoomRoots = [], spotTimer = 0;
+  const OWN = (e) => e === panel || e === launch || e === cursor || e === foot || e === ring || /^(SCRIPT|STYLE|TEMPLATE|LINK|META|NOSCRIPT)$/.test(e.tagName);
+  function rootsFor() {
+    return Array.prototype.filter.call(document.body.children, (e) => !OWN(e) && e.offsetParent !== null && getComputedStyle(e).position !== 'fixed');
+  }
+  function unspot() {
+    zoomRoots.forEach((e) => { e.style.transform = ''; e.classList.remove('tour-zoomed'); });
+    zoomRoots = []; spotted = null; ring.style.opacity = '0';
+  }
+  function spot(el) {
+    spotted = el;
+    if (!el || !el.isConnected) { unspot(); return; }
+    const roots = rootsFor(), root = roots.find((r) => r.contains(el));
+    if (!root) { ring.style.opacity = '0'; return; }
+    // Layout position of a top-level box in the viewport. With a static body, offsetLeft/Top are document coordinates.
+    const br = document.body.getBoundingClientRect(), staticBody = getComputedStyle(document.body).position === "static";
+    const lay = (r) => (staticBody ? { x: r.offsetLeft - scrollX, y: r.offsetTop - scrollY } : { x: br.left + document.body.clientLeft + r.offsetLeft, y: br.top + document.body.clientTop + r.offsetTop });
+    const rr = root.getBoundingClientRect(), s = rr.width / Math.max(1, root.offsetWidth) || 1, L0 = lay(root), er = el.getBoundingClientRect();
+    const p = { x: L0.x + (er.left - rr.left) / s, y: L0.y + (er.top - rr.top) / s, w: er.width / s, h: er.height / s };
+    const a = area(), aw = a.r - a.l, ah = a.b - a.t;
+    const k = reduce() ? 1 : Math.max(1, Math.min(1.35, (aw * 0.8) / Math.max(1, p.w), (ah * 0.72) / Math.max(1, p.h)));
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const T = { x: clamp((a.l + a.r) / 2 - k * (p.x + p.w / 2), a.r - k * a.r, a.l - k * a.l), y: clamp((a.t + a.b) / 2 - k * (p.y + p.h / 2), a.b - k * a.b, a.t - k * a.t) };
+    zoomRoots.filter((e) => !roots.includes(e)).forEach((e) => { e.style.transform = ''; e.classList.remove('tour-zoomed'); });
+    zoomRoots = roots;
+    roots.forEach((e) => { const o = lay(e); e.classList.add('tour-zoomed'); e.style.transform = k === 1 ? '' : 'translate(' + (T.x - o.x * (1 - k)).toFixed(1) + 'px, ' + (T.y - o.y * (1 - k)).toFixed(1) + 'px) scale(' + k.toFixed(3) + ')'; });
+    const pad = 6, X = k === 1 ? p.x : T.x + k * p.x, Y = k === 1 ? p.y : T.y + k * p.y;
+    Object.assign(ring.style, { left: (X - pad) + 'px', top: (Y - pad) + 'px', width: (p.w * k + pad * 2) + 'px', height: (p.h * k + pad * 2) + 'px', opacity: '1' });
+    ring.dataset.spots = String((+ring.dataset.spots || 0) + 1);
+  }
+  addEventListener('scroll', () => { if (!running || !spotted) return; clearTimeout(spotTimer); spotTimer = setTimeout(() => spot(spotted), 160); }, { passive: true });
+  addEventListener('resize', () => { if (running && spotted) spot(spotted); });
+  let cx = 0, cy = 0, raf = 0, glide = null, lastU = 0;
+  const ease = (k) => 1 - Math.pow(1 - k, 3);
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    now = performance.now();
+    tickPace(now);
+    if (!L.subs.length) return;
+    const live = running && !paused && phase === 'line' && L.mode !== 'idle';
+    // Which word the voice has reached; the pointer leaves for the next named box about 0.45 s early, so it lands
+    // (and clicks) as the word is spoken, then sweeps along the box until the next one is named.
+    let u = lastU;
+    if (live) {
+      const wi = L.p * L.words, lead = 0.45 * wpr * L.rate;
+      let j = 0;
+      for (let k = 1; k < L.subs.length; k++) if (L.subs[k].at <= wi + lead) j = k;
+      const at = L.subs[j].at, nx = j + 1 < L.subs.length ? L.subs[j + 1].at : L.words;
+      u = Math.max(0, Math.min(1, (wi - at) / Math.max(1, nx - at)));
+      if (j !== L.sub) { L.sub = j; anchor = L.subs[j].el; glide = { x: cx, y: cy, t0: now, click: true }; if (!isTop()) reveal(anchor); }
+      lastU = u;
+    }
+    if (!anchor || !anchor.isConnected) return;
+    if (live && anchor !== spotted) spot(anchor);
+    const p = pointOn(anchor, u);
+    // A small drift while someone is talking, so the pointer is never frozen even when the estimate runs ahead.
+    if (running && !paused && !reduce()) { p[0] += 4 * Math.sin(now / 480); p[1] += 2.5 * Math.cos(now / 640); } // also while the first line is about to start
+    if (glide && !reduce()) {
+      const k = Math.min(1, (now - glide.t0) / GLIDE), e = ease(k);
+      cx = glide.x + (p[0] - glide.x) * e; cy = glide.y + (p[1] - glide.y) * e;
+      if (k >= 1) { const c = glide.click; glide = null; if (c) click(); }
+    } else if (reduce()) { cx = p[0]; cy = p[1]; glide = null; }
+    else { cx += (p[0] - cx) * 0.35; cy += (p[1] - cy) * 0.35; }
+    const a = area();
+    cx = Math.max(a.l + 8, cx); cy = Math.max(a.t + 8, cy);
+    cursor.style.transform = 'translate(' + cx.toFixed(1) + 'px, ' + cy.toFixed(1) + 'px)';
+  }
+  function click() {
+    if (!anchor) return;
+    const p = pointOn(anchor, 0), r = document.createElement('span');
+    r.className = 'tour-ripple';
+    r.setAttribute('aria-hidden', 'true');
+    r.style.left = p[0] + 'px'; r.style.top = p[1] + 'px';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 800);
+    cursor.classList.remove('is-click'); void cursor.offsetWidth; cursor.classList.add('is-click');
+    cursor.dataset.clicks = String((+cursor.dataset.clicks || 0) + 1);
+  }
+  // ---- What each line talks about (2026-11-14 fix: the pointer used to share out the stop's boxes in page order,
+  // whatever was being said). Now each line is matched to the boxes it names, by the words they share, rarer words
+  // counting more ("sixteen of sixteen" -> the 16 / 16 tile; "Riley passes the check" -> the row about Riley). The plan
+  // is a list of {at: word index, el}: the pointer moves to el just before the voice reaches word `at`. A line that
+  // names nothing on the page, such as a question, keeps the pointer where it is.
+  const UNIT = 'li, tbody tr, figure, .tile, .step, .cell, .card, [class*="card"], article, dl > div, p, h1, h2, h3, h4, h5, td, th, dt, dd, figcaption, blockquote, label, button';
+  const STOP = new Set(('a an the and or but of to in on at by for from with as is are was were be been being it its this that these those there here ' +
+    'we you i our your their they he she his her them me my so do does did not no yes than then too very can will would just also into over under about ' +
+    'what which who whom how when where why all any each every has have had if hi am let now get gets got say says said tell okay oh well right really ' +
+    'thing things way much more most some only even still yet ok sure exactly so lot').split(' '));
+  const ONES = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13,
+    fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, first: 1, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7,
+    eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, fifteenth: 15, sixteenth: 16, twentieth: 20 };
+  const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  const MONTHS = { january: 'jan', february: 'feb', march: 'mar', april: 'apr', june: 'jun', july: 'jul', august: 'aug', september: 'sep', october: 'oct', november: 'nov', december: 'dec' };
+  function stem(w) {
+    w = w.replace(/['’]s$/, '');
+    if (MONTHS[w]) return MONTHS[w];
+    if (/^\d+$/.test(w)) return String(parseInt(w, 10));
+    if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 4 && /(ss|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
+    if (w.length > 6 && /ing$/.test(w)) w = w.slice(0, -3);
+    else if (w.length > 5 && /ed$/.test(w)) w = w.slice(0, -2);
+    else if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+    if (/([b-df-hj-km-np-tv-z])\1$/.test(w) && !/(ss|ll)$/.test(w)) w = w.slice(0, -1);
+    if (w.length > 4 && /e$/.test(w)) w = w.slice(0, -1);
+    return w;
+  }
+  // Words to tokens, each tagged with the index of the spoken word it came from; "eight hundred" -> 800, "STORY-011" -> story, 11.
+  function tokens(text) {
+    const out = [];
+    let num = null, numPos = 0;
+    const flush = () => { if (num) { out.push({ pos: numPos, tok: String(num.total + num.cur) }); num = null; } };
+    (String(text || '').match(/\S+/g) || []).forEach((w, pos) => {
+      w.toLowerCase().split(/[^a-z0-9'’]+/).forEach((p) => {
+        p = p.replace(/^['’]+|['’]+$/g, '');
+        if (!p) return;
+        if (p in ONES || p in TENS || p === 'hundred' || p === 'thousand') {
+          if (!num) { num = { total: 0, cur: 0 }; numPos = pos; }
+          if (p === 'hundred') num.cur = (num.cur || 1) * 100;
+          else if (p === 'thousand') { num.total += (num.cur || 1) * 1000; num.cur = 0; }
+          else num.cur += p in ONES ? ONES[p] : TENS[p];
+          return;
+        }
+        if (p === 'and' && num) return;
+        flush();
+        const mr = /^([mr])(\d{1,2})$/.exec(p);
+        if (mr) { out.push({ pos, tok: mr[1] === 'm' ? 'milestone' : 'release' }, { pos, tok: String(+mr[2]) }); return; }
+        if (STOP.has(p)) return;
+        const t = stem(p);
+        if (t.length > 1 || /\d/.test(t)) out.push({ pos, tok: t });
+      });
+    });
+    flush();
+    return out;
+  }
+  function headOf(el) { const h = el.querySelector('h1, h2, h3'); return h && h.getClientRects().length ? h : el; }
+  // The boxes worth pointing at inside a stop, with their words. Never a box that fills most of the stop.
+  function unitsOf(root) {
+    const rr = root.getBoundingClientRect(), big = rr.width * rr.height * 0.6;
+    // Plus plain boxes with no class to go by (a stat such as <div><span>Stories verified</span><span>16 of 16</span></div>):
+    // any div holding only short inline text.
+    const plain = Array.prototype.filter.call(root.querySelectorAll('div'), (d) => !d.querySelector('div, p, ul, ol, table, section, h1, h2, h3, figure') && clean(d.textContent).length <= 300);
+    let els = Array.prototype.filter.call(root.querySelectorAll(UNIT), (e) => !plain.includes(e)).concat(plain)
+      .filter((e) => !panel.contains(e) && e.getClientRects().length && e.closest('[hidden]') === null);
+    els = els.filter((e) => { const r = e.getBoundingClientRect(); return r.width * r.height < big && r.width > 4 && r.height > 4; });
+    if (isTop()) {
+      // On the top strip, never scroll the stop up under the strip: only point at boxes already in view.
+      const a = area();
+      els = els.filter((e) => { const r = e.getBoundingClientRect(); return r.top >= a.t && r.top < a.b - 40; });
+    }
+    const units = els.map((el) => {
+      const alts = Array.prototype.map.call(el.querySelectorAll('img[alt]'), (i) => i.alt).join(' ');
+      // innerText keeps the space between "800" and "points" when they are separate elements; textContent runs them together.
+      const toks = tokens(clean(el.innerText || el.textContent) + ' ' + alts + ' ' + (el.getAttribute('aria-label') || ''));
+      const set = new Set(toks.map((t) => t.tok));
+      return { el, set, norm: 1 / (1 + 0.15 * Math.log2(1 + toks.length / 12)) };
+    }).filter((u) => u.set.size);
+    const df = new Map();
+    units.forEach((u) => u.set.forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
+    units.df = df;
+    return units;
+  }
+  function planFor(n) {
+    const head = headOf(target);
+    const start = n === 0 || !anchor || !anchor.isConnected || !target.contains(anchor) ? head : anchor;
+    if (!items) items = unitsOf(target);
+    const toks = tokens(lines[n].text), N = items.length;
+    if (!N || !toks.length) return [{ at: 0, el: start }];
+    const idf = (t) => Math.log(1 + N / items.df.get(t));
+    let scored = items.map((u) => {
+      let s = 0, pos = Infinity, any = Infinity;
+      const seen = new Set();
+      toks.forEach((x) => {
+        if (!u.set.has(x.tok)) return;
+        const w = idf(x.tok);
+        any = Math.min(any, x.pos);
+        if (w >= 1) pos = Math.min(pos, x.pos);
+        if (!seen.has(x.tok)) { seen.add(x.tok); s += w; }
+      });
+      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any };
+    }).filter((x) => x.s > 0);
+    if (!scored.length) return [{ at: 0, el: start }];
+    const best = Math.max.apply(null, scored.map((x) => x.s));
+    let q = scored.filter((x) => x.s >= Math.max(1.5, best * 0.45));
+    // Prefer the tighter box when it carries most of the match; otherwise the box that holds all of it.
+    q = q.filter((x) => !q.some((y) => y !== x && x.el.contains(y.el) && y.s >= 0.7 * x.s));
+    q = q.filter((x) => !q.some((y) => y !== x && y.el.contains(x.el)));
+    q.sort((a, b) => a.pos - b.pos || b.s - a.s);
+    // At most four moves a line, at least three words apart (else the stronger match wins), never back to a box already shown.
+    const plan = [];
+    q.forEach((x) => {
+      if (plan.length >= 4 || plan.some((p) => p.el === x.el)) return;
+      const last = plan[plan.length - 1];
+      if (last && x.pos - last.at < 3) { if (x.s > last.s) { last.el = x.el; last.s = x.s; } return; }
+      plan.push({ at: x.pos, el: x.el, s: x.s });
+    });
+    if (!plan.length) return [{ at: 0, el: start }];
+    if (plan[0].at > 1 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    return plan;
+  }
+  function reveal(el) {
+    const a = area(), r = el.getBoundingClientRect();
+    if (r.top < a.t + 4 || r.bottom > a.b - 4) {
+      try { el.scrollIntoView({ block: r.height > a.b - a.t ? 'start' : 'nearest', behavior: reduce() ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  // ---- Panel rendering.
+  const label = (who) => (who === 'OGE' ? 'OGE' : 'OBI');
+  function renderStop(stop) {
+    $('tour-count').textContent = adapter.noun + ' ' + (idx + 1) + ' of ' + list.length;
+    $('tour-title').textContent = stop.title || adapter.noun + ' ' + (idx + 1);
+    const d = $('tour-desc');
+    d.textContent = stop.desc && stop.lines.length > 1 ? stop.desc : '';
+    d.hidden = !d.textContent;
+    scriptList.replaceChildren(...lines.map((l) => {
+      const li = document.createElement('li'), b = document.createElement('b');
+      li.className = 'is-' + l.who.toLowerCase();
+      b.textContent = label(l.who);
+      li.append(b, ' ', l.text);
+      return li;
+    }));
+    btnBack.disabled = idx === 0;
+    btnNext.textContent = idx === list.length - 1 ? 'Finish' : 'Next';
+  }
+  function renderLine(n) {
+    const l = lines[n];
+    footWho.textContent = l.who === 'OGE' ? 'Oge' : 'OBI'; footWho.className = 'is-' + l.who.toLowerCase();
+    footLine.textContent = l.text; foot.hidden = false;
+    capWho.textContent = label(l.who);
+    capWho.className = 'tour-who is-' + l.who.toLowerCase();
+    capLine.textContent = l.text;
+    Array.prototype.forEach.call(scriptList.children, (li, k) => { li.classList.toggle('is-now', k === n); if (k === n) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); });
+    dialog.scrollTop = 0;
+  }
+
+  // ---- Playback.
+  function startStop(k) {
+    if (!list.length) return;
+    k = Math.max(0, Math.min(list.length - 1, k));
+    tok++; clearTimers(); cancelSpeech();
+    idx = k;
+    const stop = list[k];
+    lines = stop.lines.length ? stop.lines : [{ who: 'OBI', text: stop.title || adapter.noun + ' ' + (k + 1) }];
+    g = { shown: 0, done: 0, total: Math.max(1, lines.reduce((s, l) => s + l.text.length, 0)), final: false };
+    setFill(0);
+    renderStop(stop);
+    renderLine(0);
+    if (target) target.classList.remove('tour-target');
+    unspot();
+    target = adapter.bring(stop, k);
+    target.classList.add('tour-target');
+    items = null; lineIdx = 0; phase = 'line';
+    L = { mode: 'idle', words: 1, len: 1, text: '', rate: 1, t0: 0, spoke: 0, started: false, bw: -1, bt: 0, dur: 1, p: 0, subs: [{ at: 0, el: headOf(target) }], sub: 0 };
+    anchor = L.subs[0].el; lastU = 0; glide = { x: cx, y: cy, t0: performance.now() };
+    try { target.scrollIntoView({ block: 'start', behavior: reduce() ? 'auto' : 'smooth' }); } catch (e) { target.scrollIntoView(); }
+    const t = tok;
+    if (!paused) later(() => settle(t, () => playLine(0)), reduce() ? 200 : START_DELAY);
+  }
+  // Wait until the page has stopped scrolling (smooth scrolls on long pages), so later scrolls do not cut it short.
+  function settle(t, fn) {
+    let last = -1, still = 0;
+    const t0 = performance.now();
+    const step = () => {
+      if (t !== tok) return;
+      const key = Math.round(window.scrollY) + ':' + (target ? Math.round(target.getBoundingClientRect().top) : 0);
+      still = key === last ? still + 1 : 0;
+      last = key;
+      if (still >= 4 || performance.now() - t0 > 900) fn(); else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function playLine(n) {
+    clearTimers();
+    const t = ++tok;
+    lineIdx = n; phase = 'line';
+    const line = lines[n];
+    renderLine(n);
+    L = { mode: 'idle', words: wordCount(line.text), len: line.text.length, text: line.text, rate: 1, t0: 0, spoke: 0, started: false, bw: -1, bt: 0, dur: 1, p: 0, subs: planFor(n), sub: 0 };
+    lastU = 0; g.final = false;
+    // Glide (under 400 ms) to what the line names first; the click comes when the voice starts.
+    L.sub = 0; anchor = L.subs[0].el; glide = { x: cx, y: cy, t0: performance.now() };
+    if (!isTop() && n > 0) reveal(anchor);
+    if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
+  }
+  function timerLine(t, n, line) {
+    L.mode = 'timer'; L.t0 = performance.now(); L.dur = Math.max(1200, line.text.length / READ_CPS * 1000); L.p = 0; L.bw = -1;
+    click();
+    later(() => lineDone(t, n), L.dur);
+  }
+  function speakLine(t, n, line) {
+    let u;
+    const said = speakable(line.text);
+    try { u = new SpeechSynthesisUtterance(said); } catch (e) { timerLine(t, n, line); return; }
+    pickVoices();
+    const oge = line.who === 'OGE', v = oge ? cast.oge : cast.obi;
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.pitch = oge ? cast.ogePitch : cast.obiPitch;
+    u.rate = oge ? 1.0 : cast.obiRate;
+    L.rate = u.rate;
+    const begin = () => {
+      if (L.started) return;
+      const now = performance.now();
+      L.started = true; L.spoke = now; L.t0 = now; L.mode = 'speech';
+      click();
+    };
+    u.onstart = () => { if (t === tok) begin(); };
+    u.onboundary = (e) => {
+      if (t !== tok) return;
+      begin();
+      const ci = Math.max(0, Math.min(said.length, e.charIndex || 0));
+      L.bw = Math.max(L.bw, wordCount(said.slice(0, ci)));
+      L.bt = performance.now();
+    };
+    u.onend = () => {
+      if (t !== tok) return;
+      // Learn the voice's real pace from this line, so the estimate fits the next one.
+      const secs = (performance.now() - (L.spoke || performance.now())) / 1000;
+      if (L.started && secs > 0.8 && L.words >= 4) { const m = L.words / secs / L.rate; if (m > 0.8 && m < 6) wpr = wpr * 0.5 + m * 0.5; }
+      lineDone(t, n);
+    };
+    u.onerror = (e) => {
+      if (t !== tok) return;
+      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+      const t2 = ++tok; timerLine(t2, n, line);
+    };
+    keepUtt = u;
+    try { synth.cancel(); } catch (e) {}
+    later(() => {
+      if (t !== tok) return;
+      // The estimate starts with the request; 'start' (or the first boundary) re-times it to the real start.
+      L.mode = 'speech'; L.t0 = performance.now() + 150;
+      try { synth.speak(u); } catch (e) { const t2 = ++tok; timerLine(t2, n, line); }
+    }, 40);
+    // Some browsers expose speechSynthesis but never speak (no voices, blocked audio): fall back to reading time.
+    later(() => {
+      if (t !== tok || L.started) return;
+      speechBroken = true;
+      const t2 = ++tok; cancelSpeech(); timerLine(t2, n, line);
+    }, 3500);
+  }
+  function lineDone(t, n) {
+    if (t !== tok) return;
+    clearTimers();
+    g.done += L.len;
+    L.len = 0; L.p = 0; L.mode = 'idle'; // counted once: the gap before the next line must not add it again
+    const t2 = ++tok;
+    if (n + 1 < lines.length) {
+      lineIdx = n + 1;
+      later(() => { if (t2 === tok) playLine(n + 1); }, 120);
+    } else {
+      g.final = true; setFill(1); phase = 'after';
+      later(() => { if (t2 === tok) advance(); }, PAUSE_AFTER);
+    }
+  }
+  const advance = () => (idx + 1 < list.length ? startStop(idx + 1) : end());
+  function go(k) { if (k >= list.length) end(); else startStop(Math.max(0, k)); }
+  function setPaused(p) {
+    paused = p;
+    btnPause.textContent = p ? 'Resume' : 'Pause';
+    btnPause.setAttribute('aria-pressed', String(p));
+    panel.classList.toggle('is-paused', p);
+    if (p) { tok++; clearTimers(); cancelSpeech(); }
+    else if (phase === 'after') advance();
+    else playLine(lineIdx);
+  }
+
+  // ---- Docking: the panel is a fixed left column and the page reflows beside it (html.tour-on adds the padding);
+  // under 700px it is a strip at the top and the page is pushed down by its measured height.
+  function syncStrip() { if (running) html.style.setProperty('--tour-strip', Math.ceil(panel.getBoundingClientRect().height) + 'px'); }
+  let ro = null;
+  try { ro = new ResizeObserver(syncStrip); } catch (e) { ro = null; }
+  function start() {
+    list = adapter.stops();
+    if (!list.length) return;
+    running = true; speechBroken = false;
+    panel.hidden = false; cursor.hidden = false;
+    if (launch) launch.hidden = true;
+    html.classList.add('tour-on');
+    syncStrip();
+    if (ro) ro.observe(panel);
+    paused = false;
+    btnPause.textContent = 'Pause';
+    btnPause.setAttribute('aria-pressed', 'false');
+    panel.classList.remove('is-paused');
+    const a = area();
+    cx = a.l + 24; cy = isTop() ? a.t + 24 : innerHeight * 0.45;
+    if (!raf) raf = requestAnimationFrame(frame);
+    startStop(0);
+    try { btnPause.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function end() {
+    if (!running) return;
+    running = false; paused = false; tok++;
+    clearTimers(); cancelSpeech();
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    if (ro) ro.disconnect();
+    html.classList.remove('tour-on');
+    html.style.removeProperty('--tour-strip');
+    unspot(); foot.hidden = true; html.style.removeProperty('--tour-foot');
+    if (target) target.classList.remove('tour-target');
+    target = null; anchor = null; items = null; L.subs = []; glide = null;
+    panel.hidden = true; cursor.hidden = true;
+    if (launch) { launch.hidden = false; try { launch.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  if (launch) launch.addEventListener('click', () => (running ? end() : start()));
+  btnBack.addEventListener('click', () => go(idx - 1));
+  btnNext.addEventListener('click', () => go(idx + 1));
+  btnPause.addEventListener('click', () => setPaused(!paused));
+  btnClose.addEventListener('click', end);
+  btnVoice.addEventListener('click', () => {
+    if (!canSpeak) return;
+    voiceOn = !voiceOn; speechBroken = false; paintVoice();
+    try { localStorage.setItem('tour-voice', voiceOn ? 'on' : 'off'); } catch (e) {}
+    if (running && !paused && phase === 'line') { tok++; clearTimers(); cancelSpeech(); playLine(lineIdx); }
+  });
+  const typing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || ''));
+  window.addEventListener('keydown', (e) => {
+    if (!running || typing(e.target) || e.altKey || e.ctrlKey || e.metaKey) return;
+    let used = true;
+    if (e.key === 'ArrowRight') go(idx + 1);
+    else if (e.key === 'ArrowLeft') go(idx - 1);
+    else if (e.key === ' ' || e.key === 'Spacebar') { if (!e.repeat) setPaused(!paused); }
+    else if (e.key === 'Escape') end();
+    else used = false;
+    if (used) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.addEventListener('keyup', (e) => { if (running && (e.key === ' ' || e.key === 'Spacebar') && !typing(e.target)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('resize', syncStrip);
+  if (mode === 'deck') window.__deckOnShow = (n) => { if (running && !bringing && n !== idx) startStop(n); };
+  window.__tour = { start, end, go: (k) => { if (running) go(k); }, state: () => ({ running, paused, idx, lineIdx, phase, count: list.length, lines: lines.length, p: L.p, sub: L.sub, subs: L.subs.length, wps: wpr * 0.95, voice: cast.obi && cast.obi.name, oge: cast.oge && cast.oge.name, obiPitch: cast.obiPitch, ogePitch: cast.ogePitch, natural: cast.natural, anchor: anchor ? clean(anchor.textContent).slice(0, 80) : '' }),
+    // For checks: what each line of the current stop points at, and when.
+    plan: () => lines.map((l, n) => ({ who: l.who, text: l.text, said: speakable(l.text), plan: planFor(n).map((p) => ({ at: p.at, el: clean(p.el.textContent).slice(0, 70) || p.el.tagName })) })) };
+})();
+</script>
+<!-- deck-tour end -->
+</body>
+</html>
