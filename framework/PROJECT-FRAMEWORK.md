@@ -134,6 +134,7 @@ Two more files are in `framework/screens/`: `outcomes.png` and `users.png`. The 
 - Portal: STORY-000 in Project Studio: https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-000
 - GitHub repo: https://github.com/OBIANAMS04/debtbook-debt-management
 - Basecamp, Proposal: DebtBook's-Debt Management: https://app.basecamp.com/3945211/buckets/24865175/todos/10572722813
+- This framework as an artifact (pinned): https://claude.ai/artifact/7PvuX4tmbiTKb7YZxeHEkw · Milestone 0 deck: https://claude.ai/artifact/TgSbwz22viKssSbzsyTjRB
 - Text version: `framework/PROJECT-FRAMEWORK.md` in the repo
 
 Updated after every milestone, together with the HTML page.
