@@ -804,33 +804,46 @@
       "criteria": [
         {
           "text": "Given the demo, when demo/index.html is opened, then every screen in its navigation is reachable and every record opens one level down.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given any demo screen, when it is shown, then a permanent banner says the data is sample data and names the plan version the demo was built from.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given the demo, when any screen renders, then demo/demo-spec.json is committed in this repo and every screen, row and count comes from that file rather than from values typed into the page.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given .colaberry/plan.json, when the demo is built, then every story with a workspace has a screen or a stated reason for having none, and every agent and every guardrail in the plan appears in the demo.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Given the Command Center, when it is opened, then it links to the demo and shows none of the demo's sample values as its own.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "Trust — no sample row breaks a guardrail in the plan, and no restricted field holds a value.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "demo/index.html",
+        "demo/demo-spec.json",
+        "demo/standalone.html",
+        "command-center/operating-model.json",
+        "command-center/data-model.json",
+        "scripts/data-model-tables.mjs",
+        "scripts/refine-demo.mjs",
+        "assets/js/views/overview.js",
+        "assets/js/views/datamodel.js"
+      ],
+      "tests_added": [
+        "tests/demo-spec.test.mjs",
+        "tests/data-model.test.mjs"
+      ],
+      "notes": "Connected demo in demo/: the kit engine unedited, demo-spec.json scaffolded from the plan and the approved data model and refined into one day (Elena Ruiz, debt manager, Wed 9 Dec 2026 10:40 AM; casefile operating model). Walked: 26 navigation items, a record opened from every list, the risk-review decision releases the held forecast and signs the log, Reset restores it. Every plan story has a coverage row; both guardrails hold in the rows (REQ-004: a deactivated vendor account refused and logged; REQ-017: every connection secure, the failed feed stops rather than fall back). The plan has no agents, which the roster screen says. The Overview links to the demo and reads nothing from it. 26 unit tests pass.",
+      "updated_at": "2026-12-09T13:55:45.795Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

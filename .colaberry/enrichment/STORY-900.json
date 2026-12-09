@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1",
+  "projectId": "344e2c49-ef38-4917-9782-13cfc9876236",
+  "storyId": "STORY-900",
+  "projectTruthBaseRevision": 0,
+  "observedAt": "2026-12-09T13:55:45.795Z",
+  "sourceCommitSha": "cb07f8f9edafaf052cbfa0c932eab01b94754662",
+  "factProposals": [
+    {
+      "dimension": "data",
+      "value": "The owner approved the 16-entity data model unchanged on 9 December 2026; no table is created yet.",
+      "evidence": "command-center/data-model.json"
+    },
+    {
+      "dimension": "current_workflow",
+      "value": "Proposed for the demo: each debt obligation is worked as a case that gathers its bond issues, payment schedule, payments, disclosure filings and risk reviews (operating model: casefile).",
+      "evidence": "command-center/operating-model.json"
+    },
+    {
+      "dimension": "human_only_decisions",
+      "value": "In the demo an AI-assisted risk rating, and the forecast that depends on it, count only after a person accepts or overrides the rating.",
+      "evidence": "scripts/refine-demo.mjs"
+    }
+  ],
+  "decisions": [
+    {
+      "statement": "The demo opens on a debt case file rather than a coverage calendar.",
+      "rationale": "disclosure filings carry due_date and filed_on, which are not a start and an end, so a calendar of them would break the contract rule that a date pair never runs backwards; issue_date to maturity_date on a debt is a true span",
+      "evidence": "command-center/operating-model.json"
+    },
+    {
+      "statement": "command-center/data-model.json carries a tables[] list derived from the approved entities by a script, with a test that fails if they drift.",
+      "rationale": "the Command Center reads entities[] while the demo kit and the portal read tables[]",
+      "evidence": "scripts/data-model-tables.mjs"
+    },
+    {
+      "statement": "The refined demo spec is produced by a rerunnable script rather than edited by hand.",
+      "rationale": "the scenario stays reviewable and survives a re-scaffold",
+      "evidence": "scripts/refine-demo.mjs"
+    }
+  ],
+  "limitations": [
+    {
+      "statement": "The plan scopes no AI agents, so the demo shows system jobs and people only, and the roster screen says the agent team is not scoped.",
+      "evidence": "demo/demo-spec.json"
+    },
+    {
+      "statement": "The engine names the cover paragraph after the alphabetically first entity, so the accounting entity keeps a non-plural name and the cover says items of work.",
+      "evidence": "scripts/refine-demo.mjs"
+    },
+    {
+      "statement": "Date-only fields show as 12:00 AM to 12:00 AM on the timeline lanes, which is how the engine draws a date with no time.",
+      "evidence": "demo/index.html"
+    }
+  ],
+  "demonstrationEvidence": [
+    {
+      "kind": "test",
+      "ref": "tests/demo-spec.test.mjs"
+    },
+    {
+      "kind": "test",
+      "ref": "tests/data-model.test.mjs"
+    },
+    {
+      "kind": "file",
+      "ref": "command-center/screens/demo-02-this-morning.png"
+    },
+    {
+      "kind": "url",
+      "ref": "https://obianams04.github.io/debtbook-debt-management/demo/"
+    }
+  ],
+  "measurementEvents": []
+}
