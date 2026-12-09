@@ -111,8 +111,8 @@ Current screenshots. They are replaced at every milestone.
 ![Introduction: the slide](screens/prep1-slide.png)
 **Introduction: the slide.** Spot-zoom on the beat being said; the line as a footnote.
 
-![Introduction: the moment](screens/prep1-demo.png)
-**Introduction: the moment.** The overdue notice, ringed in the live demo.
+![Introduction: what a person decides](screens/prep1-demo.png)
+**Introduction: what a person decides.** The AI forecast, held until the debt manager accepts or overrides it.
 
 ![Overview](screens/overview-real.png)
 **Overview.** The release track, where the build stands, and what is live.
