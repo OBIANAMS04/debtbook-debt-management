@@ -5,3 +5,4 @@ export * from './store.mjs';
 export * from './context.mjs';
 export * from './seed.mjs';
 export * from './debts.mjs';
+export * from './analytics.mjs';

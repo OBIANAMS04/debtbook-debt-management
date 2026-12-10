@@ -139,21 +139,32 @@
       "criteria": [
         {
           "text": "Given historical debt data, when I run the AI analysis, then the system provides risk assessments.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-002.test.mjs \"STORY-002 AC1\"; browser: Run risk analysis rated 6 debts (high/medium/low with reasons), framework/screens/r0-STORY-002.png."
         },
         {
           "text": "Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-002.test.mjs \"STORY-002 AC2\": the planned Series 2027 debt gets an alert naming interest rate, coverage ratio, payment schedule; no score is invented."
         },
         {
           "text": "Trust: AI analysis results are logged with timestamps and user IDs.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-002.test.mjs \"STORY-002 AC3\": one audit entry per result with timestamp and user id; assessments store runAt and runBy."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/analytics.mjs",
+        "app/core/seed.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "framework/screens/r0-STORY-002.png"
+      ],
+      "tests_added": [
+        "tests/r0-story-002.test.mjs"
+      ],
+      "notes": "Rules-based, deterministic stand-in for the AI model (coverage, rate exposure, maturity concentration, payment history); no external AI service is called. Every result is advisory and awaits a risk reviewer (human in the loop). Model failure reported per debt and audited; unauthorized access refused and audited. Coverage ratio and rate type are invented sample inputs added in app/core/seed.mjs (SAMPLE_RISK_INPUTS).",
+      "updated_at": "2026-12-10T09:06:33.246Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

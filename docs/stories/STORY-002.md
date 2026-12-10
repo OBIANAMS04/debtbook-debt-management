@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given historical debt data, when I run the AI analysis, then the system provides risk assessments.
-- [ ] Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.
-- [ ] Trust: AI analysis results are logged with timestamps and user IDs.
+- [x] Given historical debt data, when I run the AI analysis, then the system provides risk assessments.
+- [x] Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.
+- [x] Trust: AI analysis results are logged with timestamps and user IDs.
 
 When every box above is ticked, stop and show the demo.
