@@ -34,8 +34,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.
-- [ ] Given a failure in integration, when I check the logs, then I should see detailed error messages.
-- [ ] Trust: The system logs all integration attempts with timestamps and outcomes.
+- [x] Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.
+- [x] Given a failure in integration, when I check the logs, then I should see detailed error messages.
+- [x] Trust: The system logs all integration attempts with timestamps and outcomes.
 
 When every box above is ticked, stop and show the demo.

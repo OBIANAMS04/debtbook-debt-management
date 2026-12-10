@@ -236,21 +236,31 @@
       "criteria": [
         {
           "text": "Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-004.test.mjs \"STORY-004 AC1\" + idempotency test: 5 debts synced, second run sends nothing and creates no duplicates; browser: 6 created then 6 unchanged, ledger stays at 6."
         },
         {
           "text": "Given a failure in integration, when I check the logs, then I should see detailed error messages.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-004.test.mjs \"STORY-004 AC2\": endpoint down, timeout, auth failure, data mismatch and bad format each give a detailed message in the log; retries capped; business-rule violations not sent."
         },
         {
           "text": "Trust: The system logs all integration attempts with timestamps and outcomes.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-004.test.mjs \"STORY-004 AC3\": every attempt and each job start/finish audited with timestamp and outcome; framework/screens/r0-STORY-004.png."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/integration.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "framework/screens/r0-STORY-004.png"
+      ],
+      "tests_added": [
+        "tests/r0-story-004.test.mjs"
+      ],
+      "notes": "The TxDOT endpoint is SIMULATED, in this repo (createSimulatedTxdotEndpoint); no real TxDOT system is connected. Adapter has an explicit timeout per call and capped retries (0-5); only transient failures are retried.",
+      "updated_at": "2026-12-10T09:06:34.900Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
