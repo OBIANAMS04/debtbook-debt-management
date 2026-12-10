@@ -2,6 +2,8 @@
 
 Story: STORY-P2 (Release 1, Proposal). Written 2026-12-09. Builds on [P1-ORIENTATION.md](P1-ORIENTATION.md).
 
+Release 1 opened 2026-12-10 when the portal verified Release 0. The client email (section 2) is still held for Ali's approval (N-24); no one at TxDOT has been contacted.
+
 ## 1. The one authorized contact
 
 RFO Section 8.1 (docs/solicitation/RFO-601440000054425.md, line 170):
