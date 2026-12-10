@@ -1,7 +1,7 @@
 # Proposal draft, version 1: DRAFT / NOT FOR SUBMISSION
 
 Response to TxDOT Request for Offer No. 601440000054425, "DebtBook's-Debt Management".
-Version 1, assembled 2026-12-09 (STORY-P3), revised the same day after judge run 1 (see ../review/P5-judge-run-1.md and P5-judge-run-2.md). Respondent: Colaberry.
+Version 1, assembled 2026-12-09 (STORY-P3), revised after judge runs 1, 2 and 3 (see ../review/P5-judge-run-1.md, P5-judge-run-2.md and P5-judge-run-3.md; run 3 is by an independent reviewer). Respondent: Colaberry.
 
 The layout follows RFO Section 13: "Respondent must submit a separate document for each section below. Each
 document must contain a header with the section number and title." Each file below is one of those documents.
@@ -25,4 +25,4 @@ Rules this draft keeps (P1 and the P3 story):
 - Every claim cites the RFO (docs/solicitation/RFO-601440000054425.md) or our own repo.
 - A fact we do not have becomes a [PLACEHOLDER] and a typed need, never a guess.
 - No price, date, reference or past-performance claim is invented.
-- The demo is described as what it is: a working demo on sample data, not a product in production.
+- The demo is described as what it is: a working demo on sample data, not a live product and not the proposed platform.

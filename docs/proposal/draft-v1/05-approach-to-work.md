@@ -11,13 +11,24 @@ DRAFT v1 / NOT FOR SUBMISSION
 
 [PLACEHOLDER: N-01 bid strategy. This paragraph names the debt-management platform we propose, and
 whether Colaberry delivers it as prime with its own platform or with a partner whose primary commercial
-offering is municipal debt administration (SOW 1.6.7).]
+offering is municipal debt administration (SOW 1.6.7). Naming it is required, not optional: Solicitation
+T&Cs II.02, "Respondent must include the manufacturer, brand or trade name, product number, and other
+identifying information for any product offered in the Response."]
+
+[PLACEHOLDER: N-29 experience and references. Where Colaberry and the platform publisher have delivered
+debt-management software to public-sector issuers, and references TxDOT may check (RFO Section 14.3.2).
+Only real engagements, named with the client's consent.]
 
 Whichever platform is chosen, our delivery approach is the same:
-- **One system of record for every TxDOT debt obligation.**
-- **Continuing-disclosure filings that cannot be missed silently.**
-- **Accounting schedules generated, not retyped.**
-- **Forecasts that a person reviews before anyone relies on them.**
+- **One system of record for every TxDOT debt obligation.** Each bond, note and loan is one record with its
+  schedules, documents and history attached, loaded from TxDOT's data and reconciled to source before
+  go-live (SOW 1.1, 1.6.2, 1.6.7).
+- **Continuing-disclosure filings that cannot be missed silently.** Each filing has an owner and reminders,
+  and a missed date turns it overdue and raises it to the manager (SOW 1.6.8, 1.7.8).
+- **Accounting schedules generated, not retyped.** Entries come from the payment schedules and trace back to
+  them, so audit support is produced, not assembled (SOW 1.6.9, 1.7.9).
+- **Forecasts that a person reviews before anyone relies on them.** Any AI assistance is a proposal that a
+  TxDOT debt manager accepts or overrides (SOW 1.6.10; Section 10).
 
 **What our demo proves, and what it does not.** We built a working demo of this approach on sample data:
 https://obianams04.github.io/debtbook-debt-management/demo/ . It shows one sample day in TxDOT's debt book:
@@ -114,8 +125,16 @@ debt-management workflows for TxDOT's business needs and rules.
    - Defects are logged, fixed and re-tested.
    - [PLACEHOLDER: N-03 week numbers to be confirmed against the platform's standard implementation plan.]
 
+5. **Go-live.** Go-live follows TxDOT ITD InfoSec's Authorization to Operate (SOW 4.1), CAB review where it
+   applies (SOW 4.2), and TxDOT's written confirmation that every deliverable is complete and every
+   acceptance criterion is met (SOW 1.7.6). The cut-over loads the final reconciled data, and the pilot
+   group's open defects are closed or accepted in writing by TxDOT first.
+6. **Support.** On go-live the engagement moves to maintenance and support under SOW 1.5 and 1.6.6 for the
+   rest of the Contract Term. The support lead handles support requests; the engagement lead stays TxDOT's
+   single point of contact.
+
 All installation and setup is done by us; TxDOT's part is the business rules, the pilot group and the
-approvals (Assumptions A2 and A6).
+approvals (Assumptions A2, A6 and A8).
 
 ## SOW 1.3 – System requirements
 
@@ -168,7 +187,7 @@ levels including any limitations".
 | 1.6.3 | Deployment of debt-management workflows, debt compliance reporting and portfolio reporting structures, including payment tracking, disclosure reminders and forecasting tools | Workflows for recording, approving, filing and reporting, each assigned to a named TxDOT role; compliance and portfolio reports built to TxDOT's formats; payment tracking on each schedule; disclosure reminders from each agreement; forecasting set up on migrated data | 1.7.1, 1.7.3, 1.7.8, 1.7.10 |
 | 1.6.4 | Complete, up-to-date documentation: user guides, administrator guides, configuration documentation and system architecture summaries | TxDOT-specific user and administrator guides; the signed configuration record as the configuration documentation; a system architecture summary with the data flow diagrams required by IRSR 3.1. All kept current with each release. | 1.7.6 |
 | 1.6.5 | Initial training for TxDOT end users, administrators and support staff, with training materials, reference guides and job aids | Sessions for each of the three audiences, with materials, a reference guide per role and one-page job aids for common tasks (see SOW 2) | 2.1–2.3 |
-| 1.6.6 | Ongoing maintenance and support: updates, patches, issue resolution and monitoring | See SOW 1.4 and 1.5 | 1.7.4 |
+| 1.6.6 | Ongoing maintenance and support: updates, patches, issue resolution and monitoring | Updates and patches as in SOW 1.5. **Issue resolution:** every issue is logged with a reference, a priority set with TxDOT, an owner and a target time from the SLA (SOW 1.4), and is closed only when TxDOT confirms it is fixed. **Monitoring:** platform availability and support performance are reported against the SLA in the monthly status report. **TxDOT's operational needs:** debt-service payment dates and disclosure due dates are known from the system, so releases are not scheduled close to them and issues that put one at risk are raised to the top priority. | 1.7.4 |
 
 ### 1.6.7 – Specialized debt portfolio management
 
@@ -290,7 +309,7 @@ SOW 2, NOTE: we will not invoice travel costs, per diem or other out-of-pocket e
 
 ## SOW 3 – Additional IT requirements, including 3.1 Artificial Intelligence
 
-SOW 3: "Must comply with the requirements in the following attachments: 3.1. Artificial Intelligence." We
+SOW 3: "Must comply with the requirements in the following attachments: 3.1. Artificial Intelligence". We
 comply with the Artificial Intelligence attachment and with the Information Resources and Security
 Requirements (IRSR) exhibit to the SOW.
 
@@ -312,11 +331,13 @@ Requirements (IRSR) exhibit to the SOW.
 | 4.3 Security Questionnaire | A current TxDOT Security Questionnaire within five business days of request (also RFO Section 14.3.3). Where the platform is a third party's, we obtain its answers (IRSR 4.9(c)). |
 | 4.4 Security training | Everyone who will access a TxDOT computer system or database completes a TxDOT-approved cybersecurity training program certified under Government Code Section 2063.104, with verification as TxDOT designates |
 | 4.5 Standards | Controls baseline per data category; TX-RAMP Level 1 and Level 2 if TxDOT determines it applies. [PLACEHOLDER: N-09 TX-RAMP status of the platform.] |
+| 4.6 Laws and regulations | We comply with the laws IRSR 4.6 lists as they apply, including 1 TAC Chapters 206, 213, 219 and 477, Government Code Chapters 552, 2054 and 2063, Penal Code Chapter 33, and Business and Commerce Code Chapter 552 on Artificial Intelligence (see SOW 5 and Section 10) |
 | 4.7 Prohibited technologies | No Prohibited Technology is provided |
 | 4.8 Background checks | A background check covering every item in 4.8(c) before anyone receives access to a TxDOT system or to TxDOT data at a Moderate or High baseline; no one with an unfavorable result is given access; documentation on request; any change in status reported immediately |
 | 4.9 Interconnection Security Agreement | An executed ISA for each interconnection between the platform and a TxDOT system (for example, identity management), provided to TxDOT before connection |
-| 4.10 SOC reports | SOC 1 Type 2 and SOC 2 Type 2 reports where 4.10 applies, provided within 15 days of receipt. [PLACEHOLDER: N-09 report availability from the publisher.] |
+| 4.10 SOC reports | SOC 1 Type 2 and SOC 2 Type 2 reports where 4.10 applies, provided within 15 days of receipt, and the people who can discuss them made available to TxDOT on written request. [PLACEHOLDER: N-09 report availability from the publisher.] |
 | 4.11 VDI | If any of our staff are given TxDOT VDI accounts, they use Contractor-managed devices and keep TxDOT data on TxDOT systems |
+| 4.12 Health and Safety Code | The Work is a software service; if it ever includes the purchase or lease of computer equipment, we comply with Health and Safety Code Chapter 361, Subchapter Y and 30 TAC Chapter 328 as 4.12 requires |
 | 5 Artificial Intelligence | No AI beyond what Section 10 lists; TxDOT data is not used to train or improve AI models (5.7). Our full response to 5.1–5.7 is in Section 10. |
 
 ## SOW 4 – Definitions of terms and acronyms

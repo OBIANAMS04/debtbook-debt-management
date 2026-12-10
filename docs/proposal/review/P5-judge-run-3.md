@@ -117,3 +117,30 @@ If every need is answered as expected and the forms are transferred, Section 5 r
 Section 10 about 90. Proof is the check that stays below 85 longest: the only evidence today is a
 sample-data demo. Named platform documentation, SOC reports and references (N-01, N-09, N-29) are what
 lift it.
+
+## After judging: the (a) fixes applied (separate commit)
+
+The same reviewer then applied every (a) item and nothing else. No fact, figure, name, certification,
+price, reference or signature was added; anything needing one stays a placeholder.
+
+| ID | Where | Change |
+|---|---|---|
+| A-01 | Section 5, SOW 1.6 table | 1.6.6 row now says how issues are logged, prioritised with TxDOT, owned, timed against the SLA (N-06) and closed on TxDOT's confirmation; how monitoring is reported monthly; and how payment and disclosure dates shape releases and priorities |
+| A-02 | Section 5, SOW 1.2 | Steps 5 Go-live (ATO, CAB, 1.7.6 written confirmation, cut-over) and 6 Support added; Assumption A8 cross-referenced |
+| A-03 | Section 5, IRSR table | Rows for 4.6 and 4.12 added; 4.10 row now includes making people available to discuss the SOC reports |
+| A-04 | Section 5, opening | Each of the four approach lines now says how, with its SOW references |
+| A-05 | Section 5, opening | N-01 placeholder now cites Solicitation T&Cs II.02; new [PLACEHOLDER: N-29] for experience and references |
+| A-06, A-07, A-08, A-09 | Sections 5, 2, 3, 7 | Quotations made exact (no added full stops; the 34 TAC citation sits outside the quotation; RFO 11.2 quoted to the end of its sentence) |
+| A-10 | Section 9 | States the RFO due date (12/15/2026) beside the ESBD date (12/18/2026) and cites I.03(a) |
+| A-11, A-12 | Section 10 | Point viii says plainly where the data is held; IRSR 5.2 policy tied to the SOW 3.1 attachment's "Vendor Artificial Intelligence policy" |
+| A-13 | Section 6 | A8 carries [PLACEHOLDER: N-28] |
+| A-14 | scripts/build-proposal-package.mjs | manifest.json gains open_needs_all and open_needs_without_placeholder, read from NEEDS.md, so N-22 (pass/fail) shows as open |
+| A-15 | Section 1 | RFO 12.1 (signed and dated) and III.07(a) (alterations initialed) added |
+| — | NEEDS.md | N-29 and N-30 added; draft README notes run 3 and no longer uses the words "in production" about the demo |
+
+Package rebuilt: "Compliance matrix: 83 rows · 56 addressed · 27 placeholder · 0 missing". Open in
+NEEDS.md with no placeholder: N-22, N-23, N-24, N-27, N-30.
+
+Estimated effect (not a re-judgement): Section 5 about 79, Section 10 about 82.6, Section 9 about 63.8,
+Section 7 about 85.1, Section 6 about 84.7, Section 2 about 65.2, package about 73. Every document still
+fails, now only on the (b) needs.

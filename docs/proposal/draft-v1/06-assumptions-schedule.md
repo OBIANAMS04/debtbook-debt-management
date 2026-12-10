@@ -17,7 +17,7 @@ Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · D
 | A5 | Statement of Work | 2.3, Training (train-the-trainer or system user training sessions) | Training sessions are delivered remotely unless TxDOT asks for on-site sessions. [PLACEHOLDER: N-08] |
 | A6 | Statement of Work | 1.2, Installation and Configuration (piloted and tested) | TxDOT names a pilot group of its debt-management staff and makes it available for the pilot phase of the agreed plan. |
 | A7 | Statement of Work | 1.3, System Requirements (login requirements) | TxDOT staff sign in through TxDOT's identity management, connected under an Interconnection Security Agreement (IRSR 4.9). If TxDOT directs a different login method, it is recorded in the configuration record. |
-| A8 | Statement of Work | 4.1, ATO, and 4.2, CAB; 8, Contract Remedies | TxDOT ITD InfoSec's ATO review and any CAB review are scheduled in the agreed plan before go-live. Time taken by these TxDOT reviews beyond the plan is a factor outside the vendor's control under SOW 8. |
+| A8 | Statement of Work | 4.1, ATO, and 4.2, CAB; 8, Contract Remedies | TxDOT ITD InfoSec's ATO review and any CAB review are scheduled in the agreed plan before go-live. Time taken by these TxDOT reviews beyond the plan is a factor outside the vendor's control under SOW 8. [PLACEHOLDER: N-28 approval to keep, soften or drop this row] |
 | A9 | Statement of Work | 2.1, Training (training plan) | The user groups for training are end users (debt managers and approvers), administrators, support staff, and auditors with read-only access. TxDOT confirms or changes them when it approves the training plan. |
 
 If all rows are removed, the form must say "No Assumptions" (RFO Section 13, Section 6).

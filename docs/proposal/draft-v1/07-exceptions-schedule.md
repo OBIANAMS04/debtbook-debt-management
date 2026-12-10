@@ -10,7 +10,7 @@ Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · D
 **Rules that shape this schedule.**
 - RFO Section 11.2: "Any additional terms, conditions, or ancillary documents related to the Work that Respondent
   wishes to propose shall be considered Exceptions and must be clearly identified and submitted as
-  Exceptions."
+  Exceptions in the Response."
 - Solicitation T&Cs III.06(b): terms or ancillary documents included with the Response but not submitted as
   Exceptions "shall not be considered".
 - Solicitation T&Cs III.06(c): Exceptions, "including, without limitations, exceptions related to software

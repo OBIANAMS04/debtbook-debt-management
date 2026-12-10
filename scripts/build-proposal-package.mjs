@@ -492,6 +492,16 @@ try { gitCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encodi
 }
 
 const needIds = [...new Set(sections.flatMap((s) => s.md.match(/\bN-\d{2}\b/g) ?? []))].sort();
+// Every need NEEDS.md lists as open, including those with no placeholder in a section (for example the
+// pass/fail N-22), so the manifest never reads as if a gate were clear when it is not (judge run 3, A-14).
+const needsFile = path.join(path.dirname(draftDir), 'NEEDS.md');
+const openNeedsAll = existsSync(needsFile)
+  ? [...new Set(readFileSync(needsFile, 'utf8').split(/\r?\n/)
+    .map((l) => l.split('|').map((c) => c.trim()))
+    .filter((c) => /^N-\d{2}$/.test(c[1] ?? '') && /^\**open/i.test(c.at(-2) ?? ''))
+    .map((c) => c[1]))].sort()
+  : needIds;
+const openNeedsNoPlaceholder = openNeedsAll.filter((n) => !needIds.includes(n));
 const manifestFile = path.join(outDir, 'manifest.json');
 const rel = (f) => path.relative(outDir, f).replace(/\\/g, '/');
 const files = walk(outDir).filter((f) => f !== manifestFile).sort().map((f) => {
@@ -517,6 +527,8 @@ const manifest = {
   compliance_counts: { rows: matrix.length, ...counts },
   placeholders_per_section: Object.fromEntries(sections.map((s) => [`Section ${s.n} – ${s.title}`, (s.md.match(/\[PLACEHOLDER/g) ?? []).length])),
   open_needs: needIds,
+  open_needs_all: openNeedsAll,
+  open_needs_without_placeholder: openNeedsNoPlaceholder,
   files,
 };
 writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
@@ -524,4 +536,5 @@ writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
 console.log(`\nPackage: ${path.relative(repo, outDir)}  (${DRAFT})`);
 console.log(`Compliance matrix: ${matrix.length} rows · ${counts.addressed} addressed · ${counts.placeholder} placeholder · ${counts.missing} missing`);
 console.log(`Open needs: ${needIds.join(', ')}`);
+console.log(`Open in NEEDS.md, no placeholder: ${openNeedsNoPlaceholder.join(', ') || 'none'}`);
 console.log('go_decision: null. A human go/no-go is required. Exporting is not submitting.');

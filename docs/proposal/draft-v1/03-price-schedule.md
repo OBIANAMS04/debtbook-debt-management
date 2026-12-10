@@ -19,7 +19,7 @@ Rules from the solicitation that the Price Schedule must follow:
 | Prices are entered per unit and extended by quantity. "If the Extended Price is calculated incorrectly, the Unit Price will govern." | Solicitation T&Cs III.03(b) |
 | Freight and delivery charges are prepaid and "shall not be billed separately or passed through to TxDOT". The clause is written for Goods (FOB Destination); for a SaaS Response it means no separate delivery charge. | Solicitation T&Cs III.03(c) |
 | "Respondent may not include tax in Response Prices unless otherwise specified in the Solicitation." | Solicitation T&Cs III.03(d) |
-| Enhanced maintenance and support plans, if offered, are proposed as options: "TxDOT will select the level of maintenance and support needed. Reference Pricing Schedule." | SOW 1.5.2, NOTE |
+| Enhanced maintenance and support plans, if offered, are proposed as options: "TxDOT will select the level of maintenance and support needed. Reference Pricing Schedule" | SOW 1.5.2, NOTE |
 | Standard functional and system user training and comprehensive documentation are provided "at no additional cost". The items in SOW 2.1–2.3 apply "If specified in the pricing schedule". | SOW 2 |
 | Training travel, per diem and other out-of-pocket costs are never invoiced. Any other travel is borne by the Vendor unless the SOW provides for it. | SOW 2, NOTE; Contract T&Cs III.10 |
 | SOW 6, Pricing: "Must be based on the pricing schedule." | SOW 6 |

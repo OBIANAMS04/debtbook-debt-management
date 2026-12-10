@@ -13,6 +13,11 @@ authorization to contractually bind the company."
 copy of the RFO. It is quoted here only after the original form has been read. Nothing on this page is the
 form's own wording.]
 
+**Signed, dated and unaltered.** RFO Section 12.1: "Respondent must submit one signed and dated Response through
+the Procurement Website on or before the Response Deadline." Under Solicitation T&Cs III.07(a), any alteration
+made before the Response Due Date "must be initialed by Respondent", so the form is completed once, from the
+values below, and checked before it is signed.
+
 **Representations made by the Response.** Solicitation T&Cs VII.02 opens: "Respondent represents, warrants,
 covenants, and certifies that:". The ones a reader most often checks are:
 
