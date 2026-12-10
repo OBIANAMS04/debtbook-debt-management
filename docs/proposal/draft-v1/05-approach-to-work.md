@@ -104,7 +104,10 @@ debt-management workflows for TxDOT's business needs and rules.
    - TxDOT signs off that record before anything is configured.
 2. **Configure (weeks 3–6).** We set up roles and permissions, workflows, report templates and disclosure
    reminders from that record. Every setting can be traced back to a line in it.
-3. **Pilot (weeks 7–10).**
+3. **Migrate and validate (alongside Configure).** TxDOT's existing debt data is mapped, test-loaded and
+   reconciled to TxDOT's source documents (SOW 1.6.2, 1.7.2). The reconciliation report is accepted before
+   the pilot starts, so the pilot runs on validated data.
+4. **Pilot (weeks 7–10).**
    - A TxDOT pilot group runs real tasks on migrated data: record a payment, file a disclosure, produce the
      period's accounting schedule, run a forecast.
    - Defects are logged, fixed and re-tested.
@@ -134,8 +137,8 @@ levels including any limitations".
 
 **Our response.**
 - **Warranty:** [PLACEHOLDER: N-05 the publisher's standard warranty, quoted from its terms, with any
-  limitations.] It extends to TxDOT (Solicitation T&Cs II.04) and is not offered as a separate agreement for TxDOT to sign
-  (Solicitation T&Cs III.06(d)).
+  limitations.] It extends to TxDOT (Solicitation T&Cs II.04) and is not offered as a separate agreement
+  for TxDOT to sign (Solicitation T&Cs III.06(d)).
 - **Maintenance and support period:** the full Contract Term, including any renewal or extension TxDOT
   exercises (RFO §5).
 - **Service levels and limitations:** [PLACEHOLDER: N-06 support hours, channels, response and resolution
@@ -196,7 +199,7 @@ filing status monitoring, and audit history".
 
 ### 1.6.9 – Debt accounting and debt reporting
 
-"Automated debt accounting schedules, GASB-compliant reporting support, debt-service reporting, and
+The platform "must provide automated debt accounting schedules, GASB-compliant reporting support, debt-service reporting, and
 audit-support documentation required for annual financial reporting."
 
 **Our response.**
@@ -263,7 +266,7 @@ documentation, including methods of delivery, at no additional cost."
 are provided **at no additional cost**. Where the Price Schedule specifies them, we also provide:
 - **2.1 Training plan.** Presented to the designated TxDOT representative for approval. It sets out the
   content, each user group (end users such as debt managers and approvers; administrators; support staff;
-  auditors with read-only access) and a schedule tied to the pilot and go-live dates.
+  auditors with read-only access; Assumption A9) and a schedule tied to the pilot and go-live dates.
 - **2.2 Curriculum.** Built on TxDOT's own configuration and examples. No generic curriculum is used unless
   the designated TxDOT representative approves it.
 - **2.3 Sessions.** Train-the-trainer sessions so TxDOT keeps the skill in-house, plus end-user sessions.
