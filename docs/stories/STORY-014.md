@@ -33,8 +33,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given existing debt records, when I update them, then the system should reflect changes accurately.
-- [ ] Given an audit preparation task, when I generate reports, then the system should streamline the process.
-- [ ] Trust: The system logs all updates to debt records with user and timestamp.
+- [x] Given existing debt records, when I update them, then the system should reflect changes accurately.
+- [x] Given an audit preparation task, when I generate reports, then the system should streamline the process.
+- [x] Trust: The system logs all updates to debt records with user and timestamp.
 
 When every box above is ticked, stop and show the demo.

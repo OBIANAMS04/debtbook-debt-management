@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
 });
 
 const ALL = ['STORY-006', 'STORY-007', 'STORY-005', 'STORY-008', 'STORY-009', 'STORY-011', 'STORY-010', 'STORY-012', 'STORY-014', 'STORY-015', 'STORY-016', 'STORY-017', 'STORY-018', 'STORY-019'];
-const SCREEN_OF = { 'STORY-006': 'security', 'STORY-007': 'compliance', 'STORY-005': 'advanced', 'STORY-008': 'scoring', 'STORY-009': 'forecasting', 'STORY-011': 'forecasting', 'STORY-010': 'lifecycle', 'STORY-012': 'training', 'STORY-014': 'accounting', 'STORY-015': 'forecasting', 'STORY-016': 'help', 'STORY-017': 'support', 'STORY-018': 'disclosures', 'STORY-019': 'lifecycle' };
+const SCREEN_OF = { 'STORY-006': 'security', 'STORY-007': 'compliance', 'STORY-005': 'advanced', 'STORY-008': 'scoring', 'STORY-009': 'forecasting', 'STORY-011': 'forecasting', 'STORY-010': 'lifecycle', 'STORY-012': 'training', 'STORY-014': 'records', 'STORY-015': 'forecasting', 'STORY-016': 'help', 'STORY-017': 'support', 'STORY-018': 'disclosures', 'STORY-019': 'lifecycle' };
 const want = new Set(process.argv.slice(2).length ? process.argv.slice(2) : ALL);
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${String(detail).slice(0, 220)}` : ''}`); };

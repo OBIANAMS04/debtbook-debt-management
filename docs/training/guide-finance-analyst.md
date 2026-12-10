@@ -17,6 +17,7 @@ Course: **Reporting, analytics and forecasting** (90 minutes, with a 4-question 
 - review forecasts
 - generate forecasts
 - view debt lifecycles
+- prepare audit packs
 - read documentation
 
 ## Your screens
@@ -27,6 +28,13 @@ See every debt record and its payment schedule.
 
 1. Open Debt Management Dashboard.
 2. Open a schedule to read its payment lines.
+
+### Debt records management (view only)
+
+Update debt records with accuracy checks, see which records are inconsistent, and produce the audit preparation pack.
+
+1. Open Debt records management to see the accuracy check and the change register.
+2. Produce the audit preparation pack for a period (auditors, analysts, debt managers and administrators).
 
 ### AI Analytics Dashboard
 

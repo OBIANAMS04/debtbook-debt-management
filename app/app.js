@@ -16,6 +16,7 @@ import {
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
   runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY, generateForecastAnalysis,
+  updateDebtRecord, checkRecordAccuracy, prepareAuditPack,
   scheduleSession, cancelSession, conductSession, submitKnowledgeCheck, sessionOutcome, requestGuide, COURSES, courseQuestions, PASS_MARK,
   recordIssuance, scheduleRepayment, advanceStage, getLifecycle, lifecycleBoard, canDo, LIFECYCLE_STAGES,
   evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
@@ -70,6 +71,7 @@ const endpoint = createSimulatedTxdotEndpoint({ ledger, channel, requireEncrypti
 const today = localDay(new Date());
 const SCREENS = [
   { id: 'debts', label: 'Debt Management Dashboard', story: 'STORY-001' },
+  { id: 'records', label: 'Debt records management', story: 'STORY-014' },
   { id: 'analytics', label: 'AI Analytics Dashboard', story: 'STORY-002' },
   { id: 'reports', label: 'Reporting Dashboard', story: 'STORY-003' },
   { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
@@ -142,6 +144,10 @@ const fresh = () => ({
   trAnswers: {},
   trGuideRole: '',
   trGuide: null,
+  recEdit: null,
+  apStart: addDays(today, -30),
+  apEnd: today,
+  lastPack: null,
 });
 let state = fresh();
 
@@ -638,6 +644,70 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-014: Debt records management ----------
+const REC_FIELDS = [['name', 'Name'], ['outstandingBalance', 'Outstanding balance (USD)'], ['interestRate', 'Interest rate (%)'], ['rateType', 'Rate type'], ['coverageRatio', 'Coverage ratio (x)'], ['maturityDate', 'Maturity date'], ['status', 'Status'], ['owner', 'Owner']];
+function openRecord(d) {
+  state.recEdit = { debtId: d.id, version: d.version, fields: Object.fromEntries(REC_FIELDS.map(([k]) => [k, d[k] == null ? '' : String(d[k])])) };
+}
+const PACK_TONE = { ready: 'ok', findings: 'medium', incomplete: 'failed', pass: 'ok', finding: 'medium', failed: 'failed' };
+function recordsScreen() {
+  const acc = checkRecordAccuracy(ctx);
+  const debts = listDebts(ctx);
+  const ed = state.recEdit;
+  const cur = ed ? debts.find((d) => d.id === ed.debtId) : null;
+  const pack = state.lastPack;
+  const input = (k, label) => {
+    const id = `rec-${k}`;
+    const invalid = state.invalid.rec?.has(k) ? 'true' : null;
+    const onInput = (e) => { ed.fields[k] = e.target.value; };
+    const opts = k === 'status' ? DEBT_STATUSES.map((s) => [s, s]) : k === 'rateType' ? [['', '—'], ...RATE_TYPES.map((s) => [s, s])] : k === 'owner' ? people().map((p) => [p.id, `${p.display_name}${p.active ? '' : ' (deactivated)'}`]) : null;
+    const control = opts
+      ? h('select', { id, 'aria-invalid': invalid, onChange: onInput }, opts.map(([v, t]) => h('option', { value: v, selected: ed.fields[k] === v ? true : null }, t)))
+      : h('input', { id, type: k === 'maturityDate' ? 'date' : 'text', inputmode: ['outstandingBalance', 'interestRate', 'coverageRatio'].includes(k) ? 'decimal' : null, value: ed.fields[k], 'aria-invalid': invalid, onInput });
+    return h('div', { class: 'field' }, h('label', { for: id }, label), control);
+  };
+  const editForm = !canDo(ctx, state.actor, 'debt.write') ? h('p', { class: 'msg msg--info' }, `Read-only: ${personName(state.actor)} can see record accuracy and prepare audit packs where the role allows, but only debt managers and administrators update debt records.`) : cur ? h('form', { 'aria-labelledby': 'rec-edit-h', onSubmit: (e) => { e.preventDefault(); act('records', () => {
+    const changes = Object.fromEntries(REC_FIELDS.map(([k]) => [k, ed.fields[k]]).filter(([k, v]) => String(cur[k] ?? '') !== v));
+    const r = updateDebtRecord(ctx, state.actor, cur.id, changes, { expectedVersion: ed.version });
+    openRecord(r.debt);
+    flash('records', 'ok', r.changed.length ? `Saved ${r.debt.name} as version ${r.debt.version}, read back and verified; logged as ${r.auditId}:` : 'Nothing changed, so nothing was saved.', r.changed.map((k) => `${k}: ${r.before[k] ?? '—'} → ${r.after[k] ?? '—'}`));
+  }, 'rec'); } },
+    h('h2', { id: 'rec-edit-h', tabindex: '-1' }, `Update ${cur.name}`),
+    h('p', { class: 'small muted' }, `You are editing version ${ed.version}${ed.version !== cur.version ? ` — it is now version ${cur.version}; saving will be refused until you reload` : ''}. Original amount ${money(cur.originalAmount)}, issued ${day(cur.issueDate)}.`),
+    h('div', { class: 'fields' }, REC_FIELDS.map(([k, l]) => input(k, l))),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Save changes'), h('button', { type: 'button', class: 'secondary', onClick: () => { openRecord(cur); state.flash.records = null; render(); } }, 'Reload record'))) : h('p', { class: 'empty' }, 'Choose a record above to update it.');
+  return h('div', {},
+    h('h1', {}, 'Debt records management'),
+    h('p', { class: 'lede' }, 'Keep the debt book accurate and get ready for audit. An update must be made on the version you opened (a stale edit is refused, so nobody silently overwrites someone else), must be consistent with the schedule and status, and is read back and checked against its audit entry after saving. The audit preparation pack brings record accuracy, the change register, unlogged changes, payment reconciliation and refused attempts together in one step. Working in the demo on sample data.'),
+    h('div', { class: 'kpis' },
+      kpi('Records consistent', `${acc.accurate} of ${acc.rows.length}`, acc.inaccurate ? `${acc.inaccurate} need correcting` : 'no inconsistencies found'),
+      kpi('Last audit pack', pack ? pack.id : '—', pack ? `${pack.status} · ${pack.sections.length} sections in one step` : 'none produced yet')),
+    flashBox('records'),
+    h('div', { class: 'grid grid--wide-left' },
+      h('section', { class: 'panel' }, table(`Record accuracy as of ${day(acc.asOf)}`, ['Debt', 'Version', 'Accuracy', ''],
+        acc.rows.map((r) => h('tr', { 'aria-selected': ed?.debtId === r.debtId ? 'true' : null }, td(r.name), td(String(r.version), 'num'),
+          td(r.issues.length ? h('ul', { class: 'small' }, r.issues.map((i) => h('li', {}, i))) : badge('consistent', 'ok')),
+          td(h('button', { type: 'button', class: 'link', 'aria-label': `Update ${r.name}`, onClick: () => { openRecord(debts.find((d) => d.id === r.debtId)); state.flash.records = null; render(); document.getElementById('rec-edit-h')?.focus(); } }, 'Update')))),
+        { numeric: [1] })),
+      h('section', { class: 'panel' }, editForm)),
+    h('section', { class: 'panel' },
+      h('h2', {}, 'Audit preparation'),
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('records', async () => {
+        const p = await prepareAuditPack(ctx, state.actor, { periodStart: state.apStart, periodEnd: state.apEnd });
+        state.lastPack = p;
+        flash('records', p.status === 'incomplete' ? 'bad' : p.status === 'findings' ? 'warn' : 'ok', `${p.title} (${p.id}) produced in one step: ${p.status}.`, p.sections.filter((s) => s.status !== 'pass').map((s) => `${s.title}: ${s.note}`));
+      }, 'ap'); } },
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'ap-start' }, 'Period start'), h('input', { id: 'ap-start', type: 'date', value: state.apStart, onInput: (e) => { state.apStart = e.target.value; } })),
+          h('div', { class: 'field' }, h('label', { for: 'ap-end' }, 'Period end'), h('input', { id: 'ap-end', type: 'date', value: state.apEnd, onInput: (e) => { state.apEnd = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Produce audit pack'))),
+      pack ? [
+        h('dl', { class: 'kv' }, h('dt', {}, 'Pack'), h('dd', {}, `${pack.title} · ${pack.status}`), h('dt', {}, 'Produced'), h('dd', {}, `${when(pack.generatedAt)} by ${pack.generatedBy.name} (${pack.generatedBy.role})`), h('dt', {}, 'SHA-256'), h('dd', { class: 'mono' }, pack.digest)),
+        table('Audit pack sections', ['Section', 'Result', 'Detail'], pack.sections.map((s) => h('tr', {}, td(s.title), td(badge(s.status, PACK_TONE[s.status])), td(s.note)))),
+        table('Change register (from the pack)', ['When', 'User', 'Record', 'Change'], [...(pack.sections.find((s) => s.id === 'changes')?.rows ?? [])].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 12).map((r) => h('tr', {}, td(when(r.at)), td(r.user), td(`${r.recordType} ${r.recordId ?? ''}`), td(r.summary)))),
+      ] : null));
+}
+
 // ---------- STORY-012: Training Portal ----------
 function guideView(g) {
   return h('section', { class: 'panel', 'aria-labelledby': 'guide-h' },
@@ -948,7 +1018,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

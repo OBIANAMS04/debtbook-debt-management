@@ -28,6 +28,7 @@ export const PERMISSIONS = {
   'lifecycle.view': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator'],
   // The demo has no training-coordinator role; administrators act as trainers.
   'training.conduct': ['administrator'],
+  'audit.prepare': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
   'docs.read': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator', 'vendor staff'],
 };
 
@@ -45,6 +46,7 @@ export const PERMISSION_LABELS = {
   'lifecycle.view': 'view debt lifecycles',
   'training.conduct': 'conduct training or read another role\'s guide',
   'docs.read': 'read documentation',
+  'audit.prepare': 'prepare audit packs',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

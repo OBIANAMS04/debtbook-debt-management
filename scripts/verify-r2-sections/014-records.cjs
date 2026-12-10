@@ -1,0 +1,31 @@
+// STORY-014 — Debt records management, in real Chrome.
+module.exports = ({ section, check }) => section('STORY-014', async ({ page, go, actAs, msg, tableText, shot, reset }) => {
+  await go('records');
+  await actAs('p101');
+  await page.getByRole('button', { name: 'Update Mobility Fund Bonds, Series 2020B' }).click();
+  await page.getByLabel('Outstanding balance (USD)').fill('12 million');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  let t = await msg('records').innerText();
+  check('STORY-014 failure: inaccurate/data-entry update rejected with the reason', /Debt record not updated/.test(t) && /outstanding balance must be a dollar amount/.test(t), t);
+  await page.getByLabel('Outstanding balance (USD)').fill('350000000');
+  await page.getByLabel('Coverage ratio (x)').fill('1.5');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  t = await msg('records').innerText();
+  check('STORY-014 AC1: update saved, read back and verified, changes listed before → after', /Saved Mobility Fund Bonds, Series 2020B as version 2, read back and verified; logged as au-\d+/.test(t) && /outstandingBalance: 356800000 → 350000000/.test(t) && /coverageRatio: 1\.45 → 1\.5/.test(t), t);
+  const acc = await tableText('Record accuracy');
+  check('STORY-014 AC1: records reflect the change and stay consistent', /Mobility Fund Bonds, Series 2020B\s+2\s+consistent/.test(acc), acc.slice(0, 160));
+  await actAs('p108');
+  await page.getByRole('button', { name: 'Produce audit pack' }).click();
+  check('STORY-014 failure: unauthorized audit prep refused', /may not prepare audit packs/.test(await msg('records').innerText()));
+  await actAs('p106');
+  await page.getByLabel('Period start').fill('2026-12-01');
+  await page.getByLabel('Period end').fill('2026-12-31');
+  await page.getByRole('button', { name: 'Produce audit pack' }).click();
+  await page.waitForFunction(() => /ap-\d+\) produced in one step/.test(document.querySelector('#flash-records')?.innerText ?? ''));
+  const sections = await tableText('Audit pack sections');
+  check('STORY-014 AC2: one step produces the whole audit pack (5 sections, digest)', ['Debt record accuracy', 'Change register', 'Changes with no audit entry', 'Payments reconciled', 'Refused and rejected attempts'].every((s) => sections.includes(s)) && /[0-9a-f]{64}/.test(await page.locator('main').innerText()));
+  const reg = await tableText('Change register');
+  check('STORY-014 AC3: updates logged with user and timestamp', /Elena Ruiz \(p101, debt manager\)/.test(reg) && /Updated outstandingBalance, coverageRatio on Mobility Fund Bonds, Series 2020B/.test(reg) && /Dec \d+, 2026/.test(reg), reg.slice(0, 200));
+  await shot('r2-STORY-014.png');
+  await reset();
+});

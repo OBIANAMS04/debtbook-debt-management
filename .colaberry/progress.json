@@ -760,21 +760,44 @@
       "criteria": [
         {
           "text": "Given existing debt records, when I update them, then the system should reflect changes accurately.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-014.test.mjs \"STORY-014 AC1\": updating do102 (balance, coverage, owner) on its current version saves exactly those fields, bumps the version, leaves every other field and the schedule untouched, and is read back and verified against what was intended and its audit entry; a no-op saves nothing; the accuracy check finds all 6 records consistent. Failure paths: data entry errors, fixed fields, a balance below unpaid scheduled principal, 'paid off' with a balance, a deactivated owner, a stale edit (another person saved first; their change is not overwritten), inaccurate records found and named, an update whose audit entry did not land caught on read-back (update-not-logged) and audited, unauthorized edits refused. Chrome: Debt records management, framework/screens/r2-STORY-014.png (this check found and fixed a real timestamp-matching bug in the read-back)."
         },
         {
           "text": "Given an audit preparation task, when I generate reports, then the system should streamline the process.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-014.test.mjs \"STORY-014 AC2\": one action produces the audit preparation pack — record accuracy, change register with before/after and user, changes with no audit entry, payments reconciled to schedule lines, refused/rejected attempts — with a SHA-256 digest, stored and audited. Failure paths: a section that fails is named and the pack is marked incomplete (audited as failed); a change made outside the system is reported; a store outage during preparation produces no pack, saves nothing and says so; invalid periods and unauthorized users refused."
         },
         {
           "text": "Trust: The system logs all updates to debt records with user and timestamp.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-014.test.mjs \"STORY-014 Trust\": every debt record update (and rejected attempt) has an audit entry with user id, name, role and timestamp, with before/after of exactly the changed fields; the audit pack itself is logged with user and time. Chrome: the change register shows the update with user and time."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/records.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/training.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "tests/r2-story-014.test.mjs",
+        "scripts/verify-r2-sections/014-records.cjs",
+        "scripts/verify-r2-chrome.cjs",
+        "framework/screens/r2-STORY-014.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-014.test.mjs"
+      ],
+      "notes": "'Streamline' is shown as one step producing all five audit sections that would otherwise be pulled separately; it is not a timed productivity claim. When the data store is down the failed attempt cannot be written to the audit trail (it lives in the same store); the message says so. Sample data; working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:50:20.593Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

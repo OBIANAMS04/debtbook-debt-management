@@ -19,6 +19,7 @@ Course: **Administration, security and integration** (90 minutes, with a 4-quest
 - manage debt lifecycles
 - view debt lifecycles
 - conduct training or read another role's guide
+- prepare audit packs
 - read documentation
 
 ## Your screens
@@ -30,6 +31,13 @@ See every debt record and its payment schedule.
 1. Open Debt Management Dashboard.
 2. Fill in the debt record form; the system tells you exactly what to fix if a value is wrong.
 3. Open a schedule to add, change or remove payment lines.
+
+### Debt records management
+
+Update debt records with accuracy checks, see which records are inconsistent, and produce the audit preparation pack.
+
+1. Pick a record, change the fields and save; a stale edit or an inconsistent value is refused with the reason.
+2. Produce the audit preparation pack for a period: accuracy, change register, unlogged changes, payments and attempts in one step.
 
 ### Reporting Dashboard
 

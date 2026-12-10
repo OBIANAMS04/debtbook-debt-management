@@ -38,6 +38,7 @@ const AUDITED_COLLECTIONS = [
   ['trainingSessions', 'Training session'],
   ['trainingNotices', 'Training notice'],
   ['knowledgeChecks', 'Knowledge check'],
+  ['auditPacks', 'Audit preparation pack'],
 ];
 
 const day = (iso) => (iso ? iso.slice(0, 10) : null);
@@ -151,7 +152,7 @@ export async function generateComplianceReport(ctx, actorId, { periodStart, peri
   const period = { start: periodStart, end: periodEnd };
   const audit = ctx.store.read('audit');
   const inPeriod = audit.filter((e) => day(e.at) >= periodStart && day(e.at) <= periodEnd);
-  const data = Object.fromEntries(['debts', 'payments', 'reports', 'assessments', 'financialReports', 'reminders', 'forecasts', 'complianceReports', 'analyticsRuns', 'scores', 'tieResolutions', 'forecastAnalyses', 'lifecycleEvents', 'trainingSessions', 'trainingNotices', 'knowledgeChecks', 'disclosures', 'lockouts'].map((c) => [c, ctx.store.read(c)]));
+  const data = Object.fromEntries([...new Set(['debts', 'payments', ...AUDITED_COLLECTIONS.map(([c]) => c), 'disclosures', 'lockouts'])].map((c) => [c, ctx.store.read(c)]));
   const results = checks.map((c) => {
     try {
       const out = c.run({ audit, inPeriod, data, period, asOf: today });
