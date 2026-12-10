@@ -10,7 +10,7 @@ capture leaves the cursor out.
 | `plans.mjs` | What each video shows and says, step by step. Edit the words here. |
 | `../build-kits.mjs` | Builds each kit's one-slide deck (`../01-project-introduction/presentation.html`). |
 | `stage.html` | The recording stage: screen on top, footnote caption with the speaker badge below, spot-zoom, title cards. |
-| `tts.ps1` | Speaks each line with the voices built into Windows (David for OBI, Zira for Oge), when no Azure key is set. |
+| `tts-edge.mjs` | Speaks each line with Edge's natural voices (Andrew for OBI, Ava for Oge): Edge runs as a normal browser so its natural voices are listed, and a WASAPI loopback recorder (`rec-tools/loopback`, NAudio) captures each line. Keep the PC quiet while it runs. |
 | `record.mjs` | Runs a plan in Edge, captures the tab (picture and sound), saves `../videos/<plan>.webm`. A watcher keeps the page area at exactly 1280 x 720 all the way through. |
 | `verify.mjs` | Plays a video in Chrome: checks length and sound, and saves stills to `../videos/stills/`. |
 | `player.html` | Plays one finished video full-window (`?v=<name>`), for sharing into a portal practice room by hand. |
@@ -22,10 +22,11 @@ capture leaves the cursor out.
 3. `node framework/recordings/build-kits.mjs`, then `node framework/recordings/studio/record.mjs prep-1-project-introduction`.
 4. Check it: `node framework/recordings/studio/verify.mjs prep-1-project-introduction 5 25 45 62 80`.
 
-## Natural voices
+## Voices
 
-Without a key the voices are the built-in Windows ones (David and Zira): clear, but robotic. With an Azure AI Speech
-key in OBI's own environment (free tier F0), `record.mjs` uses Microsoft's natural neural voices automatically
-(OBI: Andrew; Oge: Ava, a natural female voice). Set `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` with `setx` in
-PowerShell on your own machine, restart VS Code, and re-record. The key is read from the environment and never written
-to the repo.
+Always natural voices: OBI is Andrew (male), Oge is Ava (a natural female voice). The robotic built-in Windows voices
+(David, Zira) are not used anywhere. By default the lines come from Edge's natural voices through `tts-edge.mjs`. If
+OBI ever sets an Azure AI Speech key (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` in their own environment), `record.mjs`
+uses the same two voices through Azure instead. The key is never written to the repo.
+
+The loopback recorder is built once outside the repo: `cd ..ec-toolsloopback; dotnet build -c Release -o out`.

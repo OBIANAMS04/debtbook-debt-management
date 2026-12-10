@@ -149,7 +149,7 @@ Two more files are in `framework/screens/`: `outcomes.png` and `users.png`. The 
 - Command Center, live: https://obianams04.github.io/debtbook-debt-management/
 - Milestone 0 presentation: https://obianams04.github.io/debtbook-debt-management/framework/presentations/m0/
 - Connected demo (sample data): https://obianams04.github.io/debtbook-debt-management/demo/
-- Introduction recording (1:29): https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction ; kit in `framework/recordings/01-project-introduction/`
+- Introduction recording (1:19, natural voices): https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction ; kit in `framework/recordings/01-project-introduction/`
 - Portal: STORY-900 https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-900 · PREP-1 https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/PREP-1
 - GitHub repo: https://github.com/OBIANAMS04/debtbook-debt-management
 - Basecamp, Proposal: DebtBook's-Debt Management: https://app.basecamp.com/3945211/buckets/24865175/todos/10572722813

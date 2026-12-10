@@ -4,14 +4,13 @@
 // pause (ms). On deck slides the studio spot-zooms on the box a line names; on loaded pages the plan rings explicitly.
 // Every fact comes from this repo (docs/REQUIREMENTS.md, demo/demo-spec.json, framework/PROJECT-FRAMEWORK.md).
 
-const NARR = 'Narrated by OBI (male) with co-host Oge (female) in synthetic voices. The demo is real, on made-up sample data.';
+const NARR = 'Narrated by OBI (male) with co-host Oge (female) in natural synthetic voices (Andrew and Ava). The demo is real, on made-up sample data.';
 const SAMPLE = 'DebtBook is a demo on made-up sample data. Nothing is connected to TxDOT.';
 const DECK1 = 'framework/recordings/01-project-introduction/presentation.html';
 
 export const plans = {
   'prep-1-project-introduction': {
     title: 'DebtBook · Project introduction',
-    rate: 1.12, // the brief is ninety seconds
     steps: [
       { card: { kicker: 'Project introduction · DebtBook', title: 'One system of record for TxDOT\'s debt', body: [SAMPLE, NARR] }, hold: 3000 },
       { deck: DECK1, slide: 1 },

@@ -1,7 +1,8 @@
 // Records the DebtBook demo-prep videos: node framework/recordings/studio/record.mjs [plan ...]
 // Needs `node scripts/serve.mjs` running (http://localhost:4400) and a tools folder with Playwright
 // (REC_TOOLS, default ../rec-tools next to this repo: `npm i playwright fix-webm-duration`). Uses the installed Edge.
-// 1. Each narration line is spoken to a WAV with the Windows voices (tts.ps1): OBI = Microsoft David, Oge = Microsoft Zira (female; Oge is always a female voice).
+// 1. Each narration line is spoken to a WAV with natural voices: OBI = Andrew (male), Oge = Ava (always a natural female voice).
+//    Edge's natural voices by default (tts-edge.mjs); Azure neural voices when OBI's own key is set. Never the robotic Windows voices.
 // 2. Edge opens stage.html, which captures its own tab (picture and sound) with MediaRecorder.
 // 3. The plan runs: decks change slide, the live workspace is clicked for real, each line plays and is captioned.
 // 4. The recording is given its duration (so players can seek) and saved to framework/recordings/videos/<plan>.webm.
@@ -12,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, append
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { plans, say as spoken } from './plans.mjs';
+import { edgeSpeak, NATURAL } from './tts-edge.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const repo = resolve(here, '../../..');
@@ -28,11 +30,11 @@ mkdirSync(videos, { recursive: true });
 
 // Voices. With AZURE_SPEECH_KEY and AZURE_SPEECH_REGION set (Obi's own Azure AI Speech resource; free tier F0 is
 // enough), the lines are spoken by Microsoft's neural voices through the official Azure text-to-speech REST API.
-// Without them, the built-in Windows voices are used. The key is read from the environment, never stored here.
+// Without them, Edge's natural voices are used (tts-edge.mjs). The key is read from the environment, never stored here.
 const AZURE = process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION;
 const VOICE = AZURE
   ? { OBI: { voice: 'en-US-AndrewMultilingualNeural', rate: '-4%' }, OGE: { voice: 'en-US-AvaMultilingualNeural', rate: '0%' } }
-  : { OBI: { voice: 'Microsoft David', rate: 0.92 }, OGE: { voice: 'Microsoft Zira', rate: 1.0 } };
+  : { OBI: { voice: NATURAL.OBI, rate: 1.0 }, OGE: { voice: NATURAL.OGE, rate: 1.0 } };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 async function azureSpeak(lines) {
   let made = 0;
@@ -66,7 +68,7 @@ async function record(name) {
     return { file: join(audio, s.wav), voice: v.voice, rate: v.rate, text };
   });
   writeFileSync(join(work, `${name}.lines.json`), JSON.stringify(lines));
-  console.log(AZURE ? await azureSpeak(lines) : execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(here, 'tts.ps1'), join(work, `${name}.lines.json`)], { encoding: 'utf8' }).trim());
+  console.log(AZURE ? await azureSpeak(lines) : await edgeSpeak(lines, tools));
   const talk = lines.reduce((t, l) => t + wavSeconds(l.file), 0);
   console.log(`${name}: ${lines.length} lines, ${Math.round(talk)} s of speech`);
 
@@ -96,8 +98,8 @@ async function record(name) {
   await page.reload();
   await page.addScriptTag({ content: fixWebm });
   await page.evaluate((t) => window.studio.tag(t), plan.title);
-  const voiced = (x) => (AZURE && typeof x === 'string' ? x.replace(/synthetic Windows voices?/g, 'synthetic Microsoft neural voices') : x);
-  if (AZURE) await page.evaluate(() => { document.getElementById('tag-voices').textContent = 'synthetic neural voices'; });
+  const voiced = (x) => (AZURE && typeof x === 'string' ? x.replace(/synthetic Windows voices?/g, 'synthetic Microsoft natural voices') : x);
+  // the corner tag already says natural synthetic voices (Edge or Azure)
   await page.evaluate(async () => {
     const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 24, width: 1280, height: 720, cursor: 'never' }, audio: { suppressLocalAudioPlayback: false }, preferCurrentTab: true });
     const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 700000, audioBitsPerSecond: 64000 });

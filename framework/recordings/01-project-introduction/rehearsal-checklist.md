@@ -6,7 +6,7 @@
 - [x] My cost statement comes from something I can point to, not an estimate I made up: it says "not yet measured",
   because the solicitation gives no figure.
 - [x] I say what the human still decides: the debt manager accepts or overrides every AI forecast and risk rating.
-- [x] I finish inside ninety seconds without rushing the last line: the recorded take is 1:29, with 70 seconds of speech.
+- [x] I finish inside ninety seconds without rushing the last line: the recorded take is 1:19, with 63 seconds of speech at a natural pace.
 - [x] My closing names real next work, not a claim that it is finished: the proposal (15 December), then STORY-001.
 
 ## Five likely questions

@@ -2,7 +2,7 @@
 
 Never shown in the audience view. One slide (`presentation.html`), plus a ten-second glimpse of the live demo's case
 file. OBI presents; Oge is the co-host and asks the four questions. The recorded take is in
-`framework/recordings/videos/prep-1-project-introduction.webm` (1:29).
+`framework/recordings/videos/prep-1-project-introduction.webm` (1:19, natural voices: Andrew for OBI, Ava for Oge).
 
 | Beat | Time | Who | Words |
 |---|---|---|---|
