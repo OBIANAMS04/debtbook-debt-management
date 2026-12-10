@@ -144,7 +144,7 @@ section('STORY-009', async ({ page, go, actAs, msg, tableText, shot }) => {
   check('STORY-009 failure: unauthorized forecasting refused', /may not run forecasting/.test(await msg('forecasting').innerText()));
   await actAs('p103');
   await page.getByLabel('Forecast as of').fill('2026-12-10');
-  await page.getByLabel('Horizon (fiscal years)').fill('5');
+  await page.getByLabel('Horizon (fiscal years)', { exact: true }).fill('5');
   await page.getByRole('button', { name: 'Run forecasting' }).click();
   const t = await msg('forecasting').innerText();
   const cards = await page.locator('.cards').first().innerText();
