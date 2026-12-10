@@ -14,6 +14,7 @@ import {
   requestDataAccess, clearLockout, securityEvents, createSecureChannel, tamper, secureTransmit, createSecureReceiver,
   DATA_POLICY, CIPHER,
   generateComplianceReport, verifyComplianceDigest, addDays,
+  applyAdvancedAnalytics,
 } from './core/index.mjs';
 
 // ---------- tiny DOM helper ----------
@@ -65,6 +66,7 @@ const SCREENS = [
   { id: 'debts', label: 'Debt Management Dashboard', story: 'STORY-001' },
   { id: 'analytics', label: 'AI Analytics Dashboard', story: 'STORY-002' },
   { id: 'reports', label: 'Reporting Dashboard', story: 'STORY-003' },
+  { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
   { id: 'integration', label: 'TxDOT integration job', story: 'STORY-004' },
   { id: 'bonds', label: 'Bond management dashboard', story: 'STORY-013' },
   { id: 'security', label: 'Security events', story: 'STORY-006' },
@@ -103,6 +105,9 @@ const fresh = () => ({
   compStart: addDays(today, -30),
   compEnd: today,
   lastCompliance: null,
+  advScope: '',
+  advAsOf: today,
+  lastAdvanced: null,
   digestCheck: null,
 });
 let state = fresh();
@@ -323,6 +328,56 @@ function reportsScreen() {
       [...reports].reverse().slice(0, 8).map((x) => h('tr', {}, td(when(x.generatedAt)), td(`${x.requestedBy.name} (${x.requestedBy.id})`), td(x.requestedBy.role), td(x.scope), td(x.metrics ? badge('ok') : badge(NO_DATA, 'alert')))))));
 }
 
+// ---------- STORY-005: Advanced Reporting Dashboard ----------
+const barRows = (rows, fmt = money) => {
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  return h('div', { class: 'bars' }, rows.map((r) => h('div', { class: 'bars__row' },
+    h('span', { class: 'bars__label' }, r.label ?? r.key),
+    h('div', { class: 'bar', role: 'img', 'aria-label': `${r.label ?? r.key}: ${fmt(r.value)}` }, h('span', { 'data-w': round2((r.value / max) * 100) })),
+    h('span', { class: 'bars__value' }, fmt(r.value)))));
+};
+function advancedScreen() {
+  const runs = store.read('analyticsRuns');
+  const r = runs.find((x) => x.id === state.lastAdvanced) ?? runs.at(-1) ?? null;
+  const usage = auditLog(ctx, { recordType: 'Advanced analytics' }).slice(0, 8);
+  const sec = (id) => r?.sections.find((x) => x.id === id && x.status === 'ok');
+  const body = !r ? h('p', { class: 'empty' }, 'Apply advanced analytics to see the insights.')
+    : r.status === 'no-data' ? h('p', { class: 'empty', role: 'status' }, NO_DATA, h('br'), h('span', { class: 'small' }, r.message))
+      : h('div', { class: 'stack' },
+        h('div', { class: 'kpis' },
+          kpi('Debts analysed', `${r.debtsAnalysed} of ${r.debtsInScope}`, r.excluded.length ? `${r.excluded.length} left out: inconsistent data` : 'All debts in scope'),
+          kpi('Data completeness', r.completeness == null ? '—' : `${r.completeness}%`, `${r.gaps.length} gap(s) highlighted below`),
+          kpi('Weighted rate', sec('cost') ? `${sec('cost').data.weightedRate}%` : '—', sec('cost') ? `over ${sec('cost').covered} debt(s)` : 'not computed'),
+          kpi('Concentration (HHI)', sec('concentration') ? sec('concentration').data.hhi.toLocaleString('en-US') : '—', sec('concentration') ? `${sec('concentration').data.band}` : 'not computed')),
+        h('section', { class: 'panel' }, h('h2', {}, 'Insights'),
+          h('div', { class: 'cards' }, r.sections.map((x) => h('article', { class: `card ${x.status === 'failed' ? 'card--failed' : ''}` },
+            h('h3', {}, h('span', {}, x.label), x.status === 'failed' ? badge('failed') : badge(`${x.covered} debt(s)`, 'info')),
+            h('p', { class: 'small' }, x.insight))))),
+        r.gaps.length || r.inconsistencies.length ? h('section', { class: 'panel panel--warn', role: 'region', 'aria-label': 'Data gaps' },
+          h('h2', {}, `Data gaps and inconsistencies (${r.gaps.length + r.inconsistencies.length})`),
+          table('Each row is a missing or contradictory input; fix it on the Debt Management Dashboard and apply again', ['Debt', 'Field', 'Kind', 'What is wrong'],
+            [...r.inconsistencies.map((g) => ({ ...g, kind: 'inconsistent' })), ...r.gaps.map((g) => ({ ...g, kind: 'missing' }))].map((g) => h('tr', {}, td(h('span', {}, g.debtName, h('br'), h('span', { class: 'muted small' }, g.debtId))), td(g.field), td(badge(g.kind, g.kind === 'missing' ? 'alert' : 'high')), td(g.message))))) : null,
+        h('div', { class: 'grid' },
+          sec('concentration') ? h('section', { class: 'panel' }, h('h2', {}, 'Share of outstanding balance'), barRows(sec('concentration').data.shares.map((x) => ({ key: x.key, label: x.label, value: x.value })))) : null,
+          sec('ladder') ? h('section', { class: 'panel' }, h('h2', {}, 'Maturity ladder'), barRows(sec('ladder').data.ladder)) : null),
+        h('div', { class: 'grid' },
+          sec('trend') ? h('section', { class: 'panel' }, h('h2', {}, 'Scheduled debt service by fiscal year'), barRows(sec('trend').data.byYear)) : null,
+          sec('progress') ? h('section', { class: 'panel' }, h('h2', {}, 'Principal retired'), barRows(sec('progress').data.rows.map((x) => ({ ...x, value: x.retired })), (v) => `${v}%`)) : null));
+  return h('div', {},
+    h('h1', {}, 'Advanced Reporting Dashboard'),
+    h('p', { class: 'lede' }, 'Advanced analytics over the debt book: composition, concentration, maturity ladder, cost, remaining life, repayment progress, fiscal-year debt-service trend and coverage, each with a plain-English insight. Plain arithmetic, no AI. Gaps and inconsistencies are highlighted per debt and field; every use is logged with what the user did.'),
+    h('section', { class: 'panel' },
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('advanced', () => { const run = applyAdvancedAnalytics(ctx, state.actor, { debtType: state.advScope || null, asOf: state.advAsOf }); state.lastAdvanced = run.id; flash('advanced', run.status === 'ok' ? 'ok' : run.status === 'no-data' ? 'warn' : run.status === 'partial' ? 'bad' : 'warn', run.status === 'no-data' ? run.message : `Advanced analytics applied by ${run.by.name}: ${run.insights.length} insights over ${run.debtsAnalysed} debt(s).${run.gaps.length + run.inconsistencies.length ? ` ${run.gaps.length} data gap(s) and ${run.inconsistencies.length} inconsistency(ies) highlighted.` : ''}`); }); } },
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'adv-scope' }, 'Scope'), h('select', { id: 'adv-scope', onChange: (e) => { state.advScope = e.target.value; } }, [['', 'All debts'], ...DEBT_TYPES.map((t) => [t, `${t} debts only`])].map(([v, t]) => h('option', { value: v, selected: state.advScope === v ? true : null }, t)))),
+          h('div', { class: 'field' }, h('label', { for: 'adv-asof' }, 'As of'), h('input', { id: 'adv-asof', type: 'date', value: state.advAsOf, onInput: (e) => { state.advAsOf = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Apply advanced analytics')))),
+    flashBox('advanced'),
+    body,
+    h('section', { class: 'panel' }, table('Analytics usage log (who did what, when)', ['When', 'User', 'Role', 'Outcome', 'What they did'],
+      usage.map((e) => h('tr', {}, td(when(e.at)), td(`${e.actorName} (${e.actorId})`), td(e.actorRole ?? ''), td(badge(e.outcome)), td(e.summary))))));
+}
+
 // ---------- STORY-004: TxDOT integration job ----------
 function integrationScreen() {
   const attempts = auditLog(ctx, { recordType: 'TxDOT integration' }).slice(0, 60);
@@ -520,7 +575,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, integration: integrationScreen, bonds: bondsScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

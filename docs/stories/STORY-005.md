@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given debt data, when I apply advanced analytics, then the system provides detailed insights.
-- [ ] Given incomplete data, when I apply analytics, then the system highlights data gaps.
-- [ ] Trust: Advanced analytics usage is logged with user actions.
+- [x] Given debt data, when I apply advanced analytics, then the system provides detailed insights.
+- [x] Given incomplete data, when I apply analytics, then the system highlights data gaps.
+- [x] Trust: Advanced analytics usage is logged with user actions.
 
 When every box above is ticked, stop and show the demo.

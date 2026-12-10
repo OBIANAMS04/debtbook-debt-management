@@ -18,6 +18,14 @@ export const PERMISSIONS = {
   // Release 2
   'security.manage': ['administrator'],
   'audit.conduct': ['auditor', 'administrator'],
+  'analytics.advanced': ['debt manager', 'finance analyst', 'risk reviewer', 'auditor', 'administrator'],
+};
+
+/** How a Release 2 permission reads in a refusal ("the vendor staff role may not <label>"). r0 wording is unchanged. */
+export const PERMISSION_LABELS = {
+  'security.manage': 'manage security lockouts',
+  'audit.conduct': 'conduct compliance audits',
+  'analytics.advanced': 'apply advanced analytics',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */
@@ -90,7 +98,7 @@ export function authorize(ctx, actorId, permission, { action, recordType, record
   if (!actor) reason = `account ${actorId ?? '(none)'} is not known to TxDOT identity management`;
   else if (!actor.active) reason = `${actor.display_name}'s account is deactivated in TxDOT identity management`;
   else if (ctx.store.read('lockouts').some((l) => l.id === actorId && !l.clearedAt)) reason = `${actor.display_name}'s account is locked after repeated refused requests (possible security breach); an administrator must clear it`;
-  else if (!(PERMISSIONS[permission] ?? []).includes(actor.role)) reason = `the ${actor.role} role may not ${permission.replace('.', ' ').replace('-', ' ')}`;
+  else if (!(PERMISSIONS[permission] ?? []).includes(actor.role)) reason = `the ${actor.role} role may not ${PERMISSION_LABELS[permission] ?? permission.replace('.', ' ').replace('-', ' ')}`;
   if (reason) {
     logAudit(ctx, actorId, { action, recordType, recordId, outcome: 'refused', summary: `Refused: ${reason}. Nothing was changed or shown.` });
     throw new AccessDeniedError(`Not allowed: ${reason}.`, { actorId, permission });

@@ -284,21 +284,35 @@
       "criteria": [
         {
           "text": "Given debt data, when I apply advanced analytics, then the system provides detailed insights.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-005.test.mjs \"STORY-005 AC1\": eight sections, each with a plain-English insight, hand-checked against the sample book: weighted rate 3.53%, HHI 3,353 (high, largest debt 45.79%), 7.69% variable, 18.71% retired, coverage 2.48x with do102/do104 under 1.5x, FY2027 scheduled debt service $117,204,625, maturity ladder sums to $2,276,250,000; failure path: a failing section is reported failed and the rest run; empty scope says 'No data available'. Chrome: Advanced Reporting Dashboard, framework/screens/r2-STORY-005.png."
         },
         {
           "text": "Given incomplete data, when I apply analytics, then the system highlights data gaps.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-005.test.mjs \"STORY-005 AC2\": the planned Series 2027 debt's missing interest rate, coverage ratio and schedule are highlighted per debt and field (completeness 87.5%); removing a coverage ratio adds a gap and the section reports what it covers; failure path: inconsistent data (outstanding over original) is highlighted and left out of the figures. Chrome: 'Data gaps and inconsistencies' panel."
         },
         {
           "text": "Trust: Advanced analytics usage is logged with user actions.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-005.test.mjs \"STORY-005 AC3\": every use writes an audit entry with the user id, role, timestamp, the user action ('apply advanced analytics') and the options chosen (scope, as-of, sections); refusals logged. Chrome: Analytics usage log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/advanced.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "app/app.css",
+        "tests/r2-story-005.test.mjs",
+        "framework/screens/r2-STORY-005.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-005.test.mjs"
+      ],
+      "notes": "Plain deterministic arithmetic over the sample debt book; no AI and no external service. The fiscal-year trend counts scheduled lines only (the sample schedules are sparse) and says so; the forecasting dashboard (STORY-009/011) projects the rest. Working in the demo, not in production.",
+      "updated_at": "2026-12-10T10:08:54.668Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
