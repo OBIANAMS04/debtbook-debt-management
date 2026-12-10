@@ -384,3 +384,5 @@ How our plan keeps line items on time:
   progress, discuss problems and agree action.
 - **9.2.4** Access to TxDOT facilities, systems and staff is requested through the contract manager, and
   only for people who have met IRSR 4.4 and 4.8.
+- **9.2.5** We also work with the contract manager on any other area the State of Texas Procurement and
+  Contract Management Guide (version 4.0) identifies, providing the records and information requested.

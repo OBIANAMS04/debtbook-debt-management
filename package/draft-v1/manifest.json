@@ -1,9 +1,9 @@
 {
   "package": "TxDOT RFO 601440000054425 DebtBook's-Debt Management: Colaberry response package (draft-v1)",
   "rfo_number": "601440000054425",
-  "built_at": "2026-12-10T05:54:33.567Z",
+  "built_at": "2026-12-10T05:55:32.046Z",
   "draft_dir": "docs/proposal/draft-v1",
-  "git_commit": "f5f65fd88e6b6f220c9b876e6f0379fc5d376613",
+  "git_commit": "ce47d61dfc1ea7e6189194ba48c12b214de58b25",
   "status": "DRAFT / NOT FOR SUBMISSION",
   "go_decision": null,
   "go_decision_note": "A human go/no-go is required (the gold gate). This script never sets it. Exporting is not submitting.",
@@ -15,9 +15,9 @@
   },
   "compliance_counts": {
     "rows": 83,
-    "addressed": 55,
+    "addressed": 56,
     "placeholder": 27,
-    "missing": 1
+    "missing": 0
   },
   "placeholders_per_section": {
     "Section 1 – Execution of Response": 7,
@@ -59,83 +59,83 @@
     {
       "name": "Section-01-execution-of-response.pdf",
       "bytes": 39825,
-      "sha256": "d99fb6b58513f999c1d3e0ce96ea18552bd99d80c01ea7b9f9b6b77db7cdc081",
+      "sha256": "3694892671dcddba925151094d33a12894c29f7fc0b52a7bf469bd1cfb8b2568",
       "role": "RFO §13 section document",
       "pages": 2
     },
     {
       "name": "Section-02-preferences-schedule.pdf",
       "bytes": 34968,
-      "sha256": "68c50d627312680beb8ab9ee83595875add13a2bdc22d247b9a69628134d4c8e",
+      "sha256": "05b797696769e42daa73802102e9402f6d3e487dbc69337b51820b16b50eb293",
       "role": "RFO §13 section document",
       "pages": 1
     },
     {
       "name": "Section-03-price-schedule.pdf",
       "bytes": 39756,
-      "sha256": "3e7e08872f552abb8cd350f6af625f6af09595541afe434010bcbc8f9810e6b3",
+      "sha256": "793bcb746d213198c56bcc85e4b6df93976aef9c0b37d85a88c83ed40126686d",
       "role": "RFO §13 section document",
       "pages": 2
     },
     {
       "name": "Section-04-child-support-obligation-schedule.pdf",
       "bytes": 33573,
-      "sha256": "a1fbec8855227059d2c4d6109eddd4769441ee5ffbab19dca6fd5f61c6a06ca6",
+      "sha256": "36f37a47655a96911ee0e6ea60571f1446b90dafa7aba98145cffed295aef305",
       "role": "RFO §13 section document",
       "pages": 1
     },
     {
       "name": "Section-05-approach-to-work.pdf",
-      "bytes": 108830,
-      "sha256": "cf1ffaa6f021605e8d034dd7e32af95e339ff7ec1dd4a6f1f6be7deb30d47ffd",
+      "bytes": 110635,
+      "sha256": "2d745c7ef7ccb3e6fdb90c06031ec86af86278feeb259ed7ccdb413760961fae",
       "role": "RFO §13 section document",
-      "pages": 11
+      "pages": 12
     },
     {
       "name": "Section-06-assumptions-schedule.pdf",
       "bytes": 39563,
-      "sha256": "71ea62806f6e790b6a18d6ff5fa0dffd6255c19f01d09373fbf3ee4a5a7dab5b",
+      "sha256": "643bfaeb5244700f31f7ded24e7842d5b23988ce3ae74b4c5f36e3b9e216d14c",
       "role": "RFO §13 section document",
       "pages": 2
     },
     {
       "name": "Section-07-exceptions-schedule.pdf",
       "bytes": 35642,
-      "sha256": "3be7218178bfcf674a6eff9b7161688bde0ae2cfed44d716c5af2d8a9ee859c4",
+      "sha256": "de26deb052ad91d60c4fb4e54e298408d78daa910ef0d42a4813946d266dae2c",
       "role": "RFO §13 section document",
       "pages": 1
     },
     {
       "name": "Section-08-delivery-method-schedule.pdf",
       "bytes": 34289,
-      "sha256": "52bc4058a0ac124f241bdf1a47d1806b5ac366bb282c27e373f6af6ccbdfd2d1",
+      "sha256": "facf62fb442304beef7141fc155b599c9822ba53f61e8cc7c4de5c67756ba90e",
       "role": "RFO §13 section document",
       "pages": 1
     },
     {
       "name": "Section-09-addenda.pdf",
       "bytes": 33064,
-      "sha256": "f6f573681b66121428520f24165af6596bb129c19e4083133b6aac155dfd10b0",
+      "sha256": "a579f42e8207559d8b4fdcf8109fe28f474bdbb0c22f406f8525bbeb003bb14c",
       "role": "RFO §13 section document",
       "pages": 1
     },
     {
       "name": "Section-10-ai-explanation.pdf",
       "bytes": 51839,
-      "sha256": "09831873867b77620dcbd4e88e5786916a7182a4abc720ee19d963d40b2978a8",
+      "sha256": "7a50a8ceecb2fec86ddf045d1e7a4ac085631f5f5c73882afd0656759115971e",
       "role": "RFO §13 section document",
       "pages": 3
     },
     {
       "name": "compliance-matrix.html",
-      "bytes": 24024,
-      "sha256": "f78b5ab20d1c5668dd2c0f4e5b4adde6a3caafec4255cca17b06f85e26587b5f",
+      "bytes": 24098,
+      "sha256": "b474441d1482505953cd96d9876b3f3f8dd2a4d389e7231aa0f7a09a4943bcae",
       "role": "compliance matrix (internal)"
     },
     {
       "name": "compliance-matrix.pdf",
-      "bytes": 96635,
-      "sha256": "f06cee8607603b21f604e3696a3ea6449c448579010ac32e71d70917a60f42e7",
+      "bytes": 96535,
+      "sha256": "b49413cc0264d5efbb3bbdf72b9db3ebb81ae09241c25c3957c6421530007715",
       "role": "compliance matrix (internal)",
       "pages": 7
     },
@@ -165,8 +165,8 @@
     },
     {
       "name": "html/Section-05-approach-to-work.html",
-      "bytes": 35509,
-      "sha256": "da322674ef046f7f65be498f36643d6d4940d207d09eee8599ba473e09d5455e",
+      "bytes": 35733,
+      "sha256": "b7c9811880ad787ef97f5cbeab4d77707f7a3d822ae1b9a1cc38ad1458ebf234",
       "role": "printable source page"
     },
     {
