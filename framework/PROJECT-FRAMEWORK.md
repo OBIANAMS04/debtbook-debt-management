@@ -83,7 +83,7 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 | M0 | STORY-000: the Command Center, all nine tabs, verified by the portal | **Done 9 Dec** |
 | M1 | STORY-900, the connected demo (**verified 9 Dec**); the project introduction (**handed in 9 Dec**); P1 orientation, P2 client contact and P3 draft (**pushed 9 Dec**) | Done 9 Dec |
 | M2 | P4 collection drafted; P5 review run 1 (61.5) and run 2 (73.4); P6 human QA checklist; P7 package builder (10 PDFs, compliance matrix, manifest); tours speak natural voices in Chrome. Gold gate and submission wait on Ali's answers | Done 10 Dec |
-| M3 | "Section 1" wording everywhere; Foundation stories 001–004 and 013 **verified 10 Dec** (Release 0 complete); independent P5 review run 3 (72.3) with 15 writing fixes; P1–P3 recommitted for Release 1 | Done 10 Dec |
+| M3 | "Section 1" wording everywhere; Foundation stories 001–004 and 013 **verified 10 Dec** (Release 0 complete); independent P5 review run 3 (72.3) with 15 writing fixes; P1–P3 recommitted for Release 1. Deck: https://obianams04.github.io/debtbook-debt-management/framework/presentations/m3/ | Done 10 Dec |
 | M4 | P1–P3 confirmed (Orient step in SYNAPSE); P4 request to Sharath; Ali's answers folded in; next Release 2 stories; demo recordings | 12 Dec |
 | M5 | P8: Ali's final sign-off and submission (only Ali marks it submitted) | 15 Dec |
 
