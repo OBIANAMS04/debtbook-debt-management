@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.
-- [ ] Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.
-- [ ] Trust: Scoring activities are logged with user details and timestamps.
+- [x] Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.
+- [x] Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.
+- [x] Trust: Scoring activities are logged with user details and timestamps.
 
 When every box above is ticked, stop and show the demo.

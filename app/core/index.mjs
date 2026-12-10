@@ -12,3 +12,4 @@ export * from './bonds.mjs';
 export * from './security.mjs';
 export * from './compliance.mjs';
 export * from './advanced.mjs';
+export * from './scoring.mjs';

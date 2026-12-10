@@ -15,6 +15,7 @@ import {
   DATA_POLICY, CIPHER,
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
+  evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
 } from './core/index.mjs';
 
 // ---------- tiny DOM helper ----------
@@ -69,6 +70,7 @@ const SCREENS = [
   { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
   { id: 'integration', label: 'TxDOT integration job', story: 'STORY-004' },
   { id: 'bonds', label: 'Bond management dashboard', story: 'STORY-013' },
+  { id: 'scoring', label: 'Scoring Dashboard', story: 'STORY-008' },
   { id: 'security', label: 'Security events', story: 'STORY-006' },
   { id: 'compliance', label: 'Compliance Dashboard', story: 'STORY-007' },
   { id: 'audit', label: 'Audit log', story: 'trust' },
@@ -108,6 +110,10 @@ const fresh = () => ({
   advScope: '',
   advAsOf: today,
   lastAdvanced: null,
+  scoreForm: { name: '', responses: Object.fromEntries(SCORING_CRITERIA.map((c) => [c.id, ''])) },
+  scoreSelected: null,
+  tieFirst: {},
+  tieWhy: {},
   digestCheck: null,
 });
 let state = fresh();
@@ -378,6 +384,62 @@ function advancedScreen() {
       usage.map((e) => h('tr', {}, td(when(e.at)), td(`${e.actorName} (${e.actorId})`), td(e.actorRole ?? ''), td(badge(e.outcome)), td(e.summary))))));
 }
 
+// ---------- STORY-008: Scoring Dashboard ----------
+function scoringScreen() {
+  const ranking = rankSolicitation(ctx, SAMPLE_SOLICITATION);
+  const sel = ranking.rows.find((r) => r.id === state.scoreSelected) ?? null;
+  const log = auditLog(ctx, { recordType: 'Proposal score' }).slice(0, 10);
+  const f = state.scoreForm;
+  const form = h('form', { 'aria-labelledby': 'score-h', onSubmit: (e) => { e.preventDefault(); act('scoring', () => {
+    const out = evaluateSubmission(ctx, state.actor, { solicitationId: SAMPLE_SOLICITATION, name: f.name, responses: f.responses });
+    state.scoreSelected = out.score.id;
+    const tie = out.ranking.unresolved.find((t) => t.scoreIds.includes(out.score.id));
+    flash('scoring', tie ? 'warn' : 'ok', out.repeated ? `"${out.score.name}" was already scored (${out.score.id}): ${out.score.total} of 100. Nothing new was written.` : `"${out.score.name}" scored ${out.score.total} of 100 (advisory, awaiting an evaluator).${tie ? ` TIE: ${tie.names.join(' and ')} each scored ${tie.total}. No rank is given until a person resolves it below.` : ''}`);
+  }, 'score'); } },
+    h('h2', { id: 'score-h' }, 'Evaluate a submission'),
+    h('p', { class: 'small muted' }, `Solicitation: ${SAMPLE_SOLICITATION}. Load a fictional sample or type your own.`),
+    h('div', { class: 'actions' }, SAMPLE_SUBMISSIONS.map((x) => h('button', { type: 'button', class: 'secondary', onClick: () => { state.scoreForm = { name: x.name, responses: { ...x.responses } }; render(); } }, `Load ${x.name.replace(' (fictional)', '')}`))),
+    h('div', { class: 'field' }, h('label', { for: 'score-name' }, 'Submission name'), h('input', { id: 'score-name', value: f.name, 'aria-invalid': state.invalid.score?.has('name') ? 'true' : null, onInput: (e) => { f.name = e.target.value; } })),
+    SCORING_CRITERIA.map((c) => h('div', { class: 'field' },
+      h('label', { for: `score-${c.id}` }, `${c.label} (weight ${c.weight})`),
+      h('textarea', { id: `score-${c.id}`, rows: '2', 'aria-invalid': state.invalid.score?.has(`responses.${c.id}`) ? 'true' : null, onInput: (e) => { f.responses[c.id] = e.target.value; } }, f.responses[c.id]))),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Evaluate submission')));
+  const rows = ranking.rows.map((r) => h('tr', { class: r.tie && !r.tie.resolved ? 'row--tie' : null, 'aria-selected': sel?.id === r.id ? 'true' : null },
+    td(r.rank == null ? badge('TIE', 'alert') : String(r.rank), 'num'),
+    td(h('span', {}, r.name, h('br'), h('span', { class: 'muted small' }, r.id))),
+    td(String(r.total), 'num'),
+    td(r.tie ? (r.tie.resolved ? badge('tie resolved', 'ok') : badge('manual resolution required', 'alert')) : badge(r.reviewStatus, 'info')),
+    td(h('button', { type: 'button', class: 'link', 'aria-label': `Details for ${r.name}`, onClick: () => { state.scoreSelected = r.id; render(); } }, 'Details'))));
+  return h('div', {},
+    h('h1', {}, 'Scoring Dashboard'),
+    h('p', { class: 'lede' }, `Weighted scoring of submissions. This release uses a transparent rules-based stand-in for the AI model — no external AI service is called: each criterion has four evidence signals and the matched words are quoted back. ${SCORING_ADVISORY}`),
+    flashBox('scoring'),
+    h('div', { class: 'grid grid--wide-left' },
+      h('div', { class: 'stack' },
+        h('section', { class: 'panel' }, table(`Ranking — ${SAMPLE_SOLICITATION}`, ['Rank', 'Submission', 'Score', 'Status', ''], rows.length ? rows : [h('tr', {}, h('td', { colspan: '5' }, 'No submissions scored yet.'))], { numeric: [0, 2] })),
+        ranking.unresolved.map((t) => h('section', { class: 'panel panel--warn', role: 'region', 'aria-label': `Tie at ${t.total}` },
+          h('h2', {}, `Tie at ${t.total} points — manual resolution required`),
+          h('p', { class: 'small' }, `${t.names.join(' and ')} scored the same. A person decides the order and records why; until then neither is ranked.`),
+          h('form', { onSubmit: (e) => { e.preventDefault(); act('scoring', () => {
+            const first = state.tieFirst[t.key] ?? t.scoreIds[0];
+            const out = resolveTie(ctx, state.actor, SAMPLE_SOLICITATION, { order: [first, ...t.scoreIds.filter((id) => id !== first)], rationale: state.tieWhy[t.key] ?? '' });
+            flash('scoring', 'ok', `Tie resolved by ${out.resolution.resolvedBy.name}: ${out.ranking.rows.filter((r) => t.scoreIds.includes(r.id)).map((r) => `${r.rank}. ${r.name}`).join(', ')}.`);
+          }); } },
+            h('div', { class: 'fields' },
+              h('div', { class: 'field' }, h('label', { for: `tie-first-${t.key}` }, 'Rank first'), h('select', { id: `tie-first-${t.key}`, onChange: (e) => { state.tieFirst[t.key] = e.target.value; } }, t.scoreIds.map((id, i) => h('option', { value: id, selected: (state.tieFirst[t.key] ?? t.scoreIds[0]) === id ? true : null }, t.names[i])))),
+              h('div', { class: 'field' }, h('label', { for: `tie-why-${t.key}` }, 'Rationale'), h('input', { id: `tie-why-${t.key}`, value: state.tieWhy[t.key] ?? '', onInput: (e) => { state.tieWhy[t.key] = e.target.value; } }))),
+            h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Resolve tie'))))),
+        sel ? h('section', { class: 'panel' },
+          h('h2', {}, `${sel.name}: ${sel.total} of 100`),
+          h('p', { class: 'small muted' }, `Evaluated ${when(sel.evaluatedAt)} by ${sel.evaluatedBy.name} (${sel.evaluatedBy.role}, ${sel.evaluatedBy.id}) · ${SCORING_METHOD}`),
+          table('Points by criterion, with the evidence found', ['Criterion', 'Signals', 'Points', 'Evidence'],
+            sel.criteria.map((c) => h('tr', {}, td(`${c.label} (${c.weight})`), td(`${c.matched} of ${c.of}`, 'num'), td(String(c.points), 'num'), td(c.evidence.length ? h('ul', { class: 'small' }, c.evidence.map((x) => h('li', {}, x))) : h('span', { class: 'muted' }, 'none found')))), { numeric: [1, 2] }),
+          h('p', { class: 'advisory' }, sel.advisory)) : null),
+      h('section', { class: 'panel' }, form)),
+    h('section', { class: 'panel' }, table('Scoring activity log (user details and timestamps)', ['When', 'User', 'Role', 'Outcome', 'What happened'],
+      log.map((e) => h('tr', {}, td(when(e.at)), td(`${e.actorName} (${e.actorId})`), td(e.actorRole ?? ''), td(badge(e.outcome)), td(e.summary))))));
+}
+
 // ---------- STORY-004: TxDOT integration job ----------
 function integrationScreen() {
   const attempts = auditLog(ctx, { recordType: 'TxDOT integration' }).slice(0, 60);
@@ -575,7 +637,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

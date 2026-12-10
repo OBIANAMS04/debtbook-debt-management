@@ -439,21 +439,35 @@
       "criteria": [
         {
           "text": "Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-008.test.mjs \"STORY-008 AC1\": a submission gets a weighted score (four criteria, weights 30/20/25/25) from the rules-based stand-in for the AI model, with per-criterion signals matched, points and quoted evidence; e.g. Firm D 22.5+10+12.5+18.75 = 63.75; labelled advisory, awaiting an evaluator; deterministic and idempotent; failure paths: input errors refused with every reason, a scoring algorithm failure gives no score. Chrome: Scoring Dashboard, framework/screens/r2-STORY-008.png."
         },
         {
           "text": "Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-008.test.mjs \"STORY-008 AC2\": Firm D and Firm E both score 63.75: the tie is highlighted (alert in the log, highlighted rows and panel), neither is ranked until a debt manager or administrator resolves it with a rationale of at least 10 characters; then ranks 2 and 3 are given. Chrome: TIE rows and 'Resolve tie'."
         },
         {
           "text": "Trust: Scoring activities are logged with user details and timestamps.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-008.test.mjs \"STORY-008 AC3\": each evaluation, tie alert and resolution is an audit entry with user id, name, role and timestamp; scores store evaluatedBy, resolutions store resolvedBy; the compliance audit finds no unaudited scoring record. Chrome: Scoring activity log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/scoring.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "app/app.css",
+        "tests/r2-story-008.test.mjs",
+        "framework/screens/r2-STORY-008.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-008.test.mjs"
+      ],
+      "notes": "\"AI analysis\" here is a transparent, deterministic rules-based stand-in for the AI model (evidence matching on the response text); no external AI service is called. Every score is advisory and a person resolves ties. The demo has no procurement-officer role: finance analysts and debt managers evaluate, debt managers and administrators resolve ties. Sample firms C, D and E are fictional. Working in the demo, not in production.",
+      "updated_at": "2026-12-10T10:12:09.267Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
