@@ -588,21 +588,33 @@
       "criteria": [
         {
           "text": "Given a new bond issuance, when I enter the details, then the system should track and schedule payments.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-013.test.mjs \"STORY-013 AC1\": issuance Series 2026C creates bond + debt and a 10-payment semiannual schedule summing to par; incorrect details rejected."
         },
         {
           "text": "Given a scheduled payment, when it is due, then the system should automate the financial reporting.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-013.test.mjs \"STORY-013 AC2\": due-payment job produces the financial report entry and an EMMA continuing-disclosure reminder per due payment, idempotently; reminder with no recipient recorded as NOT sent."
         },
         {
           "text": "Trust: The system logs all bond issuance and payment activities with audit history.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-013.test.mjs \"STORY-013 AC3\": issuance, generated schedule, reports, reminders and payments all in the audit history; framework/screens/r0-STORY-013.png and r0-audit-log.png."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/bonds.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "framework/screens/r0-STORY-013.png",
+        "framework/screens/r0-audit-log.png",
+        "framework/screens/r0-mobile-bonds.png"
+      ],
+      "tests_added": [
+        "tests/r0-story-013.test.mjs"
+      ],
+      "notes": "Working in the demo. Reminders are in-app only (no email leaves the workspace). If the audit entry cannot be written, the change is not made (single all-or-nothing write).",
+      "updated_at": "2026-12-10T09:06:36.055Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

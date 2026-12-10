@@ -254,6 +254,18 @@ function home(m) {
         h('span', { class: 'card__more', 'aria-hidden': 'true' }, 'Open the preview →'),
       ),
     ),
+    // Release r0: a working workspace over the domain core in app/core. Its data is sample data as well.
+    section(
+      'Release r0 workspace',
+      h(
+        'a',
+        { class: 'card card--wide', href: 'app/index.html' },
+        h('span', { class: 'card__top' }, h('span', { class: 'card__label' }, 'Working in the demo, sample data')),
+        h('span', { class: 'card__value' }, 'Open the r0 workspace'),
+        h('span', { class: 'card__note' }, 'Debt records, risk analysis, reporting, the TxDOT integration job and bond issuances, working in the demo against a simulated TxDOT endpoint. Not in production.'),
+        h('span', { class: 'card__more', 'aria-hidden': 'true' }, 'Open the workspace →'),
+      ),
+    ),
     section('Where the build stands', h('div', { class: 'grid grid--3' }, counts)),
     section('Where you are in the plan', h('div', { class: 'grid grid--2' }, scheduleCard, focusCard)),
     section(

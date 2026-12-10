@@ -1,0 +1,448 @@
+// DebtBook r0 workspace — five screens over the domain core in app/core, plus the audit log.
+// Sample data from demo/demo-spec.json, kept in this browser's localStorage. Working in the demo, not in production.
+
+import {
+  createLocalStore, createContext, seedFromDemoSpec, SYSTEM_ACTORS, auditLog,
+  listDebts, createDebt, updatePaymentSchedule, DEBT_TYPES, DEBT_STATUSES, RATE_TYPES, LINE_STATUSES,
+  runAnalysis, METHOD,
+  generateReport, NO_DATA,
+  createSimulatedTxdotEndpoint, createTxdotAdapter, syncDebts, ENDPOINT_LABEL, ENDPOINT_MODES,
+  issueBond, processDuePayments, recordPayment, FREQUENCIES,
+  localDay, formatMoney, round2,
+  ValidationError, AccessDeniedError, StoreUnavailableError,
+} from './core/index.mjs';
+
+// ---------- tiny DOM helper ----------
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked') el.checked = Boolean(v);
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+}
+
+const money = (n) => (n == null ? '—' : formatMoney(n));
+const when = (iso) => (iso ? new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
+const day = (d) => (d ? new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { dateStyle: 'medium' }) : '—');
+const badge = (text, tone = text) => h('span', { class: `badge badge--${String(tone).replace(/\s+/g, '-')}` }, text);
+const table = (caption, head, rows, { numeric = [] } = {}) =>
+  h('div', { class: 'table-wrap' },
+    h('table', {},
+      h('caption', {}, caption),
+      h('thead', {}, h('tr', {}, head.map((t, i) => h('th', { scope: 'col', class: numeric.includes(i) ? 'num' : null }, t)))),
+      h('tbody', {}, rows)));
+const td = (v, cls) => h('td', { class: cls }, v);
+
+// ---------- state ----------
+const store = createLocalStore(window.localStorage);
+const ctx = createContext({ store });
+const LEDGER_KEY = 'debtbook.r0.txdot-sim-ledger';
+const ledger = new Map(JSON.parse(localStorage.getItem(LEDGER_KEY) ?? '[]'));
+const saveLedger = () => localStorage.setItem(LEDGER_KEY, JSON.stringify([...ledger]));
+const endpoint = createSimulatedTxdotEndpoint({ ledger });
+
+const today = localDay(new Date());
+const SCREENS = [
+  { id: 'debts', label: 'Debt Management Dashboard', story: 'STORY-001' },
+  { id: 'analytics', label: 'AI Analytics Dashboard', story: 'STORY-002' },
+  { id: 'reports', label: 'Reporting Dashboard', story: 'STORY-003' },
+  { id: 'integration', label: 'TxDOT integration job', story: 'STORY-004' },
+  { id: 'bonds', label: 'Bond management dashboard', story: 'STORY-013' },
+  { id: 'audit', label: 'Audit log', story: 'trust' },
+];
+const fresh = () => ({
+  actor: 'p101',
+  flash: {},
+  invalid: {},
+  forms: {
+    debt: { name: '', debtType: 'bond', originalAmount: '', outstandingBalance: '', issueDate: '', maturityDate: '', interestRate: '', rateType: 'fixed', coverageRatio: '', status: 'active', owner: 'p101' },
+    bond: { seriesName: '', name: '', parAmount: '', interestRate: '', issueDate: today, finalMaturity: '', frequency: 'semiannual', coverageRatio: '' },
+  },
+  simulateDbDown: false,
+  schedule: null,
+  analysisAsOf: today,
+  lastAnalysis: null,
+  reportScope: '',
+  reportAsOf: today,
+  lastReport: null,
+  endpointMode: 'ok',
+  timeoutMs: '1500',
+  maxRetries: '2',
+  syncing: false,
+  lastSync: null,
+  bondSelected: null,
+  dueAsOf: today,
+  lastDue: null,
+  auditType: '',
+  auditOutcome: '',
+});
+let state = fresh();
+
+async function seed() {
+  const res = await fetch('../demo/demo-spec.json');
+  if (!res.ok) throw new Error(`demo/demo-spec.json answered HTTP ${res.status}`);
+  store.reset(seedFromDemoSpec(await res.json()));
+  ledger.clear();
+  saveLedger();
+}
+
+// ---------- actions: every core error becomes a message on the screen, never a silent failure ----------
+function flash(screen, tone, text, list = null) {
+  state.flash[screen] = { tone, text, list };
+}
+async function act(screen, fn, formId = null) {
+  state.flash[screen] = null;
+  if (formId) state.invalid[formId] = new Set();
+  try {
+    await fn();
+  } catch (err) {
+    if (err instanceof ValidationError) {
+      flash(screen, 'bad', err.message.split(':')[0] + '. Fix these and try again:', err.errors.map((e) => e.message));
+      if (formId) state.invalid[formId] = new Set(err.errors.map((e) => e.field));
+    } else if (err instanceof AccessDeniedError) {
+      flash(screen, 'bad', `${err.message} The refusal is in the audit log.`);
+    } else if (err instanceof StoreUnavailableError) {
+      flash(screen, 'bad', err.message);
+    } else {
+      flash(screen, 'bad', `Something went wrong: ${err.message}`);
+      console.error(err);
+    }
+  }
+  render();
+  document.getElementById(`flash-${screen}`)?.focus();
+}
+const flashBox = (screen) => {
+  const f = state.flash[screen];
+  return h('div', { id: `flash-${screen}`, tabindex: '-1', role: f?.tone === 'bad' ? 'alert' : 'status', class: f ? `msg msg--${f.tone}` : 'msg' },
+    f ? [h('strong', {}, f.text), f.list ? h('ul', {}, f.list.map((x) => h('li', {}, x))) : null] : null);
+};
+
+// ---------- form fields bound to state.forms ----------
+function field(formId, name, label, { type = 'text', options = null, hint = null, inputmode = null } = {}) {
+  const id = `${formId}-${name}`;
+  const invalid = state.invalid[formId]?.has(name) ? 'true' : null;
+  const onInput = (e) => {
+    state.forms[formId][name] = e.target.value;
+  };
+  const control = options
+    ? h('select', { id, name, 'aria-invalid': invalid, onChange: onInput }, options.map(([v, t]) => h('option', { value: v, selected: state.forms[formId][name] === v ? true : null }, t)))
+    : h('input', { id, name, type, inputmode, value: state.forms[formId][name], 'aria-invalid': invalid, 'aria-describedby': hint ? `${id}-hint` : null, onInput });
+  return h('div', { class: 'field' }, h('label', { for: id }, label), control, hint ? h('span', { class: 'hint', id: `${id}-hint` }, hint) : null);
+}
+
+const people = () => store.read('people');
+const personName = (id) => people().find((p) => p.id === id)?.display_name ?? SYSTEM_ACTORS.find((a) => a.id === id)?.display_name ?? id;
+
+// ---------- STORY-001: Debt Management Dashboard ----------
+function openSchedule(debt) {
+  state.schedule = { debtId: debt.id, lines: debt.schedule.map((l) => ({ ...l })) };
+}
+function debtsScreen() {
+  const debts = listDebts(ctx);
+  const outstanding = round2(debts.reduce((t, d) => t + d.outstandingBalance, 0));
+  const selected = state.schedule ? debts.find((d) => d.id === state.schedule.debtId) : null;
+  const createForm = h('form', {
+    'aria-labelledby': 'create-debt-h',
+    onSubmit: (e) => {
+      e.preventDefault();
+      act('debts', () => {
+        if (state.simulateDbDown) store.setAvailable(false);
+        try {
+          const d = createDebt(ctx, state.actor, state.forms.debt);
+          flash('debts', 'ok', `Saved ${d.name} as ${d.id}. The change is in the audit log.`);
+          state.forms.debt = fresh().forms.debt;
+          openSchedule(d);
+        } finally {
+          store.setAvailable(true);
+        }
+      }, 'debt');
+    },
+  },
+  h('h2', { id: 'create-debt-h' }, 'Create debt record'),
+  h('div', { class: 'fields' },
+    field('debt', 'name', 'Debt name'),
+    field('debt', 'debtType', 'Debt type', { options: DEBT_TYPES.map((t) => [t, t]) }),
+    field('debt', 'originalAmount', 'Original amount (USD)', { inputmode: 'decimal' }),
+    field('debt', 'outstandingBalance', 'Outstanding balance (USD)', { inputmode: 'decimal' }),
+    field('debt', 'issueDate', 'Issue date', { type: 'date' }),
+    field('debt', 'maturityDate', 'Maturity date', { type: 'date' }),
+    field('debt', 'interestRate', 'Interest rate (%)', { inputmode: 'decimal' }),
+    field('debt', 'rateType', 'Rate type', { options: RATE_TYPES.map((t) => [t, t]) }),
+    field('debt', 'coverageRatio', 'Coverage ratio (x)', { inputmode: 'decimal', hint: 'Pledged revenue ÷ annual debt service' }),
+    field('debt', 'status', 'Status', { options: DEBT_STATUSES.map((t) => [t, t]) }),
+    field('debt', 'owner', 'Owner', { options: people().filter((p) => p.role === 'debt manager').map((p) => [p.id, p.display_name]) })),
+  h('div', { class: 'actions' },
+    h('button', { type: 'submit' }, 'Save debt record'),
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'sim-db', checked: state.simulateDbDown, onChange: (e) => { state.simulateDbDown = e.target.checked; } }), 'Simulate a database connection failure on save')));
+
+  const list = table('Debt records', ['Debt', 'Type', 'Outstanding', 'Maturity', 'Status', ''],
+    debts.map((d) => h('tr', { 'aria-selected': selected?.id === d.id ? 'true' : null },
+      td(h('span', {}, d.name, h('br'), h('span', { class: 'muted small' }, d.id))), td(d.debtType), td(money(d.outstandingBalance), 'num'), td(day(d.maturityDate)), td(badge(d.status, 'info')),
+      td(h('button', { type: 'button', class: 'link', 'aria-label': `Payment schedule for ${d.name}`, onClick: () => { openSchedule(d); render(); document.getElementById('schedule-h')?.focus(); } }, 'Payment schedule')))),
+    { numeric: [2] });
+
+  return h('div', {},
+    h('h1', {}, 'Debt Management Dashboard'),
+    h('p', { class: 'lede' }, 'Create debt records and keep their payment schedules current. Invalid data is refused with the reason; every change is written to the audit log with who, when, and the before and after.'),
+    h('div', { class: 'kpis' },
+      kpi('Debt records', String(debts.length), `${debts.filter((d) => d.status === 'active').length} active`),
+      kpi('Outstanding', money(outstanding), 'All records'),
+      kpi('Acting as', personName(state.actor), 'Change it in the header')),
+    flashBox('debts'),
+    h('div', { class: 'grid grid--wide-left' }, h('section', { class: 'panel' }, list), h('section', { class: 'panel' }, createForm)),
+    selected ? scheduleEditor(selected) : null);
+}
+
+function scheduleEditor(debt) {
+  const lines = state.schedule.lines;
+  const set = (i, k) => (e) => { lines[i][k] = e.target.value; };
+  const rows = lines.map((l, i) => h('tr', {},
+    td(h('input', { type: 'date', value: l.dueDate ?? '', 'aria-label': `Line ${i + 1} due date`, onInput: set(i, 'dueDate') })),
+    td(h('input', { inputmode: 'decimal', value: l.principalDue ?? '', 'aria-label': `Line ${i + 1} principal`, onInput: set(i, 'principalDue') })),
+    td(h('input', { inputmode: 'decimal', value: l.interestDue ?? '', 'aria-label': `Line ${i + 1} interest`, onInput: set(i, 'interestDue') })),
+    td(h('select', { 'aria-label': `Line ${i + 1} status`, onChange: set(i, 'status') }, LINE_STATUSES.map((s) => h('option', { value: s, selected: l.status === s ? true : null }, s)))),
+    td(h('button', { type: 'button', class: 'secondary', 'aria-label': `Remove line ${i + 1}`, onClick: () => { lines.splice(i, 1); render(); } }, 'Remove'))));
+  const history = auditLog(ctx, { recordId: debt.id }).slice(0, 5);
+  return h('section', { class: 'panel', 'aria-labelledby': 'schedule-h' },
+    h('h2', { id: 'schedule-h', tabindex: '-1' }, `Payment schedule — ${debt.name}`),
+    h('p', { class: 'muted small' }, `Term ${day(debt.issueDate)} to ${day(debt.maturityDate)} · version ${debt.version} · ${debt.schedule.length} saved line(s)`),
+    table('Schedule lines (edit, then save)', ['Due date', 'Principal (USD)', 'Interest (USD)', 'Status', ''], rows),
+    h('div', { class: 'actions' },
+      h('button', { type: 'button', class: 'secondary', onClick: () => { lines.push({ dueDate: '', principalDue: '', interestDue: '', status: 'upcoming' }); render(); } }, 'Add line'),
+      h('button', { type: 'button', onClick: () => act('debts', () => {
+        const saved = updatePaymentSchedule(ctx, state.actor, debt.id, lines);
+        openSchedule(saved);
+        flash('debts', 'ok', `Payment schedule for ${saved.name} saved: ${saved.schedule.length} line(s), version ${saved.version}. Before and after are in the audit log.`);
+      }) }, 'Save payment schedule')),
+    h('h3', { class: 'small', style: null }, 'Latest audit entries for this record'),
+    history.length ? h('ul', { class: 'small' }, history.map((e) => h('li', {}, `${when(e.at)} · ${e.actorName} · `, badge(e.outcome), ` ${e.summary}`))) : h('p', { class: 'muted small' }, 'No entries yet.'));
+}
+
+function kpi(label, value, note) {
+  return h('div', { class: 'kpi' }, h('div', { class: 'kpi__label' }, label), h('div', { class: 'kpi__value' }, value), note ? h('div', { class: 'kpi__note' }, note) : null);
+}
+
+// ---------- STORY-002: AI Analytics Dashboard ----------
+function analyticsScreen() {
+  const all = store.read('assessments');
+  const lastRunId = state.lastAnalysis ?? all.at(-1)?.runId ?? null;
+  const results = all.filter((a) => a.runId === lastRunId);
+  const runs = auditLog(ctx).filter((e) => e.action === 'analyze').slice(0, 8);
+  const card = (r) => h('article', { class: `card card--${r.status === 'assessed' ? r.riskLevel : r.status}` },
+    h('h3', {}, h('span', {}, r.debtName), r.status === 'assessed' ? badge(`${r.riskLevel} risk`, r.riskLevel) : badge(r.status === 'incomplete' ? 'missing data' : r.status, r.status)),
+    r.status === 'assessed'
+      ? [h('p', { class: 'small' }, `Score ${r.score} of 10 · `, badge(r.reviewStatus, 'info')),
+        h('ul', {}, r.factors.map((f) => h('li', {}, `${f.label}: ${f.reason} (+${f.points})`))),
+        h('p', { class: 'advisory' }, r.advisory)]
+      : h('p', { class: 'small', role: r.status === 'incomplete' ? 'alert' : null }, r.message));
+  return h('div', {},
+    h('h1', {}, 'AI Analytics Dashboard'),
+    h('p', { class: 'lede' }, 'Repayment-risk assessment over the historical debt data. This release uses a transparent rules-based stand-in for the AI model — no external AI service is called — and every rating is advisory: a risk reviewer decides.'),
+    h('section', { class: 'panel' },
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('analytics', () => { const run = runAnalysis(ctx, state.actor, { asOf: state.analysisAsOf }); state.lastAnalysis = run.runId; const alerts = run.results.filter((r) => r.status === 'incomplete'); flash('analytics', alerts.length ? 'warn' : 'ok', `Analysis run by ${personName(state.actor)} at ${when(run.at)}: ${run.results.filter((r) => r.status === 'assessed').length} debts rated.${alerts.length ? ` ${alerts.length} debt(s) need missing information:` : ''}`, alerts.length ? alerts.map((a) => a.message) : null); }); } },
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'an-asof' }, 'As of'), h('input', { id: 'an-asof', type: 'date', value: state.analysisAsOf, onInput: (e) => { state.analysisAsOf = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Run risk analysis'), h('span', { class: 'muted small' }, `Method: ${METHOD}`)))),
+    flashBox('analytics'),
+    h('section', { class: 'panel' },
+      h('h2', {}, lastRunId ? `Results of the latest run (${when(results[0]?.runAt)}, by ${personName(results[0]?.runBy)})` : 'No analysis has been run yet'),
+      results.length ? h('div', { class: 'cards' }, results.map(card)) : h('p', { class: 'empty' }, 'Run the analysis to see risk assessments.')),
+    h('section', { class: 'panel' },
+      table('Analysis log (timestamp and user id of every result)', ['When', 'User id', 'Name', 'Outcome', 'Result'],
+        runs.map((e) => h('tr', {}, td(when(e.at)), td(e.actorId), td(e.actorName), td(badge(e.outcome)), td(e.summary))))));
+}
+
+// ---------- STORY-003: Reporting Dashboard ----------
+function reportsScreen() {
+  const reports = store.read('reports');
+  const r = reports.find((x) => x.id === state.lastReport) ?? reports.at(-1) ?? null;
+  const m = r?.metrics;
+  const body = !r
+    ? h('p', { class: 'empty' }, 'Generate a report to see the key metrics.')
+    : !m
+      ? h('p', { class: 'empty', role: 'status' }, NO_DATA, h('br'), h('span', { class: 'small' }, r.message))
+      : h('div', {},
+        h('div', { class: 'kpis' },
+          kpi('Total outstanding', money(m.totalOutstanding), `${m.debtCount} active debts`),
+          kpi('Debt service, next 12 months', money(m.debtServiceNext12.total), `${money(m.debtServiceNext12.principal)} principal · ${money(m.debtServiceNext12.interest)} interest`),
+          kpi('Original amount', money(m.totalOriginal), `${Math.round((m.totalOutstanding / m.totalOriginal) * 100)}% still outstanding`),
+          kpi('Next maturity', day(m.upcomingMaturities[0]?.maturityDate), m.upcomingMaturities[0]?.name)),
+        h('div', { class: 'grid' },
+          h('div', {}, table('Outstanding by debt type', ['Type', 'Debts', 'Outstanding', 'Share'],
+            m.byType.map((t) => h('tr', {}, td(t.debtType), td(String(t.count), 'num'), td(money(t.outstanding), 'num'),
+              h('td', {}, h('div', { class: 'bar', role: 'img', 'aria-label': `${t.share}% of outstanding` }, h('span', { 'data-w': t.share })), `${t.share}%`))),
+            { numeric: [1, 2] })),
+          h('div', {}, table('Upcoming maturities', ['Debt', 'Matures', 'Outstanding'],
+            m.upcomingMaturities.map((u) => h('tr', {}, td(u.name), td(day(u.maturityDate)), td(money(u.outstanding), 'num'))), { numeric: [2] }))),
+        h('div', { class: 'panel' }, table('Debt service due in the next 12 months', ['Due', 'Debt', 'Principal', 'Interest'],
+          m.debtServiceNext12.lines.map((l) => h('tr', {}, td(day(l.dueDate)), td(l.debtName), td(money(l.principalDue), 'num'), td(money(l.interestDue), 'num'))), { numeric: [2, 3] })));
+  return h('div', {},
+    h('h1', {}, 'Reporting Dashboard'),
+    h('p', { class: 'lede' }, 'Key debt metrics, generated on demand. A scope with no debts says so instead of showing zeros. Every generation is logged with the user who asked for it.'),
+    h('section', { class: 'panel' },
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('reports', () => { const rep = generateReport(ctx, state.actor, { debtType: state.reportScope || null, asOf: state.reportAsOf }); state.lastReport = rep.id; flash('reports', rep.metrics ? 'ok' : 'warn', rep.metrics ? `Generated "${rep.title}" for ${rep.requestedBy.name} (${rep.requestedBy.role}).` : rep.message); }); } },
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'rp-scope' }, 'Scope'), h('select', { id: 'rp-scope', onChange: (e) => { state.reportScope = e.target.value; } }, [['', 'All debts'], ...DEBT_TYPES.map((t) => [t, `${t} debts only`])].map(([v, t]) => h('option', { value: v, selected: state.reportScope === v ? true : null }, t)))),
+          h('div', { class: 'field' }, h('label', { for: 'rp-asof' }, 'As of'), h('input', { id: 'rp-asof', type: 'date', value: state.reportAsOf, onInput: (e) => { state.reportAsOf = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Generate report')))),
+    flashBox('reports'),
+    h('section', { class: 'panel' }, h('h2', {}, r ? r.title : 'Report'), r ? h('p', { class: 'muted small' }, `Generated ${when(r.generatedAt)} for ${r.requestedBy.name} (${r.requestedBy.role}, ${r.requestedBy.id})`) : null, body),
+    h('section', { class: 'panel' }, table('Report generation log', ['When', 'Requested by', 'Role', 'Scope', 'Result'],
+      [...reports].reverse().slice(0, 8).map((x) => h('tr', {}, td(when(x.generatedAt)), td(`${x.requestedBy.name} (${x.requestedBy.id})`), td(x.requestedBy.role), td(x.scope), td(x.metrics ? badge('ok') : badge(NO_DATA, 'alert')))))));
+}
+
+// ---------- STORY-004: TxDOT integration job ----------
+function integrationScreen() {
+  const attempts = auditLog(ctx, { recordType: 'TxDOT integration' }).slice(0, 60);
+  const s = state.lastSync;
+  return h('div', {},
+    h('h1', {}, 'TxDOT integration job'),
+    h('p', { class: 'lede' }, 'Sends debt records to the TxDOT financial system. In this release the far end is a simulated endpoint inside this repo; switch it into each failure the story names. Every call has a timeout and capped retries, the job is idempotent, and every attempt is logged.'),
+    h('section', { class: 'panel' },
+      h('p', {}, badge('SIMULATED', 'sim'), ' ', h('strong', {}, ENDPOINT_LABEL), h('br'), h('span', { class: 'small' }, `Records in the simulated ledger: ${endpoint.count()}`)),
+      h('form', { onSubmit: (e) => {
+        e.preventDefault();
+        state.syncing = true;
+        render();
+        act('integration', async () => {
+          endpoint.setMode(state.endpointMode);
+          const adapter = createTxdotAdapter({ endpoint, timeoutMs: Number(state.timeoutMs), maxRetries: Number(state.maxRetries) });
+          try {
+            const job = await syncDebts(ctx, state.actor, adapter);
+            state.lastSync = job;
+            const c = job.counts;
+            flash('integration', c.failed ? 'bad' : 'ok', `Job finished: ${c.created} created, ${c.updated} updated, ${c.unchanged} unchanged, ${c.skipped} skipped, ${c.failed} failed.`, c.failed ? job.results.filter((r) => r.outcome === 'failed').map((r) => `${r.debtId}: ${r.message}`) : null);
+          } finally {
+            saveLedger();
+            state.syncing = false;
+          }
+        });
+      } },
+      h('div', { class: 'fields' },
+        h('div', { class: 'field' }, h('label', { for: 'int-mode' }, 'Simulated endpoint behaviour'),
+          h('select', { id: 'int-mode', onChange: (e) => { state.endpointMode = e.target.value; } }, ENDPOINT_MODES.map((m) => h('option', { value: m, selected: state.endpointMode === m ? true : null }, { ok: 'Available', down: 'Endpoint down', timeout: 'Network timeout', auth: 'Authentication failure', mismatch: 'Data mismatch', 'bad-format': 'Unexpected data format' }[m])))),
+        h('div', { class: 'field' }, h('label', { for: 'int-timeout' }, 'Timeout per call (ms)'), h('input', { id: 'int-timeout', type: 'number', min: '50', max: '10000', value: state.timeoutMs, onInput: (e) => { state.timeoutMs = e.target.value; } })),
+        h('div', { class: 'field' }, h('label', { for: 'int-retries' }, 'Retries (cap 0–5)'), h('input', { id: 'int-retries', type: 'number', min: '0', max: '5', value: state.maxRetries, onInput: (e) => { state.maxRetries = e.target.value; } }))),
+      h('div', { class: 'actions' }, h('button', { type: 'submit', disabled: state.syncing }, state.syncing ? 'Synchronizing…' : 'Run integration now')))),
+    flashBox('integration'),
+    s ? h('section', { class: 'panel' }, table(`Latest job ${s.jobId} (${when(s.startedAt)})`, ['Debt', 'Outcome', 'Attempts', 'Detail'],
+      s.results.map((r) => h('tr', {}, td(r.debtId), td(badge(r.outcome)), td(String(r.attempts?.length ?? 0), 'num'), td(r.message ?? (r.attempts?.length ? `Accepted on attempt ${r.attempts.at(-1).n}` : '')))), { numeric: [2] })) : null,
+    h('section', { class: 'panel' }, table('Integration attempt log (newest first)', ['When', 'Record', 'Outcome', 'Detail'],
+      attempts.map((e) => h('tr', {}, td(when(e.at)), td(e.recordId), td(badge(e.outcome)), td(e.summary))))));
+}
+
+// ---------- STORY-013: Bond management dashboard ----------
+function bondsScreen() {
+  const bonds = store.read('bonds');
+  const debts = listDebts(ctx);
+  const sel = bonds.find((b) => b.id === state.bondSelected);
+  const selDebt = sel ? debts.find((d) => d.id === sel.debtId) : null;
+  const reports = store.read('financialReports').reverse();
+  const reminders = store.read('reminders').reverse();
+  const nextDue = (b) => debts.find((d) => d.id === b.debtId)?.schedule.find((l) => l.status === 'upcoming');
+  const issueForm = h('form', { 'aria-labelledby': 'issue-h', onSubmit: (e) => { e.preventDefault(); act('bonds', () => { const { bond, debt } = issueBond(ctx, state.actor, state.forms.bond); state.bondSelected = bond.id; state.forms.bond = fresh().forms.bond; flash('bonds', 'ok', `Issuance ${bond.seriesName} saved (${bond.id}). ${debt.schedule.length} payments scheduled, first due ${day(debt.schedule[0].dueDate)}.`); }, 'bond'); } },
+    h('h2', { id: 'issue-h' }, 'Enter a bond issuance'),
+    h('div', { class: 'fields' },
+      field('bond', 'seriesName', 'Series name'),
+      field('bond', 'name', 'Debt name (optional)'),
+      field('bond', 'parAmount', 'Par amount (USD)', { inputmode: 'decimal' }),
+      field('bond', 'interestRate', 'Coupon rate (%)', { inputmode: 'decimal' }),
+      field('bond', 'issueDate', 'Issue date', { type: 'date' }),
+      field('bond', 'finalMaturity', 'Final maturity', { type: 'date' }),
+      field('bond', 'frequency', 'Payments', { options: Object.keys(FREQUENCIES).map((f) => [f, f]) }),
+      field('bond', 'coverageRatio', 'Coverage ratio (x)', { inputmode: 'decimal' })),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Save issuance and schedule payments')));
+  return h('div', {},
+    h('h1', {}, 'Bond management dashboard'),
+    h('p', { class: 'lede' }, 'Enter an issuance and the debt-service schedule is generated. When a scheduled payment falls due, the due-payment job produces the financial report entry and an EMMA continuing-disclosure reminder. Every issuance and payment activity is in the audit history.'),
+    flashBox('bonds'),
+    h('div', { class: 'grid grid--wide-left' },
+      h('section', { class: 'panel' }, table('Bond issues', ['Series', 'Par', 'Rate', 'Final maturity', 'Next payment', ''],
+        bonds.map((b) => { const n = nextDue(b); return h('tr', { 'aria-selected': sel?.id === b.id ? 'true' : null }, td(b.seriesName), td(money(b.parAmount), 'num'), td(b.interestRate == null ? '—' : `${b.interestRate}%`, 'num'), td(day(b.finalMaturity)), td(n ? `${day(n.dueDate)} · ${money(round2(n.principalDue + n.interestDue))}` : '—'), td(h('button', { type: 'button', class: 'link', 'aria-label': `Schedule for ${b.seriesName}`, onClick: () => { state.bondSelected = b.id; render(); document.getElementById('bond-sched-h')?.focus(); } }, 'Schedule'))); }),
+        { numeric: [1, 2] })),
+      h('section', { class: 'panel' }, issueForm)),
+    selDebt ? h('section', { class: 'panel', 'aria-labelledby': 'bond-sched-h' },
+      h('h2', { id: 'bond-sched-h', tabindex: '-1' }, `Debt-service schedule — ${sel.seriesName}`),
+      selDebt.schedule.length
+        ? table(`${selDebt.schedule.length} payments · outstanding ${money(selDebt.outstandingBalance)}`, ['Due', 'Principal', 'Interest', 'Total', 'Status', ''],
+          selDebt.schedule.map((l) => h('tr', {}, td(day(l.dueDate)), td(money(l.principalDue), 'num'), td(money(l.interestDue), 'num'), td(money(round2(l.principalDue + l.interestDue)), 'num'), td(badge(l.status)),
+            td(l.status === 'upcoming' ? h('button', { type: 'button', class: 'secondary', 'aria-label': `Record payment due ${day(l.dueDate)}`, onClick: () => act('bonds', () => { recordPayment(ctx, state.actor, { debtId: selDebt.id, lineId: l.id, paidOn: l.dueDate, amount: round2(l.principalDue + l.interestDue) }); flash('bonds', 'ok', `Payment of ${money(round2(l.principalDue + l.interestDue))} recorded for ${day(l.dueDate)}.`); }) }, 'Record payment') : ''))),
+          { numeric: [1, 2, 3] })
+        : h('p', { class: 'empty' }, 'No payment schedule yet: this issuance has no rate or dates set.')) : null,
+    h('section', { class: 'panel' },
+      h('h2', {}, 'Due-payment automation'),
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('bonds', () => { const run = processDuePayments(ctx, 'sys-scheduler', { asOf: state.dueAsOf }); state.lastDue = run; const notSent = run.processed.filter((p) => p.reminder.status !== 'sent'); flash('bonds', notSent.length ? 'bad' : 'ok', `Due-payment job as of ${day(run.asOf)}: ${run.processed.length} new payment(s) reported and reminded, ${run.alreadyReported} already reported earlier.`, notSent.length ? notSent.map((p) => `Reminder NOT sent for ${p.report.seriesName} due ${p.report.dueDate}: no active disclosure officer`) : null); }); } },
+        h('div', { class: 'fields' }, h('div', { class: 'field' }, h('label', { for: 'due-asof' }, 'Run as of'), h('input', { id: 'due-asof', type: 'date', value: state.dueAsOf, onInput: (e) => { state.dueAsOf = e.target.value; } }), h('span', { class: 'hint' }, 'Runs as the scheduled job; pick a later date to see payments fall due'))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Run due-payment job')))),
+    h('div', { class: 'grid' },
+      h('section', { class: 'panel' }, table('Financial reports produced', ['Due', 'Series', 'Principal', 'Interest', 'Produced'],
+        reports.slice(0, 10).map((r) => h('tr', {}, td(day(r.dueDate)), td(r.seriesName), td(money(r.principal), 'num'), td(money(r.interest), 'num'), td(when(r.generatedAt)))), { numeric: [2, 3] })),
+      h('section', { class: 'panel' }, table('EMMA disclosure reminders', ['Respond by', 'Recipient', 'Status', 'Message'],
+        reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
+}
+
+// ---------- Audit log ----------
+function auditScreen() {
+  const all = auditLog(ctx);
+  const types = [...new Set(all.map((e) => e.recordType))].sort();
+  const rows = all.filter((e) => (!state.auditType || e.recordType === state.auditType) && (!state.auditOutcome || e.outcome === state.auditOutcome));
+  const detail = (e) => (e.before != null || e.after != null || e.details ? h('details', {}, h('summary', {}, 'Before / after'), h('pre', {}, JSON.stringify({ before: e.before, after: e.after, details: e.details }, null, 1))) : '');
+  return h('div', {},
+    h('h1', {}, 'Audit log'),
+    h('p', { class: 'lede' }, 'Append-only. Every change, analysis, report, integration attempt, refusal and rejection, with who and when. Entries from the sample history in demo/demo-spec.json come first in time; everything you do here is added on top.'),
+    h('section', { class: 'panel' },
+      h('div', { class: 'fields', style: null },
+        h('div', { class: 'field' }, h('label', { for: 'au-type' }, 'Record type'), h('select', { id: 'au-type', onChange: (e) => { state.auditType = e.target.value; render(); } }, [['', 'All'], ...types.map((t) => [t, t])].map(([v, t]) => h('option', { value: v, selected: state.auditType === v ? true : null }, t)))),
+        h('div', { class: 'field' }, h('label', { for: 'au-outcome' }, 'Outcome'), h('select', { id: 'au-outcome', onChange: (e) => { state.auditOutcome = e.target.value; render(); } }, [['', 'All'], ['ok', 'ok'], ['refused', 'refused'], ['rejected', 'rejected'], ['failed', 'failed'], ['alert', 'alert']].map(([v, t]) => h('option', { value: v, selected: state.auditOutcome === v ? true : null }, t)))))),
+    h('section', { class: 'panel' }, table(`${rows.length} of ${all.length} entries, newest first`, ['When', 'Who', 'Action', 'Record', 'Outcome', 'What happened'],
+      rows.slice(0, 200).map((e) => h('tr', {}, td(when(e.at)), td(h('span', {}, e.actorName, h('br'), h('span', { class: 'muted small' }, `${e.actorId}${e.actorRole ? ` · ${e.actorRole}` : ''}`))), td(e.action), td(h('span', {}, e.recordType, h('br'), h('span', { class: 'muted small' }, e.recordId ?? ''))), td(badge(e.outcome)), td(h('span', {}, e.summary, detail(e))))))));
+}
+
+// ---------- shell ----------
+const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, integration: integrationScreen, bonds: bondsScreen, audit: auditScreen };
+const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
+
+function render() {
+  const id = route();
+  const screen = SCREENS.find((s) => s.id === id);
+  document.title = `${screen.label} · DebtBook workspace (sample data)`;
+  let view;
+  try {
+    view = VIEWS[id]();
+  } catch (err) {
+    console.error(err);
+    view = h('div', { class: 'msg msg--bad', role: 'alert' }, h('strong', {}, 'This screen could not be shown: '), err.message);
+  }
+  const actorOptions = [...people().map((p) => [p.id, `${p.display_name} — ${p.role}${p.active ? '' : ' (deactivated)'}`]), ...SYSTEM_ACTORS.map((a) => [a.id, a.display_name])];
+  app.replaceChildren(
+    h('header', { class: 'top' },
+      h('div', { class: 'top__row' },
+        h('div', { class: 'top__brand' }, h('span', { class: 'top__kicker' }, 'TxDOT Debt Book · Release r0 Foundation'), h('span', { class: 'top__name' }, 'Debt management workspace')),
+        h('div', { class: 'top__tools' },
+          h('label', { for: 'actor' }, 'Acting as'),
+          h('select', { id: 'actor', onChange: (e) => { state.actor = e.target.value; render(); } }, actorOptions.map(([v, t]) => h('option', { value: v, selected: state.actor === v ? true : null }, t))),
+          h('button', { type: 'button', class: 'secondary', onClick: async () => { if (!window.confirm('Reset the sample debt book? Your changes and the audit entries you added will be cleared.')) return; await seed(); state = fresh(); render(); } }, 'Reset sample data'),
+          h('a', { href: '../index.html' }, 'Command Center'))),
+      h('nav', { class: 'tabs', 'aria-label': 'Screens' }, SCREENS.map((s) => h('a', { href: `#${s.id}`, 'aria-current': s.id === id ? 'page' : null }, s.label)))),
+    h('main', { id: 'main' }, view),
+    h('footer', { class: 'foot' }, 'Domain core: app/core/*.mjs (runs in Node tests and this page). Tests: tests/r0-*.test.mjs. Data lives in this browser only (localStorage); nothing is sent anywhere.'));
+  app.querySelector('main h1')?.setAttribute('tabindex', '-1');
+  for (const bar of app.querySelectorAll('.bar > span[data-w]')) bar.style.width = `${Math.min(100, Number(bar.dataset.w))}%`;
+  app.removeAttribute('aria-busy');
+}
+
+const app = document.getElementById('app');
+window.addEventListener('hashchange', () => { render(); document.querySelector('main h1')?.focus?.(); });
+try {
+  if (store.isEmpty()) await seed();
+  render();
+} catch (err) {
+  console.error(err);
+  app.replaceChildren(h('p', { class: 'msg msg--bad', role: 'alert' }, `The workspace could not start: ${err.message}`));
+  app.removeAttribute('aria-busy');
+}
