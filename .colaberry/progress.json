@@ -892,6 +892,46 @@
         "points_awarded": null,
         "outstanding": []
       }
+    },
+    {
+      "id": "STORY-P2",
+      "release": "r1",
+      "acceptance_total": 4,
+      "criteria": [
+        {
+          "text": "Given the solicitation, When I identify the client contact, Then I use ONLY the contract-managing contact whose information is included, and never anyone else at the client.",
+          "passed": true
+        },
+        {
+          "text": "Given the pursuit is active, When I engage the client, Then I email the authorized contact at least once, as a DRAFT held for Ali, never auto-sent.",
+          "passed": true
+        },
+        {
+          "text": "Given the client holds a meeting, When one is scheduled, Then I bring a prepared set of questions to ask.",
+          "passed": true
+        },
+        {
+          "text": "Trust: the only external person contacted about this pursuit is the one authorized client contact, and every outreach is a draft Ali approves before it is sent.",
+          "passed": true
+        }
+      ],
+      "files_touched": [
+        "docs/proposal/P2-CLIENT-CONTACT.md"
+      ],
+      "tests_added": [],
+      "notes": "Single contact: the Purchasing Contact named in RFO 8.1. One email drafted and held for Ali (N-24); 11 meeting questions. Nothing sent.",
+      "updated_at": "2026-12-10T01:07:24.203Z",
+      "verification": {
+        "state": "submitted",
+        "criteria_passed": 4,
+        "criteria_total": 4,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
     }
   ]
 }

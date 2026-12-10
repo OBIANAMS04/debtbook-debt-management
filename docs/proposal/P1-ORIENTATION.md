@@ -173,6 +173,11 @@ decision for Ali, and P3 will raise it as a need.
 
 ## 8. Needs this orientation raises (go to P4, routed to Ali or Sharath)
 
+0. **Bid-critical, SOW 1.6.7 (line 1534):** the solution must be "a purpose-built debt management platform" and
+   TxDOT "require[s] vendors primary commercial offering to include municipal debt administration as a core
+   function". Colaberry's eligibility depends on Ali's bid strategy (prime with our own platform, or partner
+   or resell a vendor whose core offering is debt administration). Decide this first, because it shapes
+   Section 5.
 1. Addendum 1: read it on the Procurement Website and confirm whether the due date is 12/15 or 12/18
    (Ali; only a registered vendor can open it).
 2. Bid strategy against a solicitation titled "DebtBook": our own platform, or reseller or partner (Ali).
