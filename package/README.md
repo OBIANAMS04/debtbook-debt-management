@@ -11,10 +11,10 @@ DRAFT / NOT FOR SUBMISSION, and `manifest.json` keeps `go_decision: null` until 
 
 | File | What it is |
 |---|---|
-| `Section-01-…pdf` to `Section-10-…pdf` | One PDF per RFO §13 section, each with the §13 header ("Section N – Title"), the solicitation line, page numbers, a DRAFT banner and a diagonal watermark. Open needs show as yellow [PLACEHOLDER] text. Not encrypted, not password protected, nothing embedded (RFO §13). |
+| `Section-01-…pdf` to `Section-10-…pdf` | One PDF per RFO Section 13 section, each with the Section 13 header ("Section N – Title"), the solicitation line, page numbers, a DRAFT banner and a diagonal watermark. Open needs show as yellow [PLACEHOLDER] text. Not encrypted, not password protected, nothing embedded (RFO Section 13). |
 | `html/` | The printable page each PDF was printed from. |
 | `price/PRICE-FILE-SEALED.txt` | A placeholder only. The Price Schedule (5-04 Price Schedule.xlsx) is completed and sealed by Ali and Kes, is never in this repository, and is added by them at submission. No numbers are written here. |
-| `compliance-matrix.html` / `.pdf` | Every RFO §13 section, every SOW item (1 to 3.1) and AI points i–xii, with where the draft addresses it and its status: addressed, placeholder or missing. Internal; not one of the ten sections. |
+| `compliance-matrix.html` / `.pdf` | Every RFO Section 13 section, every SOW item (1 to 3.1) and AI points i–xii, with where the draft addresses it and its status: addressed, placeholder or missing. Internal; not one of the ten sections. |
 | `manifest.json` | Build time, draft folder, git commit, status, `go_decision: null`, each file's bytes and sha256, placeholders per section and the open needs (N-xx). |
 | `preview-section-05.png` | The first screen of Section 5, to check the header, banner and watermark at a glance. |
 
@@ -39,7 +39,7 @@ is missing). It stops with an error if any of the ten section files is missing.
 4. **Signatures and forms.** Ali signs the Execution of Response, any Addenda and the TxDOT forms; owner details for
    the Child Support Obligation Schedule go only on TxDOT's form.
 5. **Hand-off email.** The package goes to Sharath by email with **"[Gov Proposal]"** in the subject.
-6. **Sharath submits** on TxDOT's Procurement Website (Euna) before the Response Deadline (RFO §12: "one signed and
-   dated Response through the Procurement Website"; §12.2: a Response emailed to TxDOT personnel "will be invalid").
+6. **Sharath submits** on TxDOT's Procurement Website (Euna) before the Response Deadline (RFO Section 12: "one signed and
+   dated Response through the Procurement Website"; Section 12.2: a Response emailed to TxDOT personnel "will be invalid").
 
 Until step 6 is done by a person, this is a draft. Exporting is not submitting.

@@ -2,7 +2,7 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 8: "The respondent must input the Delivery Method for each line item under the
+> RFO Section 13, Section 8: "The respondent must input the Delivery Method for each line item under the
 > 'Requirement Category' column" (TxDOT's form 8-08 Delivery Methods Schedule.xlsx). SOW 1.3 points here:
 > "Reference Delivery Methods Schedule."
 

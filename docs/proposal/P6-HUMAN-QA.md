@@ -6,17 +6,17 @@ box fails, write the fix in the notes column. Then rebuild the package and start
 
 Reviewer: ____________________  Package version: ____________  Date: ____________
 
-## A. Pass/fail gate (§13, §14.1): a miss here eliminates the Response
+## A. Pass/fail gate (Section 13, Section 14.1): a miss here eliminates the Response
 
 | # | Check | Source | OK | Notes |
 |---|---|---|---|---|
-| A1 | All ten documents are present, each a **separate file**, with its section number and title in the header | RFO §13 | ☐ | |
-| A2 | 1 Execution of Response is TxDOT's own form 3-02, every field filled and signed by an authorized signer | §13, N-15 | ☐ | |
-| A3 | 4 Child Support Obligation Schedule: owners at or above 25% are listed. SSNs are on the form only, never in the repo or on Basecamp | §13, N-16 | ☐ | |
+| A1 | All ten documents are present, each a **separate file**, with its section number and title in the header | RFO Section 13 | ☐ | |
+| A2 | 1 Execution of Response is TxDOT's own form 3-02, every field filled and signed by an authorized signer | Section 13, N-15 | ☐ | |
+| A3 | 4 Child Support Obligation Schedule: owners at or above 25% are listed. SSNs are on the form only, never in the repo or on Basecamp | Section 13, N-16 | ☐ | |
 | A4 | 9 Addenda: every addendum issued (Addendum 1 at least) is signed and attached | ESBD, N-21 | ☐ | |
-| A5 | The CPA vendor performance rating is A, B or C, and the CMBL registration is current | §14.1.2, N-22 | ☐ | |
-| A6 | The Response goes in through the **Procurement Website** (Bonfire). Email submissions are invalid | §12 | ☐ | |
-| A7 | It is submitted before the deadline confirmed by Ali (15 Dec 3 PM CT, or 18 Dec if Addendum 1 moved it) | §8.5, N-21 | ☐ | |
+| A5 | The CPA vendor performance rating is A, B or C, and the CMBL registration is current | Section 14.1.2, N-22 | ☐ | |
+| A6 | The Response goes in through the **Procurement Website** (Bonfire). Email submissions are invalid | Section 12 | ☐ | |
+| A7 | It is submitted before the deadline confirmed by Ali (15 Dec 3 PM CT, or 18 Dec if Addendum 1 moved it) | Section 8.5, N-21 | ☐ | |
 
 ## B. Content
 
@@ -25,10 +25,10 @@ Reviewer: ____________________  Package version: ____________  Date: ___________
 | B1 | No `[PLACEHOLDER` text, yellow highlight, "DRAFT" banner or watermark is left in any PDF | ☐ | |
 | B2 | 5 Approach to Work answers every SOW item in SOW order, including SOW 4–9 | ☐ | |
 | B3 | SOW 1.6.7: the proposed platform's primary commercial offering includes municipal debt administration (N-01) | ☐ | |
-| B4 | 10 AI Explanation answers points i–xii and the IRSR §5 duties, and says data stays in the contiguous US | ☐ | |
+| B4 | 10 AI Explanation answers points i–xii and the IRSR Section 5 duties, and says data stays in the contiguous US | ☐ | |
 | B5 | Every RFO citation (section, form number, page) was checked against the RFO text | ☐ | |
 | B6 | No invented facts: every name, date, figure, certification and customer reference has a source in NEEDS.md | ☐ | |
-| B7 | 6 Assumptions and 7 Exceptions don't contradict the RFO (§5, §14.4). Every exception is one Ali approved (N-13) | ☐ | |
+| B7 | 6 Assumptions and 7 Exceptions don't contradict the RFO (Section 5, Section 14.4). Every exception is one Ali approved (N-13) | ☐ | |
 
 ## C. Pricing (Ali and Kes only)
 

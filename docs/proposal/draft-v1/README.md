@@ -3,10 +3,10 @@
 Response to TxDOT Request for Offer No. 601440000054425, "DebtBook's-Debt Management".
 Version 1, assembled 2026-12-09 (STORY-P3), revised the same day after judge run 1 (see ../review/P5-judge-run-1.md and P5-judge-run-2.md). Respondent: Colaberry.
 
-The layout follows RFO §13: "Respondent must submit a separate document for each section below. Each
+The layout follows RFO Section 13: "Respondent must submit a separate document for each section below. Each
 document must contain a header with the section number and title." Each file below is one of those documents.
 
-| § | Document | File | Status v1 | Owner of the gaps |
+| Section | Document | File | Status v1 | Owner of the gaps |
 |---|---|---|---|---|
 | 1 | Execution of Response | [01-execution-of-response.md](01-execution-of-response.md) | TxDOT form; we list what it needs | Ali (signature) |
 | 2 | Preferences Schedule | [02-preferences-schedule.md](02-preferences-schedule.md) | TxDOT form; facts needed | Ali |
@@ -17,7 +17,7 @@ document must contain a header with the section number and title." Each file bel
 | 7 | Exceptions Schedule | [07-exceptions-schedule.md](07-exceptions-schedule.md) | Drafted as "no Exceptions" | Ali decides |
 | 8 | Delivery Method Schedule | [08-delivery-method-schedule.md](08-delivery-method-schedule.md) | Needs the line items from 8-08 | Sharath |
 | 9 | Addenda | [09-addenda.md](09-addenda.md) | Addendum 1 to be read and signed | Ali |
-| 10 | Artificial Intelligence Explanation | [10-ai-explanation.md](10-ai-explanation.md) | **Drafted in full, points i–xii and IRSR §5** | Ali approves |
+| 10 | Artificial Intelligence Explanation | [10-ai-explanation.md](10-ai-explanation.md) | **Drafted in full, points i–xii and IRSR Section 5** | Ali approves |
 
 Open needs: [../NEEDS.md](../NEEDS.md). Each [PLACEHOLDER: N-xx …] in the drafts names its need.
 

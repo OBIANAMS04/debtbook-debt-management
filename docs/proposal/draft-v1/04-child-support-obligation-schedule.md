@@ -2,7 +2,7 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 4: "Respondent must submit a completed Child Support Obligation Schedule" (TxDOT's form
+> RFO Section 13, Section 4: "Respondent must submit a completed Child Support Obligation Schedule" (TxDOT's form
 > 4-05 Child Support Obligation Schedule.pdf).
 
 **What the RFO says.** Solicitation T&Cs VII.02(f): "CHILD SUPPORT: under Section 231.006 of the Family

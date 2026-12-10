@@ -9,8 +9,8 @@ offset that, it scored as an outsider against the RFO text only, checked every q
 against the RFO and the demo by script, and gave no credit for anything still behind a placeholder. A run 3
 by a separate reviewer, after the human inputs arrive, is still recommended.
 
-**Inputs read:** RFO-601440000054425.md (§3, §5, §10–§14, Solicitation T&Cs II–IV and VII, SOW 1–9, IRSR
-§1–§5 and Defined Terms, the AI attachment, Contract T&Cs III.10–III.11); draft-v1 README and 01–10;
+**Inputs read:** RFO-601440000054425.md (Section 3, Section 5, Section 10–Section 14, Solicitation T&Cs II–IV and VII, SOW 1–9, IRSR
+Section 1–Section 5 and Defined Terms, the AI attachment, Contract T&Cs III.10–III.11); draft-v1 README and 01–10;
 NEEDS.md; P1-ORIENTATION.md; demo/demo-spec.json; the rebuilt package (manifest, compliance matrix,
 Section 5 preview).
 
@@ -56,12 +56,12 @@ fact.
 | Section 5: project management and staffing | **Fixed** (roles, dated plan, status cadence, risk log); names are N-02. |
 | Section 5: repo path an evaluator cannot open | **Fixed.** Public URL, checked live (HTTP 200). |
 | Section 5: "raised on the morning it fell due" | **Fixed.** Now says what the demo shows: a second reminder the day before, then overdue after the Dec 8 due date passed. Checked against demo-spec.json. |
-| Section 5: proof does not transfer to the platform | **Fixed.** States plainly that the demo is not the platform and which four behaviours will be shown at a §14.4 presentation. |
+| Section 5: proof does not transfer to the platform | **Fixed.** States plainly that the demo is not the platform and which four behaviours will be shown at a Section 14.4 presentation. |
 | Section 5: internal names in placeholders | **Fixed** in all ten section files; names stay in NEEDS.md and the README index. |
-| Section 6: not comprehensive; A3 and A6 risky | **Fixed.** A6–A9 added (pilot group, login, ATO and CAB timing, training groups). A3 now says it does not change the Contract Term (RFO §5). The remote-demonstration row is removed (N-12 withdrawn). |
-| Section 7: cite III.06(b), III.06(c), §11.2 | **Fixed**, each quoted. |
+| Section 6: not comprehensive; A3 and A6 risky | **Fixed.** A6–A9 added (pilot group, login, ATO and CAB timing, training groups). A3 now says it does not change the Contract Term (RFO Section 5). The remote-demonstration row is removed (N-12 withdrawn). |
+| Section 7: cite III.06(b), III.06(c), Section 11.2 | **Fixed**, each quoted. |
 | Section 8: guessed rows | **Improved.** Labelled "Draft mapping, not form content" and cross-referenced to Section 5; still needs N-20. |
-| Section 10: vii, viii, x, iv, IRSR §5, who provides the AI | **Fixed.** IRSR §2 categories with a proposed "at least Sensitive" handling; contiguous US and no model-provider transfer outside the approved environment; a go-live reliability gate; "proposed as optional"; an IRSR 5.1–5.7 table; who provides the rating is an explicit N-10 placeholder, and the demo is stated to run no AI model. |
+| Section 10: vii, viii, x, iv, IRSR Section 5, who provides the AI | **Fixed.** IRSR Section 2 categories with a proposed "at least Sensitive" handling; contiguous US and no model-provider transfer outside the approved environment; a go-live reliability gate; "proposed as optional"; an IRSR 5.1–5.7 table; who provides the rating is an explicit N-10 placeholder, and the demo is stated to run no AI model. |
 | Section 3: pricing rules | **Fixed.** III.01(b), III.03(a)–(d), SOW 1.5.2 NOTE, 2, 6, 7, 8 and Contract T&Cs III.10, III.11 in one table. No figures. |
 | Section 2: describes unread form | **Fixed.** Cites III.04, IV.02 and III.02(e) instead. |
 
@@ -76,23 +76,23 @@ one quotation whose only difference is the RFO's curly quotes.
 
 | Need | What | Where | Owner |
 |---|---|---|---|
-| N-01 | **Bid strategy and platform** (bid-critical). Until named, SOW 1.1 "purpose-built" and 1.6.7 "primary commercial offering" cannot be scored, and every 1.6.10 capability row is unconfirmed. | §5, §10 | Ali |
-| N-02 | Named people for the five delivery roles | §5 | Ali |
-| N-03, N-04, N-05, N-06, N-07, N-09, N-26 | Publisher facts: timeline, delivery/login/hosting (must be contiguous US), warranty, SLA, GASB outputs and function names, SOC/TX-RAMP, enhanced plans | §5, §8 | Sharath (from the publisher) |
-| N-08 | Training sessions, attendees, remote or on-site | §5, §6 | Ali |
-| N-10, N-11 | Who provides the AI and where it runs; TxDOT's data classification | §10 | Sharath; Ali (ask TxDOT) |
-| N-13 | Exceptions: none, or specific ones | §7 | Ali |
-| N-14, N-15 | EIN, firm name and address; authorized signature | §1 | Ali |
-| N-16, N-17, N-25 | Read forms 3-02 and 4-05; owner details, if asked, only on the form | §1, §4 | Sharath (forms); Ali (details) |
-| N-18 | Preference facts | §2 | Ali |
-| N-19 | Price Schedule | §3 | Ali and Kes |
-| N-20 | Line items and allowed values from form 8-08 | §8 | Sharath |
-| N-21 | Read, sign and confirm Addendum 1 | §9 | Ali |
-| N-22 | CPA vendor performance rating A, B or C (**pass/fail**, RFO §14.1.2) | package | Ali |
+| N-01 | **Bid strategy and platform** (bid-critical). Until named, SOW 1.1 "purpose-built" and 1.6.7 "primary commercial offering" cannot be scored, and every 1.6.10 capability row is unconfirmed. | Section 5, Section 10 | Ali |
+| N-02 | Named people for the five delivery roles | Section 5 | Ali |
+| N-03, N-04, N-05, N-06, N-07, N-09, N-26 | Publisher facts: timeline, delivery/login/hosting (must be contiguous US), warranty, SLA, GASB outputs and function names, SOC/TX-RAMP, enhanced plans | Section 5, Section 8 | Sharath (from the publisher) |
+| N-08 | Training sessions, attendees, remote or on-site | Section 5, Section 6 | Ali |
+| N-10, N-11 | Who provides the AI and where it runs; TxDOT's data classification | Section 10 | Sharath; Ali (ask TxDOT) |
+| N-13 | Exceptions: none, or specific ones | Section 7 | Ali |
+| N-14, N-15 | EIN, firm name and address; authorized signature | Section 1 | Ali |
+| N-16, N-17, N-25 | Read forms 3-02 and 4-05; owner details, if asked, only on the form | Section 1, Section 4 | Sharath (forms); Ali (details) |
+| N-18 | Preference facts | Section 2 | Ali |
+| N-19 | Price Schedule | Section 3 | Ali and Kes |
+| N-20 | Line items and allowed values from form 8-08 | Section 8 | Sharath |
+| N-21 | Read, sign and confirm Addendum 1 | Section 9 | Ali |
+| N-22 | CPA vendor performance rating A, B or C (**pass/fail**, RFO Section 14.1.2) | package | Ali |
 | N-23 | Stand-alone certifications and HUB plan: include or not | package | Ali |
-| N-27 | Contractor AI policy (IRSR 5.2) and NIST AI RMF practice: exists, or who writes it before award | §10 (readiness) | Ali |
-| **N-28 (new)** | **Approve the Assumptions, especially A8.** A8 treats time taken by TxDOT's ATO and CAB reviews beyond the plan as outside the vendor's control under SOW 8. That protects us on liquidated damages, but TxDOT could read it as material (RFO §10.3). Keep, soften or drop. | §6 | Ali |
-| — | Transfer Sections 1, 2, 3, 4, 6, 7, 8 onto TxDOT's original forms without alteration (RFO §3); go/no-go; submission on the Procurement Website | package | Ali, Sharath |
+| N-27 | Contractor AI policy (IRSR 5.2) and NIST AI RMF practice: exists, or who writes it before award | Section 10 (readiness) | Ali |
+| **N-28 (new)** | **Approve the Assumptions, especially A8.** A8 treats time taken by TxDOT's ATO and CAB reviews beyond the plan as outside the vendor's control under SOW 8. That protects us on liquidated damages, but TxDOT could read it as material (RFO Section 10.3). Keep, soften or drop. | Section 6 | Ali |
+| — | Transfer Sections 1, 2, 3, 4, 6, 7, 8 onto TxDOT's original forms without alteration (RFO Section 3); go/no-go; submission on the Procurement Website | package | Ali, Sharath |
 
 ### B. Drafter-fixable, still open (minor)
 
@@ -111,4 +111,4 @@ one quotation whose only difference is the RFO's curly quotes.
 If every placeholder is answered as expected and the forms are transferred, Section 5 is estimated at
 about 90 and Section 10 at about 92. Both would still sit below the 95 gate on proof, because the evidence is
 a sample-data demo with no platform references. Named platform evidence (SOC reports, the publisher's
-documentation, a §14.4 demonstration) is what moves proof above 85.
+documentation, a Section 14.4 demonstration) is what moves proof above 85.

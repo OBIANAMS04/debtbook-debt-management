@@ -2,13 +2,13 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 7: each Exception must identify "the specific Solicitation document … as well as the
+> RFO Section 13, Section 7: each Exception must identify "the specific Solicitation document … as well as the
 > corresponding section name and number", with any proposed alternative language. "Blanket Exceptions to the
 > entire Solicitation are not permitted." If there are none, "Respondent must indicate this on the
 > Exceptions Schedule."
 
 **Rules that shape this schedule.**
-- RFO §11.2: "Any additional terms, conditions, or ancillary documents related to the Work that Respondent
+- RFO Section 11.2: "Any additional terms, conditions, or ancillary documents related to the Work that Respondent
   wishes to propose shall be considered Exceptions and must be clearly identified and submitted as
   Exceptions."
 - Solicitation T&Cs III.06(b): terms or ancillary documents included with the Response but not submitted as

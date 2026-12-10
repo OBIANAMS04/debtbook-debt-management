@@ -2,7 +2,7 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 1: "Respondent must submit a completed and signed Execution of Response." It is
+> RFO Section 13, Section 1: "Respondent must submit a completed and signed Execution of Response." It is
 > completed on TxDOT's form (3-02 Execution of Response.pdf in the solicitation package).
 
 **What the RFO says about the signer.** Solicitation Terms and Conditions III.02(c): "Failure to sign the
@@ -18,11 +18,11 @@ covenants, and certifies that:". The ones a reader most often checks are:
 
 | Clause | Representation |
 |---|---|
-| VII.02(f) | Child support: under Family Code §231.006, the Respondent "is not ineligible to receive the specified payment" (see Section 4) |
-| VII.02(n) | No boycott of Israel (Government Code §2271.002) |
-| VII.02(z) | No discrimination against a firearm entity or firearm trade association (Government Code §2274.002) |
+| VII.02(f) | Child support: under Family Code Section 231.006, the Respondent "is not ineligible to receive the specified payment" (see Section 4) |
+| VII.02(n) | No boycott of Israel (Government Code Section 2271.002) |
+| VII.02(z) | No discrimination against a firearm entity or firearm trade association (Government Code Section 2274.002) |
 | VII.02(aa) | E-Verify (Executive Order RP-80) |
-| VII.02(bb) | No boycott of energy companies (Government Code §2276.002) |
+| VII.02(bb) | No boycott of energy companies (Government Code Section 2276.002) |
 
 VII.02 runs from (a) to (hh), and every clause applies, not only those above. Solicitation T&Cs VII.03(a):
 "During the Solicitation process, Respondent must promptly notify TxDOT if any representation, warranty,

@@ -2,12 +2,12 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 2: "Respondent must submit a completed Preferences Schedule" (TxDOT's form 2-03
-> Preferences Schedule.pdf). Schedules "must be fully completed by Respondent without alteration" (RFO §3).
+> RFO Section 13, Section 2: "Respondent must submit a completed Preferences Schedule" (TxDOT's form 2-03
+> Preferences Schedule.pdf). Schedules "must be fully completed by Respondent without alteration" (RFO Section 3).
 
 **What the RFO says.**
 - Solicitation T&Cs III.04: "Respondent may claim a preference under Government Code Chapter 2155 and 34
-  TAC §20.306 … by identifying the Preference in the Preferences Schedule. If a Preference is not identified
+  TAC Section 20.306 … by identifying the Preference in the Preferences Schedule. If a Preference is not identified
   on the Preferences Schedule, a Preference will not be applied unless TxDOT determines that other documents
   included in the Response show a right to the Preference."
 - Solicitation T&Cs IV.02: "In case of tie Responses, one or more Preferences will be used to make an award."

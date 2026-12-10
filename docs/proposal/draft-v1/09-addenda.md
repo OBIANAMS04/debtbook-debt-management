@@ -2,7 +2,7 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 9: "Respondent must submit a signed copy of each Addendum (if any)." RFO §4.1: an Addendum
+> RFO Section 13, Section 9: "Respondent must submit a signed copy of each Addendum (if any)." RFO Section 4.1: an Addendum
 > is "A written amendment to the Solicitation issued by TxDOT through publication on the Procurement Website."
 
 | Addendum | Posted | What it changes | Signed copy |

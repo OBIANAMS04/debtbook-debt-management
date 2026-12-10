@@ -387,7 +387,7 @@ html.tour-on body { overflow-x: clip; }
     svg.appendChild(el('text', { class: 'sub', x: c, y: c + 28, 'text-anchor': 'middle' }, sub));
     host.appendChild(svg);
   }
-  var SEC = [['§1 Execution', 62.75, 73.5], ['§2 Preferences', 59.5, 65.95], ['§3 Price Schedule', 53.5, 63.2], ['§4 Child Support', 57.25, 65.95], ['§5 Approach (80 pts)', 62.15, 78.05], ['§6 Assumptions', 77.15, 85.5], ['§7 Exceptions', 82.15, 85.15], ['§8 Delivery Method', 55.45, 61.25], ['§9 Addenda', 64, 64.65], ['§10 AI Explanation', 74.85, 82.6], ['Package', 61.45, 73.4]];
+  var SEC = [['Section 1 Execution', 62.75, 73.5], ['Section 2 Preferences', 59.5, 65.95], ['Section 3 Price Schedule', 53.5, 63.2], ['Section 4 Child Support', 57.25, 65.95], ['Section 5 Approach (80 pts)', 62.15, 78.05], ['Section 6 Assumptions', 77.15, 85.5], ['Section 7 Exceptions', 82.15, 85.15], ['Section 8 Delivery Method', 55.45, 61.25], ['Section 9 Addenda', 64, 64.65], ['Section 10 AI Explanation', 74.85, 82.6], ['Package', 61.45, 73.4]];
   // Grouped bars: run 1 (grey) over run 2 (coloured against the pass mark), with a dashed line at 95.
   function runs(host) {
     var labelW = 160, w = 640, rowH = 40, plot = w - labelW - 70, top = 22, h = SEC.length * rowH + top + 6;
@@ -413,7 +413,7 @@ html.tour-on body { overflow-x: clip; }
   var charts = {
     sections: runs,
     matrix: function (h) { donut(h, [{ label: 'Addressed', value: 56, color: 'var(--ok)' }, { label: 'Placeholder', value: 27, color: 'var(--amber)' }], '83', 'matrix rows, 0 missing'); },
-    placeholders: function (h) { var rows = [['§5 Approach', 22], ['§1 Execution', 7], ['§10 AI', 5], ['§8 Delivery', 3], ['§4 Child Support', 2], ['§2 Preferences', 1], ['§3 Price', 1], ['§6 Assumptions', 1], ['§7 Exceptions', 1], ['§9 Addenda', 1]].map(function (r) { return { label: r[0], value: r[1], cls: r[1] >= 5 ? 'bad' : r[1] >= 2 ? 'warn' : '' }; }); hbars(h, rows, 22, function (r) { return String(r.value); }); },
+    placeholders: function (h) { var rows = [['Section 5 Approach', 22], ['Section 1 Execution', 7], ['Section 10 AI', 5], ['Section 8 Delivery', 3], ['Section 4 Child Support', 2], ['Section 2 Preferences', 1], ['Section 3 Price', 1], ['Section 6 Assumptions', 1], ['Section 7 Exceptions', 1], ['Section 9 Addenda', 1]].map(function (r) { return { label: r[0], value: r[1], cls: r[1] >= 5 ? 'bad' : r[1] >= 2 ? 'warn' : '' }; }); hbars(h, rows, 22, function (r) { return String(r.value); }); },
     owners: function (h) { hbars(h, [{ label: 'Ali', value: 15, cls: 'bad' }, { label: 'Sharath', value: 11, cls: 'bad' }, { label: 'Ali and Kes', value: 1 }], 15, function (r) { return r.value + ' open'; }); },
     qa: function (h) { hbars(h, [{ label: 'A · Pass/fail gate', value: 0, total: 7 }, { label: 'B · Content', value: 0, total: 7 }, { label: 'C · Pricing', value: 0, total: 3 }, { label: 'D · Format', value: 0, total: 4 }], 7, function (r) { return r.value + ' / ' + r.total; }); }
   };

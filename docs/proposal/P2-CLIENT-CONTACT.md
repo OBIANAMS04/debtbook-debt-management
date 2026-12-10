@@ -4,7 +4,7 @@ Story: STORY-P2 (Release 1, Proposal). Written 2026-12-09. Builds on [P1-ORIENTA
 
 ## 1. The one authorized contact
 
-RFO §8.1 (docs/solicitation/RFO-601440000054425.md, line 170):
+RFO Section 8.1 (docs/solicitation/RFO-601440000054425.md, line 170):
 
 > "Respondent must send all questions and communications regarding this Solicitation to the TxDOT
 > contacts listed below (the 'Purchasing Contacts') or through the Procurement Website. The Purchasing
@@ -13,16 +13,16 @@ RFO §8.1 (docs/solicitation/RFO-601440000054425.md, line 170):
 
 | Role | Name | Why this person |
 |---|---|---|
-| **Our single contact** | **Vanessa Spurlock, CTCD, CTCM**, the Primary Contact and Purchaser named on the RFO cover | She manages this contract. Her phone and email are in RFO §8.1. |
-| Backup (not used unless Ali says so) | Sara Marquez, CTCD, CTCM, Secondary Contact | Listed in §8.1. We do not write to her; one line to the client is the rule. |
+| **Our single contact** | **Vanessa Spurlock, CTCD, CTCM**, the Primary Contact and Purchaser named on the RFO cover | She manages this contract. Her phone and email are in RFO Section 8.1. |
+| Backup (not used unless Ali says so) | Sara Marquez, CTCD, CTCM, Secondary Contact | Listed in Section 8.1. We do not write to her; one line to the client is the rule. |
 
-**Nobody else at TxDOT is contacted.** That includes the evaluation team (§14.2.1), the debt-management
-staff, and anyone we might find on LinkedIn. Breaking this can disqualify the Response (§8.1).
+**Nobody else at TxDOT is contacted.** That includes the evaluation team (Section 14.2.1), the debt-management
+staff, and anyone we might find on LinkedIn. Breaking this can disqualify the Response (Section 8.1).
 Sharath is internal and is contacted in P4 and P7, not here.
 
 Timing limits we respect:
 - The question deadline was **12/02/2026** and has passed. TxDOT posted answers on 12/07.
-- Only §8.5 "minor questions" (answers that "will not affect the interpretation of the Solicitation")
+- Only Section 8.5 "minor questions" (answers that "will not affect the interpretation of the Solicitation")
   may still be answered by a Purchasing Contact. The email below therefore asks one logistics question
   and nothing about scope or price.
 
@@ -31,7 +31,7 @@ Timing limits we respect:
 Status: **DRAFT, held for Ali.** It is not sent and not scheduled; Ali sends it from his own account if he
 approves. It is kept here and in the Tab Board need, not in anyone's mailbox.
 
-> **To:** Vanessa Spurlock (Purchasing Contact, RFO §8.1)
+> **To:** Vanessa Spurlock (Purchasing Contact, RFO Section 8.1)
 > **From:** [PLACEHOLDER: Ali's name and title, Colaberry]
 > **Subject:** Solicitation 601440000054425, DebtBook's-Debt Management: Addendum 1 and Response Due Date
 >
@@ -39,12 +39,12 @@ approves. It is kept here and in the Tab Board need, not in anyone's mailbox.
 >
 > Colaberry intends to submit a Response to Solicitation No. 601440000054425, DebtBook's-Debt Management.
 >
-> One minor question, under RFO §8.5. The ESBD posting now shows "Addendum Posted" and a Response Due Date
+> One minor question, under RFO Section 8.5. The ESBD posting now shows "Addendum Posted" and a Response Due Date
 > of 12/18/2026 at 3:00 p.m., while the Calendar of Events in the RFO shows 12/15/2026. Could you confirm
 > that Addendum 1 sets the Response Due Date at 12/18/2026, 3:00 p.m. Central Time, and that Responses are
 > to be submitted through the TxDOT Procurement Website (Euna)?
 >
-> We will include a signed copy of Addendum 1 with our Response, as RFO §13 Section 9 requires.
+> We will include a signed copy of Addendum 1 with our Response, as RFO Section 13, Section 9 requires.
 >
 > Thank you,
 > [PLACEHOLDER: Ali's name, title, phone]
@@ -53,14 +53,14 @@ approves. It is kept here and in the Tab Board need, not in anyone's mailbox.
 Why this email, and only this one:
 - It builds the relationship with a single courteous touch.
 - It settles the one fact P1 left open (12/15 or 12/18).
-- It stays inside §8.5.
+- It stays inside Section 8.5.
 - It does not ask anything that would change the Response.
 
 ## 3. Questions to bring to a client meeting
 
-TxDOT may invite competitive Respondents to **presentations or discussions** (RFO §14.4). Attendance is
+TxDOT may invite competitive Respondents to **presentations or discussions** (RFO Section 14.4). Attendance is
 mandatory, and "negotiations will not be conducted during presentations or discussions".
-- Any assumption we list may be raised there (§14.4).
+- Any assumption we list may be raised there (Section 14.4).
 - The questions below are for that meeting, through the Purchasing Contact's invitation.
 - Each cites the RFO text it clarifies.
 
@@ -81,31 +81,31 @@ mandatory, and "negotiations will not be conducted during presentations or discu
 
 **Security and AI (SOW 3, 3.1; Information Resources and Security Requirements)**
 8. Has TxDOT decided whether TX-RAMP applies to this Work, and at what level? (IRSR, TX-RAMP clause)
-9. For the AI Explanation (RFO §13 Section 10): does TxDOT want the AI forecasting and risk rating
+9. For the AI Explanation (RFO Section 13, Section 10): does TxDOT want the AI forecasting and risk rating
    offered as optional? In our demo every AI output is held for a person to accept or override.
 10. Data location and the SOC reports: does TxDOT need SOC 1 Type 2 and SOC 2 Type 2 reports at go-live
-    or by an annual date? (IRSR §4.10)
+    or by an annual date? (IRSR Section 4.10)
 
 **Logistics**
-11. For the demonstration (§14.4.1): what length, which audience, and on-site or remote?
+11. For the demonstration (Section 14.4.1): what length, which audience, and on-site or remote?
 
 What we will not do in the meeting:
-- Negotiate (§14.4).
+- Negotiate (Section 14.4).
 - Discuss price outside the Price Schedule.
 - Contact anyone else afterwards.
 
 ## 4. What Ali approves
 
-- [ ] Send the §2 email to Vanessa Spurlock from his account (or tell us to hold it).
+- [ ] Send the Section 2 email to Vanessa Spurlock from his account (or tell us to hold it).
 - [ ] Confirm that Sara Marquez is not contacted.
-- [ ] Accept the §3 question list for any TxDOT presentation or discussion.
+- [ ] Accept the Section 3 question list for any TxDOT presentation or discussion.
 
 ## P2 acceptance, checked
 
-- [x] **Only the contract-managing contact named in the solicitation**: §1, Vanessa Spurlock (RFO
-  §8.1); no one else.
-- [x] **At least one email, as a DRAFT held for Ali, never auto-sent**: §2.
-- [x] **Prepared questions for a client meeting**: §3, eleven questions, each tied to an RFO or SOW
+- [x] **Only the contract-managing contact named in the solicitation**: Section 1, Vanessa Spurlock (RFO
+  Section 8.1); no one else.
+- [x] **At least one email, as a DRAFT held for Ali, never auto-sent**: Section 2.
+- [x] **Prepared questions for a client meeting**: Section 3, eleven questions, each tied to an RFO or SOW
   clause.
-- [x] **Trust: one external contact, every outreach approved by Ali first**: §1 and §4; nothing has
+- [x] **Trust: one external contact, every outreach approved by Ali first**: Section 1 and Section 4; nothing has
   been sent.

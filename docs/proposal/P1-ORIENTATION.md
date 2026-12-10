@@ -33,34 +33,34 @@ originals are on TxDOT's Procurement Website.
 | Offer validity | Irrevocable for 120 calendar days following the Response Due Date | S1 Solicitation T&Cs III.01(b) (line 701) |
 
 **Open point, for Ali:** ESBD shows **Addendum 1** and a due date of **12/18**. The addendum's text is
-on TxDOT's Procurement Website (Euna, formerly Bonfire), which we have not read. RFO §13 Section 9 says
+on TxDOT's Procurement Website (Euna, formerly Bonfire), which we have not read. RFO Section 13, Section 9 says
 "Respondent must submit a signed copy of each Addendum". **Our internal target stays 12/15**, Ali's date,
 so the 12/18 date is only a buffer. Do not rely on it until the addendum itself is read.
 
 ## 2. Scoring rubric
 
-**Stage 1, Pass/Fail (RFO §14.1, lines 374–388).** A Response that fails either criterion is rejected:
+**Stage 1, Pass/Fail (RFO Section 14.1, lines 374–388).** A Response that fails either criterion is rejected:
 - 14.1.1 *Documentation Review*: "pass" only if it includes **all Required Documentation** (the 10
-  sections in §3 below).
+  sections in Section 3 below).
 - 14.1.2 *Vendor Performance*: "pass" if the Respondent's CPA Vendor Performance Tracking System rating
   is **A, B, or C**.
 
-**Stage 2, weighted best value (RFO §14.2, lines 389–414).** "Submissions will be evaluated and scored
-on a weighted system to determine the Response offering the best value", using Gov't Code §2156.125.
+**Stage 2, weighted best value (RFO Section 14.2, lines 389–414).** "Submissions will be evaluated and scored
+on a weighted system to determine the Response offering the best value", using Gov't Code Section 2156.125.
 
-| Criterion (RFO §14.2.3, Table 1 – Evaluation Point Values) | Points |
+| Criterion (RFO Section 14.2.3, Table 1 – Evaluation Point Values) | Points |
 |---|---|
 | Respondent's approach to meeting requirements detailed in the SOW | **80** |
 | Pricing from Respondent's original submission | **20** |
 | **Total** | **100** |
 
-**Stage 3, optional (RFO §14.4).** TxDOT may hold presentations, which "may include a site visit or
+**Stage 3, optional (RFO Section 14.4).** TxDOT may hold presentations, which "may include a site visit or
 demonstration", or discussions. Scores move up or down afterwards. **Attendance is mandatory**: an
 invited Respondent that does not attend is disqualified. The connected demo (STORY-900) is the asset for
 this stage.
 
 What this means for us: 80 of 100 points ride on **Section 5, Approach to Work**. It must address every
-SOW requirement **in SOW order** (§13 Section 5). Pricing is 20 points and stays with Ali and Kes.
+SOW requirement **in SOW order** (Section 13 Section 5). Pricing is 20 points and stays with Ali and Kes.
 
 > Correction to the portal Blueprint (S3): it lists one scoring factor, "hundredth of one percent
 > (0.01%)", at 1%. That text is the price-adjustment rounding rule in the Contract T&Cs (line 3572), not an
@@ -68,11 +68,11 @@ SOW requirement **in SOW order** (§13 Section 5). Pricing is 20 points and stay
 
 ## 3. Required forms and documents
 
-RFO §13 "Organization of Response" (lines 269–347): "Respondent must submit a **separate document for
+RFO Section 13 "Organization of Response" (lines 269–347): "Respondent must submit a **separate document for
 each section** below. Each document must contain a **header with the section number and title**…
 Respondent shall not encrypt or password protect the Response or embed documents within the Response."
 
-| § | Required document | Form or file | Who fills it | Portal doc (S3) |
+| Section | Required document | Form or file | Who fills it | Portal doc (S3) |
 |---|---|---|---|---|
 | 1 | Execution of Response, **completed and signed** | 3-02 Execution of Response.pdf | Authorized signer (Ali) | `execution_offer` |
 | 2 | Preferences Schedule | 2-03 Preferences Schedule.pdf | Us, facts from Ali | (none) |
@@ -88,16 +88,16 @@ Respondent shall not encrypt or password protect the Response or embed documents
 Representations and certifications: the Israel non-boycott, energy-company non-boycott, firearm-entity
 non-discrimination and E-Verify (RP-80) commitments are **representations in the Solicitation T&Cs,
 Section VII.02** (lines 975–1160). The Respondent makes them by submitting a Response. The Solicitation
-does not list them as separate forms in §13. The portal shows them as separate documents (S3
+does not list them as separate forms in Section 13. The portal shows them as separate documents (S3
 `form_no_boycott_*`), so we will confirm with Ali whether he wants stand-alone copies.
 
 **Required later, not with the Response:**
 - Form 1295 (Certificate of Interested Parties): only "if selected for award… prior to Contract
   execution… if applicable" (line 1104).
 - Proof of insurance within 5 Business Days of request (line 1164).
-- TxDOT Security Questionnaire within 5 Business Days of request (§14.3.3).
+- TxDOT Security Questionnaire within 5 Business Days of request (Section 14.3.3).
 - TX-RAMP Level 1 and 2 compliance, only "if TxDOT determines and informs Contractor" (IRSR, line 1995).
-- SOC 1 Type 2 and SOC 2 Type 2 reports (IRSR §4.10).
+- SOC 1 Type 2 and SOC 2 Type 2 reports (IRSR Section 4.10).
 
 **Not required by this solicitation:**
 - The portal flags a HUB Subcontracting Plan as "needs input". The RFO text does not mention a HUB
@@ -109,40 +109,40 @@ does not list them as separate forms in §13. The portal shows them as separate 
 **Not stated.** The RFO sets **no page limit, font or spacing rule** for any section; we searched the
 whole text for page, font and spacing limits. The portal Blueprint agrees: `pageLimit: null` on all 13
 proposal documents. The format rules that **are** stated:
-- One separate document per §13 section.
+- One separate document per Section 13 section.
 - A header in each document with the section number and title.
 - No encryption, no password protection, no embedded documents.
-- Schedules "fully completed… without alteration" (§3).
+- Schedules "fully completed… without alteration" (Section 3).
 - Section 5 in SOW order.
 
 ## 5. How to submit, and what disqualifies
 
 - **Submit** one signed and dated Response **through the Procurement Website** (TxDOT's Euna portal,
-  formerly Bonfire) by the deadline (§12.1). A Response **sent by email to TxDOT staff is invalid**
-  (§12.2). Physical delivery needs a Purchasing Contact at least 3 Business Days ahead (§12.3).
+  formerly Bonfire) by the deadline (Section 12.1). A Response **sent by email to TxDOT staff is invalid**
+  (Section 12.2). Physical delivery needs a Purchasing Contact at least 3 Business Days ahead (Section 12.3).
   - Note: the portal Blueprint says the submission method is "ESBD". ESBD is only where the notice is
-    posted (§6). Submission goes through the Procurement Website.
+    posted (Section 6). Submission goes through the Procurement Website.
 - **Contact rule.** Only the Purchasing Contacts may be contacted:
   - Primary: Vanessa Spurlock, CTCD, CTCM.
   - Secondary: Sara Marquez, CTCD, CTCM.
-  - Contacting any other TxDOT employee can disqualify us (§8.1). Members of the evaluation team must
-    not be contacted (§14.2.1).
+  - Contacting any other TxDOT employee can disqualify us (Section 8.1). Members of the evaluation team must
+    not be contacted (Section 14.2.1).
   - P2 must keep to this rule. Questions closed on 12/02, so any client contact now is for logistics only
     and goes through Ali.
 - **Elimination risks** (S1 and S3):
   - Missing any Required Documentation.
   - A Vendor Performance rating below C.
-  - Unidentified terms or ancillary documents (§11, III.06).
+  - Unidentified terms or ancillary documents (Section 11, III.06).
   - Trying to make TxDOT sign another agreement, such as a licence or order form (III.06(d)).
   - Skipping an invited presentation.
-  - Assumptions or Exceptions that materially change the Solicitation (§10.3, §11.1).
+  - Assumptions or Exceptions that materially change the Solicitation (Section 10.3, Section 11.1).
 
 ## 6. What the SOW asks for (the outline Section 5 must follow)
 
 The SOW (S1 lines 1417–1822) asks for a **purpose-built** debt-management SaaS. "ERP, budgeting, capital
 planning, infrastructure, procurement and general financial systems" are excluded as substitutes (1.1).
 
-| SOW § | Requirement |
+| SOW section | Requirement |
 |---|---|
 | 1.1 | Functional specifications |
 | 1.2 | Installation and configuration (piloted, tested, fully functional) |
@@ -153,11 +153,11 @@ planning, infrastructure, procurement and general financial systems" are exclude
 | 1.7.1–1.7.10 | Acceptance criteria:<br>• functional<br>• data accuracy<br>• configuration<br>• performance<br>• security<br>• go-live<br>• portfolio<br>• disclosure<br>• accounting<br>• forecasting validation |
 | 2.1–2.3 | Training plan, curriculum, and train-the-trainer sessions |
 | 3, 3.1 | Additional IT requirements, including Artificial Intelligence |
-| Exhibit | Information Resources and Security Requirements:<br>• data<br>• encryption<br>• accessibility<br>• data location<br>• SOC reports<br>• AI (§5) |
+| Exhibit | Information Resources and Security Requirements:<br>• data<br>• encryption<br>• accessibility<br>• data location<br>• SOC reports<br>• AI (Section 5) |
 
 The solicitation's title names "DebtBook", but the SOW body describes a generic purpose-built platform.
 The Solicitation T&Cs (II.02, line 653) treat brand names as descriptive unless the Solicitation says
-otherwise (Gov't Code §2155.067). The bid strategy (our own platform, or reselling or partnering) is a
+otherwise (Gov't Code Section 2155.067). The bid strategy (our own platform, or reselling or partnering) is a
 decision for Ali, and P3 will raise it as a need.
 
 ## 7. What R0 already gives the proposal
@@ -168,7 +168,7 @@ decision for Ali, and P3 will raise it as a need.
 - **Connected demo** (STORY-900, verified, 38 points): https://obianams04.github.io/debtbook-debt-management/demo/
   It shows one sample day in the debt book: the Series 2020B case file, an overdue continuing-disclosure
   notice, and an AI forecast held for human review. It is the evidence for SOW 1.6.7–1.6.10 and 1.7.7–1.7.10,
-  for the §14.4 demonstration, and for the human-in-the-loop answers in Section 10 (AI Explanation).
+  for the Section 14.4 demonstration, and for the human-in-the-loop answers in Section 10 (AI Explanation).
   It works in the demo on sample data and is not connected to any TxDOT system.
 
 ## 8. Needs this orientation raises (go to P4, routed to Ali or Sharath)
@@ -189,10 +189,10 @@ decision for Ali, and P3 will raise it as a need.
 
 ## P1 acceptance, checked
 
-- [x] **R1 open; P1 points to the Command Center and the connected demo built in R0**: §7. Both are
+- [x] **R1 open; P1 points to the Command Center and the connected demo built in R0**: Section 7. Both are
   verified on the portal (2 of 21 stories, 76 points).
-- [x] **Rubric, forms and page limits named before any drafting**: §2 (Pass/Fail, then 80/20 best value),
-  §3 (10 required documents plus the later forms), §4 (no page limits stated; format rules listed).
+- [x] **Rubric, forms and page limits named before any drafting**: Section 2 (Pass/Fail, then 80/20 best value),
+  Section 3 (10 required documents plus the later forms), Section 4 (no page limits stated; format rules listed).
 - [x] **Cites the real solicitation and invents nothing**: every item cites S1 to S4 by section or line.
   Gaps are marked "not stated" or "open point". Three places where the portal Blueprint differs from the
   RFO are flagged, not copied: the scoring factor, the submission method and the HSP.

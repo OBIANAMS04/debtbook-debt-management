@@ -3,8 +3,8 @@
 Story: STORY-P5, "Review gates, the six checks". Judged 2026-12-09 by an independent subagent that did not
 write the draft. Draft files were not edited. Machine-readable copy: [P5-judge-run-1.json](P5-judge-run-1.json).
 
-**Inputs read:** RFO-601440000054425.md (§2, §3, §10–§14, Solicitation T&Cs III.01–III.06, VII.02–VII.03,
-SOW 1–9, Information Resources and Security Requirements (IRSR) §1–§5, Contract T&Cs III.11); draft-v1
+**Inputs read:** RFO-601440000054425.md (Section 2, Section 3, Section 10–Section 14, Solicitation T&Cs III.01–III.06, VII.02–VII.03,
+SOW 1–9, Information Resources and Security Requirements (IRSR) Section 1–Section 5, Contract T&Cs III.11); draft-v1
 README and 01–10; NEEDS.md; P1-ORIENTATION.md; P2-CLIENT-CONTACT.md; demo/demo-spec.json;
 command-center/data-model.json; docs/REQUIREMENTS.md.
 
@@ -29,7 +29,7 @@ waiting for anyone, listed under "Fixable now" below.
 | 7 | Exceptions Schedule | 80 | 80 | 75 | 88 | 82 | 95 | 82.2 | FAIL | Mainly placeholder (N-13) |
 | 8 | Delivery Method Schedule | 40 | 55 | 50 | 78 | 45 | 80 | 55.5 | FAIL | Placeholders; rows not taken from form 8-08 |
 | 9 | Addenda | 40 | 60 | 75 | 85 | 60 | 90 | 64.0 | FAIL | Placeholder (N-21) only |
-| 10 | AI Explanation | 72 | 68 | 70 | 85 | 78 | 88 | 74.9 | FAIL | Placeholders, plus fixable gaps (vii, viii, x, IRSR §5) |
+| 10 | AI Explanation | 72 | 68 | 70 | 85 | 78 | 88 | 74.9 | FAIL | Placeholders, plus fixable gaps (vii, viii, x, IRSR Section 5) |
 | — | **Package** | 55 | 52 | 62 | 80 | 62 | 72 | **61.5** | **FAIL** | All of the above |
 
 ### Placeholder-only failures and drafter-fixable failures
@@ -57,34 +57,34 @@ data. The implementation weeks in SOW 1.2 are a proposal flagged by N-03, not a 
    text is not in the RFO; P1 says form 3-02 has not been read. The nearest RFO text is Solicitation T&Cs
    III.02(c).
 3. **Wrong section numbers.** The 120-day irrevocable offer is Solicitation T&Cs **III.01(b)** (line 701),
-   not III.02(b). This error comes from P1 §1 and should be corrected there too. The duty to tell TxDOT when
+   not III.02(b). This error comes from P1 Section 1 and should be corrected there too. The duty to tell TxDOT when
    a representation stops being true is **VII.03(a)**, not VII.02.
 
 ## Open gaps (each placeholder)
 
 | Need | Where | Type | Owner |
 |---|---|---|---|
-| N-01 | §5 opening, 1.1, 1.6.7 (×3) | decision, **bid-critical** | Ali |
-| N-02 | §5 SOW 1 | fact | Ali |
-| N-03 | §5 SOW 1.2 | confirm_rule | Sharath |
-| N-04 | §5 SOW 1.3; §8 | fact | Sharath |
-| N-05 | §5 SOW 1.4 | file | Sharath |
-| N-06 | §5 1.5.1, 1.7.4; §8 | file | Sharath |
-| N-07 | §5 1.6.9 | fact | Sharath |
-| N-08 | §5 2.3; §6 A5 | setting | Ali |
-| N-09 | §5 SOW 3 | file | Sharath |
-| N-10 | §10 intro, iv, viii, xii | fact | Sharath |
-| N-11 | §10 vii | confirm_rule | Ali |
-| N-12 | §6 A6 | approval | Ali |
-| N-13 | §7 | decision | Ali |
-| N-14 | §1 (×2) | fact | Ali |
-| N-15 | §1 | signature | Ali |
-| N-16 | §1, §4 | fact (personal data, on the form only) | Ali |
-| N-17 | §1 | file | Sharath |
-| N-18 | §2 | fact | Ali |
-| N-19 | §3 | approval (pricing) | Ali and Kes |
-| N-20 | §8 (×2) | file | Sharath |
-| N-21 | §9 | signature | Ali |
+| N-01 | Section 5 opening, 1.1, 1.6.7 (×3) | decision, **bid-critical** | Ali |
+| N-02 | Section 5 SOW 1 | fact | Ali |
+| N-03 | Section 5 SOW 1.2 | confirm_rule | Sharath |
+| N-04 | Section 5 SOW 1.3; Section 8 | fact | Sharath |
+| N-05 | Section 5 SOW 1.4 | file | Sharath |
+| N-06 | Section 5 1.5.1, 1.7.4; Section 8 | file | Sharath |
+| N-07 | Section 5 1.6.9 | fact | Sharath |
+| N-08 | Section 5 2.3; Section 6 A5 | setting | Ali |
+| N-09 | Section 5 SOW 3 | file | Sharath |
+| N-10 | Section 10 intro, iv, viii, xii | fact | Sharath |
+| N-11 | Section 10 vii | confirm_rule | Ali |
+| N-12 | Section 6 A6 | approval | Ali |
+| N-13 | Section 7 | decision | Ali |
+| N-14 | Section 1 (×2) | fact | Ali |
+| N-15 | Section 1 | signature | Ali |
+| N-16 | Section 1, Section 4 | fact (personal data, on the form only) | Ali |
+| N-17 | Section 1 | file | Sharath |
+| N-18 | Section 2 | fact | Ali |
+| N-19 | Section 3 | approval (pricing) | Ali and Kes |
+| N-20 | Section 8 (×2) | file | Sharath |
+| N-21 | Section 9 | signature | Ali |
 | N-22 | Package (pass/fail 14.1.2) | fact, **pass/fail** | Ali |
 | N-23 | Package | decision | Ali |
 
@@ -96,8 +96,8 @@ data. The implementation weeks in SOW 1.2 are a proposal flagged by N-03, not a 
    3-02 only after it has been read (N-17).
 2. Line 17: change "(VII.02, REQ-137)" to "(Solicitation T&Cs VII.03(a))".
 3. Lines 11–15: add the clause letters so an evaluator can check them: VII.02(n) Israel (Gov't Code
-   §2271.002), (bb) energy companies, (z) firearm entities, (aa) E-Verify (RP-80), (f) child support (Family
-   Code §231.006).
+   Section 2271.002), (bb) energy companies, (z) firearm entities, (aa) E-Verify (RP-80), (f) child support (Family
+   Code Section 231.006).
 4. Add III.02(d): the EIN and full firm name and address go on the Execution of Response; and III.02(e):
    a Texas address means the Respondent certifies Texas Bidder status (link to Section 2).
 5. Line 24: the 25% ownership SSN row is not sourced in the RFO; mark it "per form 4-05 / 3-02, to be
@@ -105,7 +105,7 @@ data. The implementation weeks in SOW 1.2 are a proposal flagged by N-03, not a 
 
 ### Section 2 – Preferences Schedule (59.5)
 1. Line 8: the list of preference boxes describes form 2-03, which has not been read. Cite what the RFO
-   says instead: Solicitation T&Cs III.04 (Gov't Code Ch. 2155, 34 TAC §20.306) and IV.02 (preferences
+   says instead: Solicitation T&Cs III.04 (Gov't Code Ch. 2155, 34 TAC Section 20.306) and IV.02 (preferences
    decide tie Responses), and III.02(e) (Texas address = Texas Bidder).
 2. Otherwise this document fails only on N-18 and on being transferred onto TxDOT's form.
 
@@ -122,12 +122,12 @@ data. The implementation weeks in SOW 1.2 are a proposal flagged by N-03, not a 
 
 ### Section 4 – Child Support Obligation Schedule (57.3)
 1. Line 7: "REQ-008" is the cloud-platform requirement. Replace with Solicitation T&Cs VII.02(f) and Family
-   Code §231.006, and state that the 25% ownership detail comes from form 4-05 (to be confirmed when read).
+   Code Section 231.006, and state that the 25% ownership detail comes from form 4-05 (to be confirmed when read).
 2. Otherwise fails only on N-16.
 
 ### Section 5 – Approach to Work (62.2): the 80-point section
 Coverage (SOW requirements not answered, in SOW order):
-1. **Add SOW 4–9.** §13 asks for "each requirement set forth in the Statement of Work". Missing: SOW 4
+1. **Add SOW 4–9.** Section 13 asks for "each requirement set forth in the Statement of Work". Missing: SOW 4
    (acknowledge the definitions, especially ATO 4.1 and CAB 4.2, and say we will support TxDOT ITD's ATO
    before go-live); SOW 5 (compliance with 49 CFR Subtitle A Parts 1–99 and 2 CFR Part 200); SOW 6 (pricing
    per the Price Schedule); SOW 7 (invoice only after a signed PDRSF per deliverable; corrected invoices keep
@@ -159,7 +159,7 @@ Coverage (SOW requirements not answered, in SOW order):
     (IRSR 3.7); background checks (4.8); certified cybersecurity training (4.4); an Interconnection Security
     Agreement before each connection to a TxDOT system (4.9), since the draft says the system connects to
     TxDOT identity management; business continuity and disaster recovery (3.3); the TxDOT Security
-    Questionnaire within five business days (4.3, RFO §14.3.3); TxDOT taxonomy (3.1).
+    Questionnaire within five business days (4.3, RFO Section 14.3.3); TxDOT taxonomy (3.1).
 
 Evaluator, proof and clarity:
 14. Add a short project-management and staffing block (roles, governance cadence, risk log, status
@@ -170,23 +170,23 @@ Evaluator, proof and clarity:
     notice marked overdue after its Dec 8 due date passed, after two reminders. Say exactly that.
 17. The proof is a Colaberry demo on sample data, while the platform is still undecided (N-01). Say once,
     plainly, which demo behaviours the chosen platform will provide and how that will be shown at the
-    §14.4 demonstration; otherwise the proof does not transfer.
+    Section 14.4 demonstration; otherwise the proof does not transfer.
 18. Strip the internal material before submission: the RFO blockquotes, "DRAFT v1" banner, and the names
     Ali, Kes, Sharath and Basecamp inside placeholders. Keep them in NEEDS.md instead.
 
 ### Section 6 – Assumptions Schedule (77.2)
-1. §13 asks for a "comprehensive list of all Assumptions". Add those Section 5 relies on: TxDOT staff sign
+1. Section 13 asks for a "comprehensive list of all Assumptions". Add those Section 5 relies on: TxDOT staff sign
    in through TxDOT identity management (SOW 1.3); TxDOT names a pilot group and makes it available in weeks
    7–10 (SOW 1.2); TxDOT's CAB and ATO timing (SOW 4.1, 4.2); the role set used in training (SOW 2.1).
-2. A6 (remote demonstration) conflicts in spirit with RFO §14.4, where attendance is mandatory and a site
+2. A6 (remote demonstration) conflicts in spirit with RFO Section 14.4, where attendance is mandatory and a site
    visit may be requested. Reword: "Respondent will attend in person or remotely as TxDOT directs", or drop it.
-3. A3 (support starts at go-live) could read as changing the Contract Term (RFO §5: two years from
+3. A3 (support starts at go-live) could read as changing the Contract Term (RFO Section 5: two years from
    signature). Reword so it clarifies only the start of the support line item, or move it to the Price
    Schedule owners as a question.
 
 ### Section 7 – Exceptions Schedule (82.2)
 1. Fails only on N-13. One tweak: cite III.06(b) for "shall not be considered", III.06(c) for exceptions
-   about software maintenance and usage, and §11.2 (ancillary documents count as Exceptions).
+   about software maintenance and usage, and Section 11.2 (ancillary documents count as Exceptions).
 
 ### Section 8 – Delivery Method Schedule (55.5)
 1. The four rows are a guess at the form's line items and must be replaced by the 8-08 line items (N-20).
@@ -197,7 +197,7 @@ Evaluator, proof and clarity:
 1. Fails only on N-21. Keep the due date as "ESBD shows 12/18/2026, 3:00 p.m." until the addendum text is read.
 
 ### Section 10 – AI Explanation (74.9)
-1. **vii**: name the IRSR §2 categories (Public, Sensitive, Confidential, Regulated) and state the proposed
+1. **vii**: name the IRSR Section 2 categories (Public, Sensitive, Confidential, Regulated) and state the proposed
    category for debt-portfolio data, to be confirmed by TxDOT (N-11).
 2. **viii**: say data is stored and processed only in the contiguous United States (IRSR 3.7), and state
    directly whether data leaves TxDOT's environment for a model provider (the question i–xii asks).
@@ -205,8 +205,8 @@ Evaluator, proof and clarity:
    disagreement reviewed), not only "reported".
 4. **iv**: "Optional" is in bold but is not yet confirmed (N-10). Say "Proposed as optional; confirmed
    with the platform".
-5. Add the IRSR §5 duties, which an evaluator will check: a Contractor AI policy available on request
-   (5.2), a NIST AI risk-management framework (5.4), 1 TAC §219.11 ethics (5.5), no public-facing AI so 5.6
+5. Add the IRSR Section 5 duties, which an evaluator will check: a Contractor AI policy available on request
+   (5.2), a NIST AI risk-management framework (5.4), 1 TAC Section 219.11 ethics (5.5), no public-facing AI so 5.6
    does not apply, and help with an AI Risk and Impact Assessment (5.7).
 6. The AI described is the demo's risk rating; state whether it is Colaberry's own function or the
    platform's (xii, N-10).
@@ -216,5 +216,5 @@ Evaluator, proof and clarity:
 2. Pass/fail 14.1.2 (N-22, CPA vendor rating) and N-23 are not tracked in any section; keep them on the
    package checklist.
 3. Before submission, each schedule (1, 2, 3, 4, 6, 7, 8) must be TxDOT's original form, filled in without
-   alteration (RFO §3). The markdown files are working notes, not the forms.
+   alteration (RFO Section 3). The markdown files are working notes, not the forms.
 4. Run the judge again (run 2) after the revisions.

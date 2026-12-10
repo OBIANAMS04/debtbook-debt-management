@@ -22,7 +22,7 @@ The TxDOT Debt Management System build: 20 requirements, 19 plan stories in thre
 ## 2. Waiting on
 
 1. **Ali: the bid strategy (need N-01, bid-critical).** SOW 1.6.7 requires a "purpose-built" platform from a vendor whose "primary commercial offering" includes municipal debt administration as a core function. Which platform do we propose, and do we bid as prime or with a partner? Section 5 is drafted around this choice.
-2. **Ali: Addendum 1, the due date and the pass/fail rating.** ESBD shows "Addendum Posted" and a due date of 18 Dec. The addendum text is on TxDOT's Procurement Website (Euna) and must be signed and included (RFO §13 Section 9). Pass/fail 14.1.2 needs Colaberry's CPA vendor rating to be A, B or C. Our target stays 15 Dec.
+2. **Ali: Addendum 1, the due date and the pass/fail rating.** ESBD shows "Addendum Posted" and a due date of 18 Dec. The addendum text is on TxDOT's Procurement Website (Euna) and must be signed and included (RFO Section 13, Section 9). Pass/fail 14.1.2 needs Colaberry's CPA vendor rating to be A, B or C. Our target stays 15 Dec.
 3. **OBI: sign back in to SYNAPSE.** The proposal stories (needs, review gates, approvals) are worked on the Tab Board, and its sign-in has ended. In VS Code: Ctrl+Shift+P, "SYNAPSE: Show", then sign in with the enrolled email and the 6-digit code. P1 to P3 are pushed, but the portal has not confirmed them yet.
 4. **OBI: record the introduction in a practice room.** Zoom blocks automated joins, so this is done by hand. Share the browser tab playing the take, with "Share tab audio" ticked: https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction
 5. **Ali and Kes: everything only they can give.** Signature, Price Schedule, owner details, preferences and Exceptions (needs N-13 to N-19). These are never posted on Basecamp. The full list is in `docs/proposal/NEEDS.md`.
@@ -33,12 +33,12 @@ Read from TxDOT Request for Offer No. 601440000054425 (saved as `docs/solicitati
 
 | Item | What the RFO says | Where |
 |---|---|---|
-| Gate | Pass/fail: every Required Document included, and a CPA vendor rating of A, B or C | §14.1 |
-| Score | **80** approach to meeting the SOW, **20** pricing; best value. Presentations or demos may follow and move the score; attendance is mandatory | §14.2.3, §14.4 |
-| Documents | 10, each a separate file with a section header: Execution of Response, Preferences, Price, Child Support, Approach to Work, Assumptions, Exceptions, Delivery Method, Addenda, AI Explanation | §13 |
+| Gate | Pass/fail: every Required Document included, and a CPA vendor rating of A, B or C | Section 14.1 |
+| Score | **80** approach to meeting the SOW, **20** pricing; best value. Presentations or demos may follow and move the score; attendance is mandatory | Section 14.2.3, Section 14.4 |
+| Documents | 10, each a separate file with a section header: Execution of Response, Preferences, Price, Child Support, Approach to Work, Assumptions, Exceptions, Delivery Method, Addenda, AI Explanation | Section 13 |
 | Page limits | None stated (no page, font or spacing rule) | whole RFO |
-| Submit | One signed, dated Response on TxDOT's Procurement Website. A Response emailed to TxDOT staff is invalid | §12 |
-| Contact | Only the two Purchasing Contacts; nobody else at TxDOT | §8.1 |
+| Submit | One signed, dated Response on TxDOT's Procurement Website. A Response emailed to TxDOT staff is invalid | Section 12 |
+| Contact | Only the two Purchasing Contacts; nobody else at TxDOT | Section 8.1 |
 | Due | 15 Dec 2026, 3:00 PM CT in the RFO; ESBD now shows 18 Dec after Addendum 1 (not yet read) | Calendar; ESBD |
 
 ## 3. Release timeline
@@ -105,7 +105,7 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 | 2026-12-09 | The portal push webhook is live (push only), so the portal syncs on every push | OBI |
 | 2026-12-09 | The proposal is grounded in the RFO itself, not only in the portal blueprint; where the blueprint differs (scoring factor, submission method, HUB plan), the RFO wins and the gap is flagged | Claude |
 | 2026-12-09 | The internal target stays 15 Dec even though ESBD now shows 18 Dec | Claude, for Ali to confirm |
-| 2026-12-09 | One client contact only: the Purchasing Contact named in RFO §8.1; every email is a draft held for Ali | Claude |
+| 2026-12-09 | One client contact only: the Purchasing Contact named in RFO Section 8.1; every email is a draft held for Ali | Claude |
 
 ## 8. Risks
 

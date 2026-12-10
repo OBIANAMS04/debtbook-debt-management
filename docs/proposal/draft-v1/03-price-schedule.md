@@ -2,9 +2,9 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 3: "Respondent must submit a completed Price Schedule with its proposed unit prices for
+> RFO Section 13, Section 3: "Respondent must submit a completed Price Schedule with its proposed unit prices for
 > each line item. The submitted Price Schedule will be an Exhibit to the Contract if Respondent receives an
-> award." Pricing is worth 20 of 100 points (RFO §14.2.3, Table 1).
+> award." Pricing is worth 20 of 100 points (RFO Section 14.2.3, Table 1).
 
 **Internal note, removed before submission:** pricing is set only by the pricing owners named in NEEDS.md
 (N-19). It is never drafted, estimated or posted by the build team. [PLACEHOLDER: N-19 the pricing owners

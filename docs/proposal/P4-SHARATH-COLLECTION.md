@@ -17,15 +17,15 @@ depend on N-01, Ali's choice of platform, so answer for that platform once Ali n
 
 | Need | What we need | Where it is used | Why it matters |
 |---|---|---|---|
-| N-03 | The platform's standard implementation plan, in weeks per phase | §5, SOW 1.2 | TxDOT scores the approach (80 of 100 points) |
-| N-04 | Delivery method (SaaS), supported browsers, login method (SSO or MFA), hosting region | §5 SOW 1.3; §8 Delivery Method | IRSR needs data inside the contiguous US |
-| N-05 | The publisher's standard warranty text | §5 SOW 1.4 | Quoted, not paraphrased |
-| N-06 | Support SLA: hours, channels, response times, availability target | §5 SOW 1.5 and 1.7.4; §8 | The acceptance table cites these numbers |
-| N-07 | The GASB reporting outputs the platform produces (report names) | §5 SOW 1.6.9 | A named deliverable in the SOW |
-| N-09 | SOC 1 Type 2 and SOC 2 Type 2 report dates; TX-RAMP certification level | §5 SOW 3 | The contract requires TX-RAMP certification (or TxDOT-approved provisional status) |
-| N-10 | The platform's AI features, model provider, where processing happens, and whether AI can be switched off | §10 points i–xii | §10 must answer all twelve points |
-| N-17 | The remaining fields of form 3-02 Execution of Response (not signature or SSN fields) | §1 | Pass/fail document |
-| N-20 | Line items and the allowed "Requirement Category" values in form 8-08 | §8 | The form must be filled as TxDOT issued it |
+| N-03 | The platform's standard implementation plan, in weeks per phase | Section 5, SOW 1.2 | TxDOT scores the approach (80 of 100 points) |
+| N-04 | Delivery method (SaaS), supported browsers, login method (SSO or MFA), hosting region | Section 5 SOW 1.3; Section 8 Delivery Method | IRSR needs data inside the contiguous US |
+| N-05 | The publisher's standard warranty text | Section 5 SOW 1.4 | Quoted, not paraphrased |
+| N-06 | Support SLA: hours, channels, response times, availability target | Section 5 SOW 1.5 and 1.7.4; Section 8 | The acceptance table cites these numbers |
+| N-07 | The GASB reporting outputs the platform produces (report names) | Section 5 SOW 1.6.9 | A named deliverable in the SOW |
+| N-09 | SOC 1 Type 2 and SOC 2 Type 2 report dates; TX-RAMP certification level | Section 5 SOW 3 | The contract requires TX-RAMP certification (or TxDOT-approved provisional status) |
+| N-10 | The platform's AI features, model provider, where processing happens, and whether AI can be switched off | Section 10 points i–xii | Section 10 must answer all twelve points |
+| N-17 | The remaining fields of form 3-02 Execution of Response (not signature or SSN fields) | Section 1 | Pass/fail document |
+| N-20 | Line items and the allowed "Requirement Category" values in form 8-08 | Section 8 | The form must be filled as TxDOT issued it |
 
 Not in this request: signatures (N-15, N-21), owners' SSNs (N-16, entered on the form only), pricing (N-19)
 and Ali's decisions. Those stay with Ali and Kes.

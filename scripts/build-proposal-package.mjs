@@ -3,10 +3,10 @@
 //   node scripts/build-proposal-package.mjs [draftDir=docs/proposal/draft-v1] [outDir=package/draft-v1]
 //
 // It produces, in outDir:
-//   Section-NN-<slug>.pdf       one PDF per RFO §13 section (header, watermark, DRAFT banner, page numbers)
+//   Section-NN-<slug>.pdf       one PDF per RFO Section 13 section (header, watermark, DRAFT banner, page numbers)
 //   html/Section-NN-<slug>.html the printable page each PDF was printed from
 //   price/PRICE-FILE-SEALED.txt a sealed-price placeholder: pricing is owned by Ali and Kes only, no numbers here
-//   compliance-matrix.html/.pdf RFO §13 sections, SOW items and AI points i-xii, with where each is addressed
+//   compliance-matrix.html/.pdf RFO Section 13 sections, SOW items and AI points i-xii, with where each is addressed
 //   manifest.json               files, sizes, sha256, placeholder counts, open needs; go_decision stays null
 //
 // Exporting is not submitting. The script never sets the go decision and never submits anything.
@@ -47,14 +47,14 @@ function rfoRegion(startRe, endRe) {
   return rfoLines.slice(start, end);
 }
 
-// RFO §13: "Section N – Title: ..." and the AI points i-xii.
+// RFO Section 13: "Section N – Title: ..." and the AI points i-xii.
 const s13 = rfoRegion(/^#+\s*13\.\s*ORGANIZATION OF RESPONSE/, /^#+\s*14\.\s*EVALUATION/);
 const rfoSections = [];
 for (const l of s13) {
   const m = l.match(/^Section (\d+)\s*[–-]\s*([^:]+):/);
   if (m) rfoSections.push({ n: Number(m[1]), title: m[2].trim() });
 }
-if (rfoSections.length !== 10) fail(`RFO §13: expected 10 sections, found ${rfoSections.length}`);
+if (rfoSections.length !== 10) fail(`RFO Section 13: expected 10 sections, found ${rfoSections.length}`);
 
 const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
 const aiPoints = [];
@@ -65,7 +65,7 @@ for (let i = 0; i < s13.length; i++) {
   for (let j = i + 1; j < s13.length && s13[j].trim() && !/^([ivx]+)\.\s/.test(s13[j]); j++) text += ' ' + s13[j].trim();
   aiPoints.push({ id: m[1], text: text.trim() });
 }
-if (aiPoints.length !== 12) fail(`RFO §13 Section 10: expected AI points i-xii, found ${aiPoints.length}`);
+if (aiPoints.length !== 12) fail(`RFO Section 13, Section 10: expected AI points i-xii, found ${aiPoints.length}`);
 
 // Statement of Work items, read from the SOW text (1 ... 9.2.5), up to the IRSR exhibit that follows it.
 const sowStart = rfoLines.findIndex((l, i) => /^#+\s*Statement of Work/.test(l) && /REQUIREMENTS/.test(rfoLines[i + 2] ?? ''));
@@ -210,7 +210,7 @@ function mdToHtml(md) {
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// 3. Printable pages: RFO §13 header, DRAFT banner, diagonal watermark, yellow placeholders.
+// 3. Printable pages: RFO Section 13 header, DRAFT banner, diagonal watermark, yellow placeholders.
 // ---------------------------------------------------------------------------------------------------------
 const CSS = `
   @page { size: Letter; margin: 0.75in; }
@@ -263,7 +263,7 @@ function sectionBody(sec) {
   const h1 = lines[i]?.match(/^#\s+Section\s+(\d+)\s*[–-]\s*(.+)$/);
   if (h1) {
     if (Number(h1[1]) !== sec.n || h1[2].trim() !== sec.title) {
-      console.warn(`warning: ${sec.file} heading "${lines[i]}" differs from RFO §13 "Section ${sec.n} – ${sec.title}"; the RFO title is used`);
+      console.warn(`warning: ${sec.file} heading "${lines[i]}" differs from RFO Section 13 "Section ${sec.n} – ${sec.title}"; the RFO title is used`);
     }
     i++;
     while (i < lines.length && !lines[i].trim()) i++;
@@ -361,7 +361,7 @@ function locateAi(id) {
 const matrix = [];
 for (const s of sections) {
   const h1 = s.md.match(/^#\s+(.*)$/m)?.[1] ?? '(no heading)';
-  matrix.push({ group: 'RFO §13 sections', requirement: `Section ${s.n} – ${s.title}`, ref: `RFO §13 Section ${s.n}`, where: `${s.file} › ${h1}`, status: statusOf(s.md) });
+  matrix.push({ group: 'RFO Section 13 sections', requirement: `Section ${s.n} – ${s.title}`, ref: `RFO Section 13 Section ${s.n}`, where: `${s.file} › ${h1}`, status: statusOf(s.md) });
 }
 for (const it of sowRows) {
   const hit = locateSow(it.id);
@@ -369,7 +369,7 @@ for (const it of sowRows) {
 }
 for (const p of aiPoints) {
   const hit = locateAi(p.id);
-  matrix.push({ group: 'AI Explanation (RFO §13 Section 10)', requirement: shortOf(p.text), ref: `RFO §13 Section 10, point ${p.id}`, where: hit?.where ?? '—', status: hit ? statusOf(hit.text) : 'missing' });
+  matrix.push({ group: 'AI Explanation (RFO Section 13, Section 10)', requirement: shortOf(p.text), ref: `RFO Section 13, Section 10, point ${p.id}`, where: hit?.where ?? '—', status: hit ? statusOf(hit.text) : 'missing' });
 }
 const counts = { addressed: 0, placeholder: 0, missing: 0 };
 for (const r of matrix) counts[r.status]++;
@@ -379,7 +379,7 @@ function matrixHtml() {
   const badge = (s) => `<span class="st st-${s}">${s}</span>`;
   const body = `
 <p>Built from <code>${esc(path.relative(repo, draftDir).replace(/\\/g, '/'))}</code>. Requirements are read from
-<code>docs/solicitation/RFO-${RFO_NO}.md</code> (RFO §13 and the Statement of Work). A row is <b>placeholder</b> when its
+<code>docs/solicitation/RFO-${RFO_NO}.md</code> (RFO Section 13 and the Statement of Work). A row is <b>placeholder</b> when its
 addressing text still holds a [PLACEHOLDER], and <b>missing</b> when no heading or row in the draft mentions it.</p>
 <table class="summary"><tr><th>Rows</th><th>Addressed</th><th>Placeholder</th><th>Missing</th></tr>
 <tr><td>${matrix.length}</td><td>${counts.addressed}</td><td>${counts.placeholder}</td><td>${counts.missing}</td></tr></table>
@@ -387,7 +387,7 @@ ${groups.map((g) => `<h2>${esc(g)}</h2>
 <table class="matrix"><thead><tr><th style="width:30%">Requirement</th><th style="width:17%">RFO reference</th><th>Where it is addressed (file › heading)</th><th style="width:10%">Status</th></tr></thead><tbody>
 ${matrix.filter((r) => r.group === g).map((r) => `<tr><td>${esc(r.requirement)}</td><td>${esc(r.ref)}</td><td>${esc(r.where)}</td><td>${badge(r.status)}</td></tr>`).join('\n')}
 </tbody></table>`).join('\n')}`;
-  return page({ title: 'Compliance matrix', headerTitle: 'Compliance Matrix (internal working document, not an RFO §13 section)', body })
+  return page({ title: 'Compliance matrix', headerTitle: 'Compliance Matrix (internal working document, not an RFO Section 13 section)', body })
     .replace('</style>', `.st{font-weight:700;padding:0 4pt;border-radius:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .st-addressed{background:#d7f0dc;color:#14532d}.st-placeholder{background:#fff200;color:#000}.st-missing{background:#f8d0d0;color:#8b0000}
 table.summary{width:auto}table.summary td,table.summary th{text-align:center;padding:3pt 12pt}</style>`);
@@ -497,7 +497,7 @@ const rel = (f) => path.relative(outDir, f).replace(/\\/g, '/');
 const files = walk(outDir).filter((f) => f !== manifestFile).sort().map((f) => {
   const name = rel(f);
   const role = name.startsWith('price/') ? 'sealed price placeholder (Ali and Kes add the real file)'
-    : /^Section-\d\d-.*\.pdf$/.test(name) ? 'RFO §13 section document'
+    : /^Section-\d\d-.*\.pdf$/.test(name) ? 'RFO Section 13 section document'
       : name.startsWith('compliance-matrix') ? 'compliance matrix (internal)'
         : name.startsWith('html/') ? 'printable source page' : 'review aid';
   return { name, bytes: statSync(f).size, sha256: sha256(f), role, ...(pageCounts[name] ? { pages: pageCounts[name] } : {}) };

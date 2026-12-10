@@ -3,9 +3,9 @@
 Response to TxDOT Solicitation No. 601440000054425, DebtBook's-Debt Management · Respondent: Colaberry ·
 DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13, Section 5: "The description must clearly demonstrate how Respondent will meet each requirement
+> RFO Section 13, Section 5: "The description must clearly demonstrate how Respondent will meet each requirement
 > set forth in the Statement of Work, addressing the requirements in the order in which they appear in the
-> Statement of Work." This section is scored at 80 of 100 points (RFO §14.2.3, Table 1).
+> Statement of Work." This section is scored at 80 of 100 points (RFO Section 14.2.3, Table 1).
 
 ## Our approach in one paragraph
 
@@ -24,7 +24,7 @@ https://obianams04.github.io/debtbook-debt-management/demo/ . It shows one sampl
 the Series 2020B case file, an overdue disclosure notice, and an AI risk rating held until the debt manager
 accepts or overrides it. Every person and figure in it is sample data, and it is not connected to any TxDOT
 system. The demo is Colaberry's walkthrough of the workflow; it is not the proposed platform. If TxDOT
-invites us to a presentation under RFO §14.4, we will show the same four behaviours in the proposed
+invites us to a presentation under RFO Section 14.4, we will show the same four behaviours in the proposed
 platform, on sample or TxDOT-provided data: (1) one obligation's case file, (2) a disclosure that turns
 overdue with its history, (3) an accounting entry traced to its payment schedule, (4) a forecast held until
 a person reviews the AI rating behind it. [PLACEHOLDER: N-01 the platform that provides these behaviours.]
@@ -141,7 +141,7 @@ levels including any limitations".
   limitations.] It extends to TxDOT (Solicitation T&Cs II.04) and is not offered as a separate agreement
   for TxDOT to sign (Solicitation T&Cs III.06(d)).
 - **Maintenance and support period:** the full Contract Term, including any renewal or extension TxDOT
-  exercises (RFO §5).
+  exercises (RFO Section 5).
 - **Service levels and limitations:** [PLACEHOLDER: N-06 support hours, channels, response and resolution
   times, availability target, and any stated limitations, from the publisher's SLA.]
 
@@ -309,8 +309,8 @@ Requirements (IRSR) exhibit to the SOW.
 | 3.8 Data destruction | At contract end, after TxDOT confirms receipt of its data, all TxDOT data in our environments is removed and sanitized |
 | 4.1 Safeguards | Administrative, physical and technical safeguards per TxDOT and DIR Security Controls Catalog Standards |
 | 4.2 Incidents | Any potential cybersecurity incident or breach involving TxDOT data is reported immediately through the Report Cybersecurity Incident page on TxDOT.gov |
-| 4.3 Security Questionnaire | A current TxDOT Security Questionnaire within five business days of request (also RFO §14.3.3). Where the platform is a third party's, we obtain its answers (IRSR 4.9(c)). |
-| 4.4 Security training | Everyone who will access a TxDOT computer system or database completes a TxDOT-approved cybersecurity training program certified under Government Code §2063.104, with verification as TxDOT designates |
+| 4.3 Security Questionnaire | A current TxDOT Security Questionnaire within five business days of request (also RFO Section 14.3.3). Where the platform is a third party's, we obtain its answers (IRSR 4.9(c)). |
+| 4.4 Security training | Everyone who will access a TxDOT computer system or database completes a TxDOT-approved cybersecurity training program certified under Government Code Section 2063.104, with verification as TxDOT designates |
 | 4.5 Standards | Controls baseline per data category; TX-RAMP Level 1 and Level 2 if TxDOT determines it applies. [PLACEHOLDER: N-09 TX-RAMP status of the platform.] |
 | 4.7 Prohibited technologies | No Prohibited Technology is provided |
 | 4.8 Background checks | A background check covering every item in 4.8(c) before anyone receives access to a TxDOT system or to TxDOT data at a Moderate or High baseline; no one with an unfavorable result is given access; documentation on request; any change in status reported immediately |
