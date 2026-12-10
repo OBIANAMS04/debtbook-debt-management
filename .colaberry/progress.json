@@ -8,7 +8,7 @@
     "stories_in_progress": 19,
     "stories_not_started": 0,
     "criteria_total": 68,
-    "criteria_passed": 5,
+    "criteria_passed": 11,
     "points_awarded": 76
   },
   "stories": [
@@ -846,13 +846,50 @@
       "updated_at": "2026-12-09T13:55:45.795Z",
       "verification": {
         "state": "verified",
-        "criteria_passed": 0,
+        "criteria_passed": 6,
         "criteria_total": 6,
         "verified_at": "2026-12-09T13:56:09.097Z",
         "commit_sha": "2ab018bbb152b096c91b4d0c59b1a93f1d3466bb",
         "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/2ab018bbb152b096c91b4d0c59b1a93f1d3466bb",
-        "commit_at": null,
+        "commit_at": "2026-12-09T13:45:25Z",
         "points_awarded": 38,
+        "outstanding": []
+      }
+    },
+    {
+      "id": "STORY-P1",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the gov project, When R1 opens, Then P1 is unblocked and points to the Command Center and the connected demo already built in R0.",
+          "passed": true
+        },
+        {
+          "text": "Given the solicitation blueprint, When I read it, Then I can name the scoring rubric, the required forms, and the page limits before any drafting.",
+          "passed": true
+        },
+        {
+          "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.",
+          "passed": true
+        }
+      ],
+      "files_touched": [
+        "docs/proposal/P1-ORIENTATION.md",
+        "docs/solicitation/RFO-601440000054425.md"
+      ],
+      "tests_added": [],
+      "notes": "Orientation from the real RFO 601440000054425: rubric = pass/fail then 80 (SOW approach) / 20 (pricing); 10 required documents (RFO s13); no page limits stated. ESBD shows Addendum 1 and a 12/18 due date; internal target stays 12/15.",
+      "updated_at": "2026-12-10T01:01:13.825Z",
+      "verification": {
+        "state": "submitted",
+        "criteria_passed": 3,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
         "outstanding": []
       }
     }

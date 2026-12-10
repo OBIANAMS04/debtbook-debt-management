@@ -29,4 +29,4 @@ Always natural voices: OBI is Andrew (male), Oge is Ava (a natural female voice)
 OBI ever sets an Azure AI Speech key (`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` in their own environment), `record.mjs`
 uses the same two voices through Azure instead. The key is never written to the repo.
 
-The loopback recorder is built once outside the repo: `cd ..ec-toolsloopback; dotnet build -c Release -o out`.
+The loopback recorder is built once outside the repo: `cd ../rec-tools/loopback; dotnet build -c Release -o out`.
