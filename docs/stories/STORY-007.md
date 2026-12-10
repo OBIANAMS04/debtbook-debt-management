@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given an audit request, when it is initiated, then the system generates a compliance report.
-- [ ] Given missing audit data, when a report is generated, then the system flags the issue.
-- [ ] Trust: Audit reports are logged with timestamps and user IDs.
+- [x] Given an audit request, when it is initiated, then the system generates a compliance report.
+- [x] Given missing audit data, when a report is generated, then the system flags the issue.
+- [x] Trust: Audit reports are logged with timestamps and user IDs.
 
 When every box above is ticked, stop and show the demo.

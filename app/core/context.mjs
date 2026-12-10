@@ -17,6 +17,7 @@ export const PERMISSIONS = {
   'payment.record': ['debt manager', 'finance analyst'],
   // Release 2
   'security.manage': ['administrator'],
+  'audit.conduct': ['auditor', 'administrator'],
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

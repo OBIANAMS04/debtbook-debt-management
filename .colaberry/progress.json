@@ -375,21 +375,33 @@
       "criteria": [
         {
           "text": "Given an audit request, when it is initiated, then the system generates a compliance report.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-007.test.mjs \"STORY-007 AC1\": an auditor's audit request produces a stored compliance report (cr-0001) running six checks (audit trail, disclosures, human review, access control, encrypted transmission, integration) with findings and a SHA-256 digest of the entries reviewed that verifies later; failure path: a check that cannot run shows as failed (report 'incomplete'), bad periods rejected. Chrome: Compliance Dashboard, framework/screens/r2-STORY-007.png."
         },
         {
           "text": "Given missing audit data, when a report is generated, then the system flags the issue.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-007.test.mjs \"STORY-007 AC2\": a debt changed with no audit entry, a payment with no audit entry, and a period with no audit entries are each flagged (status 'data-missing'); changes made through the core raise no flag. Chrome: 'Simulate an unaudited change (test)' then Conduct audit shows the do103 flag."
         },
         {
           "text": "Trust: Audit reports are logged with timestamps and user IDs.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-007.test.mjs \"STORY-007 AC3\": each report stores generatedAt and generatedBy {id, name, role}; the audit entry carries the same timestamp, user id and digest; refusals (debt manager, vendor, deactivated) are logged. Chrome: Compliance report log and Audit log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/compliance.mjs",
+        "app/core/context.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "tests/r2-story-007.test.mjs",
+        "framework/screens/r2-STORY-007.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-007.test.mjs"
+      ],
+      "notes": "Working in the demo, not in production. Auditors and administrators conduct audits (the demo has no separate compliance-officer role). The 'Simulate an unaudited change' button is a labelled test that writes straight to the browser's data store so the missing-audit-data check can be seen catching it.",
+      "updated_at": "2026-12-10T10:05:04.926Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
