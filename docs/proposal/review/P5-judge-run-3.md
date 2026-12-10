@@ -118,7 +118,7 @@ Section 10 about 90. Proof is the check that stays below 85 longest: the only ev
 sample-data demo. Named platform documentation, SOC reports and references (N-01, N-09, N-29) are what
 lift it.
 
-## After judging: the (a) fixes applied (separate commit)
+## After judging: the (a) fixes applied (separate commit 87de027)
 
 The same reviewer then applied every (a) item and nothing else. No fact, figure, name, certification,
 price, reference or signature was added; anything needing one stays a placeholder.
