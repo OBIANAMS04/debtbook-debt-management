@@ -29,6 +29,8 @@ export const PERMISSIONS = {
   // The demo has no training-coordinator role; administrators act as trainers.
   'training.conduct': ['administrator'],
   'audit.prepare': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
+  'accounting.run': ['debt manager', 'finance analyst', 'administrator', 'system job'],
+  'accounting.report': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
   'docs.read': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator', 'vendor staff'],
 };
 
@@ -47,6 +49,8 @@ export const PERMISSION_LABELS = {
   'training.conduct': 'conduct training or read another role\'s guide',
   'docs.read': 'read documentation',
   'audit.prepare': 'prepare audit packs',
+  'accounting.run': 'generate accounting schedules',
+  'accounting.report': 'generate GASB reports',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

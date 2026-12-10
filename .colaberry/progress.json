@@ -821,21 +821,44 @@
       "criteria": [
         {
           "text": "Given debt accounting data, when I initiate schedule automation, then the system should generate schedules automatically.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-015.test.mjs \"STORY-015 AC1\": one action generates a full accounting schedule to maturity by TxDOT fiscal year for every outstanding debt (beginning, principal, interest, ending; each year rolls forward and ends at zero; principal equals the balance); do104 checked by hand; fiscal-year totals agree with the STORY-011 forecast; planned and retired debts listed separately; idempotent (same data and date = same run); the scheduled job can run it. Failure paths: the amortization step failing for one debt (reported, others scheduled), for all (run failed), inconsistent or incomplete data (no schedule, reason given), bad date, unauthorized user. Chrome: Accounting dashboard, framework/screens/r2-STORY-015.png."
         },
         {
           "text": "Given a GASB reporting requirement, when I generate the report, then it should comply with GASB standards.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-015.test.mjs \"STORY-015 AC2\": the GASB report from the schedule run passes all 7 checked elements: changes in long-term debt with due within one year (GASB 34), requirements to maturity for five fiscal years then five-year increments with principal equal to the ending balance and variable-rate interest at the rate in effect at the statement date (GASB 38), direct borrowings and direct placements shown separately (GASB 88), every outstanding debt included, source run audited. Failure paths: an inconsistent debt makes the report 'does not meet' with the failing elements named; a run with no audit entry fails the audit-trail check; a broken run gives a report-generation error and saves nothing; no schedules = no report; unauthorized users refused."
         },
         {
           "text": "Trust: The system logs all schedule generations and report outputs with compliance checks.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-015.test.mjs \"STORY-015 Trust\": each schedule run and each GASB report has an audit entry with user, role and time; the report's entry carries every check and its result. Chrome: Schedule and report log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/accounting.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/training.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "tests/r2-story-015.test.mjs",
+        "scripts/verify-r2-sections/015-accounting.cjs",
+        "scripts/verify-r2-chrome.cjs",
+        "framework/screens/r2-STORY-015.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-015.test.mjs"
+      ],
+      "notes": "'Complies with GASB' is checked against the specific elements named in GASB_SCOPE (GASB 34 changes in long-term debt, GASB 38 requirements to maturity and variable-rate assumption, GASB 88 separate direct borrowings); it is reporting support, not an auditor's opinion or a full set of note disclosures. Classifying loans as direct borrowings is a demo assumption for TxDOT to confirm. Beginning balance is derived from today's balance and in-year activity. Sample data; working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:53:56.368Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

@@ -1,0 +1,34 @@
+// STORY-015 — Accounting dashboard, in real Chrome.
+module.exports = ({ section, check }) => section('STORY-015', async ({ page, go, actAs, msg, tableText, shot, reset }) => {
+  await go('accounting');
+  await actAs('p103');
+  await page.getByRole('button', { name: 'Generate GASB report' }).click();
+  check('STORY-015 failure: no report without schedules', /generate the accounting schedules first/.test(await msg('accounting').innerText()));
+  await actAs('p108');
+  await page.getByRole('button', { name: 'Generate accounting schedules' }).click();
+  check('STORY-015 failure: unauthorized schedule generation refused', /may not generate accounting schedules/.test(await msg('accounting').innerText()));
+  await actAs('p103');
+  await page.getByLabel('Schedules as of').fill('2026-12-10');
+  await page.getByRole('button', { name: 'Generate accounting schedules' }).click();
+  let t = await msg('accounting').innerText();
+  const runTable = await tableText('Schedule run');
+  check('STORY-015 AC1: schedules generated automatically (4 debts to maturity; planned and retired listed)', /Schedule run acs-0001 as of Dec 10, 2026: 4 debt\(s\) scheduled to maturity/.test(t) && /Commercial Paper Notes, Program 2023\s+generated\s+2\s+\$175,000,000\.00/.test(runTable) && /excluded/.test(runTable) && /retired/.test(runTable), t);
+  await page.getByRole('button', { name: 'Generate accounting schedules' }).click();
+  check('STORY-015 AC1: automation is idempotent (same data, same run)', /already up to date \(acs-0001\)/.test(await msg('accounting').innerText()));
+  await page.getByRole('button', { name: 'Show schedule for Commercial Paper Notes, Program 2023' }).click();
+  const sch = await tableText('by fiscal year');
+  check('STORY-015 AC1: per-debt schedule by fiscal year rolls to zero', /FY2027\s+\$175,000,000\.00\s+\$125,000,000\.00\s+\$3,675,000\.00\s+\$50,000,000\.00/.test(sch) && /FY2028\s+\$50,000,000\.00\s+\$50,000,000\.00\s+\$612,500\.00\s+\$0\.00/.test(sch), sch.slice(0, 200));
+  await actAs('p106');
+  await page.getByRole('button', { name: 'Generate GASB report' }).click();
+  t = await msg('accounting').innerText();
+  const checks = await tableText('GASB element checks');
+  const roll = await tableText('Changes in long-term debt');
+  check('STORY-015 AC2: GASB report meets every checked element (rollforward, maturity, GASB 88 split, variable rate)', /meets the checked GASB elements/.test(t) && (checks.match(/\tpass\t/g) || []).length === 7 && /Bonds and other debt\s+\$2,307,550,000\.00\s+\$0\.00\s+\$31,300,000\.00\s+\$2,276,250,000\.00\s+\$235,330,627\.13/.test(roll), t);
+  const mat = await tableText('requirements to maturity — Bonds and other debt');
+  check('STORY-015 AC2: requirements to maturity in five years then five-year increments', /FY2027 \(rest of year\)\s+\$179,100,000\.00/.test(mat) && /FY2032–FY2036/.test(mat), mat.slice(0, 200));
+  const log = await tableText('Schedule and report log');
+  check('STORY-015 Trust: schedule generations and report outputs logged with their checks', /Leah Okafor \(p106\)\s+GASB report gasb-0001/.test(log) && /7 of 7 checks passed/.test(log) && /Marcus Bell \(p103\)\s+Accounting schedule acs-0001/.test(log), log.slice(0, 300));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('r2-STORY-015.png');
+  await reset();
+});

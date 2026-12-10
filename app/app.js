@@ -16,6 +16,7 @@ import {
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
   runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY, generateForecastAnalysis,
+  generateAccountingSchedules, generateGasbReport, GASB_SCOPE, CLASSES,
   updateDebtRecord, checkRecordAccuracy, prepareAuditPack,
   scheduleSession, cancelSession, conductSession, submitKnowledgeCheck, sessionOutcome, requestGuide, COURSES, courseQuestions, PASS_MARK,
   recordIssuance, scheduleRepayment, advanceStage, getLifecycle, lifecycleBoard, canDo, LIFECYCLE_STAGES,
@@ -72,6 +73,7 @@ const today = localDay(new Date());
 const SCREENS = [
   { id: 'debts', label: 'Debt Management Dashboard', story: 'STORY-001' },
   { id: 'records', label: 'Debt records management', story: 'STORY-014' },
+  { id: 'accounting', label: 'Accounting dashboard', story: 'STORY-015' },
   { id: 'analytics', label: 'AI Analytics Dashboard', story: 'STORY-002' },
   { id: 'reports', label: 'Reporting Dashboard', story: 'STORY-003' },
   { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
@@ -148,6 +150,8 @@ const fresh = () => ({
   apStart: addDays(today, -30),
   apEnd: today,
   lastPack: null,
+  acAsOf: today,
+  acDebt: null,
 });
 let state = fresh();
 
@@ -644,6 +648,47 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-015: Accounting dashboard ----------
+const SCH_TONE = { generated: 'ok', retired: 'not-applicable', excluded: 'info', incomplete: 'incomplete', inconsistent: 'failed', failed: 'failed' };
+function accountingScreen() {
+  const run = store.read('accountingRuns').at(-1) ?? null;
+  const report = store.read('gasbReports').at(-1) ?? null;
+  const sel = run?.schedules.find((s) => s.debtId === state.acDebt && s.status === 'generated') ?? null;
+  const log = auditLog(ctx).filter((e) => e.recordType === 'Accounting schedule' || e.recordType === 'GASB report').slice(0, 10);
+  return h('div', {},
+    h('h1', {}, 'Accounting dashboard'),
+    h('p', { class: 'lede' }, `Automated debt accounting schedules by TxDOT fiscal year (September 1 to August 31) and the long-term debt note support. ${GASB_SCOPE} Which debts count as direct borrowings is a demo assumption (loans) for TxDOT to confirm.`),
+    h('section', { class: 'panel' },
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('accounting', () => {
+        const r = generateAccountingSchedules(ctx, state.actor, { asOf: state.acAsOf });
+        flash('accounting', r.problems.length ? 'warn' : 'ok', r.reused ? `Schedules as of ${day(r.asOf)} are already up to date (${r.id}); nothing changed since they were generated.` : `Schedule run ${r.id} as of ${day(r.asOf)}: ${r.schedules.filter((s) => s.status === 'generated').length} debt(s) scheduled to maturity${r.problems.length ? '. Not generated:' : '.'}`, r.problems.length ? r.problems : null);
+      }, 'ac'); } },
+        h('div', { class: 'fields' }, h('div', { class: 'field' }, h('label', { for: 'ac-asof' }, 'Schedules as of'), h('input', { id: 'ac-asof', type: 'date', value: state.acAsOf, onInput: (e) => { state.acAsOf = e.target.value; } }))),
+        h('div', { class: 'actions' },
+          h('button', { type: 'submit' }, 'Generate accounting schedules'),
+          h('button', { type: 'button', class: 'secondary', onClick: () => act('accounting', () => { const g = generateGasbReport(ctx, state.actor); flash('accounting', g.compliant ? 'ok' : 'bad', `${g.title} (${g.id}): ${g.status}.`, g.checks.filter((x) => x.status !== 'pass').map((x) => `${x.label}: ${x.detail}`)); }) }, 'Generate GASB report')))),
+    flashBox('accounting'),
+    run ? h('section', { class: 'panel' }, table(`Schedule run ${run.id} · as of ${day(run.asOf)} · ${run.fiscalYear} · by ${run.generatedBy.name}`, ['Debt', 'Schedule', 'Years', 'Balance', 'Detail', ''],
+      run.schedules.map((s) => h('tr', { 'aria-selected': s.debtId === state.acDebt ? 'true' : null }, td(s.name), td(badge(s.status, SCH_TONE[s.status])), td(s.years ? String(s.years.length) : '—', 'num'), td(s.balance == null ? '—' : money(s.balance), 'num'), td(s.reason ?? (s.assumptions ?? []).join('; ')),
+        td(s.status === 'generated' ? h('button', { type: 'button', class: 'link', 'aria-label': `Show schedule for ${s.name}`, onClick: () => { state.acDebt = s.debtId; render(); document.getElementById('ac-sel-h')?.focus(); } }, 'Show') : ''))),
+      { numeric: [2, 3] })) : h('p', { class: 'empty' }, 'No schedules generated yet.'),
+    sel ? h('section', { class: 'panel', 'aria-labelledby': 'ac-sel-h' }, h('h2', { id: 'ac-sel-h', tabindex: '-1' }, `Accounting schedule — ${sel.name}`),
+      table(`${sel.rate}% ${sel.rateType ?? ''} · by fiscal year`, ['Fiscal year', 'Beginning', 'Principal', 'Interest', 'Ending'],
+        sel.years.map((y) => h('tr', {}, td(y.fiscalYear), td(money(y.beginning), 'num'), td(money(y.principal), 'num'), td(money(y.interest), 'num'), td(money(y.ending), 'num'))), { numeric: [1, 2, 3, 4] })) : null,
+    report ? h('section', { class: 'panel', 'aria-labelledby': 'gasb-h' },
+      h('h2', { id: 'gasb-h' }, report.title),
+      h('p', {}, badge(report.status, report.compliant ? 'ok' : 'failed'), ` · from ${report.runId} · ${when(report.generatedAt)} by ${report.generatedBy.name} (${report.generatedBy.role})`),
+      table('Changes in long-term debt', ['Class', 'Beginning', 'Additions', 'Reductions', 'Ending', 'Due within one year'],
+        report.rollforward.map((r) => h('tr', {}, td(r.label), td(money(r.beginning), 'num'), td(money(r.additions), 'num'), td(money(r.reductions), 'num'), td(money(r.ending), 'num'), td(money(r.dueWithinOneYear), 'num'))), { numeric: [1, 2, 3, 4, 5] }),
+      h('p', { class: 'small muted' }, 'Beginning balance is derived: the balance today plus principal repaid since the fiscal year began, less debt issued in the year.'),
+      Object.entries(CLASSES).map(([k, label]) => table(`Debt service requirements to maturity — ${label}`, ['Fiscal years', 'Principal', 'Interest', 'Total'],
+        report.maturity[k].map((b, i) => h('tr', {}, td(i === 0 ? `${b.label} (rest of year)` : b.label), td(money(b.principal), 'num'), td(money(b.interest), 'num'), td(money(b.total), 'num'))), { numeric: [1, 2, 3] })),
+      table('GASB element checks', ['Element', 'Result', 'Detail'], report.checks.map((x) => h('tr', {}, td(x.label), td(badge(x.status, x.status === 'pass' ? 'ok' : 'failed')), td(x.detail)))),
+      report.excluded.length ? h('p', { class: 'small' }, `Not liabilities at the statement date: ${report.excluded.join('; ')}.`) : null) : null,
+    h('section', { class: 'panel' }, table('Schedule and report log', ['When', 'User', 'Record', 'Outcome', 'Result'],
+      log.map((e) => h('tr', {}, td(when(e.at)), td(`${e.actorName} (${e.actorId})`), td(`${e.recordType} ${e.recordId ?? ''}`), td(badge(e.outcome)), td(e.summary))))));
+}
+
 // ---------- STORY-014: Debt records management ----------
 const REC_FIELDS = [['name', 'Name'], ['outstandingBalance', 'Outstanding balance (USD)'], ['interestRate', 'Interest rate (%)'], ['rateType', 'Rate type'], ['coverageRatio', 'Coverage ratio (x)'], ['maturityDate', 'Maturity date'], ['status', 'Status'], ['owner', 'Owner']];
 function openRecord(d) {
@@ -1018,7 +1063,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

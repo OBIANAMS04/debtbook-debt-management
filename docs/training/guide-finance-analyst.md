@@ -18,6 +18,8 @@ Course: **Reporting, analytics and forecasting** (90 minutes, with a 4-question 
 - generate forecasts
 - view debt lifecycles
 - prepare audit packs
+- generate accounting schedules
+- generate GASB reports
 - read documentation
 
 ## Your screens
@@ -35,6 +37,13 @@ Update debt records with accuracy checks, see which records are inconsistent, an
 
 1. Open Debt records management to see the accuracy check and the change register.
 2. Produce the audit preparation pack for a period (auditors, analysts, debt managers and administrators).
+
+### Accounting dashboard
+
+Automated debt accounting schedules by fiscal year and the GASB long-term debt note support, with each element checked.
+
+1. Generate the accounting schedules for an as-of date; debts with missing or inconsistent data are listed, not guessed.
+2. Generate the GASB report and read which elements pass; a failed element says why.
 
 ### AI Analytics Dashboard
 
