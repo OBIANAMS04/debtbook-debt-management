@@ -16,6 +16,7 @@ import {
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
   runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY, generateForecastAnalysis,
+  recordIssuance, scheduleRepayment, advanceStage, getLifecycle, lifecycleBoard, canDo, LIFECYCLE_STAGES,
   evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
 } from './core/index.mjs';
 
@@ -73,6 +74,7 @@ const SCREENS = [
   { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
   { id: 'integration', label: 'TxDOT integration job', story: 'STORY-004' },
   { id: 'bonds', label: 'Bond management dashboard', story: 'STORY-013' },
+  { id: 'lifecycle', label: 'Debt Lifecycle Dashboard', story: 'STORY-010' },
   { id: 'forecasting', label: 'Forecasting Dashboard', story: 'STORY-009 / STORY-011' },
   { id: 'scoring', label: 'Scoring Dashboard', story: 'STORY-008' },
   { id: 'security', label: 'Security events', story: 'STORY-006' },
@@ -126,6 +128,12 @@ const fresh = () => ({
   tieFirst: {},
   tieWhy: {},
   digestCheck: null,
+  lcSelected: 'do106',
+  lcIssue: { interestRate: '', frequency: 'semiannual', parAmount: '', issueDate: '', maturityDate: '' },
+  lcNew: { name: '', debtType: 'bond', parAmount: '', interestRate: '', issueDate: '', maturityDate: '', frequency: 'semiannual', owner: 'p101' },
+  lcRepay: { dueDate: '', principalDue: '', interestDue: '' },
+  lcStage: { to: '', reason: '' },
+  lcDenied: null,
 });
 let state = fresh();
 
@@ -622,6 +630,123 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-010: Debt Lifecycle Dashboard ----------
+/** An input bound to one of the lifecycle form objects in state (state[group][name]). */
+function lcField(group, name, label, { type = 'text', options = null, hint = null, inputmode = null } = {}) {
+  const id = `${group}-${name}`;
+  const invalid = state.invalid[group]?.has(name) ? 'true' : null;
+  const onInput = (e) => { state[group][name] = e.target.value; };
+  const control = options
+    ? h('select', { id, name, 'aria-invalid': invalid, onChange: onInput }, options.map(([v, t]) => h('option', { value: v, selected: state[group][name] === v ? true : null }, t)))
+    : h('input', { id, name, type, inputmode, value: state[group][name], 'aria-invalid': invalid, 'aria-describedby': hint ? `${id}-hint` : null, onInput });
+  return h('div', { class: 'field' }, h('label', { for: id }, label), control, hint ? h('span', { class: 'hint', id: `${id}-hint` }, hint) : null);
+}
+const LC_TONE = { draft: 'info', active: 'ok', 'paid off': 'low', closed: 'not-applicable', tracked: 'ok', 'needs attention': 'medium', 'tracking failed': 'failed' };
+function lifecycleScreen() {
+  const intro = h('p', { class: 'lede' }, 'Every debt from planned issuance to close: record an issuance and its repayment schedule is generated, schedule further repayments (never more principal than is still owed), and move a debt to paid off and closed only when its record supports it. Each lifecycle event is written together with its audit entries; refused and rejected attempts are audited too. Working in the demo on sample data.');
+  if (!canDo(ctx, state.actor, 'lifecycle.view')) {
+    return h('div', {},
+      h('h1', {}, 'Debt Lifecycle Dashboard'), intro, flashBox('lifecycle'),
+      h('section', { class: 'panel panel--warn' },
+        h('h2', {}, 'Lifecycle records are not shown for this account'),
+        h('p', {}, `${personName(state.actor)}'s role does not hold lifecycle access. Debt managers, finance analysts, disclosure officers, risk reviewers, auditors and administrators can view lifecycles; debt managers and administrators can change them.`),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'secondary', onClick: () => act('lifecycle', () => { lifecycleBoard(ctx, state.actor); }) }, 'Request the lifecycle board'))));
+  }
+  const board = lifecycleBoard(ctx, state.actor);
+  const canManage = canDo(ctx, state.actor, 'lifecycle.manage');
+  const sel = board.rows.some((r) => r.debtId === state.lcSelected) ? getLifecycle(ctx, state.actor, state.lcSelected) : null;
+  const debt = sel ? store.get('debts', sel.debtId) : null;
+  const total = round2(board.rows.reduce((t, r) => t + (r.position?.outstanding ?? 0), 0));
+  const choose = (id) => { state.lcSelected = id; state.flash.lifecycle = null; state.lcStage = { to: '', reason: '' }; render(); document.getElementById('lc-sel-h')?.focus(); };
+
+  const issueForm = sel?.canIssue ? h('form', { 'aria-labelledby': 'lc-issue-h', onSubmit: (e) => { e.preventDefault(); act('lifecycle', () => {
+    const { debt: d, event } = recordIssuance(ctx, state.actor, { debtId: sel.debtId, ...state.lcIssue });
+    state.lcIssue = fresh().lcIssue;
+    flash('lifecycle', 'ok', `${d.name} issued and now active (${event.id}). ${d.schedule.length} repayments generated, first due ${day(d.schedule[0].dueDate)}.`);
+  }, 'lcIssue'); } },
+    h('h3', { id: 'lc-issue-h' }, 'Record the issuance'),
+    h('p', { class: 'small muted' }, `Blank fields keep the plan's values (${money(debt.originalAmount)}, ${day(debt.issueDate)} to ${day(debt.maturityDate)}).`),
+    h('div', { class: 'fields' },
+      lcField('lcIssue', 'interestRate', 'Coupon rate (%)', { inputmode: 'decimal', hint: debt.interestRate == null ? 'Not set on the plan yet' : `Plan: ${debt.interestRate}%` }),
+      lcField('lcIssue', 'frequency', 'Repayments', { options: Object.keys(FREQUENCIES).map((f) => [f, f]) }),
+      lcField('lcIssue', 'parAmount', 'Par amount (USD)', { inputmode: 'decimal' }),
+      lcField('lcIssue', 'issueDate', 'Issue date', { type: 'date' }),
+      lcField('lcIssue', 'maturityDate', 'Final maturity', { type: 'date' })),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Record issuance and generate schedule'))) : null;
+
+  const repayForm = sel?.stage === 'active' ? h('form', { 'aria-labelledby': 'lc-repay-h', onSubmit: (e) => { e.preventDefault(); act('lifecycle', () => {
+    const r = scheduleRepayment(ctx, state.actor, { debtId: sel.debtId, ...state.lcRepay });
+    state.lcRepay = fresh().lcRepay;
+    flash('lifecycle', 'ok', `Repayment scheduled for ${day(r.line.dueDate)}: ${money(r.line.principalDue)} principal + ${money(r.line.interestDue)} interest. Unscheduled principal is now ${money(r.unscheduledPrincipal)}.`);
+  }, 'lcRepay'); } },
+    h('h3', { id: 'lc-repay-h' }, 'Schedule a repayment'),
+    h('p', { class: 'small muted' }, `Unscheduled principal: ${money(sel.position.unscheduledPrincipal)} of ${money(sel.position.outstanding)} outstanding.`),
+    h('div', { class: 'fields' },
+      lcField('lcRepay', 'dueDate', 'Due date', { type: 'date' }),
+      lcField('lcRepay', 'principalDue', 'Principal (USD)', { inputmode: 'decimal' }),
+      lcField('lcRepay', 'interestDue', 'Interest (USD)', { inputmode: 'decimal' })),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Schedule repayment'))) : null;
+
+  const stageForm = sel?.nextStages.length ? h('form', { 'aria-labelledby': 'lc-stage-h', onSubmit: (e) => { e.preventDefault(); act('lifecycle', () => {
+    const r = advanceStage(ctx, state.actor, { debtId: sel.debtId, to: state.lcStage.to || sel.nextStages[0], reason: state.lcStage.reason });
+    state.lcStage = { to: '', reason: '' };
+    flash('lifecycle', 'ok', `${r.debt.name} moved to ${r.debt.status} (${r.event.id}).`);
+  }, 'lcStage'); } },
+    h('h3', { id: 'lc-stage-h' }, 'Move to the next stage'),
+    h('div', { class: 'fields' },
+      lcField('lcStage', 'to', 'New stage', { options: sel.nextStages.map((s) => [s, s]) }),
+      lcField('lcStage', 'reason', 'Reason (kept in the audit history)')),
+    h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'secondary' }, 'Change stage'))) : null;
+
+  const newForm = h('form', { 'aria-labelledby': 'lc-new-h', onSubmit: (e) => { e.preventDefault(); act('lifecycle', () => {
+    const { debt: d } = recordIssuance(ctx, state.actor, state.lcNew);
+    state.lcNew = fresh().lcNew;
+    state.lcSelected = d.id;
+    flash('lifecycle', 'ok', `New issuance ${d.name} recorded as ${d.id}: active, ${d.schedule.length} repayments generated.`);
+  }, 'lcNew'); } },
+    h('h2', { id: 'lc-new-h' }, 'Record a new issuance'),
+    h('div', { class: 'fields' },
+      lcField('lcNew', 'name', 'Debt name'),
+      lcField('lcNew', 'debtType', 'Type', { options: DEBT_TYPES.map((t) => [t, t]) }),
+      lcField('lcNew', 'parAmount', 'Par amount (USD)', { inputmode: 'decimal' }),
+      lcField('lcNew', 'interestRate', 'Coupon rate (%)', { inputmode: 'decimal' }),
+      lcField('lcNew', 'issueDate', 'Issue date', { type: 'date' }),
+      lcField('lcNew', 'maturityDate', 'Final maturity', { type: 'date' }),
+      lcField('lcNew', 'frequency', 'Repayments', { options: Object.keys(FREQUENCIES).map((f) => [f, f]) }),
+      lcField('lcNew', 'owner', 'Owner', { options: people().filter((p) => p.active).map((p) => [p.id, p.display_name]) })),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Record issuance')));
+
+  return h('div', {},
+    h('h1', {}, 'Debt Lifecycle Dashboard'),
+    intro,
+    h('div', { class: 'kpis' },
+      ...LIFECYCLE_STAGES.map((s) => kpi(s, String(board.byStage[s]), s === 'active' ? `${moneyM(total)} outstanding` : null)),
+      kpi('Needs attention', String(board.attention), board.attention ? 'see the tracking column' : 'every lifecycle tracked')),
+    canManage ? null : h('p', { class: 'msg msg--info' }, `Read-only: ${personName(state.actor)} can view lifecycles; only debt managers and administrators can change them.`),
+    flashBox('lifecycle'),
+    h('section', { class: 'panel' }, table(`Lifecycle board as of ${day(board.asOf)}`, ['Debt', 'Stage', 'Outstanding', 'Unscheduled principal', 'Next repayment', 'Tracking', ''],
+      board.rows.map((r) => h('tr', { 'aria-selected': r.debtId === state.lcSelected ? 'true' : null },
+        td(r.name), td(badge(r.stage, LC_TONE[r.stage] ?? 'info')),
+        td(money(r.position?.outstanding), 'num'), td(money(r.position?.unscheduledPrincipal), 'num'),
+        td(r.position?.nextDue ? `${day(r.position.nextDue.dueDate)} · ${money(round2(r.position.nextDue.principalDue + r.position.nextDue.interestDue))}` : '—'),
+        td([badge(r.status, LC_TONE[r.status]), r.issues.length ? h('ul', { class: 'small' }, r.issues.map((i) => h('li', {}, i))) : null]),
+        td(h('button', { type: 'button', class: 'link', 'aria-label': `Open lifecycle of ${r.name}`, onClick: () => choose(r.debtId) }, 'Open')))),
+      { numeric: [2, 3] })),
+    sel ? h('section', { class: 'panel', 'aria-labelledby': 'lc-sel-h' },
+      h('h2', { id: 'lc-sel-h', tabindex: '-1' }, `Lifecycle — ${sel.name}`),
+      h('dl', { class: 'kv' },
+        h('dt', {}, 'Stage'), h('dd', {}, badge(sel.stage, LC_TONE[sel.stage]), sel.nextStages.length ? ` · next: ${sel.nextStages.join(', ')}` : sel.canIssue ? ' · next: record the issuance' : ' · final stage'),
+        h('dt', {}, 'Term'), h('dd', {}, `${day(debt.issueDate)} to ${day(debt.maturityDate)}`),
+        h('dt', {}, 'Outstanding'), h('dd', {}, `${money(sel.position.outstanding)} · scheduled and unpaid ${money(sel.position.unpaidPrincipal)} · unscheduled ${money(sel.position.unscheduledPrincipal)}`),
+        h('dt', {}, 'Repayments'), h('dd', {}, `${sel.position.linesPaid} paid, ${sel.position.linesUnpaid} to come${sel.position.nextDue ? `; next ${day(sel.position.nextDue.dueDate)}` : ''}`),
+        h('dt', {}, 'Tracking'), h('dd', {}, badge(sel.status, LC_TONE[sel.status]), sel.issues.length ? h('ul', { class: 'small' }, sel.issues.map((i) => h('li', {}, i))) : ' no problems found')),
+      canManage ? h('div', { class: 'grid lc-forms' }, ...[issueForm, repayForm, stageForm].filter(Boolean).map((f) => h('div', {}, f))) : null,
+      table('Lifecycle timeline (lifecycle events and audited changes)', ['When', 'Source', 'Event', 'Detail'],
+        [...sel.timeline].reverse().slice(0, 14).map((t) => h('tr', {}, td(t.at ? when(t.at) : 'before tracking'), td(badge(t.source, t.source === 'lifecycle' ? 'ok' : 'info')), td(t.kind), td(`${t.summary}${t.auditId ? ` (audit ${t.auditId})` : ''}`)))))
+      : null,
+    canManage ? h('section', { class: 'panel' }, newForm) : null);
+}
+
 // ---------- STORY-006: Security events (the security work runs headless; this screen monitors it) ----------
 function securityScreen() {
   const events = securityEvents(ctx);
@@ -729,7 +854,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

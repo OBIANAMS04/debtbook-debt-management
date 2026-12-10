@@ -541,21 +541,36 @@
       "criteria": [
         {
           "text": "Given a new debt issuance, when it is recorded, then the system tracks its lifecycle.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-010.test.mjs \"STORY-010 AC1\": recording the issuance of the planned Series 2027 (draft) generates 50 semiannual repayments totalling the $500M par, makes it active and starts its lifecycle (event le-0001, timeline, position, next stage paid off); a brand-new issuance is created as do107 with a hand-checked annual schedule; a paid-off loan moves to closed; the board counts every debt by stage. Failure paths: data entry errors (no/zero coupon, impossible date, unknown frequency), issuing twice, unsupported stage moves, a lifecycle tracking failure shown and audited while the rest of the board still shows, a stage changed outside lifecycle management detected, and unauthorized access (vendor staff, analyst changing, deactivated account) refused and audited. Chrome: Debt Lifecycle Dashboard, framework/screens/r2-STORY-010.png."
         },
         {
           "text": "Given a debt repayment, when it is scheduled, then the system updates the schedule accurately.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-010.test.mjs \"STORY-010 AC2\": scheduling a $50M repayment on do104 inserts the line in date order, bumps the version, and leaves unscheduled principal at exactly $100M of the $175M outstanding; failure paths: more principal than is unscheduled, duplicate date, past date, outside the term, invalid amounts, zero repayment, draft or paid-off debt — all rejected, audited, and the schedule untouched. Chrome: over-scheduling rejected, then the board shows $100,000,000.00 unscheduled."
         },
         {
           "text": "Trust: All lifecycle events are logged for audit purposes.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-010.test.mjs \"STORY-010 Trust\": every lifecycle event (issue, schedule, stage) has an audit entry with the same time and user plus an audit entry for the debt change (before/after) in the same all-or-nothing write; a write failure leaves neither; an event that loses its audit entry is flagged by the lifecycle view and by the STORY-007 compliance audit. Chrome: lifecycle timeline shows the event with its audit id; the audit log shows issue, schedule, stage change, the refusal and the rejection."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/lifecycle.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "app/app.css",
+        "tests/r2-story-010.test.mjs",
+        "scripts/verify-r2-sections/010-lifecycle.cjs",
+        "framework/screens/r2-STORY-010.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-010.test.mjs"
+      ],
+      "notes": "Lifecycle stages draft -> active -> paid off -> closed; issuance goes through recordIssuance so the repayment schedule is generated with it. Debt managers and administrators change lifecycles; finance analysts, disclosure officers, risk reviewers, auditors and administrators can view them. Sample data; working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:41:03.910Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

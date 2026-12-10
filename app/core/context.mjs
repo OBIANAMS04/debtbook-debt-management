@@ -24,6 +24,8 @@ export const PERMISSIONS = {
   'forecast.run': ['debt manager', 'finance analyst', 'risk reviewer'],
   'forecast.review': ['debt manager', 'finance analyst', 'risk reviewer'],
   'forecast.generate': ['debt manager', 'finance analyst', 'administrator'],
+  'lifecycle.manage': ['debt manager', 'administrator'],
+  'lifecycle.view': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator'],
 };
 
 /** How a Release 2 permission reads in a refusal ("the vendor staff role may not <label>"). r0 wording is unchanged. */
@@ -36,6 +38,8 @@ export const PERMISSION_LABELS = {
   'forecast.run': 'run forecasting',
   'forecast.review': 'review forecasts',
   'forecast.generate': 'generate forecasts',
+  'lifecycle.manage': 'manage debt lifecycles',
+  'lifecycle.view': 'view debt lifecycles',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */
