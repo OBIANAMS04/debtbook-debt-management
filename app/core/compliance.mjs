@@ -41,6 +41,8 @@ const AUDITED_COLLECTIONS = [
   ['auditPacks', 'Audit preparation pack'],
   ['accountingRuns', 'Accounting schedule run'],
   ['gasbReports', 'GASB report'],
+  ['disclosureReminders', 'Disclosure reminder'],
+  ['disclosureEvents', 'Disclosure event'],
 ];
 
 const day = (iso) => (iso ? iso.slice(0, 10) : null);

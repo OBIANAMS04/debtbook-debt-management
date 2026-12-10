@@ -958,21 +958,43 @@
       "criteria": [
         {
           "text": "Given a disclosure requirement, when it is due, then the system should send automated reminders.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-018.test.mjs \"STORY-018 AC1\": the reminder job works out each open filing's stage (30 days, 7 days, 1 day, overdue) and sends that stage's reminder once to every active disclosure officer (in-app notice in the demo); a second run the same day sends nothing; later dates send the next stage; filed filings get none. Failure paths: delivery failing is recorded as NOT SENT with the reason, audited as a failure and retried next run; with no active disclosure officer nobody is notified, retries are capped at 3 and administrators are alerted; unauthorized runs and bad dates refused. Chrome: Disclosure tracking, framework/screens/r2-STORY-018.png."
         },
         {
           "text": "Given a disclosure event, when it is logged, then the system should maintain an audit history.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-018.test.mjs \"STORY-018 AC2\": logging work started, a note and a (late) filing with date and reference updates the filing and keeps a complete audit history in time order, including the sample history and the reminders; filed filings stop getting reminders. Failure paths: the sample filing df105 marked filed with no record of the filing is named as an incomplete history; an event without an audit entry is named; a system error while logging records nothing (event and filing change are one write); future dates, missing references, re-filing, unknown filings and unauthorized users rejected and audited."
         },
         {
           "text": "Trust: The system logs all disclosure activities with timestamps and user actions.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-018.test.mjs \"STORY-018 Trust\": every reminder, reminder run and disclosure event has an audit entry with the user, role, timestamp and action (filing before/after); the STORY-007 compliance audit finds every reminder and event audited. Chrome: audit log shows them."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/disclosure.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/training.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "tests/r2-story-018.test.mjs",
+        "scripts/verify-r2-sections/018-disclosures.cjs",
+        "framework/screens/r2-STORY-018.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-018.test.mjs"
+      ],
+      "notes": "Reminders are delivered as in-app notices in the demo; no email is sent and there is no EMMA connection (filing references are free text). The reminder stages (30/7/1 days and overdue) are a demo choice for TxDOT to confirm. Sample data; working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:56:56.628Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

@@ -9,6 +9,9 @@ Course: **Continuing disclosure tracking** (60 minutes, with a 4-question knowle
 - generate reports
 - run the due-payment job
 - view debt lifecycles
+- view disclosure history
+- record disclosure events
+- run disclosure reminders
 - read documentation
 
 ## Your screens
@@ -26,6 +29,13 @@ Update debt records with accuracy checks, see which records are inconsistent, an
 
 1. Open Debt records management to see the accuracy check and the change register.
 2. Produce the audit preparation pack for a period (auditors, analysts, debt managers and administrators).
+
+### Disclosure tracking
+
+Every continuing-disclosure filing with its due date, reminders and full audit history.
+
+1. Run the reminder job (it also runs as a scheduled job); reminders that cannot be delivered are listed and retried.
+2. Open a filing and record work started, the filing (date and reference) or a note.
 
 ### Reporting Dashboard
 

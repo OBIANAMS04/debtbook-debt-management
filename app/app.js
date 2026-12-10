@@ -16,6 +16,7 @@ import {
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
   runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY, generateForecastAnalysis,
+  runDisclosureReminders, recordDisclosureEvent, disclosureHistory, reminderStage, MAX_ATTEMPTS,
   generateAccountingSchedules, generateGasbReport, GASB_SCOPE, CLASSES,
   updateDebtRecord, checkRecordAccuracy, prepareAuditPack,
   scheduleSession, cancelSession, conductSession, submitKnowledgeCheck, sessionOutcome, requestGuide, COURSES, courseQuestions, PASS_MARK,
@@ -74,6 +75,7 @@ const SCREENS = [
   { id: 'debts', label: 'Debt Management Dashboard', story: 'STORY-001' },
   { id: 'records', label: 'Debt records management', story: 'STORY-014' },
   { id: 'accounting', label: 'Accounting dashboard', story: 'STORY-015' },
+  { id: 'disclosures', label: 'Disclosure tracking', story: 'STORY-018' },
   { id: 'analytics', label: 'AI Analytics Dashboard', story: 'STORY-002' },
   { id: 'reports', label: 'Reporting Dashboard', story: 'STORY-003' },
   { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
@@ -152,6 +154,9 @@ const fresh = () => ({
   lastPack: null,
   acAsOf: today,
   acDebt: null,
+  dsAsOf: today,
+  dsSel: 'df103',
+  dsEvent: { kind: 'started', filedOn: today, reference: '', note: '' },
 });
 let state = fresh();
 
@@ -648,6 +653,53 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-018: Disclosure tracking ----------
+const FILING_TONE = { filed: 'ok', 'in progress': 'info', 'not started': 'medium', overdue: 'failed' };
+function disclosuresScreen() {
+  const canView = canDo(ctx, state.actor, 'disclosure.view');
+  const canManage = canDo(ctx, state.actor, 'disclosure.manage');
+  const filings = store.read('disclosures').sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const reminders = store.read('disclosureReminders').sort((a, b) => b.lastAttemptAt.localeCompare(a.lastAttemptAt));
+  const debtName = (id) => store.get('debts', id)?.name ?? id;
+  let hist = null;
+  if (canView && filings.some((f) => f.id === state.dsSel)) hist = disclosureHistory(ctx, state.actor, state.dsSel);
+  const ev = state.dsEvent;
+  const evField = (k, label, opts = {}) => h('div', { class: 'field' }, h('label', { for: `ds-${k}` }, label),
+    opts.options ? h('select', { id: `ds-${k}`, onChange: (e) => { ev[k] = e.target.value; render(); } }, opts.options.map(([v, t]) => h('option', { value: v, selected: ev[k] === v ? true : null }, t)))
+      : h('input', { id: `ds-${k}`, type: opts.type ?? 'text', value: ev[k], 'aria-invalid': state.invalid.ds?.has(k) ? 'true' : null, onInput: (e) => { ev[k] = e.target.value; } }));
+  return h('div', {},
+    h('h1', {}, 'Disclosure tracking'),
+    h('p', { class: 'lede' }, `Continuing-disclosure filings with automated reminders and a full audit history. The reminder job sends each filing's 30-day, 7-day, 1-day and overdue reminder once to every active disclosure officer, as an in-app notice (the demo sends no email). A reminder that cannot be delivered is recorded as not sent, retried up to ${MAX_ATTEMPTS} times, then raised to administrators. Working in the demo on sample data; filing references are free text, with no EMMA connection.`),
+    h('section', { class: 'panel' },
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('disclosures', () => {
+        const r = runDisclosureReminders(ctx, state.actor, { asOf: state.dsAsOf });
+        flash('disclosures', r.failed ? 'bad' : 'ok', `Reminder job as of ${day(r.asOf)}: ${r.sent} sent, ${r.failed} not sent, ${r.reminders.filter((x) => x.skipped).length} already sent earlier.`, r.reminders.filter((x) => !x.skipped).map((x) => `${x.status === 'sent' ? 'Sent' : 'NOT sent'}: ${x.message}${x.error ? ` (${x.error})` : ''}`));
+      }); } },
+        h('div', { class: 'fields' }, h('div', { class: 'field' }, h('label', { for: 'ds-asof' }, 'Run reminders as of'), h('input', { id: 'ds-asof', type: 'date', value: state.dsAsOf, onInput: (e) => { state.dsAsOf = e.target.value; } }), h('span', { class: 'hint' }, 'Also runs as the scheduled job; pick a later date to see later stages'))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Run reminder job')))),
+    flashBox('disclosures'),
+    h('section', { class: 'panel' }, table(`Filings (stage as of ${day(state.dsAsOf)})`, ['Filing', 'Debt', 'Type', 'Due', 'Status', 'Reminder stage', ''],
+      filings.map((f) => { const s = reminderStage(f, state.dsAsOf); return h('tr', { 'aria-selected': f.id === state.dsSel ? 'true' : null }, td(f.id), td(debtName(f.debtId)), td(f.filingType), td(day(f.dueDate)), td(badge(f.status, FILING_TONE[f.status])), td(s ? s.label : f.filedOn ? `filed ${day(f.filedOn)}` : 'not yet due'),
+        td(h('button', { type: 'button', class: 'link', 'aria-label': `Open history of ${f.id}`, onClick: () => { state.dsSel = f.id; state.flash.disclosures = null; render(); document.getElementById('ds-hist-h')?.focus(); } }, 'History'))); }))),
+    hist ? h('section', { class: 'panel', 'aria-labelledby': 'ds-hist-h' },
+      h('h2', { id: 'ds-hist-h', tabindex: '-1' }, `Audit history — ${hist.filing.id}, ${hist.filing.filingType} for ${debtName(hist.filing.debtId)}`),
+      hist.complete ? h('p', {}, badge('history complete', 'ok'), ' every event, reminder and filing has its audit entry') : h('div', { class: 'msg msg--warn' }, h('strong', {}, 'Audit history incomplete:'), h('ul', {}, hist.gaps.map((g) => h('li', {}, g)))),
+      canManage ? h('form', { 'aria-labelledby': 'ds-ev-h', onSubmit: (e) => { e.preventDefault(); act('disclosures', () => {
+        const r = recordDisclosureEvent(ctx, state.actor, { filingId: hist.filing.id, ...ev });
+        state.dsEvent = { ...fresh().dsEvent };
+        flash('disclosures', 'ok', `Logged ${r.event.id} (${r.event.kind}) on ${r.filing.id} by ${r.event.by.name}. Filing status: ${r.filing.status}${r.filing.late ? ' (filed late)' : ''}.`);
+      }, 'ds'); } },
+        h('h3', { id: 'ds-ev-h' }, 'Log a disclosure event'),
+        h('div', { class: 'fields' },
+          evField('kind', 'Event', { options: [['started', 'work started'], ['filed', 'filed'], ['note', 'note']] }),
+          ev.kind === 'filed' ? [evField('filedOn', 'Filed on', { type: 'date' }), evField('reference', 'Filing reference')] : null,
+          ev.kind === 'note' ? evField('note', 'Note') : null),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Log event'))) : h('p', { class: 'small muted' }, 'Read-only: disclosure officers, debt managers and administrators log disclosure events.'),
+      table('Filing history (time order)', ['When', 'Source', 'Who', 'Outcome', 'What'], hist.timeline.map((t) => h('tr', {}, td(when(t.at)), td(badge(t.source, t.source === 'reminder' ? 'info' : 'ok')), td(t.who), td(badge(t.outcome)), td(t.what))))) : canView ? null : h('p', { class: 'msg msg--info' }, `${personName(state.actor)}'s role does not include disclosure history.`),
+    h('section', { class: 'panel' }, table('Reminders', ['Last attempt', 'Filing', 'Stage', 'Status', 'Attempts', 'Recipients', 'Detail'],
+      reminders.map((r) => h('tr', {}, td(when(r.lastAttemptAt)), td(r.filingId), td(r.stage), td(badge(r.status, r.status === 'sent' ? 'sent' : 'not-sent')), td(`${r.attempts} of ${MAX_ATTEMPTS}`, 'num'), td(r.recipients.map((x) => x.name).join(', ') || 'nobody'), td(r.error ?? r.channel ?? '')))) ));
+}
+
 // ---------- STORY-015: Accounting dashboard ----------
 const SCH_TONE = { generated: 'ok', retired: 'not-applicable', excluded: 'info', incomplete: 'incomplete', inconsistent: 'failed', failed: 'failed' };
 function accountingScreen() {
@@ -1063,7 +1115,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

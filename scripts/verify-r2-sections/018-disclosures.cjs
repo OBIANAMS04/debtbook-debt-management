@@ -1,0 +1,36 @@
+// STORY-018 — Disclosure tracking, in real Chrome.
+module.exports = ({ section, check }) => section('STORY-018', async ({ page, go, actAs, msg, tableText, shot, reset }) => {
+  await go('disclosures');
+  await actAs('p108');
+  await page.getByRole('button', { name: 'Run reminder job' }).click();
+  check('STORY-018 failure: unauthorized reminder run refused', /may not run disclosure reminders/.test(await msg('disclosures').innerText()));
+  await actAs('p104');
+  await page.getByLabel('Run reminders as of').fill('2026-12-10');
+  await page.getByRole('button', { name: 'Run reminder job' }).click();
+  let t = await msg('disclosures').innerText();
+  const rem = await tableText('Reminders');
+  check('STORY-018 AC1: automated reminders sent for due and overdue filings', /2 sent, 0 not sent/.test(t) && /overdue by 2 day\(s\)/.test(t) && /due within 30 days/.test(t) && /df103\s+overdue\s+sent\s+1 of 3\s+Priya Nair/.test(rem), t);
+  await page.getByRole('button', { name: 'Run reminder job' }).click();
+  check('STORY-018 AC1: no duplicate reminders on a second run', /0 sent, 0 not sent, 2 already sent earlier/.test(await msg('disclosures').innerText()));
+  await page.getByRole('button', { name: 'Open history of df105' }).click();
+  check('STORY-018 failure: incomplete audit history named (sample filing df105)', /Audit history incomplete:[\s\S]*df105 is marked filed on 2026-08-05 but its audit history has no record of the filing/.test(await page.locator('main').innerText()));
+  await page.getByRole('button', { name: 'Open history of df103' }).click();
+  await page.getByLabel('Event', { exact: true }).selectOption('filed');
+  await page.getByLabel('Filed on').fill('2026-12-10');
+  await page.getByRole('button', { name: 'Log event' }).click();
+  t = await msg('disclosures').innerText();
+  check('STORY-018 failure: filing without a reference rejected', /filing reference/.test(t), t);
+  await page.getByLabel('Filing reference').fill('SUB-0001 (sample)');
+  await page.getByRole('button', { name: 'Log event' }).click();
+  t = await msg('disclosures').innerText();
+  const hist = await tableText('Filing history');
+  check('STORY-018 AC2: disclosure event logged and kept in the filing\'s audit history', /Logged de-0001 \(filed\) on df103 by Priya Nair\. Filing status: filed \(filed late\)/.test(t) && /Opened after the second reminder/.test(hist) && /Reminder sent to Priya Nair/.test(hist) && /filed on 2026-12-10 \(reference SUB-0001 \(sample\)\)/.test(hist) && /history complete/.test(await page.locator('main').innerText()), t);
+  await go('audit');
+  const audit = await page.locator('main').innerText();
+  check('STORY-018 Trust: disclosure activities logged with timestamps and user actions', /Priya Nair/.test(audit) && /Disclosure reminder run as of 2026-12-10 by Priya Nair: 2 sent/.test(audit) && /event notice df103: filed on 2026-12-10/.test(audit) && /may not run disclosure reminders/.test(audit) && /Dec \d+, 2026/.test(audit));
+  await go('disclosures');
+  await page.getByRole('button', { name: 'Open history of df103' }).click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('r2-STORY-018.png');
+  await reset();
+});

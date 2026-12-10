@@ -31,6 +31,9 @@ export const PERMISSIONS = {
   'audit.prepare': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
   'accounting.run': ['debt manager', 'finance analyst', 'administrator', 'system job'],
   'accounting.report': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
+  'disclosure.view': ['debt manager', 'finance analyst', 'disclosure officer', 'auditor', 'administrator'],
+  'disclosure.manage': ['disclosure officer', 'debt manager', 'administrator'],
+  'disclosure.remind': ['disclosure officer', 'administrator', 'system job'],
   'docs.read': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator', 'vendor staff'],
 };
 
@@ -51,6 +54,9 @@ export const PERMISSION_LABELS = {
   'audit.prepare': 'prepare audit packs',
   'accounting.run': 'generate accounting schedules',
   'accounting.report': 'generate GASB reports',
+  'disclosure.view': 'view disclosure history',
+  'disclosure.manage': 'record disclosure events',
+  'disclosure.remind': 'run disclosure reminders',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

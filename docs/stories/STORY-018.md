@@ -33,8 +33,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a disclosure requirement, when it is due, then the system should send automated reminders.
-- [ ] Given a disclosure event, when it is logged, then the system should maintain an audit history.
-- [ ] Trust: The system logs all disclosure activities with timestamps and user actions.
+- [x] Given a disclosure requirement, when it is due, then the system should send automated reminders.
+- [x] Given a disclosure event, when it is logged, then the system should maintain an audit history.
+- [x] Trust: The system logs all disclosure activities with timestamps and user actions.
 
 When every box above is ticked, stop and show the demo.

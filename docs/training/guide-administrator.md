@@ -22,6 +22,9 @@ Course: **Administration, security and integration** (90 minutes, with a 4-quest
 - prepare audit packs
 - generate accounting schedules
 - generate GASB reports
+- view disclosure history
+- record disclosure events
+- run disclosure reminders
 - read documentation
 
 ## Your screens
@@ -47,6 +50,13 @@ Automated debt accounting schedules by fiscal year and the GASB long-term debt n
 
 1. Generate the accounting schedules for an as-of date; debts with missing or inconsistent data are listed, not guessed.
 2. Generate the GASB report and read which elements pass; a failed element says why.
+
+### Disclosure tracking
+
+Every continuing-disclosure filing with its due date, reminders and full audit history.
+
+1. Run the reminder job (it also runs as a scheduled job); reminders that cannot be delivered are listed and retried.
+2. Open a filing and record work started, the filing (date and reference) or a note.
 
 ### Reporting Dashboard
 
