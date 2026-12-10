@@ -1,0 +1,459 @@
+{
+  "run": 1,
+  "judged_at": "2026-12-09",
+  "judge": "independent subagent",
+  "gate": {
+    "weighted_min": 95,
+    "check_min": 85
+  },
+  "weights": {
+    "coverage": 25,
+    "evaluator": 25,
+    "proof": 15,
+    "clarity": 15,
+    "format": 10,
+    "fact": 10
+  },
+  "documents": [
+    {
+      "file": "draft-v1/01-execution-of-response.md",
+      "scores": {
+        "coverage": 55,
+        "evaluator": 60,
+        "proof": 70,
+        "clarity": 80,
+        "format": 55,
+        "fact": 60
+      },
+      "weighted": 62.75,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17"
+      ],
+      "revise": [
+        {
+          "where": "lines 5-7 (quoted signer text)",
+          "instruction": "Quotation not found in the RFO; form 3-02 unread. Replace with Solicitation T&Cs III.02(c): 'The person signing the Execution of Response must have authorization to contractually bind the company.'"
+        },
+        {
+          "where": "line 17 '(VII.02, REQ-137)'",
+          "instruction": "REQ-137 does not exist; the notification duty is Solicitation T&Cs VII.03(a). Cite that."
+        },
+        {
+          "where": "lines 11-15",
+          "instruction": "Add clause letters: VII.02(n) Israel, (bb) energy companies, (z) firearm entities, (aa) E-Verify RP-80, (f) child support (Family Code 231.006)."
+        },
+        {
+          "where": "field table",
+          "instruction": "Add III.02(d) EIN, full firm name and address; III.02(e) Texas address means Texas Bidder certification."
+        },
+        {
+          "where": "line 24 (25% owners row)",
+          "instruction": "Not sourced in the RFO; mark as 'per form, to be confirmed (N-17)'."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/02-preferences-schedule.md",
+      "scores": {
+        "coverage": 40,
+        "evaluator": 60,
+        "proof": 60,
+        "clarity": 80,
+        "format": 60,
+        "fact": 75
+      },
+      "weighted": 59.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-18"
+      ],
+      "revise": [
+        {
+          "where": "line 8",
+          "instruction": "Describes unread form 2-03. Cite Solicitation T&Cs III.04 (Gov't Code Ch. 2155, 34 TAC 20.306), IV.02 (tie Responses) and III.02(e) instead."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/03-price-schedule.md",
+      "scores": {
+        "coverage": 30,
+        "evaluator": 50,
+        "proof": 70,
+        "clarity": 80,
+        "format": 55,
+        "fact": 55
+      },
+      "weighted": 53.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-19"
+      ],
+      "revise": [
+        {
+          "where": "line 12 'III.02(b)'",
+          "instruction": "Correct to Solicitation T&Cs III.01(b): irrevocable for 120 calendar days following the Response Due Date. Also fix P1-ORIENTATION.md section 1."
+        },
+        {
+          "where": "line 13 'REQ-112'",
+          "instruction": "REQ-112 does not exist; cite III.03(c) and note it is written for Goods (FOB Destination)."
+        },
+        {
+          "where": "facts list",
+          "instruction": "Add III.03(a) firm all-inclusive fixed prices, III.03(b) unit price governs, III.03(d) no tax, SOW 1.5.2 NOTE enhanced maintenance options, SOW 2 standard training at no additional cost, SOW 7 PDRSF before invoice, SOW 8 liquidated damages up to 10% per line item."
+        },
+        {
+          "where": "line 15",
+          "instruction": "Name the clause: Contract T&Cs III.11 Changes to Price."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/04-child-support-obligation-schedule.md",
+      "scores": {
+        "coverage": 40,
+        "evaluator": 60,
+        "proof": 50,
+        "clarity": 85,
+        "format": 60,
+        "fact": 60
+      },
+      "weighted": 57.25,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-16"
+      ],
+      "revise": [
+        {
+          "where": "line 7 'REQ-008'",
+          "instruction": "REQ-008 is the cloud-platform requirement. Cite Solicitation T&Cs VII.02(f) and Family Code 231.006; attribute the 25% ownership detail to form 4-05, to be confirmed when read."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/05-approach-to-work.md",
+      "scores": {
+        "coverage": 55,
+        "evaluator": 50,
+        "proof": 60,
+        "clarity": 78,
+        "format": 70,
+        "fact": 82
+      },
+      "weighted": 62.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09"
+      ],
+      "revise": [
+        {
+          "where": "after SOW 3",
+          "instruction": "Add SOW 4 (ATO 4.1, CAB 4.2), SOW 5 (49 CFR Subtitle A Parts 1-99, 2 CFR 200), SOW 6 (pricing per schedule), SOW 7 (PDRSF before invoicing), SOW 8 (liquidated damages, how lateness is avoided), SOW 9 (contract manager, Purchase Order Change Notice, governance cadence), in SOW order."
+        },
+        {
+          "where": "SOW 1.1",
+          "instruction": "Answer the named outcomes: accurate debt records, timely payments, streamlined audit preparation, transparency across departments."
+        },
+        {
+          "where": "SOW 1.3",
+          "instruction": "Cross-reference the Delivery Method Schedule (Section 8) as the SOW asks."
+        },
+        {
+          "where": "SOW 1.4",
+          "instruction": "Also cover maintenance and support period, service levels and limitations."
+        },
+        {
+          "where": "SOW 1.5.2",
+          "instruction": "Answer the NOTE: offer enhanced maintenance plan options, priced in the Price Schedule."
+        },
+        {
+          "where": "SOW 1.5.3",
+          "instruction": "Use the RFO's list: Support Policies, FAQs, Support SLAs, Online Guides."
+        },
+        {
+          "where": "1.6 table, 1.6.3 row",
+          "instruction": "Replace the elided text with the full scope: compliance reporting, portfolio reporting, payment tracking, disclosure reminders, forecasting tools."
+        },
+        {
+          "where": "1.6 table, 1.6.4 and 1.6.5 rows",
+          "instruction": "Add configuration documentation and system architecture summaries (1.6.4); name end users, administrators, support staff and training materials, reference guides, job aids (1.6.5)."
+        },
+        {
+          "where": "1.6.9",
+          "instruction": "Add debt-service reporting and how audit-support documentation is produced."
+        },
+        {
+          "where": "1.6.10",
+          "instruction": "Answer each capability: debt-capacity analysis, affordability modeling, issuance planning, portfolio optimization, refunding analysis, interest-payment projections, maturity schedules, refinancing impact."
+        },
+        {
+          "where": "SOW 2",
+          "instruction": "Commit to standard training at no additional cost; under 2.3 add training outcomes per role and level of support."
+        },
+        {
+          "where": "SOW 3",
+          "instruction": "Add IRSR 3.7 contiguous-US data location, 4.8 background checks, 4.4 certified cybersecurity training, 4.9 Interconnection Security Agreement, 3.3 business continuity and DR, 4.3 Security Questionnaire in 5 business days, 3.1 TxDOT taxonomy."
+        },
+        {
+          "where": "new block",
+          "instruction": "Add project management and staffing: roles, governance cadence, risk log, status reporting."
+        },
+        {
+          "where": "lines 56-57",
+          "instruction": "Replace the repository path with a public URL or a one-line description; evaluators cannot open the repo."
+        },
+        {
+          "where": "lines 143-144",
+          "instruction": "Demo marks the notice overdue after its Dec 8 due date passed, after two reminders; it is not 'raised on the morning it fell due'. Say exactly what the demo shows."
+        },
+        {
+          "where": "Demonstrated passages",
+          "instruction": "State which demo behaviours the chosen platform will provide and how they will be shown at the RFO 14.4 demonstration, since the platform is undecided."
+        },
+        {
+          "where": "whole document",
+          "instruction": "Before submission strip the RFO blockquotes, DRAFT banner and internal names (Ali, Kes, Sharath, Basecamp) in placeholders."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/06-assumptions-schedule.md",
+      "scores": {
+        "coverage": 70,
+        "evaluator": 75,
+        "proof": 70,
+        "clarity": 88,
+        "format": 80,
+        "fact": 92
+      },
+      "weighted": 77.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-08",
+        "N-12"
+      ],
+      "revise": [
+        {
+          "where": "table",
+          "instruction": "Make it comprehensive: add TxDOT identity-management sign-in (SOW 1.3), named pilot group available weeks 7-10 (SOW 1.2), CAB and ATO timing (SOW 4.1, 4.2), training role set (SOW 2.1)."
+        },
+        {
+          "where": "A6",
+          "instruction": "Remote demonstration conflicts with RFO 14.4 (attendance mandatory, site visit possible). Reword to 'in person or remotely as TxDOT directs' or drop."
+        },
+        {
+          "where": "A3",
+          "instruction": "'Support starts at go-live' may read as changing the Contract Term (RFO 5). Limit it to the support line item start, or route to the pricing owners."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/07-exceptions-schedule.md",
+      "scores": {
+        "coverage": 80,
+        "evaluator": 80,
+        "proof": 75,
+        "clarity": 88,
+        "format": 82,
+        "fact": 95
+      },
+      "weighted": 82.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-13"
+      ],
+      "revise": [
+        {
+          "where": "lines 5-8",
+          "instruction": "Cite III.06(b) for 'shall not be considered', III.06(c) for software maintenance and usage exceptions, and RFO 11.2 for ancillary documents."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/08-delivery-method-schedule.md",
+      "scores": {
+        "coverage": 40,
+        "evaluator": 55,
+        "proof": 50,
+        "clarity": 78,
+        "format": 45,
+        "fact": 80
+      },
+      "weighted": 55.45,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-04",
+        "N-06",
+        "N-20"
+      ],
+      "revise": [
+        {
+          "where": "table",
+          "instruction": "Rows are a guessed mapping; replace with the 8-08 line items and allowed Requirement Category values. Until then label it 'draft mapping, not form content'."
+        },
+        {
+          "where": "table",
+          "instruction": "Keep rows consistent with Section 5 SOW 1.3 and the Price Schedule line items."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/09-addenda.md",
+      "scores": {
+        "coverage": 40,
+        "evaluator": 60,
+        "proof": 75,
+        "clarity": 85,
+        "format": 60,
+        "fact": 90
+      },
+      "weighted": 64,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-21"
+      ],
+      "revise": [
+        {
+          "where": "table",
+          "instruction": "Fails only on N-21; keep the due date as 'ESBD shows 12/18/2026, 3:00 p.m.' until the addendum is read."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/10-ai-explanation.md",
+      "scores": {
+        "coverage": 72,
+        "evaluator": 68,
+        "proof": 70,
+        "clarity": 85,
+        "format": 78,
+        "fact": 88
+      },
+      "weighted": 74.85,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-10",
+        "N-11"
+      ],
+      "revise": [
+        {
+          "where": "vii",
+          "instruction": "Name the IRSR 2 categories (Public, Sensitive, Confidential, Regulated) and the proposed category, to be confirmed (N-11)."
+        },
+        {
+          "where": "viii",
+          "instruction": "State contiguous-US storage and processing (IRSR 3.7) and directly whether data leaves TxDOT's environment for a model provider."
+        },
+        {
+          "where": "x",
+          "instruction": "Give a go-live reliability threshold, not only 'reported'."
+        },
+        {
+          "where": "iv",
+          "instruction": "'Optional' is unconfirmed; say 'proposed as optional, to be confirmed with the platform'."
+        },
+        {
+          "where": "after table",
+          "instruction": "Address IRSR 5.2 AI policy, 5.4 NIST AI RMF, 5.5 1 TAC 219.11 ethics, 5.6 (no public-facing AI), 5.7 AI Risk and Impact Assessment."
+        },
+        {
+          "where": "intro and xii",
+          "instruction": "State whether the risk rating is Colaberry's own function or the platform's."
+        }
+      ]
+    }
+  ],
+  "package": {
+    "file": "package (draft-v1)",
+    "scores": {
+      "coverage": 55,
+      "evaluator": 52,
+      "proof": 62,
+      "clarity": 80,
+      "format": 62,
+      "fact": 72
+    },
+    "fatal": [],
+    "major_fact_defects": [
+      "REQ-112 and REQ-137 cited but do not exist; REQ-008 miscited in Section 4",
+      "Section 1 quotes text not found in the RFO (form 3-02 unread)",
+      "120-day validity is III.01(b) not III.02(b); notification duty is VII.03(a) not VII.02"
+    ],
+    "gaps": [
+      "N-01",
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-05",
+      "N-06",
+      "N-07",
+      "N-08",
+      "N-09",
+      "N-10",
+      "N-11",
+      "N-12",
+      "N-13",
+      "N-14",
+      "N-15",
+      "N-16",
+      "N-17",
+      "N-18",
+      "N-19",
+      "N-20",
+      "N-21",
+      "N-22",
+      "N-23"
+    ],
+    "placeholder_only_failures": [
+      "draft-v1/02-preferences-schedule.md",
+      "draft-v1/07-exceptions-schedule.md",
+      "draft-v1/09-addenda.md"
+    ],
+    "revise": [
+      {
+        "where": "Section 5",
+        "instruction": "Fix first: 80 of 100 points; add SOW 4-9 and complete 1.1, 1.5.2, 1.5.3, 1.6.3-1.6.5, 1.6.9, 1.6.10, 2, 3."
+      },
+      {
+        "where": "citations",
+        "instruction": "Replace all internal REQ IDs with RFO clause citations and correct III.01(b) and VII.03(a)."
+      },
+      {
+        "where": "schedules",
+        "instruction": "Enter Sections 1, 2, 3, 4, 6, 7, 8 on TxDOT's original forms without alteration (RFO 3)."
+      },
+      {
+        "where": "pass/fail",
+        "instruction": "Track N-22 (CPA vendor rating A/B/C, RFO 14.1.2) and N-23 on the package checklist."
+      },
+      {
+        "where": "process",
+        "instruction": "Run judge run 2 after revisions."
+      }
+    ],
+    "weighted": 61.45,
+    "pass": false
+  }
+}
