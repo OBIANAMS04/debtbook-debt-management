@@ -30,7 +30,7 @@ originals are on TxDOT's Procurement Website.
 | **Response due (RFO as issued)** | **12/15/2026, 3:00 p.m. Central** | S1 Calendar (line 527) |
 | **Response due (ESBD today)** | **12/18/2026, 3:00 p.m.**, status "Addendum Posted", last modified 12/8/2026 9:01 am | S2 |
 | Tentative award | 1/8/2027 | S1 Calendar |
-| Offer validity | Irrevocable for 120 calendar days | S1 Solicitation T&Cs III.02(b) (line 701) |
+| Offer validity | Irrevocable for 120 calendar days following the Response Due Date | S1 Solicitation T&Cs III.01(b) (line 701) |
 
 **Open point, for Ali:** ESBD shows **Addendum 1** and a due date of **12/18**. The addendum's text is
 on TxDOT's Procurement Website (Euna, formerly Bonfire), which we have not read. RFO §13 Section 9 says
@@ -156,7 +156,7 @@ planning, infrastructure, procurement and general financial systems" are exclude
 | Exhibit | Information Resources and Security Requirements:<br>• data<br>• encryption<br>• accessibility<br>• data location<br>• SOC reports<br>• AI (§5) |
 
 The solicitation's title names "DebtBook", but the SOW body describes a generic purpose-built platform.
-The Solicitation T&Cs (III.02, line 656) treat brand names as descriptive unless the Solicitation says
+The Solicitation T&Cs (II.02, line 653) treat brand names as descriptive unless the Solicitation says
 otherwise (Gov't Code §2155.067). The bid strategy (our own platform, or reselling or partnering) is a
 decision for Ali, and P3 will raise it as a need.
 

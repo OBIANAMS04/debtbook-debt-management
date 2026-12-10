@@ -1,7 +1,7 @@
 # Proposal draft, version 1: DRAFT / NOT FOR SUBMISSION
 
 Response to TxDOT Request for Offer No. 601440000054425, "DebtBook's-Debt Management".
-Version 1, assembled 2026-12-09 (STORY-P3). Respondent: Colaberry.
+Version 1, assembled 2026-12-09 (STORY-P3), revised the same day after judge run 1 (see ../review/P5-judge-run-1.md and P5-judge-run-2.md). Respondent: Colaberry.
 
 The layout follows RFO §13: "Respondent must submit a separate document for each section below. Each
 document must contain a header with the section number and title." Each file below is one of those documents.
@@ -12,12 +12,12 @@ document must contain a header with the section number and title." Each file bel
 | 2 | Preferences Schedule | [02-preferences-schedule.md](02-preferences-schedule.md) | TxDOT form; facts needed | Ali |
 | 3 | Price Schedule | [03-price-schedule.md](03-price-schedule.md) | **Pricing is never drafted by us** | Ali and Kes |
 | 4 | Child Support Obligation Schedule | [04-child-support-obligation-schedule.md](04-child-support-obligation-schedule.md) | TxDOT form; owner facts needed | Ali |
-| 5 | Approach to Work | [05-approach-to-work.md](05-approach-to-work.md) | **Drafted in full, in SOW order** (80 of 100 points) | Ali (bid strategy), Sharath (facts) |
+| 5 | Approach to Work | [05-approach-to-work.md](05-approach-to-work.md) | **Drafted in full, SOW 1–9 in SOW order** (80 of 100 points) | Ali (bid strategy), Sharath (facts) |
 | 6 | Assumptions Schedule | [06-assumptions-schedule.md](06-assumptions-schedule.md) | Drafted | Ali approves |
 | 7 | Exceptions Schedule | [07-exceptions-schedule.md](07-exceptions-schedule.md) | Drafted as "no Exceptions" | Ali decides |
 | 8 | Delivery Method Schedule | [08-delivery-method-schedule.md](08-delivery-method-schedule.md) | Needs the line items from 8-08 | Sharath |
 | 9 | Addenda | [09-addenda.md](09-addenda.md) | Addendum 1 to be read and signed | Ali |
-| 10 | Artificial Intelligence Explanation | [10-ai-explanation.md](10-ai-explanation.md) | **Drafted in full, points i–xii** | Ali approves |
+| 10 | Artificial Intelligence Explanation | [10-ai-explanation.md](10-ai-explanation.md) | **Drafted in full, points i–xii and IRSR §5** | Ali approves |
 
 Open needs: [../NEEDS.md](../NEEDS.md). Each [PLACEHOLDER: N-xx …] in the drafts names its need.
 

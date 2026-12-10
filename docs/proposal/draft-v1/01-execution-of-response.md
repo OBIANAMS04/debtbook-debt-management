@@ -2,24 +2,38 @@
 
 Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · DRAFT v1 / NOT FOR SUBMISSION
 
-> RFO §13 Section 1: "Respondent must submit a completed and signed Execution of Response" (TxDOT's form
-> 3-02 Execution of Response.pdf). The signer must be "duly authorized to sign this Execution of Response, to
-> submit the Response and to execute a Contract on behalf of Respondent."
+> RFO §13 Section 1: "Respondent must submit a completed and signed Execution of Response." It is
+> completed on TxDOT's form (3-02 Execution of Response.pdf in the solicitation package).
 
-By signing, the Respondent makes the representations in the Solicitation Terms and Conditions, Section
-VII.02. These include:
-- no boycott of Israel (Gov't Code §2271.002);
-- no boycott of energy companies;
-- no discrimination against firearm entities;
-- E-Verify (Executive Order RP-80);
-- the eligibility and child-support statements.
+**What the RFO says about the signer.** Solicitation Terms and Conditions III.02(c): "Failure to sign the
+Execution of Response will disqualify the Response. The person signing the Execution of Response must have
+authorization to contractually bind the company."
 
-Every one must be true when made, and TxDOT must be told promptly if one stops being true (VII.02, REQ-137).
+[PLACEHOLDER: N-17 the exact wording of form 3-02 (its certification text and every field) is not in our
+copy of the RFO. It is quoted here only after the original form has been read. Nothing on this page is the
+form's own wording.]
 
-| Field on the form | Value |
+**Representations made by the Response.** Solicitation T&Cs VII.02 opens: "Respondent represents, warrants,
+covenants, and certifies that:". The ones a reader most often checks are:
+
+| Clause | Representation |
 |---|---|
-| Respondent (company name, must match EIN) | [PLACEHOLDER: N-14] |
-| Principal place of business (must match EIN) | [PLACEHOLDER: N-14] |
-| Authorized signer, title, date | [PLACEHOLDER: N-15 signature: Ali only, never synthesized] |
-| Names and SSNs of anyone with ≥25% ownership | [PLACEHOLDER: N-16, given by Ali directly on the form; never stored in this repo or on Basecamp] |
-| Other fields on 3-02 | [PLACEHOLDER: N-17 Sharath to list the remaining fields from the original form] |
+| VII.02(f) | Child support: under Family Code §231.006, the Respondent "is not ineligible to receive the specified payment" (see Section 4) |
+| VII.02(n) | No boycott of Israel (Government Code §2271.002) |
+| VII.02(z) | No discrimination against a firearm entity or firearm trade association (Government Code §2274.002) |
+| VII.02(aa) | E-Verify (Executive Order RP-80) |
+| VII.02(bb) | No boycott of energy companies (Government Code §2276.002) |
+
+VII.02 runs from (a) to (hh), and every clause applies, not only those above. Solicitation T&Cs VII.03(a):
+"During the Solicitation process, Respondent must promptly notify TxDOT if any representation, warranty,
+covenant, or certification in this Article was inaccurate when made, has become inaccurate, or is otherwise
+no longer true or complete."
+
+| What goes on the form | RFO source | Value |
+|---|---|---|
+| Employer Identification Number (EIN) | III.02(d): "The EIN should be entered in the Execution of Response." | [PLACEHOLDER: N-14] |
+| Full firm name | III.02(d) | [PLACEHOLDER: N-14] |
+| Address | III.02(d). Under III.02(e), a Texas address here certifies that the Respondent "qualifies as a Texas Bidder as defined in Government Code 2155.444(c)" (see Section 2). | [PLACEHOLDER: N-14] |
+| Authorized signer, title, date | III.02(c) | [PLACEHOLDER: N-15 signature by an authorized signer; never synthesized] |
+| Names and SSNs of anyone with 25% or more ownership | Not in the RFO text. Our expectation of forms 3-02 and 4-05, to be confirmed when they are read. | [PLACEHOLDER: N-17 and N-25 confirm whether either form asks for this. If it does, N-16: entered directly on the form only, never stored in this repository] |
+| Every other field on 3-02 | Form 3-02 | [PLACEHOLDER: N-17] |
