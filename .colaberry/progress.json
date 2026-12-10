@@ -945,21 +945,43 @@
       "criteria": [
         {
           "text": "Given a new system feature, when I access the documentation, then it should be complete and up-to-date.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-017.test.mjs \"STORY-017 AC1\": the sample documents are put under version control (idempotent); the portal reports the documentation complete (the user guide has a section for every workspace screen) and up to date. When a new feature ships (update 2.0.1 changes Disclosure tracking) the three documents covering it are flagged at once with the reason; once their owners save new versions the documentation is complete and up to date again and a reader opens the new text and version. Failure paths: a feature with no user-guide section is named as missing; a reader opening a stale document is warned (and the read is logged as flagged); deactivated and system accounts are refused (logged), an unknown document is named, and a store outage says the portal is unavailable and points to the copies in docs/training/ and docs/support/. Chrome: Documentation portal, framework/screens/r2-STORY-017.png."
         },
         {
           "text": "Given outdated documentation, when I report it, then it should be updated promptly.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-017.test.mjs \"STORY-017 AC2\": a reader reports a section as outdated (logged with a proposed 5-day update-due time); the owner saves a new version that resolves the report within the target, and the document is up to date again. Failure paths: invalid reports are refused with the reasons; a report the store cannot save tells the reporter it was NOT logged; a report left open past the target is flagged overdue (outdated information persists); version control errors (stale version, unchanged text, a non-owner, content changed outside version control) are refused and nothing is versioned."
         },
         {
           "text": "Trust: The system logs all documentation updates with version control.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-017.test.mjs \"STORY-017 Trust\": every baseline, report, update and resolution has an audit entry with who and when; each version stores its number, who, when, what changed, its SHA-256 and the previous version's hash, and names its audit entry; a rewritten history is named; the STORY-007 compliance audit finds every documentation report audited. Chrome: the version history and the Audit log show each."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/docs.mjs",
+        "app/core/maintenance.mjs",
+        "app/core/compliance.mjs",
+        "app/core/training.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "tests/r2-story-017.test.mjs",
+        "scripts/verify-r2-sections/017-docs.cjs",
+        "framework/screens/r2-STORY-017.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-017.test.mjs"
+      ],
+      "notes": "The documents are the four sample documentation items from the demo spec, with sample text; the user guide's sections come from the same screen list the app shows. The 5-day update target is PROPOSED, not a commitment. The demo has no documentation-specialist role: document owners and administrators save versions. The SHA-256 chain makes changes outside version control detectable in the demo; it is not a certified document-management system. Working in the demo on sample data, not in production.",
+      "updated_at": "2026-12-10T21:10:27.707Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

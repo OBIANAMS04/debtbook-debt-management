@@ -26,6 +26,7 @@ const AUDITED_COLLECTIONS = [
   ['payments', 'Payment'],
   ['updates', 'System update'],
   ['supportTickets', 'Support request'],
+  ['docFeedback', 'Documentation feedback'],
   ['reports', 'Report'],
   ['assessments', 'Risk assessment'],
   ['financialReports', 'Financial report'],

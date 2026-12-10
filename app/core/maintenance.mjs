@@ -31,13 +31,14 @@ export const SUPPORT_TIERS = [
   { id: 'P4', label: 'Low: a question or a request', responseHours: 72, status: 'proposed' },
 ];
 
-/** The update catalogue. Migrations are pure (record -> record); `check` proves the migrated record is right. */
+/** The update catalogue. `affects` names the workspace features an update changes (the documentation check reads it). Migrations are pure (record -> record); `check` proves the migrated record is right. */
 export const UPDATES = [
   {
     version: '2.0.1',
     kind: 'patch',
     notes: 'Fix: disclosure filings record whether they were filed late; existing filed filings get the flag worked out from their dates.',
     requires: '2.0.0',
+    affects: ['disclosures'],
     migrations: [{
       collection: 'disclosures',
       applies: (f) => f.filedOn != null && f.late === undefined,
@@ -50,6 +51,7 @@ export const UPDATES = [
     kind: 'update',
     notes: 'Update: every disclosure filing records how its reminders are delivered (in-app in the demo; email and EMMA are not connected).',
     requires: '2.0.1',
+    affects: ['disclosures'],
     migrations: [{
       collection: 'disclosures',
       applies: (f) => f.reminderChannel === undefined,

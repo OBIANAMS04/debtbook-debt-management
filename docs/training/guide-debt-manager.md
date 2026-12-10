@@ -134,6 +134,14 @@ Ask for support and follow your request against its response target; see which u
 2. Describe the issue and pick its priority; the response-due time is shown at once.
 3. Follow the request: the first response, whether it met the target, and the resolution are recorded.
 
+### Documentation portal
+
+Every document with its version, its version history and whether it is complete and up to date; report a section that is out of date.
+
+1. Open Documentation portal; the status at the top says whether the documentation is complete and up to date, and why not.
+2. Open a document to read it with its version history.
+3. Report a section as outdated; document owners and administrators save a new version that resolves the report.
+
 ### Training Portal
 
 Your training sessions, knowledge checks and your role guide.

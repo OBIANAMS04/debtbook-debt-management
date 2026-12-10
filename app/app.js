@@ -21,6 +21,7 @@ import {
   generateAccountingSchedules, generateGasbReport, GASB_SCOPE, CLASSES,
   updateDebtRecord, checkRecordAccuracy, prepareAuditPack,
   scheduleSession, cancelSession, conductSession, submitKnowledgeCheck, sessionOutcome, requestGuide, COURSES, courseQuestions, PASS_MARK,
+  docsBaseline, documentationStatus, openDocument, reportOutdated, updateDocument, FEEDBACK_TARGET_DAYS,
   applyUpdate, availableUpdates, systemVersion, requestSupport, respondToTicket, checkSupportSla, resolveTicket, SUPPORT_TIERS,
   recordIssuance, scheduleRepayment, advanceStage, getLifecycle, lifecycleBoard, canDo, LIFECYCLE_STAGES,
   evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
@@ -90,6 +91,7 @@ const SCREENS = [
   { id: 'security', label: 'Security events', story: 'STORY-006' },
   { id: 'compliance', label: 'Compliance Dashboard', story: 'STORY-007' },
   { id: 'support', label: 'Support and maintenance', story: 'STORY-016' },
+  { id: 'docs', label: 'Documentation portal', story: 'STORY-017' },
   { id: 'training', label: 'Training Portal', story: 'STORY-012' },
   { id: 'audit', label: 'Audit log', story: 'trust' },
 ];
@@ -170,6 +172,11 @@ const fresh = () => ({
   spTicket: '',
   spMsg: '',
   spAhead: '0',
+  dcKey: null,
+  dcStatus: null,
+  dcSel: null,
+  dcReport: { feature: '', note: '' },
+  dcEdit: { feature: '', text: '', summary: '', resolves: [] },
 });
 let state = fresh();
 
@@ -713,6 +720,85 @@ function platformScreen() {
       h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Record obligation')))) : h('p', { class: 'msg msg--info' }, `Read-only: ${personName(state.actor)} can verify the system of record where the role allows; debt managers and administrators enter and revise obligations (revise on Debt records management).`));
 }
 
+// ---------- STORY-017: Documentation portal ----------
+// The status is worked out asynchronously (SHA-256 checks) and refreshed whenever the audit trail or the actor changes.
+async function refreshDocs(key) {
+  try {
+    await docsBaseline(ctx, state.actor);
+    state.dcStatus = await documentationStatus(ctx, state.actor);
+  } catch (err) {
+    state.dcStatus = { error: err.message };
+    console.warn(`Documentation status not available: ${err.message}`);
+  }
+  state.dcKey = key;
+  if (route() === 'docs') render();
+}
+function docsScreen() {
+  const canRead = canDo(ctx, state.actor, 'docs.read');
+  if (!canRead) return h('div', {}, h('h1', {}, 'Documentation portal'), h('p', { class: 'msg msg--info' }, `${personName(state.actor)} cannot read the documentation: the role does not include it, or the account is deactivated. The role guides are also kept in the repository under docs/training/.`));
+  const key = `${state.actor}:${store.read('audit').length}`;
+  if (state.dcKey !== key) { state.dcKey = key; refreshDocs(key); }
+  const st = state.dcStatus;
+  const docs = store.read('documents');
+  const feedback = store.read('docFeedback').slice().reverse();
+  const sel = docs.find((d) => d.id === state.dcSel && d.versions) ?? null;
+  const selStatus = sel && st?.documents?.find((d) => d.id === sel.id);
+  const me = store.get('people', state.actor);
+  const canEdit = sel && (me?.role === 'administrator' || sel.owner === state.actor);
+  const rep = state.dcReport;
+  const ed = state.dcEdit;
+  if (sel && !sel.sections.some((x) => x.feature === rep.feature)) rep.feature = sel.sections[0]?.feature ?? '';
+  if (sel && !sel.sections.some((x) => x.feature === ed.feature)) { ed.feature = sel.sections[0]?.feature ?? ''; ed.text = sel.sections[0]?.text ?? ''; }
+  const openReports = sel ? feedback.filter((f) => f.docId === sel.id && f.status === 'open') : [];
+  const inv = (f, k) => (state.invalid[f]?.has(k) ? 'true' : null);
+  return h('div', {},
+    h('h1', {}, 'Documentation portal'),
+    h('p', { class: 'lede' }, `User guides, the architecture summary and release notes under version control: every saved version gets a new number and the SHA-256 of its content, chained to the version before. The portal checks that every workspace screen has a user-guide section and flags a document when a system update changes a feature it covers, or when a report of outdated text is open. Reports should be answered within ${FEEDBACK_TARGET_DAYS} days, a PROPOSED target. Working in the demo on sample documents.`),
+    h('section', { class: 'panel', 'aria-labelledby': 'dc-st-h' },
+      h('h2', { id: 'dc-st-h' }, 'Documentation status'),
+      !st ? h('p', { class: 'muted' }, 'Checking the documentation…')
+        : st.error ? h('div', { class: 'msg msg--bad', role: 'alert' }, st.error)
+        : st.complete && st.upToDate ? h('p', {}, badge('complete', 'ok'), ' ', badge('up to date', 'ok'), ` Every workspace screen has a user-guide section; no document is out of date; ${st.openReports} open report(s).`)
+        : h('div', { class: 'msg msg--warn' }, h('strong', {}, st.complete ? 'Some documentation is out of date:' : 'The documentation is incomplete or out of date:'),
+          h('ul', {}, [...st.missing.map((m) => h('li', {}, `No user-guide section for ${m.label}.`)), ...st.documents.filter((d) => !d.upToDate).map((d) => h('li', {}, `${d.title} (version ${d.version}): ${d.reasons.join('; ')}.`))]))),
+    flashBox('docs'),
+    h('section', { class: 'panel' }, table('Documents', ['Document', 'Type', 'Version', 'Updated', 'Owner', 'Status', ''],
+      docs.map((d) => { const ds = st?.documents?.find((x) => x.id === d.id); return h('tr', { 'aria-selected': d.id === state.dcSel ? 'true' : null }, td(h('span', {}, d.title, h('br'), h('span', { class: 'muted small' }, d.id))), td(d.itemType), td(d.version), td(day(d.updatedOn)), td(personName(d.owner)),
+        td(ds ? badge(ds.upToDate ? 'up to date' : 'out of date', ds.upToDate ? 'ok' : 'failed') : '—'),
+        td(h('button', { type: 'button', class: 'link', 'aria-label': `Open ${d.title}`, onClick: () => act('docs', async () => { const r = await openDocument(ctx, state.actor, d.id); state.dcSel = r.doc.id; state.dcEdit = { feature: '', text: '', summary: '', resolves: [] }; }) }, 'Open'))); }))),
+    sel ? h('section', { class: 'panel', 'aria-labelledby': 'dc-doc-h' },
+      h('h2', { id: 'dc-doc-h' }, `${sel.title}, version ${sel.version}`),
+      selStatus && !selStatus.upToDate ? h('div', { class: 'msg msg--warn' }, h('strong', {}, 'This document may be out of date:'), h('ul', {}, selStatus.reasons.map((r) => h('li', {}, r)))) : h('p', {}, badge('up to date', 'ok')),
+      sel.sections.map((x) => h('div', { class: 'stack-sm' }, h('h3', {}, x.heading), h('p', {}, x.text))),
+      table('Version history', ['Version', 'When', 'Who', 'What changed', 'SHA-256'], sel.versions.slice().reverse().map((v) => h('tr', {}, td(v.version), td(when(v.at)), td(personName(v.by)), td(v.summary), td(h('code', {}, `${v.hash.slice(0, 16)}…`))))),
+      h('form', { 'aria-labelledby': 'dc-rep-h', onSubmit: (e) => { e.preventDefault(); act('docs', () => {
+        const f = reportOutdated(ctx, state.actor, { docId: sel.id, feature: rep.feature, note: rep.note });
+        state.dcReport = { feature: rep.feature, note: '' };
+        flash('docs', 'ok', `Report ${f.id} logged on ${sel.title} version ${f.docVersion}. An update is due by ${when(f.dueBy)} (proposed target).`);
+      }, 'dc-rep'); } },
+        h('h3', { id: 'dc-rep-h' }, 'Report outdated documentation'),
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'dc-rep-feature' }, 'Section'), h('select', { id: 'dc-rep-feature', onChange: (e) => { rep.feature = e.target.value; } }, sel.sections.map((x) => h('option', { value: x.feature, selected: rep.feature === x.feature ? true : null }, x.heading)))),
+          h('div', { class: 'field' }, h('label', { for: 'dc-rep-note' }, 'What is out of date'), h('input', { id: 'dc-rep-note', value: rep.note, 'aria-invalid': inv('dc-rep', 'note'), onInput: (e) => { rep.note = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Report as outdated'))),
+      canEdit ? h('form', { 'aria-labelledby': 'dc-ed-h', onSubmit: (e) => { e.preventDefault(); act('docs', async () => {
+        const d = await updateDocument(ctx, state.actor, { docId: sel.id, expectedVersion: sel.version, feature: ed.feature, text: ed.text, summary: ed.summary, resolves: ed.resolves });
+        state.dcEdit = { feature: ed.feature, text: '', summary: '', resolves: [] };
+        flash('docs', 'ok', `${d.title} saved as version ${d.version} (SHA-256 ${d.versions.at(-1).hash.slice(0, 12)}…)${ed.resolves.length ? `; resolves ${ed.resolves.join(', ')}` : ''}.`);
+      }, 'dc-ed'); } },
+        h('h3', { id: 'dc-ed-h' }, 'Save a new version'),
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'dc-ed-feature' }, 'Section to update'), h('select', { id: 'dc-ed-feature', onChange: (e) => { ed.feature = e.target.value; ed.text = sel.sections.find((x) => x.feature === e.target.value)?.text ?? ''; render(); } }, sel.sections.map((x) => h('option', { value: x.feature, selected: ed.feature === x.feature ? true : null }, x.heading)))),
+          h('div', { class: 'field' }, h('label', { for: 'dc-ed-summary' }, 'What changed'), h('input', { id: 'dc-ed-summary', value: ed.summary, 'aria-invalid': inv('dc-ed', 'summary'), onInput: (e) => { ed.summary = e.target.value; } }))),
+        h('div', { class: 'field' }, h('label', { for: 'dc-ed-text' }, 'Section text'), h('textarea', { id: 'dc-ed-text', rows: '4', 'aria-invalid': inv('dc-ed', 'text'), onInput: (e) => { ed.text = e.target.value; } }, ed.text)),
+        openReports.length ? h('fieldset', { class: 'checks' }, h('legend', {}, 'Resolves these reports'),
+          openReports.map((f) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: ed.resolves.includes(f.id), onChange: (e) => { ed.resolves = e.target.checked ? [...ed.resolves, f.id] : ed.resolves.filter((x) => x !== f.id); } }), ` ${f.id}: ${f.note}`))) : null,
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Save new version'))) : h('p', { class: 'small muted' }, `Only the owner (${personName(sel.owner)}) or an administrator saves new versions of this document.`)) : null,
+    h('section', { class: 'panel' }, table(`Outdated reports (${feedback.filter((f) => f.status === 'open').length} open)`, ['Report', 'Document', 'Section', 'Reported by', 'Reported', 'Update due (proposed)', 'Status'],
+      feedback.map((f) => h('tr', {}, td(h('span', {}, f.id, h('br'), h('span', { class: 'muted small' }, f.note))), td(`${f.docId} v${f.docVersion}`), td(f.feature ?? '—'), td(f.reportedBy.name), td(when(f.reportedAt)), td(when(f.dueBy)),
+        td(f.status === 'resolved' ? badge(`resolved in v${f.resolvedIn}`, 'ok') : badge(f.dueBy < ctx.now().toISOString() ? 'overdue' : 'open', f.dueBy < ctx.now().toISOString() ? 'failed' : 'medium')))))));
+}
+
 // ---------- STORY-016: Support and maintenance ----------
 const TICKET_TONE = { open: 'medium', responded: 'info', resolved: 'ok' };
 const UPDATE_TONE = { applied: 'ok', failed: 'failed', 'rolled back': 'failed' };
@@ -1251,7 +1337,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { support: supportScreen, platform: platformScreen, disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { docs: docsScreen, support: supportScreen, platform: platformScreen, disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

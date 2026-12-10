@@ -33,8 +33,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a new system feature, when I access the documentation, then it should be complete and up-to-date.
-- [ ] Given outdated documentation, when I report it, then it should be updated promptly.
-- [ ] Trust: The system logs all documentation updates with version control.
+- [x] Given a new system feature, when I access the documentation, then it should be complete and up-to-date.
+- [x] Given outdated documentation, when I report it, then it should be updated promptly.
+- [x] Trust: The system logs all documentation updates with version control.
 
 When every box above is ticked, stop and show the demo.

@@ -22,3 +22,4 @@ export * from './accounting.mjs';
 export * from './disclosure.mjs';
 export * from './registry.mjs';
 export * from './maintenance.mjs';
+export * from './docs.mjs';

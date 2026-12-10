@@ -33,6 +33,14 @@ Ask for support and follow your request against its response target; see which u
 1. Open Support and maintenance to see open requests, their response targets and the applied updates.
 2. Respond to or resolve a request where your role allows (vendor support staff and administrators).
 
+### Documentation portal
+
+Every document with its version, its version history and whether it is complete and up to date; report a section that is out of date.
+
+1. Open Documentation portal; the status at the top says whether the documentation is complete and up to date, and why not.
+2. Open a document to read it with its version history.
+3. Report a section as outdated; document owners and administrators save a new version that resolves the report.
+
 ### Training Portal
 
 Your training sessions, knowledge checks and your role guide.
