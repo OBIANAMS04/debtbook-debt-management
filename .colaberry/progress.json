@@ -188,21 +188,31 @@
       "criteria": [
         {
           "text": "Given debt data, when I generate a report, then the system displays key metrics.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-003.test.mjs \"STORY-003 AC1\": total outstanding, debt service next 12 months, by type, upcoming maturities; browser: framework/screens/r0-STORY-003.png."
         },
         {
           "text": "Given no data, when I generate a report, then the system indicates no data available.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-003.test.mjs \"STORY-003 AC2\": empty scope returns \"No data available\" and no metrics; browser checked with scope \"other\"."
         },
         {
           "text": "Trust: Report generation is logged with user details.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-003.test.mjs \"STORY-003 AC3\": each generation audited with user id, name and role (including the empty report)."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/reports.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "framework/screens/r0-STORY-003.png"
+      ],
+      "tests_added": [
+        "tests/r0-story-003.test.mjs"
+      ],
+      "notes": "Working in the demo. Failure paths: data retrieval error (store unavailable, nothing stored), unauthorized report access (refused and audited).",
+      "updated_at": "2026-12-10T09:06:34.041Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

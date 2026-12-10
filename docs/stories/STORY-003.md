@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given debt data, when I generate a report, then the system displays key metrics.
-- [ ] Given no data, when I generate a report, then the system indicates no data available.
-- [ ] Trust: Report generation is logged with user details.
+- [x] Given debt data, when I generate a report, then the system displays key metrics.
+- [x] Given no data, when I generate a report, then the system indicates no data available.
+- [x] Trust: Report generation is logged with user details.
 
 When every box above is ticked, stop and show the demo.
