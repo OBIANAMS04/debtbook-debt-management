@@ -14,3 +14,4 @@ export * from './compliance.mjs';
 export * from './advanced.mjs';
 export * from './scoring.mjs';
 export * from './forecast.mjs';
+export * from './forecast-analysis.mjs';

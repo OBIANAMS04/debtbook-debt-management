@@ -579,21 +579,35 @@
       "criteria": [
         {
           "text": "Given debt data, when I generate forecasts, then the system provides detailed analyses.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-011.test.mjs \"STORY-011 AC1\": portfolio debt-service forecast by fiscal year (each year equals the sum of the STORY-009 per-debt projections; FY2027 = $220,267,125), peak year FY2028 $236,208,790.73 and pledged revenue needed at 1.25x, average annual, principal retired (29.83% in 5 years), weighted average life 8.76 years (checked by hand on a single debt), interest cost, +100bp variable-rate sensitivity $1,500,000 (worked by hand), by-debt and by-type split; failure paths: a failing projection is flagged, all failing gives no analysis, a data retrieval error generates nothing and is logged. Chrome: Forecasting Dashboard, framework/screens/r2-STORY-011.png."
         },
         {
           "text": "Given missing data, when forecasts are generated, then the system flags the issue.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-011.test.mjs \"STORY-011 AC2\": the planned Series 2027 debt (missing interest rate) is flagged by name and kept out of the totals, which are marked 'Partial'; removing do103's rate flags it too. Chrome: 'Partial: the totals exclude 1 debt(s)' panel."
         },
         {
           "text": "Trust: Forecast generation is logged with user details and timestamps.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-011.test.mjs \"STORY-011 AC3\": each analysis stores generatedAt and generatedBy {id, name, role}; the audit entry carries the same user details and timestamp; the compliance audit finds no unaudited forecast record. Chrome: Forecast generation log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/forecast-analysis.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "tests/r2-story-011.test.mjs",
+        "scripts/verify-r2-chrome.cjs",
+        "framework/screens/r2-STORY-011.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-011.test.mjs"
+      ],
+      "notes": "Deterministic arithmetic on the STORY-009 projection method (a stand-in for the AI forecasting model; no external AI service). Variable rates are held at today's rate except in the stated rate-shock sensitivity. Advisory: a person decides. The demo has no financial-planner role: finance analysts, debt managers and administrators generate forecasts. scripts/verify-r2-chrome.cjs is the real-Chrome check for the Release 2 screens. Working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:35:05.368Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
