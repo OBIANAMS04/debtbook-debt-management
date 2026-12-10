@@ -21,6 +21,8 @@ export const PERMISSIONS = {
   'analytics.advanced': ['debt manager', 'finance analyst', 'risk reviewer', 'auditor', 'administrator'],
   'scoring.evaluate': ['debt manager', 'finance analyst'],
   'scoring.resolve': ['debt manager', 'administrator'],
+  'forecast.run': ['debt manager', 'finance analyst', 'risk reviewer'],
+  'forecast.review': ['debt manager', 'finance analyst', 'risk reviewer'],
 };
 
 /** How a Release 2 permission reads in a refusal ("the vendor staff role may not <label>"). r0 wording is unchanged. */
@@ -30,6 +32,8 @@ export const PERMISSION_LABELS = {
   'analytics.advanced': 'apply advanced analytics',
   'scoring.evaluate': 'evaluate submissions',
   'scoring.resolve': 'resolve scoring ties',
+  'forecast.run': 'run forecasting',
+  'forecast.review': 'review forecasts',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

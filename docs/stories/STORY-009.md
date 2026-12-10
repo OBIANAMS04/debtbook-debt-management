@@ -31,8 +31,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given historical debt data, when I run forecasting, then the system provides accurate projections.
-- [ ] Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.
-- [ ] Trust: Forecasting results are logged with user actions and timestamps.
+- [x] Given historical debt data, when I run forecasting, then the system provides accurate projections.
+- [x] Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.
+- [x] Trust: Forecasting results are logged with user actions and timestamps.
 
 When every box above is ticked, stop and show the demo.

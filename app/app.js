@@ -15,6 +15,7 @@ import {
   DATA_POLICY, CIPHER,
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
+  runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY,
   evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
 } from './core/index.mjs';
 
@@ -70,6 +71,7 @@ const SCREENS = [
   { id: 'advanced', label: 'Advanced Reporting Dashboard', story: 'STORY-005' },
   { id: 'integration', label: 'TxDOT integration job', story: 'STORY-004' },
   { id: 'bonds', label: 'Bond management dashboard', story: 'STORY-013' },
+  { id: 'forecasting', label: 'Forecasting Dashboard', story: 'STORY-009 / STORY-011' },
   { id: 'scoring', label: 'Scoring Dashboard', story: 'STORY-008' },
   { id: 'security', label: 'Security events', story: 'STORY-006' },
   { id: 'compliance', label: 'Compliance Dashboard', story: 'STORY-007' },
@@ -112,6 +114,9 @@ const fresh = () => ({
   lastAdvanced: null,
   scoreForm: { name: '', responses: Object.fromEntries(SCORING_CRITERIA.map((c) => [c.id, ''])) },
   scoreSelected: null,
+  fcAsOf: today,
+  fcYears: '5',
+  lastForecastRun: null,
   tieFirst: {},
   tieWhy: {},
   digestCheck: null,
@@ -384,6 +389,49 @@ function advancedScreen() {
       usage.map((e) => h('tr', {}, td(when(e.at)), td(`${e.actorName} (${e.actorId})`), td(e.actorRole ?? ''), td(badge(e.outcome)), td(e.summary))))));
 }
 
+// ---------- STORY-009 (and STORY-011): Forecasting Dashboard ----------
+const FC_TONE = { projected: 'low', incomplete: 'incomplete', inconsistent: 'failed', failed: 'failed', 'not-applicable': 'not-applicable' };
+function forecastCard(f) {
+  const max = Math.max(1, ...(f.byYear ?? []).map((y) => y.total));
+  return h('article', { class: `card card--${FC_TONE[f.status]}` },
+    h('h3', {}, h('span', {}, f.debtName), badge(f.status === 'incomplete' ? 'data gap' : f.status, FC_TONE[f.status])),
+    f.status !== 'projected' ? h('p', { class: 'small', role: f.status === 'incomplete' || f.status === 'inconsistent' ? 'alert' : null }, f.message)
+      : [h('p', { class: 'small' }, `${money(f.horizonTotal)} over ${f.byYear.length} fiscal years · `, badge(f.reconciles ? 'reconciles to the cent' : 'does not reconcile', f.reconciles ? 'ok' : 'failed'), ' ', badge(f.reviewStatus, f.reviewStatus === 'accepted' ? 'ok' : f.reviewStatus === 'rejected' ? 'failed' : 'info')),
+        h('div', { class: 'bars' }, f.byYear.map((y) => h('div', { class: 'bars__row' }, h('span', { class: 'bars__label' }, y.fiscalYear), h('div', { class: 'bar', role: 'img', 'aria-label': `${y.fiscalYear}: ${money(y.total)}` }, h('span', { 'data-w': round2((y.total / max) * 100) })), h('span', { class: 'bars__value' }, money(y.total))))),
+        h('ul', { class: 'small' }, f.assumptions.map((a) => h('li', {}, a))),
+        f.reviewStatus === 'held for review' ? h('div', { class: 'actions' },
+          h('button', { type: 'button', class: 'secondary', 'aria-label': `Accept forecast for ${f.debtName}`, onClick: () => act('forecasting', () => { reviewForecast(ctx, state.actor, f.id, { decision: 'accepted' }); flash('forecasting', 'ok', `Forecast ${f.id} for ${f.debtName} accepted by ${personName(state.actor)}. Logged.`); }) }, 'Accept'),
+          h('button', { type: 'button', class: 'secondary', 'aria-label': `Reject forecast for ${f.debtName}`, onClick: () => act('forecasting', () => { reviewForecast(ctx, state.actor, f.id, { decision: 'rejected' }); flash('forecasting', 'ok', `Forecast ${f.id} for ${f.debtName} rejected by ${personName(state.actor)}. Logged.`); }) }, 'Reject')) : null,
+        h('p', { class: 'advisory' }, f.advisory)]);
+}
+function forecastingScreen() {
+  const all = store.read('forecasts');
+  const runId = state.lastForecastRun ?? all.at(-1)?.runId ?? null;
+  const results = all.filter((f) => f.runId === runId);
+  const log = auditLog(ctx, { recordType: 'Forecast' }).slice(0, 12);
+  return h('div', {},
+    h('h1', {}, 'Forecasting Dashboard'),
+    h('p', { class: 'lede' }, 'Debt-service forecasts from the historical debt data. This release uses a transparent, deterministic stand-in for the AI forecasting model — no external AI service is called: scheduled lines are kept exactly and unscheduled principal is amortized to maturity. Every projection reconciles to the outstanding balance, missing data raises an alert instead of a number, and every forecast is advisory until a second person reviews it.'),
+    h('section', { class: 'panel' },
+      h('h2', {}, 'Run forecasting (per debt)'),
+      h('form', { onSubmit: (e) => { e.preventDefault(); act('forecasting', () => {
+        const run = runForecast(ctx, state.actor, { asOf: state.fcAsOf, years: Number(state.fcYears) });
+        state.lastForecastRun = run.runId;
+        const gaps = run.results.filter((r) => r.status === 'incomplete' || r.status === 'inconsistent' || r.status === 'failed');
+        flash('forecasting', gaps.length ? 'warn' : 'ok', `Forecasting run by ${run.by.name} at ${when(run.at)}: ${run.results.filter((r) => r.status === 'projected').length} debt(s) projected.${gaps.length ? ` ${gaps.length} alert(s):` : ''}`, gaps.length ? gaps.map((g) => g.message) : null);
+      }, 'fc'); } },
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'fc-asof' }, 'Forecast as of'), h('input', { id: 'fc-asof', type: 'date', value: state.fcAsOf, onInput: (e) => { state.fcAsOf = e.target.value; } })),
+          h('div', { class: 'field' }, h('label', { for: 'fc-years' }, 'Horizon (fiscal years)'), h('input', { id: 'fc-years', type: 'number', min: '1', max: '30', value: state.fcYears, onInput: (e) => { state.fcYears = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Run forecasting'), h('span', { class: 'muted small' }, `Method: ${FORECAST_METHOD}`)))),
+    flashBox('forecasting'),
+    h('section', { class: 'panel' },
+      h('h2', {}, runId ? `Forecasts from the latest run (${when(results[0]?.generatedAt)}, by ${results[0]?.generatedBy.name})` : 'No forecast has been run yet'),
+      results.length ? h('div', { class: 'cards' }, results.map(forecastCard)) : h('p', { class: 'empty' }, 'Run forecasting to see projections.')),
+    h('section', { class: 'panel' }, table('Forecasting log (user actions and timestamps)', ['When', 'User', 'Action', 'Outcome', 'Result'],
+      log.map((e) => h('tr', {}, td(when(e.at)), td(`${e.actorName} (${e.actorId})`), td(e.details?.userAction ?? e.action), td(badge(e.outcome)), td(e.summary))))));
+}
+
 // ---------- STORY-008: Scoring Dashboard ----------
 function scoringScreen() {
   const ranking = rankSolicitation(ctx, SAMPLE_SOLICITATION);
@@ -637,7 +685,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

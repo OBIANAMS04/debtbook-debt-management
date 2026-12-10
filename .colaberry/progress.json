@@ -491,21 +491,33 @@
       "criteria": [
         {
           "text": "Given historical debt data, when I run forecasting, then the system provides accurate projections.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-009.test.mjs \"STORY-009 AC1\": per-debt projections from the historical record (unpaid scheduled lines kept exactly, unscheduled principal amortized semiannually to maturity, interest on the declining balance); accuracy checked by hand on a $10M 5% note (250,000 / 187,500 / 125,000 / 62,500 interest) and on do101 FY2028 = $66,775,441.16; every projection reconciles to the outstanding balance to the cent; advisory and held for review; failure paths: inconsistent data and a forecasting algorithm failure give no projection. Chrome: Forecasting Dashboard, framework/screens/r2-STORY-009.png."
         },
         {
           "text": "Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-009.test.mjs \"STORY-009 AC2\": the planned Series 2027 debt raises 'Forecast not produced ... missing interest rate' (no number invented); removing a rate from do102 raises the same alert; filling the gap produces a projection. Chrome: 'data gap' card and the run alert."
         },
         {
           "text": "Trust: Forecasting results are logged with user actions and timestamps.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-009.test.mjs \"STORY-009 AC3\": one audit entry per result with user id, timestamp, user action 'run forecasting' and run id; a second person's review (four eyes) is logged too. Chrome: Forecasting log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/forecast.mjs",
+        "app/core/context.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "tests/r2-story-009.test.mjs",
+        "framework/screens/r2-STORY-009.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-009.test.mjs"
+      ],
+      "notes": "\"AI analytics\" here is a transparent, deterministic projection that stands in for the AI forecasting model; no external AI service is called. \"Accurate\" means: scheduled lines reproduced exactly, projected interest correct to the cent on the stated method, and principal reconciling to the balance; it is not a market forecast (variable rates are held at today's rate and the forecast says so). Every forecast is advisory and held for review by a second person. Working in the demo, not in production.",
+      "updated_at": "2026-12-10T10:15:15.115Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
