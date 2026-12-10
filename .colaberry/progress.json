@@ -82,21 +82,40 @@
       "criteria": [
         {
           "text": "Given a new debt record, when I enter the details, then the system saves it correctly.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-001.test.mjs \"STORY-001 AC1\"; browser: created do107 on the Debt Management Dashboard (framework/screens/r0-STORY-001.png). Invalid data refused with every reason."
         },
         {
           "text": "Given an existing debt record, when I update the payment schedule, then the system reflects the changes.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-001.test.mjs \"STORY-001 AC2\"; browser: added 2 schedule lines, saved, version 2 reflected."
         },
         {
           "text": "Trust: All changes to debt records are logged for audit purposes.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r0-story-001.test.mjs \"STORY-001 AC3\": create/update/schedule each write an append-only audit entry with who, when, before and after, in the same all-or-nothing write; refusals and rejections are logged too."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/errors.mjs",
+        "app/core/util.mjs",
+        "app/core/store.mjs",
+        "app/core/context.mjs",
+        "app/core/seed.mjs",
+        "app/core/index.mjs",
+        "app/core/debts.mjs",
+        "app/index.html",
+        "app/app.js",
+        "app/app.css",
+        "assets/js/views/overview.js",
+        "framework/screens/r0-STORY-001.png"
+      ],
+      "tests_added": [
+        "tests/r0-story-001.test.mjs",
+        "tests/r0-fixture.mjs"
+      ],
+      "notes": "Working in the demo with sample data. Domain core app/core/debts.mjs over a storage abstraction (memory for tests, localStorage in the browser). Failure paths: invalid data (ValidationError, audited), database connection failure (StoreUnavailableError, nothing written), unauthorized/deactivated account (refused and audited).",
+      "updated_at": "2026-12-10T09:06:30.680Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

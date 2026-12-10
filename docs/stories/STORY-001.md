@@ -32,8 +32,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a new debt record, when I enter the details, then the system saves it correctly.
-- [ ] Given an existing debt record, when I update the payment schedule, then the system reflects the changes.
-- [ ] Trust: All changes to debt records are logged for audit purposes.
+- [x] Given a new debt record, when I enter the details, then the system saves it correctly.
+- [x] Given an existing debt record, when I update the payment schedule, then the system reflects the changes.
+- [x] Trust: All changes to debt records are logged for audit purposes.
 
 When every box above is ticked, stop and show the demo.
