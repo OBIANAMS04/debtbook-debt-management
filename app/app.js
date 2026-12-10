@@ -16,6 +16,7 @@ import {
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
   runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY, generateForecastAnalysis,
+  scheduleSession, cancelSession, conductSession, submitKnowledgeCheck, sessionOutcome, requestGuide, COURSES, courseQuestions, PASS_MARK,
   recordIssuance, scheduleRepayment, advanceStage, getLifecycle, lifecycleBoard, canDo, LIFECYCLE_STAGES,
   evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
 } from './core/index.mjs';
@@ -79,6 +80,7 @@ const SCREENS = [
   { id: 'scoring', label: 'Scoring Dashboard', story: 'STORY-008' },
   { id: 'security', label: 'Security events', story: 'STORY-006' },
   { id: 'compliance', label: 'Compliance Dashboard', story: 'STORY-007' },
+  { id: 'training', label: 'Training Portal', story: 'STORY-012' },
   { id: 'audit', label: 'Audit log', story: 'trust' },
 ];
 const fresh = () => ({
@@ -134,6 +136,12 @@ const fresh = () => ({
   lcRepay: { dueDate: '', principalDue: '', interestDue: '' },
   lcStage: { to: '', reason: '' },
   lcDenied: null,
+  trForm: { courseId: 'crs-debt', date: addDays(today, 5), participants: [] },
+  trCancel: {},
+  trAttend: {},
+  trAnswers: {},
+  trGuideRole: '',
+  trGuide: null,
 });
 let state = fresh();
 
@@ -630,6 +638,92 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-012: Training Portal ----------
+function guideView(g) {
+  return h('section', { class: 'panel', 'aria-labelledby': 'guide-h' },
+    h('h2', { id: 'guide-h', tabindex: '-1' }, g.title),
+    h('p', { class: 'small muted' }, g.note),
+    g.course ? h('p', {}, `Course: ${g.course.title} (${g.course.minutes} minutes, knowledge check pass mark ${PASS_MARK} of 4).`) : null,
+    h('div', { class: 'grid' },
+      h('div', {}, h('h3', {}, 'What this role can do'), h('ul', {}, g.can.map((x) => h('li', {}, x)))),
+      h('div', {}, h('h3', {}, 'What this role cannot do'), h('p', { class: 'small muted' }, 'Refused, and the refusal is logged.'), h('ul', {}, g.cannot.map((x) => h('li', {}, x))))),
+    h('h3', {}, 'Your screens'),
+    h('div', { class: 'cards' }, g.screens.map((s) => h('div', { class: 'card' },
+      h('h3', {}, h('a', { href: `#${s.id}` }, s.label), s.readOnly ? badge('view only', 'info') : null),
+      h('p', { class: 'small' }, s.use),
+      h('ol', { class: 'small' }, s.steps.map((x) => h('li', {}, x)))))));
+}
+function trainingScreen() {
+  const me = people().find((p) => p.id === state.actor);
+  const isTrainer = canDo(ctx, state.actor, 'training.conduct');
+  const sessions = store.read('trainingSessions').reverse();
+  const records = store.read('trainingRecords').reverse();
+  const checks = store.read('knowledgeChecks');
+  const myChecks = sessions.filter((s) => s.status === 'conducted' && s.attended.includes(state.actor) && !checks.some((k) => k.sessionId === s.id && k.personId === state.actor));
+  const roles = [...new Set(COURSES.flatMap((c) => c.audience))];
+  const openGuide = (role) => act('training', () => { state.trGuide = requestGuide(ctx, state.actor, role ? { role } : {}); flash('training', 'ok', `Opened ${state.trGuide.title}.`); });
+
+  const scheduleForm = isTrainer ? h('form', { 'aria-labelledby': 'tr-sched-h', onSubmit: (e) => { e.preventDefault(); act('training', () => {
+    const s = scheduleSession(ctx, state.actor, state.trForm);
+    state.trForm = { ...fresh().trForm };
+    flash('training', 'ok', `Session ${s.id} scheduled: "${s.courseTitle}" on ${day(s.date)} for ${s.participants.length} participant(s).`);
+  }, 'trForm'); } },
+    h('h2', { id: 'tr-sched-h' }, 'Schedule a session'),
+    h('div', { class: 'fields' },
+      h('div', { class: 'field' }, h('label', { for: 'tr-course' }, 'Course'), h('select', { id: 'tr-course', onChange: (e) => { state.trForm.courseId = e.target.value; state.trForm.participants = []; render(); } }, COURSES.map((c) => h('option', { value: c.id, selected: state.trForm.courseId === c.id ? true : null }, `${c.title} (${c.audience.join(', ')})`)))),
+      h('div', { class: 'field' }, h('label', { for: 'tr-date' }, 'Date'), h('input', { id: 'tr-date', type: 'date', value: state.trForm.date, onInput: (e) => { state.trForm.date = e.target.value; } }))),
+    h('fieldset', { class: 'checks' }, h('legend', {}, 'Participants'),
+      people().map((p) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.trForm.participants.includes(p.id), onChange: (e) => { state.trForm.participants = e.target.checked ? [...state.trForm.participants, p.id] : state.trForm.participants.filter((x) => x !== p.id); } }), `${p.display_name} — ${p.role}${p.active ? '' : ' (deactivated)'}`))),
+    h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Schedule session'))) : null;
+
+  const sessionRow = (s) => {
+    const out = sessionOutcome(ctx, s);
+    const controls = [];
+    if (isTrainer && s.status === 'scheduled') {
+      state.trAttend[s.id] ??= [...s.participants];
+      controls.push(
+        h('div', { class: 'checks' }, out.map((o) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: state.trAttend[s.id].includes(o.personId), onChange: (e) => { state.trAttend[s.id] = e.target.checked ? [...state.trAttend[s.id], o.personId] : state.trAttend[s.id].filter((x) => x !== o.personId); } }), `${o.name} attended`))),
+        h('button', { type: 'button', 'aria-label': `Record attendance for session ${s.id}`, onClick: () => act('training', () => { const r = conductSession(ctx, state.actor, { sessionId: s.id, attended: state.trAttend[s.id] }); flash('training', r.absent.length ? 'warn' : 'ok', `Session ${s.id} conducted: ${r.session.attended.length} attended${r.absent.length ? `, ${r.absent.length} absent and listed for follow-up` : ''}. Attendees can now take the knowledge check.`); }) }, 'Record attendance'),
+        h('div', { class: 'field' }, h('label', { for: `tr-why-${s.id}` }, 'Cancellation reason'), h('input', { id: `tr-why-${s.id}`, value: state.trCancel[s.id] ?? '', onInput: (e) => { state.trCancel[s.id] = e.target.value; } })),
+        h('button', { type: 'button', class: 'secondary', 'aria-label': `Cancel session ${s.id}`, onClick: () => act('training', () => { const r = cancelSession(ctx, state.actor, { sessionId: s.id, reason: state.trCancel[s.id] }); flash('training', 'warn', `Session ${s.id} cancelled. ${r.notified} participant(s) notified in the app.`); }) }, 'Cancel session'));
+    }
+    return h('tr', {}, td(s.id), td(s.courseTitle), td(day(s.date)), td(badge(s.status, s.status === 'cancelled' ? 'alert' : s.status === 'conducted' ? 'ok' : 'info')),
+      td(h('ul', { class: 'small plain' }, out.map((o) => h('li', {}, `${o.name}: ${o.outcome}${o.score ? ` (${o.score})` : ''}`)))),
+      td(controls.length ? h('div', { class: 'stack-sm' }, controls) : s.cancelReason ? h('span', { class: 'small' }, `Cancelled: ${s.cancelReason}`) : ''));
+  };
+
+  const checkPanels = myChecks.map((s) => {
+    const qs = courseQuestions(s.courseId);
+    state.trAnswers[s.id] ??= {};
+    return h('section', { class: 'panel' },
+      h('form', { 'aria-labelledby': `kc-h-${s.id}`, onSubmit: (e) => { e.preventDefault(); act('training', () => { const k = submitKnowledgeCheck(ctx, state.actor, { sessionId: s.id, answers: state.trAnswers[s.id] }); flash('training', k.passed ? 'ok' : 'warn', `Knowledge check for "${s.courseTitle}": ${k.score}/${k.of}. ${k.passed ? 'Passed: recorded as understanding system usage, and your training record is written.' : 'Not passed: a follow-up session will be arranged.'}`); }); } },
+        h('h2', { id: `kc-h-${s.id}` }, `Knowledge check — ${s.courseTitle}`),
+        h('p', { class: 'small muted' }, `${qs.length} questions; pass mark ${PASS_MARK} of ${qs.length}.`),
+        qs.map((q, qi) => h('fieldset', { class: 'question' }, h('legend', {}, `${qi + 1}. ${q.text}`),
+          q.options.map((o, oi) => h('label', { class: 'check' }, h('input', { type: 'radio', name: `${s.id}-${q.id}`, value: String(oi), checked: state.trAnswers[s.id][q.id] === String(oi), onChange: () => { state.trAnswers[s.id][q.id] = String(oi); } }), o)))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Submit knowledge check'))));
+  });
+
+  return h('div', {},
+    h('h1', {}, 'Training Portal'),
+    h('p', { class: 'lede' }, 'Role-tailored training and documentation for TxDOT users. Each course ends with a short knowledge check: a pass is the evidence a participant understands how to use the system. Guides are generated from the same permission table the system enforces. Courses and guides are working in the demo; session dates, attendees and delivery format are proposed, for TxDOT to agree. The demo has no training-coordinator role, so administrators act as trainers.'),
+    flashBox('training'),
+    h('section', { class: 'panel' },
+      h('h2', {}, 'Documentation'),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', onClick: () => openGuide(null) }, me ? `Open my guide (${me.role})` : 'Open my guide'),
+        h('div', { class: 'field' }, h('label', { for: 'tr-guide-role' }, 'Another role'), h('select', { id: 'tr-guide-role', onChange: (e) => { state.trGuideRole = e.target.value; } }, [['', 'choose a role'], ...roles.map((r) => [r, r])].map(([v, t]) => h('option', { value: v, selected: state.trGuideRole === v ? true : null }, t)))),
+        h('button', { type: 'button', class: 'secondary', onClick: () => openGuide(state.trGuideRole || 'administrator') }, 'Open that role\'s guide')),
+      h('p', { class: 'small muted' }, 'Trainers can open any role\'s guide; everyone else opens their own. The same guides are in the repo as docs/training/guide-*.md.')),
+    state.trGuide ? guideView(state.trGuide) : null,
+    ...checkPanels,
+    h('section', { class: 'panel' }, table('Training sessions', ['Session', 'Course', 'Date', 'Status', 'Participants and outcome', ''],
+      sessions.length ? sessions.map(sessionRow) : [h('tr', {}, h('td', { colspan: '6', class: 'empty' }, 'No sessions yet.'))])),
+    scheduleForm ? h('section', { class: 'panel' }, scheduleForm) : null,
+    h('section', { class: 'panel' }, table('Training records', ['Person', 'Course', 'Completed'],
+      records.map((r) => h('tr', {}, td(personName(r.personId)), td(r.course), td(r.completedOn ? day(r.completedOn) : 'Not completed'))))));
+}
+
 // ---------- STORY-010: Debt Lifecycle Dashboard ----------
 /** An input bound to one of the lifecycle form objects in state (state[group][name]). */
 function lcField(group, name, label, { type = 'text', options = null, hint = null, inputmode = null } = {}) {
@@ -854,7 +948,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

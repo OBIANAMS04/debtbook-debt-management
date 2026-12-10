@@ -90,5 +90,9 @@ export function seedFromDemoSpec(spec) {
     details: { source: 'demo/demo-spec.json sample history' },
   }));
 
-  return { people, debts, bonds: bondIssues, disclosures, audit, assessments: [], reports: [], financialReports: [], reminders: [], syncState: [] };
+  // Release 2: the spec's sample training records and documentation items (STORY-012, STORY-017).
+  const trainingRecords = (spec.entities.training_record?.rows ?? []).map((t) => ({ id: t.id, personId: t.person, course: t.course, completedOn: fromDemoDate(t.completed_on), sample: true }));
+  const documents = (spec.entities.documentation_item?.rows ?? []).map((d) => ({ id: d.id, title: d.title, itemType: d.item_type, version: d.version, updatedOn: fromDemoDate(d.updated_on), owner: d.owner, sample: true }));
+
+  return { people, debts, bonds: bondIssues, disclosures, audit, assessments: [], reports: [], financialReports: [], reminders: [], syncState: [], trainingRecords, documents };
 }

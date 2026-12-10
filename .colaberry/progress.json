@@ -646,21 +646,47 @@
       "criteria": [
         {
           "text": "Given a training session, when it is conducted, then participants understand system usage.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-012.test.mjs \"STORY-012 AC1\": a trainer schedules a role-tailored session, records attendance, and each attendee's 4-question knowledge check is scored (pass mark 3 of 4); a pass is recorded as 'understands system usage' and writes the training record. Failure paths: cancellation (reason required, every participant notified in the app, the cancelled session cannot be conducted or checked), absentees and failed checks flagged for follow-up, no record without a pass, duplicate or incomplete checks refused, participants outside the course audience / deactivated / past dates rejected, non-trainers refused. Chrome: Training Portal, framework/screens/r2-STORY-012.png."
         },
         {
           "text": "Given a documentation request, when it is made, then the system provides tailored guides.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-012.test.mjs \"STORY-012 AC2\": each role gets its own guide built from the permission table the system enforces (screens, view-only screens, what it can and cannot do, its course); docs/training/guide-*.md are generated from the same source and checked current (scripts/build-training-docs.mjs --check); every app screen is documented. Failure paths: a guide source naming a missing screen/permission or an empty step is a documentation error and is not served (audited as failed); unknown role rejected; vendor staff reading another role's guide, a deactivated account and a system account refused."
         },
         {
           "text": "Trust: Training sessions and documentation access are logged with user details.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-012.test.mjs \"STORY-012 Trust\": schedule, conduct, cancel, notices, knowledge checks, training records and guide opens each have an audit entry with the user's id, name, role and time (participants named in details); the STORY-007 compliance audit finds the training records fully audited. Chrome: audit log shows them."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/training.mjs",
+        "app/core/seed.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "app/app.css",
+        "docs/training/README.md",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "scripts/build-training-docs.mjs",
+        "tests/r2-story-012.test.mjs",
+        "scripts/verify-r2-sections/012-training.cjs",
+        "scripts/verify-r2-chrome.cjs",
+        "framework/screens/r2-STORY-012.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-012.test.mjs"
+      ],
+      "notes": "'Participants understand system usage' is evidenced by the knowledge check (3 of 4), not assumed. The demo has no training-coordinator role: administrators act as trainers. Session dates, attendees and delivery format are proposed for TxDOT to agree (docs/training/README.md). Sample data; working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:46:25.129Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

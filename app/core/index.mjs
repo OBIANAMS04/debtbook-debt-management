@@ -16,3 +16,4 @@ export * from './scoring.mjs';
 export * from './forecast.mjs';
 export * from './forecast-analysis.mjs';
 export * from './lifecycle.mjs';
+export * from './training.mjs';
