@@ -3,6 +3,8 @@
 Response to TxDOT Request for Offer No. 601440000054425, "DebtBook's-Debt Management".
 Version 1, assembled 2026-12-09 (STORY-P3), revised after judge runs 1, 2 and 3 (see ../review/P5-judge-run-1.md, P5-judge-run-2.md and P5-judge-run-3.md; run 3 is by an independent reviewer). Respondent: Colaberry.
 
+Release 1 opened 2026-12-10 (Release 0 verified by the portal). The Section 5 demo references point to work verified in R0: the connected demo and the R0 workspace (https://obianams04.github.io/debtbook-debt-management/app/), both working in the demo on sample data.
+
 The layout follows RFO Section 13: "Respondent must submit a separate document for each section below. Each
 document must contain a header with the section number and title." Each file below is one of those documents.
 
