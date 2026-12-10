@@ -37,6 +37,8 @@ export async function edgeSpeak(lines, tools) {
     if (have !== true) throw new Error(`Natural voices not available: ${JSON.stringify(have).slice(0, 300)}`);
     let made = 0;
     for (const l of todo) {
+      // The online natural voices sometimes answer "synthesis-failed"; retry a line up to 3 times (capped), then stop.
+      for (let attempt = 1; ; attempt++) {
       const raw = l.file.replace(/\.wav$/, '.raw.wav');
       const rec = spawn(loopback, [raw], { stdio: ['pipe', 'pipe', 'inherit'] });
       await new Promise((res, rej) => { rec.stdout.on('data', (d) => /ready/.test(String(d)) && res()); rec.on('exit', () => rej(new Error('loopback exited early'))); });
@@ -51,11 +53,13 @@ export async function edgeSpeak(lines, tools) {
       await new Promise((r) => setTimeout(r, 300));
       rec.stdin.write('\n');
       await new Promise((r) => rec.on('exit', r));
-      if (ok !== true) throw new Error(`Line failed (${ok}): ${l.text.slice(0, 60)}`);
+      if (ok !== true) { rmSync(raw, { force: true }); if (attempt < 3) { await new Promise((r) => setTimeout(r, 3000 * attempt)); continue; } throw new Error(`Line failed after ${attempt} tries (${ok}): ${l.text.slice(0, 60)}`); }
       toVoiceWav(raw, l.file);
       rmSync(raw, { force: true });
       if (statSync(l.file).size < 24000) throw new Error(`Line came out silent: ${l.text.slice(0, 60)} (is the PC muted or another output selected?)`);
       made++;
+      break;
+      }
     }
     return `made ${made} of ${lines.length} lines (Edge natural voices)`;
   } finally {

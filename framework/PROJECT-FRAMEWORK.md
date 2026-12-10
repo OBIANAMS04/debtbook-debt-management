@@ -13,11 +13,11 @@ The TxDOT Debt Management System build: 20 requirements, 19 plan stories in thre
 
 | Item | Value | Note |
 |---|---|---|
-| Points | **76** | STORY-000 and STORY-900, both verified by the portal on 9 Dec |
-| Stories verified | **2 of 21** | 19 plan stories, plus STORY-000 and STORY-900 |
+| Points | **266** | 7 stories × 38: STORY-000 and STORY-900 (9 Dec), 001–004 and 013 (10 Dec), all verified by the portal |
+| Stories verified | **7 of 21** | 19 plan stories, plus STORY-000 and STORY-900 |
 | Checks | **26 + walk** | 26 unit tests pass; the demo's 26 screens and the Command Center's 9 tabs walked, none broken |
 | Proposal | **10 of 10** | Documents revised after two review runs (package 61.5 → 73.4; independent run 3: 72.3; pass mark 95); PDF package built; open needs are for Ali, Kes and Sharath |
-| Days to due date | **6** | Internal target Tuesday 15 Dec, 3:00 PM CT. ESBD shows 18 Dec after Addendum 1, unconfirmed |
+| Days to due date | **5** | Internal target Tuesday 15 Dec, 3:00 PM CT. ESBD shows 18 Dec after Addendum 1, unconfirmed |
 
 ## 2. Waiting on
 
