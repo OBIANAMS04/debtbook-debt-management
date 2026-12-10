@@ -1,0 +1,14 @@
+DRAFT / NOT FOR SUBMISSION
+
+SEALED PRICE FILE: PLACEHOLDER ONLY
+
+The Price Schedule (TxDOT form 5-04 Price Schedule.xlsx, RFO Section 3) is completed and sealed by Ali and Kes.
+Pricing is owned only by Ali and Kes. It is never drafted, estimated or posted by the build team or by Claude.
+
+The completed Price Schedule is NOT part of this repository and is never committed to it, posted on Basecamp,
+or shared outside the people Ali and Kes choose.
+
+This package is INCOMPLETE until Ali and Kes add the sealed Price Schedule themselves, outside this repository,
+at the time of submission.
+
+Exporting is not submitting.

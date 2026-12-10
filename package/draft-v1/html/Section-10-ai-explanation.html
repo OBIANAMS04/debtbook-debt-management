@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Section 10 – Artificial Intelligence Explanation</title><style>
+  @page { size: Letter; margin: 0.75in; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.45 "Segoe UI", Calibri, Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  .watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-35deg);
+    font: 700 54pt/1 "Segoe UI", Arial, sans-serif; color: rgba(200, 0, 0, 0.13); white-space: nowrap;
+    pointer-events: none; z-index: 1000; letter-spacing: 2pt; }
+  .banner { background: #b00020; color: #fff; text-align: center; font-weight: 700; letter-spacing: 1.5pt;
+    padding: 6pt 8pt; margin-bottom: 10pt; border-radius: 3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rfo-header { border-bottom: 2pt solid #1f3a5f; padding-bottom: 6pt; margin-bottom: 12pt; }
+  .rfo-header .sec { font-size: 17pt; font-weight: 700; color: #1f3a5f; margin: 0; }
+  .rfo-header .sol { font-size: 9.5pt; color: #444; margin: 3pt 0 0; }
+  h1, h2, h3, h4 { color: #1f3a5f; break-after: avoid; }
+  h1 { font-size: 15pt; } h2 { font-size: 13pt; margin-top: 16pt; } h3 { font-size: 11.5pt; }
+  blockquote { margin: 8pt 0; padding: 4pt 10pt; border-left: 3pt solid #8aa4c8; background: #f2f5fa; color: #333;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  blockquote p { margin: 3pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+  th, td { border: 0.75pt solid #9aa5b5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e3e9f2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr { break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f1f1f1; padding: 0 2pt; }
+  mark.ph { background: #fff200; color: #000; padding: 0 1pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #1a4d8f; word-break: break-all; }
+  hr { border: 0; border-top: 0.75pt solid #bbb; margin: 12pt 0; }
+  ul, ol { padding-left: 18pt; } li { margin: 2pt 0; }
+  @media screen { body { padding: 24px 32px; } }
+</style></head>
+<body>
+<div class="watermark" aria-hidden="true">DRAFT / NOT FOR SUBMISSION</div>
+<div class="banner">DRAFT / NOT FOR SUBMISSION</div>
+<header class="rfo-header"><p class="sec">Section 10 – Artificial Intelligence Explanation</p><p class="sol">TxDOT Solicitation No. 601440000054425 · DebtBook's-Debt Management · Respondent: Colaberry</p></header>
+<main>
+<blockquote><p>RFO §13 Section 10 asks for &quot;a detailed explanation of all Artificial Intelligence, whether proprietary or publicly available, that Respondent may use in the delivery of the Work&quot;. If any AI is used, the explanation must cover points i–xii. It becomes an Exhibit to the Contract on award.</p></blockquote>
+<p><strong>AI we propose to use.</strong> One AI-assisted function: a <strong>debt risk rating</strong> that feeds the debt-service forecast (SOW 1.6.10).</p>
+<ul><li><mark class="ph">[PLACEHOLDER: N-10 confirm whether the chosen platform has its own AI features; each one must be listed here too.]</mark></li><li>AI is not used for disclosure filing, accounting entries, payments or access decisions.</li></ul>
+<table><thead><tr><th>RFO point</th><th>Explanation</th></tr></thead><tbody><tr><td><strong>i. Actions and outputs</strong></td><td>The AI proposes a risk rating (for example low, moderate or elevated) for a debt obligation, with the reasons for it. The rating feeds the forecast for that obligation.</td></tr><tr><td><strong>ii. What it recommends, decides, documents, reports or affects</strong></td><td>It <strong>recommends</strong> only. It decides nothing. The rating and the forecast it feeds are not released until a TxDOT debt manager accepts or overrides it, and that decision is recorded.</td></tr><tr><td><strong>iii. How it is used in the solution</strong></td><td>It runs when a forecast is refreshed. The proposed rating appears in the debt manager's review queue (&quot;AI risk ratings to accept or override&quot;) beside the obligation's case file.</td></tr><tr><td><strong>iv. Optional or mandatory</strong></td><td><strong>Optional.</strong> TxDOT can switch it off, and forecasts then run on the debt manager's own rating. <mark class="ph">[PLACEHOLDER: N-10 confirm with the platform.]</mark></td></tr><tr><td><strong>v. Human-in-the-Loop</strong></td><td><strong>Always.</strong> An AI rating &quot;is a proposal. It counts, and the forecast it feeds is released, only after a person reviews it.&quot; An override is kept with the reviewer's name and time.</td></tr><tr><td><strong>vi. Types of data</strong></td><td>Debt-obligation records: principal, rates, maturity and payment schedules, payment history, and disclosure-filing status. No personal data about the public.</td></tr><tr><td><strong>vii. Data classification</strong></td><td>Classified under TxDOT's scheme in the Information Resources and Security Requirements. <mark class="ph">[PLACEHOLDER: N-11 TxDOT's classification of debt-portfolio data, confirmed at kickoff.]</mark></td></tr><tr><td><strong>viii. Data handling</strong></td><td>Data stays in the system's approved hosting region and is encrypted at rest and in transit. <strong>TxDOT data is not used to train or improve any AI model</strong>, and it is not transferred outside TxDOT's approved environment. <mark class="ph">[PLACEHOLDER: N-10 the model provider and where processing happens.]</mark></td></tr><tr><td><strong>ix. Bias and hallucination controls</strong></td><td>The rating must cite the record fields it used, and a rating with no supporting fields is not shown. A person reviews every rating (v). Overrides are tracked so systematic disagreement is visible.</td></tr><tr><td><strong>x. Reliability assessment</strong></td><td>During the pilot, AI ratings are compared with the debt managers' own ratings on migrated data. The agreement rate and every disagreement are reported to TxDOT before go-live.</td></tr><tr><td><strong>xi. Unexpected inputs and edge cases</strong></td><td>Missing or inconsistent data stops the rating and asks for a person; it never guesses. A failed feed stops the job instead of using stale or unsecured data. The demo shows a cash-management feed failure stopping the job.</td></tr><tr><td><strong>xii. AI Systems used, developed or incorporated</strong></td><td><mark class="ph">[PLACEHOLDER: N-10 name and version of each AI System, and who provides it.]</mark></td></tr></tbody></table>
+<p><strong>Commitment.</strong> No AI beyond what this Explanation lists is used or implemented without TxDOT's prior written consent (Information Resources and Security Requirements §5).</p>
+<p><strong>Demonstrated:</strong> in the demo, the 2027 forecast for Series 2020B waits for the debt manager. &quot;Rating accepted. The 2027 forecast for this debt is now reviewed.&quot; Demo: <a href="https://obianams04.github.io/debtbook-debt-management/demo/">https://obianams04.github.io/debtbook-debt-management/demo/</a> (sample data, no TxDOT system connected).</p>
+</main>
+</body></html>

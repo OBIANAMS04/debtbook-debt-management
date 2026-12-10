@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Section 5 – Approach to Work</title><style>
+  @page { size: Letter; margin: 0.75in; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.45 "Segoe UI", Calibri, Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  .watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-35deg);
+    font: 700 54pt/1 "Segoe UI", Arial, sans-serif; color: rgba(200, 0, 0, 0.13); white-space: nowrap;
+    pointer-events: none; z-index: 1000; letter-spacing: 2pt; }
+  .banner { background: #b00020; color: #fff; text-align: center; font-weight: 700; letter-spacing: 1.5pt;
+    padding: 6pt 8pt; margin-bottom: 10pt; border-radius: 3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rfo-header { border-bottom: 2pt solid #1f3a5f; padding-bottom: 6pt; margin-bottom: 12pt; }
+  .rfo-header .sec { font-size: 17pt; font-weight: 700; color: #1f3a5f; margin: 0; }
+  .rfo-header .sol { font-size: 9.5pt; color: #444; margin: 3pt 0 0; }
+  h1, h2, h3, h4 { color: #1f3a5f; break-after: avoid; }
+  h1 { font-size: 15pt; } h2 { font-size: 13pt; margin-top: 16pt; } h3 { font-size: 11.5pt; }
+  blockquote { margin: 8pt 0; padding: 4pt 10pt; border-left: 3pt solid #8aa4c8; background: #f2f5fa; color: #333;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  blockquote p { margin: 3pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+  th, td { border: 0.75pt solid #9aa5b5; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e3e9f2; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr { break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f1f1f1; padding: 0 2pt; }
+  mark.ph { background: #fff200; color: #000; padding: 0 1pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #1a4d8f; word-break: break-all; }
+  hr { border: 0; border-top: 0.75pt solid #bbb; margin: 12pt 0; }
+  ul, ol { padding-left: 18pt; } li { margin: 2pt 0; }
+  @media screen { body { padding: 24px 32px; } }
+</style></head>
+<body>
+<div class="watermark" aria-hidden="true">DRAFT / NOT FOR SUBMISSION</div>
+<div class="banner">DRAFT / NOT FOR SUBMISSION</div>
+<header class="rfo-header"><p class="sec">Section 5 – Approach to Work</p><p class="sol">TxDOT Solicitation No. 601440000054425 · DebtBook's-Debt Management · Respondent: Colaberry</p></header>
+<main>
+<blockquote><p>RFO §13, Section 5: &quot;The description must clearly demonstrate how Respondent will meet each requirement set forth in the Statement of Work, addressing the requirements in the order in which they appear in the Statement of Work.&quot; This section is scored at 80 of 100 points (RFO §14.2.3, Table 1).</p></blockquote>
+<h2>Our approach in one paragraph</h2>
+<p><mark class="ph">[PLACEHOLDER: N-01 bid strategy. This paragraph names the debt-management platform we propose, and whether Colaberry delivers it as prime with its own platform or with a partner whose primary commercial offering is municipal debt administration (SOW 1.6.7).]</mark></p>
+<p>Whichever platform is chosen, our delivery approach is the same, and we have already shown it working in a demo on sample data:</p>
+<ul><li><strong>One system of record for every TxDOT debt obligation.</strong></li><li><strong>Continuing-disclosure filings that cannot be missed silently.</strong></li><li><strong>Accounting schedules generated, not retyped.</strong></li><li><strong>Forecasts that a person reviews before anyone relies on them.</strong></li></ul>
+<p>The demo shows one sample day in TxDOT's debt book: the Series 2020B case file, an overdue disclosure notice, and an AI risk rating held until the debt manager accepts or overrides it. Demo: <a href="https://obianams04.github.io/debtbook-debt-management/demo/">https://obianams04.github.io/debtbook-debt-management/demo/</a> . Every person and figure in it is sample data, and it is not connected to any TxDOT system.</p>
+<hr>
+<h2>SOW 1 – Requirements (scope)</h2>
+<p>SOW 1 asks for a fully functional debt-management SaaS &quot;and all associated services&quot;: implementation, configuration, licences, user training, maintenance and support, kept &quot;operational, secure, and updated&quot;.</p>
+<p><strong>Our response.</strong> We provide all of these as one engagement under one accountable lead.</p>
+<ul><li><mark class="ph">[PLACEHOLDER: N-02 engagement lead name and role.]</mark></li><li>The phases are: Confirm → Configure → Migrate and validate → Pilot → Go-live → Support.</li><li>Each phase ends at the acceptance checks in SOW 1.7, so TxDOT accepts against its own criteria, not ours.</li></ul>
+<h2>SOW 1.1 – Functional specifications</h2>
+<p>TxDOT requires a <strong>purpose-built debt management platform</strong>, cloud-based. ERP, budgeting, capital planning, infrastructure, procurement and general financial systems are excluded as substitutes. It must do four things:</p>
+<ul><li>centralize every outstanding debt obligation;</li><li>manage municipal bond issuances;</li><li>track payment schedules;</li><li>automate reporting and support required disclosures.</li></ul>
+<p><strong>Our response.</strong></p>
+<ul><li><strong>Purpose-built and cloud-based.</strong> <mark class="ph">[PLACEHOLDER: N-01 platform name, and a statement from its publisher that it is purpose-built for municipal debt administration and delivered as SaaS.]</mark> It is not an ERP or general financial system.</li><li><strong>The obligation is the centre of the data model.</strong> Each debt obligation links its bond issue, payment schedule, disclosure agreements, accounting entries and forecasts.<ul><li>We modelled this as 16 entities with 100 fields; it is approved and published as command-center/data-model.json in our repository.</li><li>The demo's case file shows all of it for one obligation on one page.</li></ul></li><li><strong>Bond issuances, payment schedules, reporting and disclosures</strong> are handled in SOW 1.6.7–1.6.10 below, each with the acceptance check that proves it (SOW 1.7.7–1.7.10).</li></ul>
+<h2>SOW 1.2 – Installation and configuration</h2>
+<p>The vendor performs all installation, setup and configuration, and delivers a product that is &quot;piloted, tested and … fully functional for TxDOT users&quot;, including reports.</p>
+<p><strong>Our response.</strong></p>
+<ol><li><strong>Confirm (weeks 1–2).</strong><ul><li>Workshops with TxDOT's debt team turn TxDOT's business rules into a written configuration record: roles, approval steps, report formats and reminder rules.</li><li>TxDOT signs off that record before anything is configured.</li></ul></li><li><strong>Configure (weeks 3–6).</strong> We set up roles and permissions, workflows, report templates and disclosure reminders from that record. Every setting can be traced back to a line in it.</li><li><strong>Pilot (weeks 7–10).</strong><ul><li>A named TxDOT pilot group runs real tasks on migrated data: record a payment, file a disclosure, produce the period's accounting schedule, run a forecast.</li><li>Defects are logged, fixed and re-tested.</li><li><mark class="ph">[PLACEHOLDER: N-03 week numbers to be confirmed against the platform's standard implementation plan.]</mark></li></ul></li></ol>
+<h2>SOW 1.3 – System requirements</h2>
+<p>The vendor must specify how the system is delivered and accessed.</p>
+<p><strong>Our response.</strong></p>
+<ul><li><mark class="ph">[PLACEHOLDER: N-04 delivery method, supported browsers, login method and hosting region, from the platform publisher.]</mark></li><li>Our demo already assumes TxDOT staff sign in through TxDOT identity management, and that every connection to a TxDOT system uses a secure channel. This is the behaviour we will configure (see SOW 3 and the security exhibit).</li></ul>
+<h2>SOW 1.4 – Warranty</h2>
+<p>The vendor must state the publisher's standard warranty.</p>
+<p><strong>Our response.</strong> <mark class="ph">[PLACEHOLDER: N-05 the publisher's standard warranty, quoted from its terms. TxDOT must not be asked to sign it as a separate agreement (Solicitation T&amp;Cs III.06(d)).]</mark></p>
+<h2>SOW 1.5 – Maintenance and support (1.5.1–1.5.3)</h2>
+<p><strong>Our response.</strong></p>
+<ul><li><strong>1.5.1 Standard maintenance and support</strong> for the full Contract Term. <mark class="ph">[PLACEHOLDER: N-06 support hours, channels and response times, from the publisher's SLA.]</mark></li><li><strong>1.5.2 Patching and upgrades</strong> follow the agreed process. Releases are announced in advance and go through TxDOT's Change Advisory Board when it applies (SOW 4.2, CAB). No change reaches TxDOT users untested.</li><li><strong>1.5.3 Support documentation</strong> (user guides, administrator guides, FAQs and release notes) is kept current and specific to TxDOT's configuration (see 1.6.4).</li></ul>
+<h2>SOW 1.6 – Deliverables</h2>
+<table><thead><tr><th>SOW</th><th>Deliverable</th><th>How we deliver it</th><th>How TxDOT checks it</th></tr></thead><tbody><tr><td>1.6.1</td><td>Fully configured, production-ready SaaS platform</td><td>Configure phase, from the signed configuration record</td><td>1.7.3, 1.7.6</td></tr><tr><td>1.6.2</td><td>Import and validation of TxDOT's existing debt data</td><td>Field-by-field mapping, test loads, then a reconciliation report: every obligation, principal and payment total matched against TxDOT's source before go-live</td><td>1.7.2</td></tr><tr><td>1.6.3</td><td>Debt-management workflows, debt … deployment</td><td>Workflows for recording, approving, filing and reporting, each with a named TxDOT role</td><td>1.7.1, 1.7.3</td></tr><tr><td>1.6.4</td><td>Complete, current documentation</td><td>TxDOT-specific guides, kept current with each release</td><td>1.7.6</td></tr><tr><td>1.6.5</td><td>Initial training for TxDOT end users</td><td>See SOW 2.1–2.3</td><td>2.1–2.3</td></tr><tr><td>1.6.6</td><td>Ongoing maintenance and support</td><td>See SOW 1.5</td><td>1.7.4</td></tr></tbody></table>
+<h3>1.6.7 – Specialized debt portfolio management</h3>
+<p>The platform must be &quot;the system of record for all debt obligations, including bonds, notes, loans, debt service schedules, amortization schedules, refunding transactions, and associated documentation&quot;. The vendor's &quot;primary commercial offering [must] include municipal debt administration as a core function&quot;.</p>
+<p><strong>Our response.</strong></p>
+<ul><li>Every obligation type in that list is a record type, with its schedules and documents attached.</li><li>Refunding transactions link the old series to the new one, so history is never overwritten.</li><li><strong>Demonstrated:</strong> the demo's Series 2020B case file shows the obligation, its payment schedule, its disclosure filings, accounting entries and forecast together. Each row opens one level down.</li><li><mark class="ph">[PLACEHOLDER: N-01 the vendor-qualification statement for &quot;primary commercial offering&quot;.]</mark></li></ul>
+<h3>1.6.8 – Continuing disclosure compliance management</h3>
+<p>Native tracking of disclosure agreements, filing schedules, automated reminders, workflow assignments, filing status and audit history.</p>
+<p><strong>Our response.</strong></p>
+<ul><li>Each disclosure agreement creates its filing schedule.</li><li>Reminders go to the assigned person ahead of each due date.</li><li>A missed date turns the filing <strong>overdue</strong> and escalates it, rather than going quiet.</li><li>Every status change is kept in the audit history.</li><li><strong>Demonstrated:</strong> the demo shows an overdue event notice (&quot;Not filed&quot;) raised on the morning it fell due, with its owner and its history.</li></ul>
+<h3>1.6.9 – Debt accounting and debt reporting</h3>
+<p>Automated debt accounting schedules, GASB-compliant reporting support, debt-service reporting, and audit-support documentation for annual financial reporting.</p>
+<p><strong>Our response.</strong></p>
+<ul><li>Accounting schedule entries are generated from the payment schedules, not retyped.</li><li>Each entry carries the obligation and period it came from, so an auditor can trace any figure back to its source record.</li><li><mark class="ph">[PLACEHOLDER: N-07 the platform's GASB reporting outputs, named from the publisher's documentation.]</mark></li></ul>
+<h3>1.6.10 – Debt forecasting, refunding analysis, affordability, issuance planning, portfolio optimization</h3>
+<p>Long-range debt-service forecasting, debt-capacity analysis, interest projections, maturity schedules and refinancing impact.</p>
+<p><strong>Our response.</strong></p>
+<ul><li>Forecasts are computed from current and historical records in the system of record.</li><li>Where AI assists, for example a risk rating that feeds a forecast, its output is a <strong>proposal</strong>. It is released only after a TxDOT debt manager accepts or overrides it, and the override is recorded. See Section 10, AI Explanation.</li><li><strong>Demonstrated:</strong> in the demo the 2027 forecast for Series 2020B is held for review until the debt manager accepts or overrides the AI risk rating.</li></ul>
+<h2>SOW 1.7 – Acceptance criteria</h2>
+<p>We propose to meet each acceptance check with a written test, run with TxDOT in the pilot and signed off by TxDOT:</p>
+<table><thead><tr><th>SOW</th><th>Check</th><th>Our evidence</th></tr></thead><tbody><tr><td>1.7.1</td><td>Functional validation: all required functions per TxDOT business rules</td><td>Test script per configuration-record rule; pass or fail recorded</td></tr><tr><td>1.7.2</td><td>Data accuracy and integrity</td><td>Reconciliation report: counts and totals match TxDOT's source, exceptions resolved</td></tr><tr><td>1.7.3</td><td>Configuration completion: workflows, permissions, roles, reports, dashboards, alerts, rules</td><td>Checklist generated from the configuration record, each item demonstrated</td></tr><tr><td>1.7.4</td><td>Performance and availability</td><td><mark class="ph">[PLACEHOLDER: N-06 the publisher's SLA figures]</mark> measured over the pilot</td></tr><tr><td>1.7.5</td><td>Security and compliance verification</td><td>Evidence pack against the security exhibit (encryption, access, SOC reports)</td></tr><tr><td>1.7.6</td><td>Final go-live approval</td><td>TxDOT's written approval; nothing goes live before it</td></tr><tr><td>1.7.7</td><td>Debt portfolio administration</td><td>Lifecycle walk-through: issuance → schedules → refunding → maturity → history</td></tr><tr><td>1.7.8</td><td>Continuing disclosure</td><td>Filing schedule, reminder, overdue escalation and audit trail shown on real agreements</td></tr><tr><td>1.7.9</td><td>Debt accounting</td><td>Period schedule generated and traced to source records</td></tr><tr><td>1.7.10</td><td>Forecasting</td><td>Forecast and refunding scenario run on migrated data, reviewed by a TxDOT debt manager</td></tr></tbody></table>
+<h2>SOW 2 – Training (2.1–2.3)</h2>
+<p><strong>Our response.</strong></p>
+<ul><li><strong>2.1</strong> A training plan covering each TxDOT role (debt manager, approver, administrator, auditor read-only), with goals and timing. It is presented to TxDOT for approval.</li><li><strong>2.2</strong> A TxDOT-specific curriculum built on TxDOT's own configuration and examples, not a generic product course.</li><li><strong>2.3</strong> Train-the-trainer sessions so TxDOT keeps the skill in-house, plus end-user sessions. <mark class="ph">[PLACEHOLDER: N-08 number of sessions and attendees, which depends on the line items in the Price Schedule.]</mark></li></ul>
+<p>The RFO states that training travel and out-of-pocket costs are not charged.</p>
+<h2>SOW 3 – Additional IT requirements, including 3.1 Artificial Intelligence</h2>
+<p><strong>Our response.</strong></p>
+<ul><li>We comply with the Information Resources and Security Requirements exhibit. In summary:<ul><li>data stays classified and encrypted at rest and in transit;</li><li>data dictionaries and flow diagrams are maintained;</li><li>data is transferred back to TxDOT in an approved format and sanitized at contract end;</li><li>incidents are reported immediately;</li><li>the system meets the accessibility requirements;</li><li>no prohibited technologies are used.</li></ul></li><li><mark class="ph">[PLACEHOLDER: N-09 SOC 1 Type 2 and SOC 2 Type 2 report availability from the publisher; TX-RAMP status if TxDOT determines it applies.]</mark></li><li>AI use is described in full in Section 10. TxDOT data is not used to train AI models.</li></ul>
+</main>
+</body></html>

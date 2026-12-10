@@ -1,0 +1,214 @@
+{
+  "package": "TxDOT RFO 601440000054425 DebtBook's-Debt Management: Colaberry response package (draft-v1)",
+  "rfo_number": "601440000054425",
+  "built_at": "2026-12-10T04:43:24.260Z",
+  "draft_dir": "docs/proposal/draft-v1",
+  "git_commit": "e7864e4f07cb4c59443151d1e5c3f303dfa601cb",
+  "status": "DRAFT / NOT FOR SUBMISSION",
+  "go_decision": null,
+  "go_decision_note": "A human go/no-go is required (the gold gate). This script never sets it. Exporting is not submitting.",
+  "pdf_engine": "msedge",
+  "price_file": {
+    "name": "price/PRICE-FILE-SEALED.txt",
+    "sha256": "8310661d043b87042e989563eea48bdb7cebbb7c6dfb23ec3f79dff2450df6ba",
+    "note": "Placeholder. The Price Schedule (5-04) is completed and sealed by Ali and Kes and is not in this repository."
+  },
+  "compliance_counts": {
+    "rows": 56,
+    "addressed": 29,
+    "placeholder": 27,
+    "missing": 0
+  },
+  "placeholders_per_section": {
+    "Section 1 – Execution of Response": 5,
+    "Section 2 – Preferences Schedule": 1,
+    "Section 3 – Price Schedule": 1,
+    "Section 4 – Child Support Obligation Schedule": 1,
+    "Section 5 – Approach to Work": 12,
+    "Section 6 – Assumptions Schedule": 2,
+    "Section 7 – Exceptions Schedule": 1,
+    "Section 8 – Delivery Method Schedule": 4,
+    "Section 9 – Addenda": 1,
+    "Section 10 – Artificial Intelligence Explanation": 5
+  },
+  "open_needs": [
+    "N-01",
+    "N-02",
+    "N-03",
+    "N-04",
+    "N-05",
+    "N-06",
+    "N-07",
+    "N-08",
+    "N-09",
+    "N-10",
+    "N-11",
+    "N-12",
+    "N-13",
+    "N-14",
+    "N-15",
+    "N-16",
+    "N-17",
+    "N-18",
+    "N-19",
+    "N-20",
+    "N-21"
+  ],
+  "files": [
+    {
+      "name": "Section-01-execution-of-response.pdf",
+      "bytes": 35855,
+      "sha256": "4594f91624da71ddee62491a182dc542185d52463b534c6d1279c157eeb2b704",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-02-preferences-schedule.pdf",
+      "bytes": 32151,
+      "sha256": "8ce48ec5e2d689793894506abefc97e5e6178a8f60626268157c74d8953cb8c4",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-03-price-schedule.pdf",
+      "bytes": 33693,
+      "sha256": "2660832bba410f113fc6c2b2277fa24100a3ba18fa9e06272514825441338bc5",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-04-child-support-obligation-schedule.pdf",
+      "bytes": 31757,
+      "sha256": "6e94c53a1650683244f5f0b72671405dbcb140075f56253b941ac4b9b68318ca",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-05-approach-to-work.pdf",
+      "bytes": 73946,
+      "sha256": "670f8a2ad45ee20f3470ac28a3a18d2476eeb2b41e73e940d428d61d0318eee9",
+      "role": "RFO §13 section document",
+      "pages": 6
+    },
+    {
+      "name": "Section-06-assumptions-schedule.pdf",
+      "bytes": 35458,
+      "sha256": "8056682bcd57b8cfd2842758cdcc187ec6b67269df14c6bade4a78580a736b68",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-07-exceptions-schedule.pdf",
+      "bytes": 33257,
+      "sha256": "368687664017874342571e37546a51db91969c07fb2b2922ddfaa439eb4aa5bd",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-08-delivery-method-schedule.pdf",
+      "bytes": 33900,
+      "sha256": "2f38968bd50ab7f9dc5baad134d87819e3043ea9e1c5478bd2992b5e653652af",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-09-addenda.pdf",
+      "bytes": 32910,
+      "sha256": "ee16620def3fac90ad4362f47a387a888c6b97e9901de3d08c0b17c1e82fa08f",
+      "role": "RFO §13 section document",
+      "pages": 1
+    },
+    {
+      "name": "Section-10-ai-explanation.pdf",
+      "bytes": 43089,
+      "sha256": "2a2d96586bbd7c69d26f780ae0fefe1f7ed604f49b4d9728eaf97893deb06439",
+      "role": "RFO §13 section document",
+      "pages": 2
+    },
+    {
+      "name": "compliance-matrix.html",
+      "bytes": 17832,
+      "sha256": "cced841b183c846cb024cdef56750f7a2567c4a0edbfae1004c1dc59addd4d8e",
+      "role": "compliance matrix (internal)"
+    },
+    {
+      "name": "compliance-matrix.pdf",
+      "bytes": 80723,
+      "sha256": "aff4b3ef1148a102dcc2110bbfd78df4e6dcb7c69bee344ab5e407d132c97627",
+      "role": "compliance matrix (internal)",
+      "pages": 5
+    },
+    {
+      "name": "html/Section-01-execution-of-response.html",
+      "bytes": 4181,
+      "sha256": "ac3755a112b135c81ff2155f53b0741b6a2c7736929458b628007b8694b0003f",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-02-preferences-schedule.html",
+      "bytes": 3250,
+      "sha256": "39846c189c985c069d4ddbbaf93a17ee4beb1109698fece81be888a60cbed6fd",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-03-price-schedule.html",
+      "bytes": 3426,
+      "sha256": "9e096040a6459c220cf26b8608bb662316979eff9dd7a827c98eafcf2b7f7d67",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-04-child-support-obligation-schedule.html",
+      "bytes": 3033,
+      "sha256": "1e42dcfdde9b6abdc64eb674b8c679720ec015127163607b70204de6176f4a44",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-05-approach-to-work.html",
+      "bytes": 16684,
+      "sha256": "687004a1fb80be87eae107dc4c42186a4b532bc50c26cb6581e20bdce2fa2dbf",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-06-assumptions-schedule.html",
+      "bytes": 4605,
+      "sha256": "d556e7ab9552a5f4e728b57f51f1ad0192ae12344a4b7188b621f299ae77cde9",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-07-exceptions-schedule.html",
+      "bytes": 3697,
+      "sha256": "854d9f276c2f075eb1b325d3d38e836dc6f5445e03e119d83379c1e4c243e877",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-08-delivery-method-schedule.html",
+      "bytes": 3727,
+      "sha256": "511ce7b48ead9bbaffb1db7db7e49a1b566406d8672e5422d6126e69245108f7",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-09-addenda.html",
+      "bytes": 3180,
+      "sha256": "775cf34a4a1678452434fed7dd34da34fd54485a296d0de375c57cdd6c46bc38",
+      "role": "printable source page"
+    },
+    {
+      "name": "html/Section-10-ai-explanation.html",
+      "bytes": 7170,
+      "sha256": "6d434196e56af25f3ccd2424f4e0f5ec560f9d35ba898e217959f17e0e375b88",
+      "role": "printable source page"
+    },
+    {
+      "name": "preview-section-05.png",
+      "bytes": 161731,
+      "sha256": "1e988bd28e837b4045e3fa62ac88b31f40f6ae78db5ff22b80f52a9c56653fb4",
+      "role": "review aid"
+    },
+    {
+      "name": "price/PRICE-FILE-SEALED.txt",
+      "bytes": 618,
+      "sha256": "8310661d043b87042e989563eea48bdb7cebbb7c6dfb23ec3f79dff2450df6ba",
+      "role": "sealed price placeholder (Ali and Kes add the real file)"
+    }
+  ]
+}
