@@ -5,6 +5,11 @@ This is orientation only, so there is no draft here. Every requirement, form and
 the real solicitation and cited by section and line in our saved copy. Anything the solicitation does not
 say is marked **not stated**, never filled in.
 
+**Release 1 is open (2026-12-10).** Release 0 is verified by the portal: all seven stories (STORY-000, 900, 001, 002, 003, 004, 013). This orientation starts from what R0 built:
+- Command Center (STORY-000): https://obianams04.github.io/debtbook-debt-management/
+- Connected demo (STORY-900): https://obianams04.github.io/debtbook-debt-management/demo/
+- R0 workspace, working in the demo on sample data (STORY-001 to 004, 013): https://obianams04.github.io/debtbook-debt-management/app/
+
 ## Sources read
 
 | # | Source | What it is | Where |
