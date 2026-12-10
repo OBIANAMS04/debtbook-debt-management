@@ -199,7 +199,7 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     <p class="legend"><span><i class="done"></i>Verified by the portal</span><span><i class="todo"></i>Not started</span><span><i class="late"></i>Past its dates, nothing verified</span></p>
   </section>
 
-  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000, STORY-900 and the five Foundation stories are verified. || OGE: What comes next? || OBI: P1 to P3 are written and pushed and wait for the Orient step in SYNAPSE. Fourteen more stories follow in the full build-out.">
+  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release, with its dates and status. || OBI: STORY-000, the Command Center, on the ninth of December. || OBI: STORY-900, the connected demo, the same day. || OBI: And the five Foundation stories, a day later. || OGE: What comes next? || OBI: P1 to P3 are written and pushed and wait for the Orient step in SYNAPSE. Fourteen more stories follow in the full build-out.">
     <h2 id="status-h">Stories and status</h2>
     <div class="scroll">
       <table>
@@ -208,7 +208,7 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
           <tr class="is-done"><td class="id">first</td><td><strong>STORY-000</strong> Build your Command Center</td><td>Before anything else</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. Live on GitHub Pages</td></tr>
           <tr class="is-done"><td class="id">second</td><td><strong>STORY-900</strong> Build your connected demo</td><td>After STORY-000</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. 6 of 6 criteria. <a href="https://obianams04.github.io/debtbook-debt-management/demo/">Open the demo</a></td></tr>
           <tr class="is-done"><td class="id">prep</td><td><strong>PREP-1</strong> Record your project introduction</td><td>Due 15 Dec</td><td><span class="pill ok">Handed in</span> 9 Dec, marked complete by the portal. Practice-room take still to do</td></tr>
-          <tr class="is-done"><td class="id">r0</td><td>001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill ok">Verified</span> 10 Dec by the portal, 15 of 15 criteria, 60 tests passing. Release 0 complete (7 of 7). <a href="https://obianams04.github.io/debtbook-debt-management/app/">Open the R0 workspace</a> (working in the demo, sample data)</td></tr>
+          <tr class="is-done"><td class="id">r0</td><td><strong>Foundation:</strong> 001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill ok">Verified</span> 10 Dec by the portal, 15 of 15 criteria, 60 tests passing. Release 0 complete (7 of 7). <a href="https://obianams04.github.io/debtbook-debt-management/app/">Open the R0 workspace</a> (working in the demo, sample data)</td></tr>
           <tr class="is-active"><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done)</td><td>None in the plan</td><td><span class="pill warn">Pushed 9 Dec</span> P1 orientation, P2 client contact, P3 draft of all 10 documents. <span class="pill warn">10 Dec</span> P4 collection to Sharath drafted, P5 two review runs (73.4), P6 QA checklist, P7 package built. Not yet confirmed by the portal (P stories are worked on the Tab Board)</td></tr>
           <tr><td class="id">r2</td><td>005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform</td><td>7 to 15 Dec</td><td><span class="pill idle">Not started</span></td></tr>
         </tbody>
@@ -840,7 +840,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
         if (w >= 1) pos = Math.min(pos, x.pos);
         if (!seen.has(x.tok)) { seen.add(x.tok); s += w; }
       });
-      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any };
+      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any, hit: seen };
     }).filter((x) => x.s > 0);
     if (!scored.length) return [{ at: 0, el: start }];
     const best = Math.max.apply(null, scored.map((x) => x.s));
@@ -848,17 +848,24 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     // Prefer the tighter box when it carries most of the match; otherwise the box that holds all of it.
     q = q.filter((x) => !q.some((y) => y !== x && x.el.contains(y.el) && y.s >= 0.7 * x.s));
     q = q.filter((x) => !q.some((y) => y !== x && y.el.contains(x.el)));
+    // A box that matches only words a stronger box also matches ("verified", "Dec") is not what the line names.
+    q = q.filter((x) => !scored.some((y) => !x.el.contains(y.el) && !y.el.contains(x.el) && y.s > x.s && Array.from(x.hit).every((t) => y.hit.has(t))));
     q.sort((a, b) => a.pos - b.pos || b.s - a.s);
-    // At most four moves a line, at least three words apart (else the stronger match wins), never back to a box already shown.
-    const plan = [];
+    // At most four moves a line, never back to a box already shown. Boxes named close together ("STORY-000, STORY-900")
+    // are each shown, in the order they are said, for at least three words: none is dropped for a stronger neighbour.
+    const plan = [], words = (String(lines[n].text).match(/\S+/g) || []).length;
     q.forEach((x) => {
       if (plan.length >= 4 || plan.some((p) => p.el === x.el)) return;
       const last = plan[plan.length - 1];
-      if (last && x.pos - last.at < 3) { if (x.s > last.s) { last.el = x.el; last.s = x.s; } return; }
-      plan.push({ at: x.pos, el: x.el, s: x.s });
+      const at = last ? Math.max(x.pos, last.at + 3) : x.pos;
+      if (last && at > words - 2) return;
+      plan.push({ at, el: x.el, s: x.s });
     });
     if (!plan.length) return [{ at: 0, el: start }];
-    if (plan[0].at > 1 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    // Hold the last box only when the line takes more than three words to name a new one.
+    if (plan[0].at > 3 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    // For checks: the last plan, as word position and the box's first words.
+    window.__tourPlan = { line: lines[n].text, moves: plan.map((p) => ({ at: p.at, box: clean(p.el.innerText || p.el.textContent).slice(0, 40), hit: Array.from((scored.find((y) => y.el === p.el) || {}).hit || []) })) };
     return plan;
   }
   function reveal(el) {

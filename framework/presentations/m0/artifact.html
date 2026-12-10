@@ -738,7 +738,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
         if (w >= 1) pos = Math.min(pos, x.pos);
         if (!seen.has(x.tok)) { seen.add(x.tok); s += w; }
       });
-      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any };
+      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any, hit: seen };
     }).filter((x) => x.s > 0);
     if (!scored.length) return [{ at: 0, el: start }];
     const best = Math.max.apply(null, scored.map((x) => x.s));
@@ -746,17 +746,22 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     // Prefer the tighter box when it carries most of the match; otherwise the box that holds all of it.
     q = q.filter((x) => !q.some((y) => y !== x && x.el.contains(y.el) && y.s >= 0.7 * x.s));
     q = q.filter((x) => !q.some((y) => y !== x && y.el.contains(x.el)));
+    // A box that matches only words a stronger box also matches ("verified", "Dec") is not what the line names.
+    q = q.filter((x) => !scored.some((y) => !x.el.contains(y.el) && !y.el.contains(x.el) && y.s > x.s && Array.from(x.hit).every((t) => y.hit.has(t))));
     q.sort((a, b) => a.pos - b.pos || b.s - a.s);
-    // At most four moves a line, at least three words apart (else the stronger match wins), never back to a box already shown.
-    const plan = [];
+    // At most four moves a line, never back to a box already shown. Boxes named close together ("STORY-000, STORY-900")
+    // are each shown, in the order they are said, for at least three words: none is dropped for a stronger neighbour.
+    const plan = [], words = (String(lines[n].text).match(/\S+/g) || []).length;
     q.forEach((x) => {
       if (plan.length >= 4 || plan.some((p) => p.el === x.el)) return;
       const last = plan[plan.length - 1];
-      if (last && x.pos - last.at < 3) { if (x.s > last.s) { last.el = x.el; last.s = x.s; } return; }
-      plan.push({ at: x.pos, el: x.el, s: x.s });
+      const at = last ? Math.max(x.pos, last.at + 3) : x.pos;
+      if (last && at > words - 2) return;
+      plan.push({ at, el: x.el, s: x.s });
     });
     if (!plan.length) return [{ at: 0, el: start }];
-    if (plan[0].at > 1 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    // Hold the last box only when the line takes more than three words to name a new one.
+    if (plan[0].at > 3 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
     return plan;
   }
   function reveal(el) {
