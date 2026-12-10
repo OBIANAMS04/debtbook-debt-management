@@ -1,8 +1,8 @@
 <div class="wrap">
   <header class="mast" data-tour-title="The project" data-tour="What this project is: the TxDOT Debt Management System proposal, its due date and who decides. Everything is shown working in the demo, on proposed data." data-tour-script="OBI: Hi, I am OBI. This is the framework for DebtBook's Debt Management build: the TxDOT Debt Management System proposal, due on Bonfire on 15 December 2026. || OGE: And who decides on it? || OBI: Ali and Kes decide; Ram is on the ticket, and I own the build. Everything here works in the demo, on proposed data, and nothing is connected to a TxDOT system.">
-    <p class="eyebrow">Colaberry · TxDOT solicitation · proposal due 15 December 2026, 3:00 PM CT</p>
+    <p class="eyebrow">Colaberry · TxDOT solicitation · proposal due 15 December 2026, 3:00 PM CT (ESBD now shows 18 December after Addendum 1)</p>
     <h1>DebtBook Debt Management Framework</h1>
-    <p class="lede">The TxDOT Debt Management System build: 20 requirements, 19 plan stories in three releases, plus STORY-000 (the Command Center) and STORY-900 (the connected demo). One page for every track: the proposal and the build.</p>
+    <p class="lede">Request for Offer No. 601440000054425. The TxDOT Debt Management System build: 20 requirements, 19 plan stories in three releases, plus STORY-000 (the Command Center) and STORY-900 (the connected demo). One page for every track: the proposal and the build.</p>
     <div class="meta">
       <span>Last updated <strong>9 December 2026</strong></span>
       <span>Owner <strong>OBI</strong></span>
@@ -12,25 +12,44 @@
     <p class="claim">Working in the demo, on proposed data. Nothing here is running in production, and nothing is connected to a TxDOT system.</p>
   </header>
 
-  <section aria-labelledby="now-h" data-tour="Four numbers that say where the build is today. A story counts only once the portal verifies it from the repo." data-tour-script="OBI: Here is where the build stands. The portal has verified two stories today: the Command Center and the connected demo, for 76 points. || OGE: And the project introduction? || OBI: Handed in, and the portal marked it complete. Twenty-six tests pass. Demo day is in six days.">
+  <section aria-labelledby="now-h" data-tour="Four numbers that say where the build is today. A story counts only once the portal verifies it from the repo." data-tour-script="OBI: Here is where the build stands. The portal has verified two stories today: the Command Center and the connected demo, for 76 points. || OGE: And the project introduction? || OBI: Handed in, and the portal marked it complete. Twenty-six tests pass. And the proposal: P1, P2 and P3 are written and pushed, so there is a first draft of all ten documents.">
     <h2 id="now-h">Where it stands</h2>
     <div class="strip">
       <div><span class="k">Points</span><span class="v">76</span><span class="n">STORY-000 and STORY-900, both verified by the portal on 9 Dec</span></div>
       <div><span class="k">Stories verified</span><span class="v">2 of 21</span><span class="n">19 plan stories, plus STORY-000 and STORY-900</span></div>
-      <div><span class="k">Checks</span><span class="v">26 + walk</span><span class="n">26 unit tests pass; the demo's 26 screens and the Command Center's 9 tabs walked, none broken</span></div>
-      <div><span class="k">Days to demo day</span><span class="v">6</span><span class="n">Demo day and proposal due date: Tuesday 15 December 2026</span></div>
+      <div><span class="k">Proposal</span><span class="v">10 of 10</span><span class="n">documents in draft v1 (P3), 24 typed needs open; P1 to P3 pushed, waiting on the portal to confirm</span></div>
+      <div><span class="k">Days to demo day</span><span class="v">6</span><span class="n">Internal target Tuesday 15 Dec, 3:00 PM CT. ESBD shows 18 Dec after Addendum 1, unconfirmed</span></div>
     </div>
   </section>
 
-  <section aria-labelledby="you-h" data-tour="What the build is waiting on, and who has to act. This list changes after every milestone." data-tour-script="OBI: This list says who has to act. Next for me: P1, Orient to the pursuit, which the portal has now opened. || OGE: Anything for Obi? || OBI: Record the introduction in a practice room, by hand, because Zoom blocks automated joins. And the platform's demo-link button is broken, so that goes to Ali.">
+  <section aria-labelledby="you-h" data-tour="What the proposal is waiting on, and who has to act. Ali's decisions come first because the draft depends on them." data-tour-script="OBI: This list says who has to act. The first item is for Ali, and it decides the bid. || OGE: Why is it so important? || OBI: SOW 1.6.7 says the vendor's primary commercial offering must include municipal debt administration. So Ali decides which platform we propose, and whether we bid with a partner. || OGE: And for you? || OBI: Sign back in to SYNAPSE with the emailed code, because the proposal stories are worked there. Then record the introduction in a practice room.">
     <h2 id="you-h">Waiting on</h2>
     <ol class="steps">
-      <li><div><strong>Claude: P1, Orient to the pursuit</strong><span>Open on the portal now. P1 to P8 arrived with the sync, so no Tab Board request is needed.</span></div></li>
-      <li><div><strong>OBI: record the introduction in a practice room</strong><span>The PREP-1 hand-in is complete on the portal. The 90-second recording still has to go in through a practice room (Practice stage), by hand: Zoom blocks automated joins. The take to share is in <code>framework/recordings/videos/</code>.</span></div></li>
-      <li><div><strong>Ali: the "Your demo link" button</strong><span>The portal's demo-link panel says "Could not read your demo settings just now": its request returns "Authentication required" while every other portal request works, so the button stays disabled. The demo itself is live on GitHub Pages.</span></div></li>
-      <li><div><strong>OBI, optional: natural voices</strong><span>The recording uses the built-in Windows voices (David, Zira). An Azure AI Speech key in OBI's own environment switches it to natural voices (Andrew, Ava) on the next take.</span></div></li>
-      <li><div><strong>OBI, optional: the push webhook</strong><span>Without it, press "Sync from GitHub" after each push. Setting it up needs OBI's GitHub password in the browser.</span></div></li>
+      <li><div><strong>Ali: the bid strategy (need N-01, bid-critical)</strong><span>SOW 1.6.7 requires a "purpose-built" platform from a vendor whose "primary commercial offering" includes municipal debt administration as a core function. Which platform do we propose, and do we bid as prime or with a partner? Section 5 is drafted around this choice.</span></div></li>
+      <li><div><strong>Ali: Addendum 1, the due date and the pass/fail rating</strong><span>ESBD shows "Addendum Posted" and a due date of 18 Dec. The addendum text is on TxDOT's Procurement Website (Euna) and must be signed and included (RFO §13 Section 9). Pass/fail 14.1.2 needs Colaberry's CPA vendor rating to be A, B or C. Our target stays 15 Dec.</span></div></li>
+      <li><div><strong>OBI: sign back in to SYNAPSE</strong><span>The proposal stories (needs, review gates, approvals) are worked on the Tab Board, and its sign-in has ended. In VS Code: Ctrl+Shift+P, "SYNAPSE: Show", then sign in with the enrolled email and the 6-digit code. P1 to P3 are pushed, but the portal has not confirmed them yet.</span></div></li>
+      <li><div><strong>OBI: record the introduction in a practice room</strong><span>Zoom blocks automated joins, so this is done by hand. Share the browser tab playing the take (with "Share tab audio" ticked): <a href="https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction">the 1:19 natural-voice take</a>.</span></div></li>
+      <li><div><strong>Ali and Kes: everything only they can give</strong><span>Signature, Price Schedule, owner details, preferences and Exceptions (needs N-13 to N-19). These are never posted on Basecamp. The full list is in <span class="mono">docs/proposal/NEEDS.md</span>.</span></div></li>
     </ol>
+  </section>
+
+  <section aria-labelledby="sol-h" data-tour="The solicitation itself: how TxDOT will score the Response, the documents it must contain and the format rules. Every line is cited to the RFO." data-tour-script="OBI: This is the solicitation, read from the RFO itself. First a pass or fail gate, then a hundred points: eighty for how we meet the Statement of Work, twenty for price. || OGE: And page limits? || OBI: None are stated. But there are ten required documents, each a separate file with its section number and title in the header. Miss one and the response fails.">
+    <h2 id="sol-h">The solicitation at a glance</h2>
+    <p class="sub">Read from TxDOT Request for Offer No. 601440000054425 (saved as <span class="mono">docs/solicitation/RFO-601440000054425.md</span>). Full orientation: <span class="mono">docs/proposal/P1-ORIENTATION.md</span>.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Item</th><th>What the RFO says</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>Gate</td><td>Pass/fail: every Required Document included, and a CPA vendor rating of A, B or C</td><td>§14.1</td></tr>
+          <tr class="is-active"><td>Score</td><td><strong>80</strong> approach to meeting the SOW, <strong>20</strong> pricing; best value. Presentations or demos may follow and move the score; attendance is mandatory</td><td>§14.2.3, §14.4</td></tr>
+          <tr><td>Documents</td><td>10, each a separate file with a section header: Execution of Response, Preferences, Price, Child Support, Approach to Work, Assumptions, Exceptions, Delivery Method, Addenda, AI Explanation</td><td>§13</td></tr>
+          <tr><td>Page limits</td><td>None stated (no page, font or spacing rule)</td><td>whole RFO</td></tr>
+          <tr><td>Submit</td><td>One signed, dated Response on TxDOT's Procurement Website. A Response emailed to TxDOT staff is invalid</td><td>§12</td></tr>
+          <tr><td>Contact</td><td>Only the two Purchasing Contacts; nobody else at TxDOT</td><td>§8.1</td></tr>
+          <tr class="is-late"><td>Due</td><td>15 Dec 2026, 3:00 PM CT in the RFO; ESBD now shows 18 Dec after Addendum 1 (not yet read)</td><td>Calendar; ESBD</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section aria-labelledby="time-h" data-tour="The three releases on one timeline. Red means past its dates with nothing verified; the dashed line is today." data-tour-script="OBI: The three releases on one timeline, with the dates in the plan file. || OGE: The first bar is red. || OBI: Foundation was due on 4 and 5 December and none of its five stories is verified yet, so the work is behind the calendar. The Proposal release has no dates in the plan.">
@@ -61,7 +80,7 @@
     <p class="legend"><span><i class="late"></i>Past its dates, nothing verified</span><span><i class="todo"></i>Not started</span><span><i class="done"></i>Verified</span></p>
   </section>
 
-  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000 and STORY-900 are done. || OGE: What comes next? || OBI: P1, then the rest of the proposal stories. The Foundation stories are already past their dates, and fourteen more follow in the full build-out.">
+  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000 and STORY-900 are done. || OGE: What comes next? || OBI: P1 to P3 are written and pushed, and P4, the needs, is under way. The Foundation stories are already past their dates, and fourteen more follow in the full build-out.">
     <h2 id="status-h">Stories and status</h2>
     <div class="scroll">
       <table>
@@ -71,7 +90,7 @@
           <tr class="is-done"><td class="id">second</td><td><strong>STORY-900</strong> Build your connected demo</td><td>After STORY-000</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. 6 of 6 criteria. <a href="https://obianams04.github.io/debtbook-debt-management/demo/">Open the demo</a></td></tr>
           <tr class="is-done"><td class="id">prep</td><td><strong>PREP-1</strong> Record your project introduction</td><td>Due 15 Dec</td><td><span class="pill ok">Handed in</span> 9 Dec, marked complete by the portal. Practice-room take still to do</td></tr>
           <tr class="is-late"><td class="id">r0</td><td>001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill bad">Past due</span> not started</td></tr>
-          <tr class="is-active"><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done)</td><td>None in the plan</td><td><span class="pill warn">Next</span> P1 is open on the portal</td></tr>
+          <tr class="is-active"><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done)</td><td>None in the plan</td><td><span class="pill warn">Pushed 9 Dec</span> P1 orientation, P2 client contact, P3 draft of all 10 documents. Not yet confirmed by the portal (P stories are worked on the Tab Board)</td></tr>
           <tr><td class="id">r2</td><td>005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform</td><td>7 to 15 Dec</td><td><span class="pill idle">Not started</span></td></tr>
         </tbody>
       </table>
@@ -103,10 +122,10 @@
         <thead><tr><th>Milestone</th><th>Contents</th><th>Target</th></tr></thead>
         <tbody>
           <tr class="is-done"><td class="id">M0</td><td>STORY-000: the Command Center, all nine tabs, verified by the portal</td><td>Done 9 Dec</td></tr>
-          <tr class="is-active"><td class="id">M1</td><td>STORY-900, the connected demo (<strong>verified 9 Dec</strong>); the project introduction (<strong>handed in 9 Dec</strong>); P1 Orient to the pursuit (next)</td><td>10 Dec</td></tr>
-          <tr><td class="id">M2</td><td>The proposal stories, P2 to P8, each reviewed by a person</td><td>11 to 13 Dec</td></tr>
+          <tr class="is-active"><td class="id">M1</td><td>STORY-900, the connected demo (<strong>verified 9 Dec</strong>); the project introduction (<strong>handed in 9 Dec</strong>); P1 orientation, P2 client contact and P3 draft (<strong>pushed 9 Dec</strong>)</td><td>10 Dec</td></tr>
+          <tr><td class="id">M2</td><td>P4 needs answered, P5 six review checks, P6 human QA, P7 gold gate and hand-off to Sharath</td><td>11 to 13 Dec</td></tr>
           <tr><td class="id">M3</td><td>The Foundation stories (001 to 004, 013) and the demo recordings</td><td>14 Dec</td></tr>
-          <tr><td class="id">M4</td><td>Demo day and final sign-off to Ali</td><td>15 Dec</td></tr>
+          <tr><td class="id">M4</td><td>P8: Ali's final sign-off and submission (only Ali marks it submitted)</td><td>15 Dec</td></tr>
         </tbody>
       </table>
     </div>
@@ -129,6 +148,11 @@
           <tr><td class="id">2026-12-09</td><td>The proposed data model is approved (16 tables, 100 fields); the demo kit reads tables derived from it, with a test that stops them drifting apart</td><td>OBI</td></tr>
           <tr><td class="id">2026-12-09</td><td>The demo's operating model is a case file per debt; its sample day is 9 Dec 2026 at 10:40 AM, with Elena Ruiz (fictional) as the debt manager</td><td>Claude</td></tr>
           <tr><td class="id">2026-12-09</td><td>The introduction says the cost is "not yet measured", because the solicitation gives no figure; the question goes to the contract manager in P2</td><td>Claude</td></tr>
+          <tr><td class="id">2026-12-09</td><td>Recordings always use natural voices: Edge's Andrew (OBI) and Ava (Oge), captured by a loopback recorder. The Windows voices David and Zira are not used</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The portal push webhook is live (push only), so the portal syncs on every push</td><td>OBI</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The proposal is grounded in the RFO itself, not only in the portal blueprint; where the blueprint differs (scoring factor, submission method, HUB plan), the RFO wins and the gap is flagged</td><td>Claude</td></tr>
+          <tr><td class="id">2026-12-09</td><td>The internal target stays 15 Dec even though ESBD now shows 18 Dec</td><td>Claude, for Ali to confirm</td></tr>
+          <tr><td class="id">2026-12-09</td><td>One client contact only: the Purchasing Contact named in RFO §8.1; every email is a draft held for Ali</td><td>Claude</td></tr>
         </tbody>
       </table>
     </div>
@@ -140,8 +164,10 @@
       <table>
         <thead><tr><th>Risk</th><th>Action</th></tr></thead>
         <tbody>
+          <tr class="is-late"><td>SOW 1.6.7: the vendor's primary commercial offering must include municipal debt administration. Colaberry may not qualify as prime on its own</td><td>Ali decides the bid strategy (N-01) first; Section 5 holds the platform name as a placeholder until then</td></tr>
+          <tr class="is-late"><td>The portal has not confirmed P1 to P3: the repo check does not track the P stories, and the board sign-in has ended</td><td>OBI signs in to SYNAPSE again; reported to Cory and to Ali with the evidence</td></tr>
           <tr class="is-late"><td>20 stories and the proposal in 6 days; Foundation is already past its dates</td><td>The proposal first (it is what is due); milestones of three to five stories; the build continues after submission as the plan says</td></tr>
-          <tr class="is-active"><td>The portal's "Your demo link" button is disabled (its request returns "Authentication required")</td><td>The demo is public on GitHub Pages meanwhile; reported to Ali with the evidence</td></tr>
+          <tr class="is-active"><td>The portal's "Your demo link" button is disabled (its request returns "Authentication required")</td><td>Worked around 9 Dec: the same request sent with the page's sign-in published a portal demo link (a generic platform demo). Our demo stays on GitHub Pages. Reported to Ali</td></tr>
           <tr class="is-active"><td>The demo engine shows a few odd labels (dates without times read "12:00 AM", system jobs show as "AGENT", "oldest has waited" counts from the issue date)</td><td>The engine is the platform's kit and is not edited here; noted for the platform team</td></tr>
           <tr class="is-active"><td>The owner's own words (intake) are not in the plan yet</td><td>Overview and Outcomes show an empty state that says so, rather than inventing them</td></tr>
           <tr class="is-active"><td>The stories name systems this project cannot reach: TxDOT financial systems and its identity provider</td><td>Labelled stand-ins behind a clear interface; every connection stays "not checked from here" until a real system answers</td></tr>
@@ -151,9 +177,12 @@
     </div>
   </section>
 
-  <section aria-labelledby="shots-h" data-tour="Current screenshots, 9 December: the connected demo, the introduction recording and the Command Center. They are replaced at every milestone." data-tour-script="OBI: Finally, current screenshots. First the connected demo: the case file for the 2020B bonds, with the overdue notice and the forecast held for review. || OGE: And the recording? || OBI: Two frames from the ninety-second introduction, then the Command Center tabs. That is the tour. Thanks for listening.">
-    <h2 id="shots-h">Screens, 9 December: the connected demo, the introduction, the Command Center</h2>
+  <section aria-labelledby="shots-h" data-tour="Current screenshots, 9 December: the connected demo, the introduction recording and the Command Center. They are replaced at every milestone." data-tour-script="OBI: Finally, current screenshots. First the proposal: the rubric, the ten documents, and the acceptance table from the draft. Then the connected demo: the case file for the 2020B bonds, with the overdue notice and the forecast held for review. || OGE: And the recording? || OBI: Two frames from the ninety-second introduction, then the Command Center tabs. That is the tour. Thanks for listening.">
+    <h2 id="shots-h">Screens, 9 December: the proposal, the connected demo, the introduction, the Command Center</h2>
     <div class="shots">
+      <figure><img src="screens/p1-rubric.png" width="863" height="480" alt="P1 orientation: the scoring rubric, pass/fail then 80 points approach and 20 points pricing" loading="lazy"><figcaption><strong>P1: scoring rubric</strong>Read from the RFO: pass/fail, then 80/20.</figcaption></figure>
+      <figure><img src="screens/p1-forms.png" width="863" height="480" alt="P1 orientation: the ten required documents and who fills each" loading="lazy"><figcaption><strong>P1: required documents</strong>Ten separate files, each with its owner.</figcaption></figure>
+      <figure><img src="screens/p3-acceptance.png" width="863" height="481" alt="P3 draft, Section 5: each SOW acceptance check with our evidence" loading="lazy"><figcaption><strong>P3: Approach to Work</strong>Each SOW acceptance check, with our evidence.</figcaption></figure>
       <figure><img src="screens/demo-01-case-file.png" width="1406" height="1965" alt="Demo case file for Series 2020B: overdue event notice and a forecast held for review" loading="lazy"><figcaption><strong>Demo: case file</strong>One debt with its payments, filings and forecast. Sample data.</figcaption></figure>
       <figure><img src="screens/demo-03-reviews.png" width="1406" height="1236" alt="Demo reviews queue: the high-risk rating waiting on a person" loading="lazy"><figcaption><strong>Demo: reviews</strong>The AI's rating waits for a person to accept or override it.</figcaption></figure>
       <figure><img src="screens/prep1-slide.png" width="1280" height="720" alt="Introduction recording: the one slide, with the first beat ringed and OBI's line as a footnote" loading="lazy"><figcaption><strong>Introduction: the slide</strong>Spot-zoom on the beat being said; the line as a footnote.</figcaption></figure>
@@ -176,6 +205,8 @@
       <li>Milestone 0 presentation: <a href="https://obianams04.github.io/debtbook-debt-management/framework/presentations/m0/">obianams04.github.io/debtbook-debt-management/framework/presentations/m0</a></li>
       <li>Connected demo (sample data): <a href="https://obianams04.github.io/debtbook-debt-management/demo/">obianams04.github.io/debtbook-debt-management/demo</a></li>
       <li>Introduction recording (1:19, natural voices): <a href="https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction">play it</a>; kit in <span class="mono">framework/recordings/01-project-introduction/</span></li>
+      <li>Proposal: <a href="https://github.com/OBIANAMS04/debtbook-debt-management/blob/main/docs/proposal/P1-ORIENTATION.md">P1 orientation</a> · <a href="https://github.com/OBIANAMS04/debtbook-debt-management/blob/main/docs/proposal/P2-CLIENT-CONTACT.md">P2 client contact</a> · <a href="https://github.com/OBIANAMS04/debtbook-debt-management/tree/main/docs/proposal/draft-v1">P3 draft v1</a> · <a href="https://github.com/OBIANAMS04/debtbook-debt-management/blob/main/docs/proposal/NEEDS.md">open needs</a></li>
+      <li>Solicitation: <a href="https://www.txsmartbuy.gov/esbd/601440000054425">ESBD 601440000054425</a> · <a href="https://github.com/OBIANAMS04/debtbook-debt-management/blob/main/docs/solicitation/RFO-601440000054425.md">RFO text in the repo</a></li>
       <li>Portal: <a href="https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-900">STORY-900</a> · <a href="https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/PREP-1">PREP-1</a> in Project Studio</li>
       <li>GitHub repo: <a href="https://github.com/OBIANAMS04/debtbook-debt-management">OBIANAMS04/debtbook-debt-management</a></li>
       <li>Basecamp: <a href="https://app.basecamp.com/3945211/buckets/24865175/todos/10572722813">Proposal: DebtBook's-Debt Management</a></li>

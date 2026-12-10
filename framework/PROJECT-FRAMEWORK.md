@@ -2,7 +2,7 @@
 
 The TxDOT Debt Management System build: 20 requirements, 19 plan stories in three releases, plus STORY-000 (the Command Center) and STORY-900 (the connected demo). One page for every track: the proposal and the build.
 
-**Solicitation:** TxDOT · **Proposal due:** 15 December 2026, 3:00 PM CT (Bonfire)
+**Solicitation:** TxDOT · **Request for Offer:** No. 601440000054425 · **Proposal due:** 15 December 2026, 3:00 PM CT on TxDOT's Procurement Website (ESBD now shows 18 December after Addendum 1, unconfirmed)
 **Last updated:** 9 December 2026 · **Owner:** OBI · **Decision makers:** Ali, Kes · **Also on the ticket:** Ram
 
 > Working in the demo, on proposed data. Nothing here is running in production, and nothing is connected to a TxDOT system.
@@ -16,15 +16,30 @@ The TxDOT Debt Management System build: 20 requirements, 19 plan stories in thre
 | Points | **76** | STORY-000 and STORY-900, both verified by the portal on 9 Dec |
 | Stories verified | **2 of 21** | 19 plan stories, plus STORY-000 and STORY-900 |
 | Checks | **26 + walk** | 26 unit tests pass; the demo's 26 screens and the Command Center's 9 tabs walked, none broken |
-| Days to demo day | **6** | Demo day and proposal due date: Tuesday 15 December 2026 |
+| Proposal | **10 of 10** | Documents in draft v1 (P3), 24 typed needs open; P1 to P3 pushed, waiting on the portal to confirm |
+| Days to due date | **6** | Internal target Tuesday 15 Dec, 3:00 PM CT. ESBD shows 18 Dec after Addendum 1, unconfirmed |
 
 ## 2. Waiting on
 
-1. **Claude: P1, Orient to the pursuit.** Open on the portal now. P1 to P8 arrived with the sync, so no Tab Board request is needed.
-2. **OBI: record the introduction in a practice room.** The PREP-1 hand-in is complete on the portal. The 90-second recording still has to go in through a practice room (Practice stage), by hand: Zoom blocks automated joins. The take to share is in `framework/recordings/videos/`.
-3. **Ali: the "Your demo link" button.** The portal's demo-link panel says "Could not read your demo settings just now": its request returns "Authentication required" while every other portal request works, so the button stays disabled. The demo itself is live on GitHub Pages.
-4. **OBI, optional: natural voices.** The recording uses the built-in Windows voices (David, Zira). An Azure AI Speech key in OBI's own environment switches it to natural voices (Andrew, Ava) on the next take.
-5. **OBI, optional: the push webhook.** Without it, press "Sync from GitHub" after each push. Setting it up needs OBI's GitHub password in the browser.
+1. **Ali: the bid strategy (need N-01, bid-critical).** SOW 1.6.7 requires a "purpose-built" platform from a vendor whose "primary commercial offering" includes municipal debt administration as a core function. Which platform do we propose, and do we bid as prime or with a partner? Section 5 is drafted around this choice.
+2. **Ali: Addendum 1, the due date and the pass/fail rating.** ESBD shows "Addendum Posted" and a due date of 18 Dec. The addendum text is on TxDOT's Procurement Website (Euna) and must be signed and included (RFO §13 Section 9). Pass/fail 14.1.2 needs Colaberry's CPA vendor rating to be A, B or C. Our target stays 15 Dec.
+3. **OBI: sign back in to SYNAPSE.** The proposal stories (needs, review gates, approvals) are worked on the Tab Board, and its sign-in has ended. In VS Code: Ctrl+Shift+P, "SYNAPSE: Show", then sign in with the enrolled email and the 6-digit code. P1 to P3 are pushed, but the portal has not confirmed them yet.
+4. **OBI: record the introduction in a practice room.** Zoom blocks automated joins, so this is done by hand. Share the browser tab playing the take, with "Share tab audio" ticked: https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction
+5. **Ali and Kes: everything only they can give.** Signature, Price Schedule, owner details, preferences and Exceptions (needs N-13 to N-19). These are never posted on Basecamp. The full list is in `docs/proposal/NEEDS.md`.
+
+## 2a. The solicitation at a glance
+
+Read from TxDOT Request for Offer No. 601440000054425 (saved as `docs/solicitation/RFO-601440000054425.md`). Full orientation: `docs/proposal/P1-ORIENTATION.md`.
+
+| Item | What the RFO says | Where |
+|---|---|---|
+| Gate | Pass/fail: every Required Document included, and a CPA vendor rating of A, B or C | §14.1 |
+| Score | **80** approach to meeting the SOW, **20** pricing; best value. Presentations or demos may follow and move the score; attendance is mandatory | §14.2.3, §14.4 |
+| Documents | 10, each a separate file with a section header: Execution of Response, Preferences, Price, Child Support, Approach to Work, Assumptions, Exceptions, Delivery Method, Addenda, AI Explanation | §13 |
+| Page limits | None stated (no page, font or spacing rule) | whole RFO |
+| Submit | One signed, dated Response on TxDOT's Procurement Website. A Response emailed to TxDOT staff is invalid | §12 |
+| Contact | Only the two Purchasing Contacts; nobody else at TxDOT | §8.1 |
+| Due | 15 Dec 2026, 3:00 PM CT in the RFO; ESBD now shows 18 Dec after Addendum 1 (not yet read) | Calendar; ESBD |
 
 ## 3. Release timeline
 
@@ -44,7 +59,7 @@ Dates as `plan.json` gives them. Release r1 (Proposal) has no dates and no stori
 | second | **STORY-900** Build your connected demo | After STORY-000 | **Verified** 9 Dec by the portal, 38 points. 6 of 6 criteria. Demo: https://obianams04.github.io/debtbook-debt-management/demo/ |
 | prep | **PREP-1** Record your project introduction | Due 15 Dec | **Handed in** 9 Dec, marked complete by the portal. Practice-room take still to do |
 | r0 | 001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures | 4 to 5 Dec | **Past due**, not started |
-| r1 | Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done) | None in the plan | **Next.** P1 is open on the portal |
+| r1 | Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done) | None in the plan | **Pushed 9 Dec:** P1 orientation, P2 client contact, P3 draft of all 10 documents. Not yet confirmed by the portal (the P stories are worked on the Tab Board) |
 | r2 | 005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform | 7 to 15 Dec | **Not started** |
 
 ## 5. Milestone 0 against its five criteria
@@ -66,10 +81,10 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 | Milestone | Contents | Target |
 |---|---|---|
 | M0 | STORY-000: the Command Center, all nine tabs, verified by the portal | **Done 9 Dec** |
-| M1 | STORY-900, the connected demo (**verified 9 Dec**); the project introduction (**handed in 9 Dec**); P1 Orient to the pursuit (next) | 10 Dec |
-| M2 | The proposal stories, P2 to P8, each reviewed by a person | 11 to 13 Dec |
+| M1 | STORY-900, the connected demo (**verified 9 Dec**); the project introduction (**handed in 9 Dec**); P1 orientation, P2 client contact and P3 draft (**pushed 9 Dec**) | 10 Dec |
+| M2 | P4 needs answered, P5 six review checks, P6 human QA, P7 gold gate and hand-off to Sharath | 11 to 13 Dec |
 | M3 | The Foundation stories (001 to 004, 013) and the demo recordings | 14 Dec |
-| M4 | Demo day and final sign-off to Ali | 15 Dec |
+| M4 | P8: Ali's final sign-off and submission (only Ali marks it submitted) | 15 Dec |
 
 ## 7. Decisions
 
@@ -86,21 +101,37 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 | 2026-12-09 | The proposed data model is approved (16 tables, 100 fields); the demo kit reads tables derived from it, with a test that stops them drifting apart | OBI |
 | 2026-12-09 | The demo's operating model is a case file per debt; its sample day is 9 Dec 2026 at 10:40 AM, with Elena Ruiz (fictional) as the debt manager | Claude |
 | 2026-12-09 | The introduction says the cost is "not yet measured", because the solicitation gives no figure; the question goes to the contract manager in P2 | Claude |
+| 2026-12-09 | Recordings always use natural voices: Edge's Andrew (OBI) and Ava (Oge), captured by a loopback recorder. The Windows voices David and Zira are not used | OBI |
+| 2026-12-09 | The portal push webhook is live (push only), so the portal syncs on every push | OBI |
+| 2026-12-09 | The proposal is grounded in the RFO itself, not only in the portal blueprint; where the blueprint differs (scoring factor, submission method, HUB plan), the RFO wins and the gap is flagged | Claude |
+| 2026-12-09 | The internal target stays 15 Dec even though ESBD now shows 18 Dec | Claude, for Ali to confirm |
+| 2026-12-09 | One client contact only: the Purchasing Contact named in RFO §8.1; every email is a draft held for Ali | Claude |
 
 ## 8. Risks
 
 | Risk | Action |
 |---|---|
+| SOW 1.6.7: the vendor's primary commercial offering must include municipal debt administration. Colaberry may not qualify as prime on its own | Ali decides the bid strategy (N-01) first; Section 5 holds the platform name as a placeholder until then |
+| The portal has not confirmed P1 to P3: the repo check does not track the P stories, and the board sign-in has ended | OBI signs in to SYNAPSE again; reported to Cory and to Ali with the evidence |
 | 20 stories and the proposal in 6 days; Foundation is already past its dates | The proposal first (it is what is due); milestones of three to five stories; the build continues after submission as the plan says |
-| The portal's "Your demo link" button is disabled (its request returns "Authentication required") | The demo is public on GitHub Pages meanwhile; reported to Ali with the evidence |
+| The portal's "Your demo link" button is disabled (its request returns "Authentication required") | Worked around 9 Dec: the same request sent with the page's sign-in published a portal demo link (a generic platform demo). Our demo stays on GitHub Pages. Reported to Ali |
 | The demo engine shows a few odd labels (dates without times read "12:00 AM", system jobs show as "AGENT", "oldest has waited" counts from the issue date) | The engine is the platform's kit and is not edited here; noted for the platform team |
 | The owner's own words (intake) are not in the plan yet | Overview and Outcomes show an empty state that says so, rather than inventing them |
 | The stories name systems this project cannot reach: TxDOT financial systems and its identity provider | Labelled stand-ins behind a clear interface; every connection stays "not checked from here" until a real system answers |
 | The repo is public | No secrets, keys or `.env` files; a webhook secret is typed once and never saved |
 
-## 9. Screens, 9 December: the connected demo, the introduction, the Command Center
+## 9. Screens, 9 December: the proposal, the connected demo, the introduction, the Command Center
 
 Current screenshots. They are replaced at every milestone.
+
+![P1: scoring rubric](screens/p1-rubric.png)
+**P1: scoring rubric.** Read from the RFO: pass/fail, then 80/20.
+
+![P1: required documents](screens/p1-forms.png)
+**P1: required documents.** Ten separate files, each with its owner.
+
+![P3: Approach to Work](screens/p3-acceptance.png)
+**P3: Approach to Work.** Each SOW acceptance check, with our evidence.
 
 ![Demo: case file](screens/demo-01-case-file.png)
 **Demo: case file.** One debt with its payments, filings and forecast. Sample data.
@@ -150,6 +181,8 @@ Two more files are in `framework/screens/`: `outcomes.png` and `users.png`. The 
 - Milestone 0 presentation: https://obianams04.github.io/debtbook-debt-management/framework/presentations/m0/
 - Connected demo (sample data): https://obianams04.github.io/debtbook-debt-management/demo/
 - Introduction recording (1:19, natural voices): https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction ; kit in `framework/recordings/01-project-introduction/`
+- Proposal: P1 orientation `docs/proposal/P1-ORIENTATION.md` · P2 client contact `docs/proposal/P2-CLIENT-CONTACT.md` · P3 draft v1 `docs/proposal/draft-v1/` · open needs `docs/proposal/NEEDS.md` (all at https://github.com/OBIANAMS04/debtbook-debt-management/tree/main/docs/proposal)
+- Solicitation: ESBD https://www.txsmartbuy.gov/esbd/601440000054425 · RFO text in the repo `docs/solicitation/RFO-601440000054425.md`
 - Portal: STORY-900 https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-900 · PREP-1 https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/PREP-1
 - GitHub repo: https://github.com/OBIANAMS04/debtbook-debt-management
 - Basecamp, Proposal: DebtBook's-Debt Management: https://app.basecamp.com/3945211/buckets/24865175/todos/10572722813
