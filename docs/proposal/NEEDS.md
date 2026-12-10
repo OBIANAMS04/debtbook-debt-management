@@ -39,3 +39,4 @@ Routing rules:
 | N-25 | file | Form 4-05 Child Support Obligation Schedule: its fields (does it ask about owners of 25% or more?) | §1, §4 | Sharath | open |
 | N-26 | fact | Does the publisher offer additional or enhanced maintenance and support plans (SOW 1.5.2 NOTE), and what does each include? Prices are N-19. | §5 SOW 1.5.2 | Sharath (from the publisher) | open |
 | N-27 | file | Colaberry Contractor Artificial Intelligence policy (IRSR 5.2) and NIST AI risk-management practice (5.4): confirm it exists, or who writes it before award. Section 10 commits to it but does not claim it exists. | §10 IRSR §5 table | Ali | open (readiness, no placeholder) |
+| N-28 | approval | Approve the Assumptions Schedule rows A1–A9, especially A8 (time taken by TxDOT ATO and CAB reviews beyond the plan counts as outside the vendor's control under SOW 8). TxDOT could read A8 as material (RFO §10.3): keep, soften or drop. Raised by judge run 2. | §6 | Ali | open |

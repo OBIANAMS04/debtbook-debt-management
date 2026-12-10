@@ -1,0 +1,335 @@
+{
+  "run": 2,
+  "judged_at": "2026-12-09",
+  "judge": "revising agent, scoring as an outsider against the RFO only (not fully independent; run 3 by a separate reviewer recommended)",
+  "revision_commits": [
+    "4a4520b",
+    "6017501"
+  ],
+  "gate": {
+    "weighted_min": 95,
+    "check_min": 85
+  },
+  "weights": {
+    "coverage": 25,
+    "evaluator": 25,
+    "proof": 15,
+    "clarity": 15,
+    "format": 10,
+    "fact": 10
+  },
+  "documents": [
+    {
+      "file": "draft-v1/01-execution-of-response.md",
+      "scores": {
+        "coverage": 65,
+        "evaluator": 70,
+        "proof": 80,
+        "clarity": 85,
+        "format": 60,
+        "fact": 90
+      },
+      "weighted": 73.5,
+      "run1_weighted": 62.75,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-25"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/02-preferences-schedule.md",
+      "scores": {
+        "coverage": 45,
+        "evaluator": 65,
+        "proof": 70,
+        "clarity": 85,
+        "format": 60,
+        "fact": 92
+      },
+      "weighted": 65.95,
+      "run1_weighted": 59.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-18"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/03-price-schedule.md",
+      "scores": {
+        "coverage": 35,
+        "evaluator": 60,
+        "proof": 80,
+        "clarity": 85,
+        "format": 55,
+        "fact": 92
+      },
+      "weighted": 63.2,
+      "run1_weighted": 53.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-19"
+      ],
+      "revise_drafter": [
+        {
+          "where": "internal note",
+          "instruction": "Remove the internal pricing-owner note at submission time (after the go decision)."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/04-child-support-obligation-schedule.md",
+      "scores": {
+        "coverage": 45,
+        "evaluator": 65,
+        "proof": 70,
+        "clarity": 85,
+        "format": 60,
+        "fact": 92
+      },
+      "weighted": 65.95,
+      "run1_weighted": 57.25,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-16",
+        "N-25"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/05-approach-to-work.md",
+      "scores": {
+        "coverage": 78,
+        "evaluator": 72,
+        "proof": 70,
+        "clarity": 85,
+        "format": 80,
+        "fact": 93
+      },
+      "weighted": 78.05,
+      "run1_weighted": 62.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-26"
+      ],
+      "revise_drafter": [
+        {
+          "where": "Project management and staffing",
+          "instruction": "Spell out IRSR (Information Resources and Security Requirements) at first use."
+        },
+        {
+          "where": "whole document",
+          "instruction": "At submission time: drop or restyle the RFO blockquotes and the DRAFT banner."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/06-assumptions-schedule.md",
+      "scores": {
+        "coverage": 88,
+        "evaluator": 82,
+        "proof": 80,
+        "clarity": 90,
+        "format": 80,
+        "fact": 95
+      },
+      "weighted": 85.5,
+      "run1_weighted": 77.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-08",
+        "N-28"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/07-exceptions-schedule.md",
+      "scores": {
+        "coverage": 85,
+        "evaluator": 82,
+        "proof": 80,
+        "clarity": 90,
+        "format": 82,
+        "fact": 97
+      },
+      "weighted": 85.15,
+      "run1_weighted": 82.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-13"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/08-delivery-method-schedule.md",
+      "scores": {
+        "coverage": 45,
+        "evaluator": 60,
+        "proof": 55,
+        "clarity": 85,
+        "format": 50,
+        "fact": 90
+      },
+      "weighted": 61.25,
+      "run1_weighted": 55.45,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-04",
+        "N-06",
+        "N-20"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/09-addenda.md",
+      "scores": {
+        "coverage": 40,
+        "evaluator": 60,
+        "proof": 75,
+        "clarity": 88,
+        "format": 60,
+        "fact": 92
+      },
+      "weighted": 64.65,
+      "run1_weighted": 64,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-21"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/10-ai-explanation.md",
+      "scores": {
+        "coverage": 85,
+        "evaluator": 80,
+        "proof": 75,
+        "clarity": 86,
+        "format": 80,
+        "fact": 92
+      },
+      "weighted": 82.6,
+      "run1_weighted": 74.85,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-10",
+        "N-11",
+        "N-27"
+      ],
+      "revise_drafter": [
+        {
+          "where": "x",
+          "instruction": "Optionally propose an agreement-rate figure, only after Ali approves it as a commitment."
+        }
+      ]
+    }
+  ],
+  "package": {
+    "scores": {
+      "coverage": 68,
+      "evaluator": 68,
+      "proof": 70,
+      "clarity": 86,
+      "format": 68,
+      "fact": 92
+    },
+    "weighted": 73.4,
+    "run1_weighted": 61.45,
+    "pass": false,
+    "fatal": [],
+    "placeholders": 44,
+    "run1_placeholders": 33,
+    "human_input_only": [
+      "N-01",
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-05",
+      "N-06",
+      "N-07",
+      "N-08",
+      "N-09",
+      "N-10",
+      "N-11",
+      "N-13",
+      "N-14",
+      "N-15",
+      "N-16",
+      "N-17",
+      "N-18",
+      "N-19",
+      "N-20",
+      "N-21",
+      "N-22",
+      "N-23",
+      "N-25",
+      "N-26",
+      "N-27",
+      "N-28",
+      "transfer schedules onto TxDOT original forms (RFO 3)",
+      "go/no-go and submission"
+    ],
+    "drafter_fixable": [
+      {
+        "where": "scripts/build-proposal-package.mjs",
+        "instruction": "Compliance matrix parses SOW only up to 4. DEFINITIONS; extend it to SOW 4-9."
+      },
+      {
+        "where": "05 Project management and staffing",
+        "instruction": "Define IRSR at first use."
+      },
+      {
+        "where": "10 point x",
+        "instruction": "Optionally propose an agreement-rate figure once approved."
+      },
+      {
+        "where": "all sections",
+        "instruction": "Submission-time clean-up after the go decision: banners, blockquotes, Section 3 internal note."
+      }
+    ],
+    "run1_findings_fixed": [
+      "REQ IDs removed",
+      "Section 1 unsourced signer quote removed",
+      "III.01(b) in Section 3 and P1",
+      "VII.03(a)",
+      "Section 5 SOW 4-9 added",
+      "Section 5 1.1, 1.3, 1.4, 1.5.2 NOTE, 1.5.3, 1.6.3-1.6.5, 1.6.9, 1.6.10, SOW 2 completed",
+      "Section 5 IRSR table",
+      "Section 5 staffing block",
+      "public data-model URL",
+      "demo overdue wording",
+      "demo-to-platform proof statement",
+      "internal names out of section files",
+      "Section 6 A3/A6 reworked, A6-A9 added",
+      "Section 7 citations",
+      "Section 8 labelled draft mapping",
+      "Section 10 vii, viii, x, iv, IRSR 5.1-5.7, AI provider placeholder",
+      "Section 3 pricing rules",
+      "Section 2 citations"
+    ]
+  }
+}
