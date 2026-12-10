@@ -361,7 +361,7 @@ function locateAi(id) {
 const matrix = [];
 for (const s of sections) {
   const h1 = s.md.match(/^#\s+(.*)$/m)?.[1] ?? '(no heading)';
-  matrix.push({ group: 'RFO Section 13 sections', requirement: `Section ${s.n} – ${s.title}`, ref: `RFO Section 13 Section ${s.n}`, where: `${s.file} › ${h1}`, status: statusOf(s.md) });
+  matrix.push({ group: 'RFO Section 13 sections', requirement: `Section ${s.n} – ${s.title}`, ref: `RFO Section 13, Section ${s.n}`, where: `${s.file} › ${h1}`, status: statusOf(s.md) });
 }
 for (const it of sowRows) {
   const hit = locateSow(it.id);
