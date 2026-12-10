@@ -9,3 +9,4 @@ export * from './analytics.mjs';
 export * from './reports.mjs';
 export * from './integration.mjs';
 export * from './bonds.mjs';
+export * from './security.mjs';

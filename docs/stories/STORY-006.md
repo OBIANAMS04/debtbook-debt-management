@@ -32,8 +32,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a data access request, when it is unauthorized, then the system denies access.
-- [ ] Given a data transmission, when it occurs, then it is encrypted.
-- [ ] Trust: All security events are logged for audit purposes.
+- [x] Given a data access request, when it is unauthorized, then the system denies access.
+- [x] Given a data transmission, when it occurs, then it is encrypted.
+- [x] Trust: All security events are logged for audit purposes.
 
 When every box above is ticked, stop and show the demo.

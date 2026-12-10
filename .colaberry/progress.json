@@ -322,21 +322,36 @@
       "criteria": [
         {
           "text": "Given a data access request, when it is unauthorized, then the system denies access.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-006.test.mjs \"STORY-006 AC1\": vendor staff, deactivated and unknown accounts denied (nothing returned), role-based read policy per collection, identity_reference masked for non-administrators; failure path: 3 refusals in 15 min = possible breach, account locked for every permission until an administrator clears it. Chrome: Security events screen, framework/screens/r2-STORY-006.png."
         },
         {
           "text": "Given a data transmission, when it occurs, then it is encrypted.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-006.test.mjs \"STORY-006 AC2\": AES-GCM-256 via WebCrypto (random per-session key, fresh IV, SHA-256 key id); plaintext never on the wire; TxDOT integration job sends every record encrypted and the simulated ledger refuses plaintext; failure paths: encryption failure sends nothing (no plaintext fallback), a byte tampered in transit fails the GCM tag and is rejected. Chrome: Send encrypted / tampering / encryption failure, and the TxDOT job log shows 'encrypted AES-GCM-256'."
         },
         {
           "text": "Trust: All security events are logged for audit purposes.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-006.test.mjs \"STORY-006 AC3\": every access grant/refusal, breach alert, lockout clear, transmission, tamper alert and encryption failure is an append-only audit entry (recordType 'Security event'; authorize() refusals included) with who and when; the log holds the ciphertext SHA-256, never the data. Chrome: Security event log."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/security.mjs",
+        "app/core/context.mjs",
+        "app/core/integration.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "app/app.css",
+        "app/index.html",
+        "tests/r2-story-006.test.mjs",
+        "framework/screens/r2-STORY-006.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-006.test.mjs"
+      ],
+      "notes": "Working in the demo, not in production, and not certified against any TxDOT or other standard. Encryption is real AES-GCM-256 (WebCrypto) with a random per-session key that is never stored; the far end is the simulated ledger in this repo. Production would add TLS and managed keys; that is not shown here. Runs headless; the Security events screen only monitors it.",
+      "updated_at": "2026-12-10T10:02:03.028Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

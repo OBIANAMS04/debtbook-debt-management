@@ -15,6 +15,8 @@ export const PERMISSIONS = {
   'bond.write': ['debt manager', 'administrator'],
   'bond.process-due': ['debt manager', 'finance analyst', 'disclosure officer', 'administrator', 'system job'],
   'payment.record': ['debt manager', 'finance analyst'],
+  // Release 2
+  'security.manage': ['administrator'],
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */
@@ -86,6 +88,7 @@ export function authorize(ctx, actorId, permission, { action, recordType, record
   let reason = null;
   if (!actor) reason = `account ${actorId ?? '(none)'} is not known to TxDOT identity management`;
   else if (!actor.active) reason = `${actor.display_name}'s account is deactivated in TxDOT identity management`;
+  else if (ctx.store.read('lockouts').some((l) => l.id === actorId && !l.clearedAt)) reason = `${actor.display_name}'s account is locked after repeated refused requests (possible security breach); an administrator must clear it`;
   else if (!(PERMISSIONS[permission] ?? []).includes(actor.role)) reason = `the ${actor.role} role may not ${permission.replace('.', ' ').replace('-', ' ')}`;
   if (reason) {
     logAudit(ctx, actorId, { action, recordType, recordId, outcome: 'refused', summary: `Refused: ${reason}. Nothing was changed or shown.` });

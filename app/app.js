@@ -1,4 +1,4 @@
-// DebtBook r0 workspace — five screens over the domain core in app/core, plus the audit log.
+// DebtBook workspace — the r0 screens and the Release 2 screens over the domain core in app/core, plus the audit log.
 // Sample data from demo/demo-spec.json, kept in this browser's localStorage. Working in the demo, not in production.
 
 import {
@@ -9,7 +9,10 @@ import {
   createSimulatedTxdotEndpoint, createTxdotAdapter, syncDebts, ENDPOINT_LABEL, ENDPOINT_MODES,
   issueBond, processDuePayments, recordPayment, FREQUENCIES,
   localDay, formatMoney, round2,
-  ValidationError, AccessDeniedError, StoreUnavailableError,
+  ValidationError, AccessDeniedError, StoreUnavailableError, DebtBookError,
+  // Release 2
+  requestDataAccess, clearLockout, securityEvents, createSecureChannel, tamper, secureTransmit, createSecureReceiver,
+  DATA_POLICY, CIPHER,
 } from './core/index.mjs';
 
 // ---------- tiny DOM helper ----------
@@ -44,7 +47,17 @@ const ctx = createContext({ store });
 const LEDGER_KEY = 'debtbook.r0.txdot-sim-ledger';
 const ledger = new Map(JSON.parse(localStorage.getItem(LEDGER_KEY) ?? '[]'));
 const saveLedger = () => localStorage.setItem(LEDGER_KEY, JSON.stringify([...ledger]));
-const endpoint = createSimulatedTxdotEndpoint({ ledger });
+// STORY-006: one AES-GCM-256 channel per page load (random key, never stored). The simulated ledger shares it and
+// refuses plaintext, so every TxDOT transmission from this page is encrypted.
+let channel = null;
+let channelError = null;
+try {
+  channel = await createSecureChannel({ name: 'TxDOT ledger link' });
+} catch (err) {
+  channelError = err.message;
+  console.warn(`Secure channel not available: ${err.message}`);
+}
+const endpoint = createSimulatedTxdotEndpoint({ ledger, channel, requireEncryption: Boolean(channel) });
 
 const today = localDay(new Date());
 const SCREENS = [
@@ -53,6 +66,7 @@ const SCREENS = [
   { id: 'reports', label: 'Reporting Dashboard', story: 'STORY-003' },
   { id: 'integration', label: 'TxDOT integration job', story: 'STORY-004' },
   { id: 'bonds', label: 'Bond management dashboard', story: 'STORY-013' },
+  { id: 'security', label: 'Security events', story: 'STORY-006' },
   { id: 'audit', label: 'Audit log', story: 'trust' },
 ];
 const fresh = () => ({
@@ -80,6 +94,10 @@ const fresh = () => ({
   lastDue: null,
   auditType: '',
   auditOutcome: '',
+  secCollection: 'debts',
+  secId: 'do104',
+  secResult: null,
+  secWire: null,
 });
 let state = fresh();
 
@@ -108,6 +126,9 @@ async function act(screen, fn, formId = null) {
       flash(screen, 'bad', `${err.message} The refusal is in the audit log.`);
     } else if (err instanceof StoreUnavailableError) {
       flash(screen, 'bad', err.message);
+    } else if (err instanceof DebtBookError) {
+      // Every other domain error (not found, integrity failure, encryption failure, …) carries a sentence a person can act on.
+      flash(screen, 'bad', `${err.message}${err.code === 'integrity-failure' || err.code === 'encryption-failure' ? ' Logged as a security event.' : ''}`);
     } else {
       flash(screen, 'bad', `Something went wrong: ${err.message}`);
       console.error(err);
@@ -311,7 +332,7 @@ function integrationScreen() {
         render();
         act('integration', async () => {
           endpoint.setMode(state.endpointMode);
-          const adapter = createTxdotAdapter({ endpoint, timeoutMs: Number(state.timeoutMs), maxRetries: Number(state.maxRetries) });
+          const adapter = createTxdotAdapter({ endpoint, timeoutMs: Number(state.timeoutMs), maxRetries: Number(state.maxRetries), channel });
           try {
             const job = await syncDebts(ctx, state.actor, adapter);
             state.lastSync = job;
@@ -386,6 +407,61 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-006: Security events (the security work runs headless; this screen monitors it) ----------
+function securityScreen() {
+  const events = securityEvents(ctx);
+  const locks = store.read('lockouts').filter((l) => !l.clearedAt);
+  const r = state.secResult;
+  const w = state.secWire;
+  const transmit = (mode) => act('security', async () => {
+    const debt = store.get('debts', 'do101');
+    const payload = { id: debt.id, name: debt.name, outstandingBalance: debt.outstandingBalance, maturityDate: debt.maturityDate };
+    const useChannel = mode === 'broken' ? await createSecureChannel({ name: 'TxDOT ledger link', broken: true }) : channel;
+    const receiver = createSecureReceiver(channel ?? useChannel);
+    state.secWire = null;
+    const out = await secureTransmit(ctx, state.actor, useChannel, payload, (env) => receiver.receive(mode === 'tamper' ? tamper(env) : env), { destination: 'TxDOT ledger (simulated receiver)' });
+    state.secWire = { envelope: out.envelope, sha: out.ciphertextSha256, plain: JSON.stringify(payload), matches: JSON.stringify(receiver.received[0]) === JSON.stringify(payload) };
+    flash('security', 'ok', `Sent encrypted with ${out.envelope.alg}. The far end decrypted it and the content matches. Logged as a security event.`);
+  });
+  return h('div', {},
+    h('h1', {}, 'Security events'),
+    h('p', { class: 'lede' }, 'Security protocols run headless behind every screen: role-based data access with field masking, account lockout after repeated refusals, and AES-GCM-256 encryption (WebCrypto) on every transmission. This screen monitors them and lets you try each one. Working in the demo, not in production, and not certified against any standard.'),
+    h('div', { class: 'kpis' },
+      kpi('Security events', String(events.length), 'Granted, refused, sent, alerts'),
+      kpi('Refused requests', String(events.filter((e) => e.outcome === 'refused').length), 'Nothing shown on any of them'),
+      kpi('Breach alerts', String(events.filter((e) => e.outcome === 'alert').length), `${locks.length} account(s) locked now`),
+      kpi('Transmission', channel ? CIPHER : 'unavailable', channel ? `Session key ${channel.keyId} (never stored)` : channelError)),
+    flashBox('security'),
+    h('div', { class: 'grid' },
+      h('section', { class: 'panel' },
+        h('h2', {}, 'Request a record'),
+        h('p', { class: 'small muted' }, `Runs as ${personName(state.actor)}. Unauthorized requests are denied and logged; three inside 15 minutes lock the account.`),
+        h('form', { onSubmit: (e) => { e.preventDefault(); act('security', () => { state.secResult = null; const out = requestDataAccess(ctx, state.actor, { collection: state.secCollection, id: state.secId.trim() }); state.secResult = out; flash('security', 'ok', `Access granted${out.masked.length ? ` with ${out.masked.join(', ')} masked` : ''}. Logged as a security event.`); }); } },
+          h('div', { class: 'fields' },
+            h('div', { class: 'field' }, h('label', { for: 'sec-col' }, 'Collection'), h('select', { id: 'sec-col', onChange: (e) => { state.secCollection = e.target.value; } }, Object.entries(DATA_POLICY).map(([k, p]) => h('option', { value: k, selected: state.secCollection === k ? true : null }, p.label)))),
+            h('div', { class: 'field' }, h('label', { for: 'sec-id' }, 'Record id'), h('input', { id: 'sec-id', value: state.secId, onInput: (e) => { state.secId = e.target.value; } }))),
+          h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Request record'))),
+        r ? h('pre', { 'aria-label': 'Record returned' }, JSON.stringify(r.record, null, 1).slice(0, 900)) : null),
+      h('section', { class: 'panel' },
+        h('h2', {}, 'Encrypted transmission'),
+        h('p', { class: 'small muted' }, 'Sends the Series 2019 debt record to a simulated receiver over the session channel. The log keeps the ciphertext hash, never the data.'),
+        h('div', { class: 'actions' },
+          h('button', { type: 'button', disabled: !channel, onClick: () => transmit('ok') }, 'Send encrypted'),
+          h('button', { type: 'button', class: 'secondary', disabled: !channel, onClick: () => transmit('tamper') }, 'Simulate tampering in transit'),
+          h('button', { type: 'button', class: 'secondary', onClick: () => transmit('broken') }, 'Simulate an encryption failure')),
+        w ? h('dl', { class: 'small kv' },
+          h('dt', {}, 'Algorithm'), h('dd', {}, `${w.envelope.alg}, key ${w.envelope.keyId}`),
+          h('dt', {}, 'IV'), h('dd', {}, w.envelope.iv),
+          h('dt', {}, 'On the wire'), h('dd', { class: 'mono' }, `${w.envelope.ct.slice(0, 72)}…`),
+          h('dt', {}, 'Ciphertext SHA-256'), h('dd', { class: 'mono' }, w.sha),
+          h('dt', {}, 'Plaintext on the wire?'), h('dd', {}, w.envelope.ct.includes(w.plain) ? 'YES' : 'No'),
+          h('dt', {}, 'Decrypted at the far end'), h('dd', {}, w.matches ? 'Matches what was sent' : 'Does not match')) : null)),
+    locks.length ? h('section', { class: 'panel' }, table('Locked accounts (possible breach)', ['Account', 'Locked', 'Why', ''],
+      locks.map((l) => h('tr', {}, td(`${personName(l.id)} (${l.id})`), td(when(l.lockedAt)), td(l.reason), td(h('button', { type: 'button', class: 'secondary', onClick: () => act('security', () => { clearLockout(ctx, state.actor, l.id); flash('security', 'ok', `Lockout on ${personName(l.id)} cleared. Logged.`); }) }, 'Clear lockout')))))) : null,
+    h('section', { class: 'panel' }, table(`Security event log (${events.length}, newest first)`, ['When', 'Who', 'Action', 'Outcome', 'What happened'],
+      events.slice(0, 40).map((e) => h('tr', {}, td(when(e.at)), td(h('span', {}, e.actorName, h('br'), h('span', { class: 'muted small' }, e.actorId ?? ''))), td(e.action), td(badge(e.outcome)), td(e.summary))))));
+}
+
 // ---------- Audit log ----------
 function auditScreen() {
   const all = auditLog(ctx);
@@ -404,7 +480,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, integration: integrationScreen, bonds: bondsScreen, audit: auditScreen };
+const VIEWS = { debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, integration: integrationScreen, bonds: bondsScreen, security: securityScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {
@@ -422,7 +498,7 @@ function render() {
   app.replaceChildren(
     h('header', { class: 'top' },
       h('div', { class: 'top__row' },
-        h('div', { class: 'top__brand' }, h('span', { class: 'top__kicker' }, 'TxDOT Debt Book · Release r0 Foundation'), h('span', { class: 'top__name' }, 'Debt management workspace')),
+        h('div', { class: 'top__brand' }, h('span', { class: 'top__kicker' }, 'TxDOT Debt Book · Releases r0 and r2'), h('span', { class: 'top__name' }, 'Debt management workspace')),
         h('div', { class: 'top__tools' },
           h('label', { for: 'actor' }, 'Acting as'),
           h('select', { id: 'actor', onChange: (e) => { state.actor = e.target.value; render(); } }, actorOptions.map(([v, t]) => h('option', { value: v, selected: state.actor === v ? true : null }, t))),
@@ -430,7 +506,7 @@ function render() {
           h('a', { href: '../index.html' }, 'Command Center'))),
       h('nav', { class: 'tabs', 'aria-label': 'Screens' }, SCREENS.map((s) => h('a', { href: `#${s.id}`, 'aria-current': s.id === id ? 'page' : null }, s.label)))),
     h('main', { id: 'main' }, view),
-    h('footer', { class: 'foot' }, 'Domain core: app/core/*.mjs (runs in Node tests and this page). Tests: tests/r0-*.test.mjs. Data lives in this browser only (localStorage); nothing is sent anywhere.'));
+    h('footer', { class: 'foot' }, 'Domain core: app/core/*.mjs (runs in Node tests and this page). Tests: tests/r0-*.test.mjs and tests/r2-*.test.mjs. Data lives in this browser only (localStorage); nothing is sent anywhere.'));
   app.querySelector('main h1')?.setAttribute('tabindex', '-1');
   for (const bar of app.querySelectorAll('.bar > span[data-w]')) bar.style.width = `${Math.min(100, Number(bar.dataset.w))}%`;
   app.removeAttribute('aria-busy');
