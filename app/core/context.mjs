@@ -36,6 +36,11 @@ export const PERMISSIONS = {
   'disclosure.remind': ['disclosure officer', 'administrator', 'system job'],
   'register.manage': ['debt manager', 'administrator'],
   'register.verify': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
+  // STORY-016: vendor staff are the support provider in the demo (they respond to support requests).
+  'maintenance.apply': ['administrator', 'system job'],
+  'support.request': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator'],
+  'support.respond': ['administrator', 'vendor staff'],
+  'support.monitor': ['administrator', 'vendor staff', 'system job'],
   'docs.read': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator', 'vendor staff'],
 };
 
@@ -61,6 +66,10 @@ export const PERMISSION_LABELS = {
   'disclosure.remind': 'run disclosure reminders',
   'register.manage': 'register obligations in the system of record',
   'register.verify': 'verify the system of record',
+  'maintenance.apply': 'apply system updates',
+  'support.request': 'request support',
+  'support.respond': 'respond to support requests',
+  'support.monitor': 'run the support response check',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

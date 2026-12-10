@@ -80,7 +80,7 @@ test('STORY-012 AC2: Given a documentation request, when it is made, then the sy
   assert.ok(analyst.screens.find((s) => s.id === 'lifecycle').readOnly, 'an analyst views lifecycles but cannot change them');
   assert.ok(analyst.cannot.includes('manage debt lifecycles') && analyst.can.includes('run forecasting'));
   const vendor = requestGuide(ctx, PEOPLE.vendor);
-  assert.deepEqual(vendor.can, ['read documentation']);
+  assert.deepEqual(vendor.can, ['respond to support requests', 'run the support response check', 'read documentation']);
   assert.ok(vendor.cannot.includes('create and change debt records and payment schedules'));
   // Tailored means different: no two roles get the same guide.
   const admin = requestGuide(ctx, PEOPLE.admin);

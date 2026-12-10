@@ -24,6 +24,8 @@ const REQUIRED_AUDIT_FIELDS = ['id', 'at', 'actorId', 'action', 'recordType', 's
 /** Collections whose every record must be named by at least one audit entry. */
 const AUDITED_COLLECTIONS = [
   ['payments', 'Payment'],
+  ['updates', 'System update'],
+  ['supportTickets', 'Support request'],
   ['reports', 'Report'],
   ['assessments', 'Risk assessment'],
   ['financialReports', 'Financial report'],

@@ -33,8 +33,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a system update is available, when I apply it, then the system should update without errors.
-- [ ] Given a system issue, when I request support, then I should receive timely assistance.
-- [ ] Trust: The system logs all updates and support interactions with timestamps.
+- [x] Given a system update is available, when I apply it, then the system should update without errors.
+- [x] Given a system issue, when I request support, then I should receive timely assistance.
+- [x] Trust: The system logs all updates and support interactions with timestamps.
 
 When every box above is ticked, stop and show the demo.

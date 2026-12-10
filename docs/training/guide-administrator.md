@@ -27,6 +27,10 @@ Course: **Administration, security and integration** (90 minutes, with a 4-quest
 - run disclosure reminders
 - register obligations in the system of record
 - verify the system of record
+- apply system updates
+- request support
+- respond to support requests
+- run the support response check
 - read documentation
 
 ## Your screens
@@ -116,6 +120,14 @@ Conduct a compliance audit for a period and verify a report has not been altered
 
 1. Pick the period and conduct the audit.
 2. Verify the report digest before relying on it.
+
+### Support and maintenance
+
+Ask for support and follow your request against its response target; see which updates and patches are applied. Response targets are proposed terms, not commitments.
+
+1. Open Support and maintenance.
+2. Describe the issue and pick its priority; the response-due time is shown at once.
+3. Follow the request: the first response, whether it met the target, and the resolution are recorded.
 
 ### Training Portal
 

@@ -882,21 +882,46 @@
       "criteria": [
         {
           "text": "Given a system update is available, when I apply it, then the system should update without errors.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-016.test.mjs \"STORY-016 AC1\": with updates 2.0.1 (patch) and 2.1.0 available, an administrator applies the patch under a change-approval reference and the scheduled job applies the update; each migrates its records in one all-or-nothing write, every changed record passes its post-update check, the version moves 2.0.0 to 2.0.1 to 2.1.0, and a second apply is refused. Failure paths: out-of-order, unknown, unapproved and under-privileged applies are refused with every reason (logged); downtime during the update applies nothing and leaves 2.0.0; a patch applied wrongly fails its check and is rolled back to the old records. Chrome: Support and maintenance, framework/screens/r2-STORY-016.png."
         },
         {
           "text": "Given a system issue, when I request support, then I should receive timely assistance.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-016.test.mjs \"STORY-016 AC2\": a support request is logged with a response-due time from its priority (proposed targets, marked proposed), vendor support responds within the target (recorded as on time) and resolves it. Failure paths: an invalid request is refused with the reasons; a request the store cannot save tells the requester it was NOT logged; a delayed response is escalated to administrators once by the scheduled check and the late first response is recorded as an alert."
         },
         {
           "text": "Trust: The system logs all updates and support interactions with timestamps.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-016.test.mjs \"STORY-016 Trust\": the update, the request, the response and the resolution each have an audit entry with who and a timestamp, in time order; the update record keeps started and finished times, who applied it and the change approval; the STORY-007 compliance audit finds updates and support requests audited and names an update record with no audit entry. Chrome: the Audit log shows each."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/maintenance.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/training.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "docs/support/README.md",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "tests/r2-story-016.test.mjs",
+        "tests/r2-story-012.test.mjs",
+        "scripts/verify-r2-sections/016-support.cjs",
+        "scripts/verify-r2-chrome.cjs",
+        "framework/screens/r2-STORY-016.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-016.test.mjs"
+      ],
+      "notes": "Response targets (P1 1 h to P4 72 h) and the update procedure are PROPOSED terms for TxDOT to choose, not commitments; the TxDOT change-approval (CAB) procedure is to be agreed, so the demo only requires a reference. Updates are a sample catalogue of data migrations applied inside the demo store; failure drills simulate downtime and a bad patch. Vendor staff act as the support provider. Working in the demo on sample data, not in production.",
+      "updated_at": "2026-12-10T21:05:59.360Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

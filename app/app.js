@@ -21,6 +21,7 @@ import {
   generateAccountingSchedules, generateGasbReport, GASB_SCOPE, CLASSES,
   updateDebtRecord, checkRecordAccuracy, prepareAuditPack,
   scheduleSession, cancelSession, conductSession, submitKnowledgeCheck, sessionOutcome, requestGuide, COURSES, courseQuestions, PASS_MARK,
+  applyUpdate, availableUpdates, systemVersion, requestSupport, respondToTicket, checkSupportSla, resolveTicket, SUPPORT_TIERS,
   recordIssuance, scheduleRepayment, advanceStage, getLifecycle, lifecycleBoard, canDo, LIFECYCLE_STAGES,
   evaluateSubmission, rankSolicitation, resolveTie, SCORING_CRITERIA, SAMPLE_SUBMISSIONS, SAMPLE_SOLICITATION, SCORING_METHOD, SCORING_ADVISORY,
 } from './core/index.mjs';
@@ -88,6 +89,7 @@ const SCREENS = [
   { id: 'scoring', label: 'Scoring Dashboard', story: 'STORY-008' },
   { id: 'security', label: 'Security events', story: 'STORY-006' },
   { id: 'compliance', label: 'Compliance Dashboard', story: 'STORY-007' },
+  { id: 'support', label: 'Support and maintenance', story: 'STORY-016' },
   { id: 'training', label: 'Training Portal', story: 'STORY-012' },
   { id: 'audit', label: 'Audit log', story: 'trust' },
 ];
@@ -162,6 +164,12 @@ const fresh = () => ({
   pfSel: null,
   dsSel: 'df103',
   dsEvent: { kind: 'started', filedOn: today, reference: '', note: '' },
+  spApproval: '',
+  spFault: '',
+  spReq: { summary: '', detail: '', priority: 'P3' },
+  spTicket: '',
+  spMsg: '',
+  spAhead: '0',
 });
 let state = fresh();
 
@@ -705,6 +713,82 @@ function platformScreen() {
       h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Record obligation')))) : h('p', { class: 'msg msg--info' }, `Read-only: ${personName(state.actor)} can verify the system of record where the role allows; debt managers and administrators enter and revise obligations (revise on Debt records management).`));
 }
 
+// ---------- STORY-016: Support and maintenance ----------
+const TICKET_TONE = { open: 'medium', responded: 'info', resolved: 'ok' };
+const UPDATE_TONE = { applied: 'ok', failed: 'failed', 'rolled back': 'failed' };
+function supportScreen() {
+  const canApply = canDo(ctx, state.actor, 'maintenance.apply');
+  const canRequest = canDo(ctx, state.actor, 'support.request');
+  const canRespond = canDo(ctx, state.actor, 'support.respond');
+  const canMonitor = canDo(ctx, state.actor, 'support.monitor');
+  const version = systemVersion(ctx);
+  const next = availableUpdates(ctx);
+  const runs = store.read('updates').slice().reverse();
+  const tickets = store.read('supportTickets').slice().reverse();
+  const open = tickets.filter((t) => t.status !== 'resolved');
+  if (!open.some((t) => t.id === state.spTicket)) state.spTicket = open[0]?.id ?? '';
+  const req = state.spReq;
+  const inv = (f, k) => (state.invalid[f]?.has(k) ? 'true' : null);
+  return h('div', {},
+    h('h1', {}, 'Support and maintenance'),
+    h('p', { class: 'lede' }, 'Maintenance runs as a background job: each update or patch is applied under a change-approval reference (the TxDOT change-approval procedure is to be agreed), in one all-or-nothing write, then checked record by record; a failed check restores the old records. Support requests are logged with a response-due time from the priority. The response targets below are PROPOSED terms for TxDOT to choose from, not commitments. Working in the demo on sample data.'),
+    h('section', { class: 'panel', 'aria-labelledby': 'sp-up-h' },
+      h('h2', { id: 'sp-up-h' }, 'Updates and patches'),
+      h('p', {}, 'System version: ', h('strong', {}, version), next.length ? ` · ${next.length} available` : ' · up to date'),
+      table('Available updates', ['Version', 'Kind', 'Needs', 'What it changes'], next.map((u) => h('tr', {}, td(u.version), td(u.kind), td(u.requires), td(u.notes)))),
+      canApply && next.length ? h('form', { 'aria-labelledby': 'sp-apply-h', onSubmit: (e) => { e.preventDefault(); const fault = state.spFault || null; state.spFault = ''; act('support', () => {
+        // A failure drill runs once; the selector goes back to "none" afterwards.
+        const r = applyUpdate(ctx, state.actor, { version: next[0].version, changeApproval: state.spApproval, fault });
+        state.spApproval = '';
+        flash('support', 'ok', `Update ${r.version} applied and checked: ${r.records} record(s) migrated, the system is now on ${r.version}.`);
+      }, 'sp-apply'); } },
+        h('h3', { id: 'sp-apply-h' }, `Apply ${next[0].version}`),
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'sp-approval' }, 'Change-approval reference'), h('input', { id: 'sp-approval', value: state.spApproval, 'aria-invalid': inv('sp-apply', 'changeApproval'), onInput: (e) => { state.spApproval = e.target.value; } }), h('span', { class: 'hint' }, 'For example CAB-DEMO-001 (a sample reference)')),
+          h('div', { class: 'field' }, h('label', { for: 'sp-fault' }, 'Failure drill (demo)'), h('select', { id: 'sp-fault', onChange: (e) => { state.spFault = e.target.value; } }, [['', 'none: apply normally'], ['store-down', 'downtime during the update'], ['bad-patch', 'patch applied wrongly']].map(([v, t]) => h('option', { value: v, selected: state.spFault === v ? true : null }, t))))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, `Apply update ${next[0].version}`))) : canApply ? null : h('p', { class: 'small muted' }, 'Administrators and the scheduled maintenance job apply updates.'),
+      table('Update history', ['Run', 'Version', 'Status', 'Applied by', 'Change approval', 'Started', 'Finished', 'Detail'],
+        runs.map((u) => h('tr', {}, td(u.id), td(`${u.from} → ${u.version}`), td(badge(u.status, UPDATE_TONE[u.status])), td(u.appliedBy.name), td(u.changeApproval), td(when(u.startedAt)), td(when(u.finishedAt)), td(u.message ?? `${u.records} record(s) migrated`))))),
+    flashBox('support'),
+    h('section', { class: 'panel', 'aria-labelledby': 'sp-req-h' },
+      h('h2', { id: 'sp-req-h' }, 'Request support'),
+      canRequest ? h('form', { onSubmit: (e) => { e.preventDefault(); act('support', () => {
+        const t = requestSupport(ctx, state.actor, req);
+        state.spReq = { summary: '', detail: '', priority: 'P3' };
+        flash('support', 'ok', `Support request ${t.id} logged (${t.priority}). A response is due by ${when(t.responseDue)} under the proposed target.`);
+      }, 'sp-req'); } },
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'sp-summary' }, 'What is wrong'), h('input', { id: 'sp-summary', value: req.summary, 'aria-invalid': inv('sp-req', 'summary'), onInput: (e) => { req.summary = e.target.value; } })),
+          h('div', { class: 'field' }, h('label', { for: 'sp-detail' }, 'Detail (optional)'), h('input', { id: 'sp-detail', value: req.detail, onInput: (e) => { req.detail = e.target.value; } })),
+          h('div', { class: 'field' }, h('label', { for: 'sp-priority' }, 'Priority'), h('select', { id: 'sp-priority', onChange: (e) => { req.priority = e.target.value; } }, SUPPORT_TIERS.map((t) => h('option', { value: t.id, selected: req.priority === t.id ? true : null }, `${t.id}: ${t.label}`))))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Request support'))) : h('p', { class: 'small muted' }, `${personName(state.actor)} answers support requests rather than raising them.`),
+      table('Response targets (PROPOSED, not commitments)', ['Priority', 'Meaning', 'First response within', 'Status'], SUPPORT_TIERS.map((t) => h('tr', {}, td(t.id), td(t.label), td(`${t.responseHours} h`, 'num'), td(badge(t.status, 'info')))))),
+    h('section', { class: 'panel', 'aria-labelledby': 'sp-tk-h' },
+      h('h2', { id: 'sp-tk-h' }, 'Support requests'),
+      canMonitor ? h('form', { onSubmit: (e) => { e.preventDefault(); act('support', () => {
+        const asOf = new Date(ctx.now().getTime() + Number(state.spAhead) * 3600000).toISOString();
+        const r = checkSupportSla(ctx, state.actor, { asOf });
+        flash('support', r.escalated.length ? 'bad' : 'ok', r.escalated.length ? `Delayed response: ${r.escalated.join(', ')} had no response by the target and were escalated to administrators.` : `Response check as of ${when(asOf)}: every open request is within its target.`);
+      }); } },
+        h('div', { class: 'fields' }, h('div', { class: 'field' }, h('label', { for: 'sp-ahead' }, 'Run the response check as of'), h('select', { id: 'sp-ahead', onChange: (e) => { state.spAhead = e.target.value; } }, [['0', 'now'], ['2', 'in 2 hours'], ['8', 'in 8 hours'], ['30', 'in 30 hours'], ['96', 'in 4 days']].map(([v, t]) => h('option', { value: v, selected: state.spAhead === v ? true : null }, t))), h('span', { class: 'hint' }, 'Also runs as the scheduled job; a later time shows what a delay looks like'))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Run response check'))) : null,
+      table(`${tickets.length} request(s), newest first`, ['Request', 'Priority', 'Asked by', 'Asked', 'Response due', 'Status', 'First response', 'Latest'],
+        tickets.map((t) => h('tr', {}, td(h('span', {}, t.id, h('br'), h('span', { class: 'muted small' }, t.summary))), td(t.priority), td(t.requestedBy.name), td(when(t.requestedAt)), td(when(t.responseDue)),
+          td(h('span', {}, badge(t.status, TICKET_TONE[t.status]), t.escalated ? [' ', badge('escalated', 'failed')] : null)),
+          td(t.firstResponseAt ? h('span', {}, when(t.firstResponseAt), ' ', badge(t.metTarget ? 'on time' : 'late', t.metTarget ? 'ok' : 'failed')) : '—'),
+          td(t.resolution ? `Resolved: ${t.resolution}` : t.messages.at(-1)?.message ?? '—')))),
+      canRespond && open.length ? h('form', { 'aria-labelledby': 'sp-resp-h', onSubmit: (e) => { e.preventDefault(); const resolve = e.submitter?.value === 'resolve'; act('support', () => {
+        const t = resolve ? resolveTicket(ctx, state.actor, { ticketId: state.spTicket, resolution: state.spMsg }) : respondToTicket(ctx, state.actor, { ticketId: state.spTicket, message: state.spMsg });
+        state.spMsg = '';
+        flash('support', 'ok', resolve ? `${t.id} resolved.` : `Response recorded on ${t.id}${t.messages.length === 1 ? (t.metTarget ? ', within the response target' : ', AFTER the response target') : ''}.`);
+      }, 'sp-resp'); } },
+        h('h3', { id: 'sp-resp-h' }, 'Respond to a request'),
+        h('div', { class: 'fields' },
+          h('div', { class: 'field' }, h('label', { for: 'sp-ticket' }, 'Request'), h('select', { id: 'sp-ticket', onChange: (e) => { state.spTicket = e.target.value; } }, open.map((t) => h('option', { value: t.id, selected: state.spTicket === t.id ? true : null }, `${t.id}: ${t.summary}`)))),
+          h('div', { class: 'field' }, h('label', { for: 'sp-msg' }, 'Response or resolution'), h('input', { id: 'sp-msg', value: state.spMsg, 'aria-invalid': inv('sp-resp', 'message') || inv('sp-resp', 'resolution'), onInput: (e) => { state.spMsg = e.target.value; } }))),
+        h('div', { class: 'actions' }, h('button', { type: 'submit', value: 'respond' }, 'Send response'), h('button', { type: 'submit', value: 'resolve', class: 'secondary' }, 'Resolve'))) : null));
+}
+
 // ---------- STORY-018: Disclosure tracking ----------
 const FILING_TONE = { filed: 'ok', 'in progress': 'info', 'not started': 'medium', overdue: 'failed' };
 function disclosuresScreen() {
@@ -1167,7 +1251,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { platform: platformScreen, disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { support: supportScreen, platform: platformScreen, disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {
