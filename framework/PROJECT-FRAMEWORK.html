@@ -170,23 +170,24 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     </div>
   </section>
 
-  <section aria-labelledby="time-h" data-tour="The three releases on one timeline. Red means past its dates with nothing verified; the dashed line is today." data-tour-script="OBI: The three releases on one timeline, with the dates in the plan file. || OGE: The first bar is red. || OBI: Foundation was due on 4 and 5 December and none of its five stories is verified yet, so the work is behind the calendar. The Proposal release has no dates in the plan.">
+  <section aria-labelledby="time-h" data-tour="The three releases on one timeline. Green means verified by the portal; the dashed line is today." data-tour-script="OBI: The three releases on one timeline, with the dates in the plan file. || OGE: The first bar is green now. || OBI: Yes. All five Foundation stories were built, tested and verified by the portal on 10 December, so Release 0 is complete. The Proposal release has no dates in the plan.">
     <h2 id="time-h">Release timeline</h2>
     <p class="sub">Dates as <code>plan.json</code> gives them. Release r1 (Proposal) has no dates and no stories in the plan yet.</p>
     <div class="chart">
-      <svg viewBox="0 0 760 170" role="img" aria-label="Three releases from 4 to 15 December 2026. Foundation, 4 to 5 December, is past its dates with nothing verified. Proposal has no dates. Full build-out runs 7 to 15 December. Today is 9 December; demo day is 15 December.">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Three releases from 4 to 15 December 2026. Foundation, 4 to 5 December, is complete: all its stories verified on 10 December. Proposal has no dates. Full build-out runs 7 to 15 December. Today is 10 December; demo day is 15 December.">
         <line class="grid" x1="178" y1="24" x2="178" y2="130"></line>
         <line class="grid" x1="331" y1="24" x2="331" y2="130"></line>
         <line class="grid" x1="484" y1="24" x2="484" y2="130"></line>
         <line class="grid" x1="636" y1="24" x2="636" y2="130"></line>
         <text x="0" y="48">r0 · Foundation</text>
-        <rect class="bar-late" x="178" y="34" width="102" height="20"></rect>
+        <rect class="bar-done" x="178" y="34" width="102" height="20"></rect>
+        <text class="tick" x="290" y="48">Verified 10 Dec</text>
         <text x="0" y="82">r1 · Proposal</text>
         <text class="tick" x="178" y="82">No dates in the plan yet</text>
         <text x="0" y="116">r2 · Full build-out</text>
         <rect class="bar-todo" x="331" y="102" width="407" height="20"></rect>
-        <line class="today" x1="433" y1="14" x2="433" y2="134"></line>
-        <text class="today-label" x="439" y="22">Today, 9 Dec</text>
+        <line class="today" x1="484" y1="14" x2="484" y2="134"></line>
+        <text class="today-label" x="490" y="22">Today, 10 Dec</text>
         <line class="ship" x1="738" y1="24" x2="738" y2="134"></line>
         <text x="734" y="22" text-anchor="end">Demo day, 15 Dec</text>
         <text class="tick" x="178" y="152">4 Dec</text>
@@ -195,10 +196,10 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
         <text class="tick" x="636" y="152">13 Dec</text>
       </svg>
     </div>
-    <p class="legend"><span><i class="late"></i>Past its dates, nothing verified</span><span><i class="todo"></i>Not started</span><span><i class="done"></i>Verified</span></p>
+    <p class="legend"><span><i class="done"></i>Verified by the portal</span><span><i class="todo"></i>Not started</span><span><i class="late"></i>Past its dates, nothing verified</span></p>
   </section>
 
-  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000 and STORY-900 are done. || OGE: What comes next? || OBI: P1 to P3 are written and pushed, and P4, the needs, is under way. The Foundation stories are already past their dates, and fourteen more follow in the full build-out.">
+  <section aria-labelledby="status-h" data-tour="Every story by release. The coloured edge on each row is its state: red past due, amber in progress, green done." data-tour-script="OBI: Every story, by release. STORY-000, STORY-900 and the five Foundation stories are verified. || OGE: What comes next? || OBI: P1 to P3 are written and pushed and wait for the Orient step in SYNAPSE. Fourteen more stories follow in the full build-out.">
     <h2 id="status-h">Stories and status</h2>
     <div class="scroll">
       <table>
@@ -207,7 +208,7 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
           <tr class="is-done"><td class="id">first</td><td><strong>STORY-000</strong> Build your Command Center</td><td>Before anything else</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. Live on GitHub Pages</td></tr>
           <tr class="is-done"><td class="id">second</td><td><strong>STORY-900</strong> Build your connected demo</td><td>After STORY-000</td><td><span class="pill ok">Verified</span> 9 Dec by the portal, 38 points. 6 of 6 criteria. <a href="https://obianams04.github.io/debtbook-debt-management/demo/">Open the demo</a></td></tr>
           <tr class="is-done"><td class="id">prep</td><td><strong>PREP-1</strong> Record your project introduction</td><td>Due 15 Dec</td><td><span class="pill ok">Handed in</span> 9 Dec, marked complete by the portal. Practice-room take still to do</td></tr>
-          <tr class="is-late"><td class="id">r0</td><td>001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill bad">Past due</span> not started</td></tr>
+          <tr class="is-done"><td class="id">r0</td><td>001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures</td><td>4 to 5 Dec</td><td><span class="pill ok">Verified</span> 10 Dec by the portal, 15 of 15 criteria, 60 tests passing. Release 0 complete (7 of 7). <a href="https://obianams04.github.io/debtbook-debt-management/app/">Open the R0 workspace</a> (working in the demo, sample data)</td></tr>
           <tr class="is-active"><td class="id">r1</td><td>Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done)</td><td>None in the plan</td><td><span class="pill warn">Pushed 9 Dec</span> P1 orientation, P2 client contact, P3 draft of all 10 documents. <span class="pill warn">10 Dec</span> P4 collection to Sharath drafted, P5 two review runs (73.4), P6 QA checklist, P7 package built. Not yet confirmed by the portal (P stories are worked on the Tab Board)</td></tr>
           <tr><td class="id">r2</td><td>005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform</td><td>7 to 15 Dec</td><td><span class="pill idle">Not started</span></td></tr>
         </tbody>
@@ -232,7 +233,7 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
     </div>
   </section>
 
-  <section aria-labelledby="ms-h" data-tour="The plan of work: three to five stories per milestone, each ending with a pushed commit, new screenshots and a short presentation." data-tour-script="OBI: The plan of work, three to five stories at a time. || OGE: Is it realistic in six days? || OBI: It is tight. M0 is done. M1 is the connected demo and the proposal, because the proposal is what is due on the fifteenth.">
+  <section aria-labelledby="ms-h" data-tour="The plan of work: five to seven stories per milestone, at most ten, each ending with a pushed commit, new screenshots and a short presentation." data-tour-script="OBI: The plan of work, five to seven stories at a time, never more than ten. || OGE: Do we wait for Ali's answers? || OBI: No. We keep building and fold his answers in when they arrive. M0, M1 and M2 are done, and M3 finished the Foundation release.">
     <h2 id="ms-h">Milestones</h2>
     <p class="sub">Each milestone ends with a summary, links, everything pushed, this framework updated with new screenshots, a short HTML presentation and a Basecamp post.</p>
     <div class="scroll">
@@ -240,10 +241,11 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
         <thead><tr><th>Milestone</th><th>Contents</th><th>Target</th></tr></thead>
         <tbody>
           <tr class="is-done"><td class="id">M0</td><td>STORY-000: the Command Center, all nine tabs, verified by the portal</td><td>Done 9 Dec</td></tr>
-          <tr class="is-active"><td class="id">M1</td><td>STORY-900, the connected demo (<strong>verified 9 Dec</strong>); the project introduction (<strong>handed in 9 Dec</strong>); P1 orientation, P2 client contact and P3 draft (<strong>pushed 9 Dec</strong>)</td><td>10 Dec</td></tr>
-          <tr><td class="id">M2</td><td>P4 collection drafted; P5 review run 1 (61.5) and run 2 (73.4) after fixes; P6 human QA checklist; P7 package builder (10 PDFs, compliance matrix, manifest); tours speak natural voices in Chrome. Gold gate and submission wait on Ali's answers</td><td>Done 10 Dec</td></tr>
-          <tr><td class="id">M3</td><td>The Foundation stories (001 to 004, 013) and the demo recordings</td><td>14 Dec</td></tr>
-          <tr><td class="id">M4</td><td>P8: Ali's final sign-off and submission (only Ali marks it submitted)</td><td>15 Dec</td></tr>
+          <tr class="is-done"><td class="id">M1</td><td>STORY-900, the connected demo (<strong>verified 9 Dec</strong>); the project introduction (<strong>handed in 9 Dec</strong>); P1 orientation, P2 client contact and P3 draft (<strong>pushed 9 Dec</strong>)</td><td>Done 9 Dec</td></tr>
+          <tr class="is-done"><td class="id">M2</td><td>P4 collection drafted; P5 review run 1 (61.5) and run 2 (73.4) after fixes; P6 human QA checklist; P7 package builder (10 PDFs, compliance matrix, manifest); tours speak natural voices in Chrome. Gold gate and submission wait on Ali's answers</td><td>Done 10 Dec</td></tr>
+          <tr class="is-done"><td class="id">M3</td><td>"Section 1" wording everywhere; Foundation stories 001 to 004 and 013 <strong>verified 10 Dec</strong> (Release 0 complete); independent P5 review run 3 (72.3) with 15 writing fixes; P1 to P3 recommitted for Release 1</td><td>Done 10 Dec</td></tr>
+          <tr class="is-active"><td class="id">M4</td><td>P1 to P3 confirmed (Orient step in SYNAPSE); P4 request to Sharath; Ali's answers folded in; next build stories from Release 2; demo recordings</td><td>12 Dec</td></tr>
+          <tr><td class="id">M5</td><td>P8: Ali's final sign-off and submission (only Ali marks it submitted)</td><td>15 Dec</td></tr>
         </tbody>
       </table>
     </div>
@@ -284,7 +286,7 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
         <tbody>
           <tr class="is-late"><td>SOW 1.6.7: the vendor's primary commercial offering must include municipal debt administration. Colaberry may not qualify as prime on its own</td><td>Ali decides the bid strategy (N-01) first; Section 5 holds the platform name as a placeholder until then</td></tr>
           <tr class="is-late"><td>The portal has not confirmed P1 to P3: the repo check does not track the P stories, and the board sign-in has ended</td><td>OBI signs in to SYNAPSE again; reported to Cory and to Ali with the evidence</td></tr>
-          <tr class="is-late"><td>20 stories and the proposal in 6 days; Foundation is already past its dates</td><td>The proposal first (it is what is due); milestones of three to five stories; the build continues after submission as the plan says</td></tr>
+          <tr class="is-active"><td>20 stories and the proposal in 6 days</td><td>Foundation verified 10 Dec. Five to seven stories per milestone (at most ten); never pause for replies: answers are folded in when they arrive; the build continues after submission as the plan says</td></tr>
           <tr class="is-active"><td>The portal's "Your demo link" button is disabled (its request returns "Authentication required")</td><td>Worked around 9 Dec: the same request sent with the page's sign-in published a portal demo link (a generic platform demo). Our demo stays on GitHub Pages. Reported to Ali</td></tr>
           <tr class="is-active"><td>The demo engine shows a few odd labels (dates without times read "12:00 AM", system jobs show as "AGENT", "oldest has waited" counts from the issue date)</td><td>The engine is the platform's kit and is not edited here; noted for the platform team</td></tr>
           <tr class="is-active"><td>The owner's own words (intake) are not in the plan yet</td><td>Overview and Outcomes show an empty state that says so, rather than inventing them</td></tr>
@@ -298,6 +300,9 @@ footer { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--ru
   <section aria-labelledby="shots-h" data-tour="Current screenshots, 9 December: the connected demo, the introduction recording and the Command Center. They are replaced at every milestone." data-tour-script="OBI: Finally, current screenshots. First the proposal: the rubric, the ten documents, and the acceptance table from the draft. Then the connected demo: the case file for the 2020B bonds, with the overdue notice and the forecast held for review. || OGE: And the recording? || OBI: Two frames from the ninety-second introduction, then the Command Center tabs. That is the tour. Thanks for listening.">
     <h2 id="shots-h">Screens, 9 December: the proposal, the connected demo, the introduction, the Command Center</h2>
     <div class="shots">
+      <figure><img src="screens/r0-STORY-001-top.png" width="1440" height="860" alt="R0 workspace, Debt Management Dashboard: debt records, create form, schedule saved with before and after in the audit log" loading="lazy"><figcaption><strong>STORY-001</strong> Debt records: invalid data refused, schedules versioned, every change audited</figcaption></figure>
+      <figure><img src="screens/r0-STORY-002-top.png" width="1440" height="860" alt="R0 workspace, AI Analytics Dashboard: advisory risk ratings with reasons, and a missing-information alert" loading="lazy"><figcaption><strong>STORY-002</strong> Risk analysis: rules-based stand-in, advisory until a person decides, every run logged</figcaption></figure>
+      <figure><img src="screens/r0-STORY-013-top.png" width="1440" height="860" alt="R0 workspace, Bond management dashboard: an issuance with its generated debt-service schedule" loading="lazy"><figcaption><strong>STORY-013</strong> Bond issuances: schedule generated, due payments produce reports and EMMA reminders</figcaption></figure>
       <figure><img src="screens/p1-rubric.png" width="863" height="480" alt="P1 orientation: the scoring rubric, pass/fail then 80 points approach and 20 points pricing" loading="lazy"><figcaption><strong>P1: scoring rubric</strong>Read from the RFO: pass/fail, then 80/20.</figcaption></figure>
       <figure><img src="screens/p1-forms.png" width="863" height="480" alt="P1 orientation: the ten required documents and who fills each" loading="lazy"><figcaption><strong>P1: required documents</strong>Ten separate files, each with its owner.</figcaption></figure>
       <figure><img src="screens/p3-acceptance.png" width="863" height="481" alt="P3 draft, Section 5: each SOW acceptance check with our evidence" loading="lazy"><figcaption><strong>P3: Approach to Work</strong>Each SOW acceptance check, with our evidence.</figcaption></figure>
