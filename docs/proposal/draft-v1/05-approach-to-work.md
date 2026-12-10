@@ -47,7 +47,8 @@ How the work is governed:
 - **Risk log.** Every risk and dependency has an owner and a date. A risk to a due date is raised in the
   next status report, not at the due date.
 - **Changes.** No change to the work proceeds without a Purchase Order Change Notice (SOW 9.1).
-- **People.** Everyone who needs access to TxDOT data or systems completes the background check (IRSR 4.8)
+- **People.** Everyone who needs access to TxDOT data or systems completes the background check required by
+  the Information Resources and Security Requirements (IRSR 4.8)
   and certified cybersecurity training (IRSR 4.4) first. Personnel meet Solicitation T&Cs II.05.
 
 ---
@@ -349,7 +350,7 @@ training and documentation carry no additional charge (SOW 2).
 ## SOW 7 – Additional invoicing instructions
 
 Our phases are built to end in deliverables TxDOT can review, so the invoicing rules fit the plan:
-- Before each invoice we email the designated TxDOT representative the documentation that validates it:
+- Before each invoice we email the designated TxDOT representative the documentation that validates it (7.1):
   the hosting, maintenance or support service dates (7.1.1), or the Project Deliverable Review Summary Form
   (PDRSF) for a deliverable (7.1.2).
 - A deliverable is invoiced only after TxDOT approves it and sends the signed PDRSF (7.1.3), and the signed

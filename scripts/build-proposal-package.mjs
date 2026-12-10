@@ -67,10 +67,11 @@ for (let i = 0; i < s13.length; i++) {
 }
 if (aiPoints.length !== 12) fail(`RFO §13 Section 10: expected AI points i-xii, found ${aiPoints.length}`);
 
-// Statement of Work items, read from the SOW text (1 ... 3.1), up to "4. DEFINITIONS".
+// Statement of Work items, read from the SOW text (1 ... 9.2.5), up to the IRSR exhibit that follows it.
 const sowStart = rfoLines.findIndex((l, i) => /^#+\s*Statement of Work/.test(l) && /REQUIREMENTS/.test(rfoLines[i + 2] ?? ''));
 if (sowStart < 0) fail('RFO: cannot find the Statement of Work');
-const sowEnd = rfoLines.findIndex((l, i) => i > sowStart && /^#+\s*4\.\s*DEFINITIONS/.test(l));
+const sowEnd = rfoLines.findIndex((l, i) => i > sowStart && /^#+\s*Information Resources and Security Requirements/.test(l));
+if (sowEnd < 0) fail('RFO: cannot find the end of the Statement of Work (the IRSR exhibit heading)');
 const sowLines = rfoLines.slice(sowStart, sowEnd < 0 ? undefined : sowEnd);
 const sowItems = [];
 const seen = new Set();
@@ -88,11 +89,12 @@ for (let i = 0; i < sowLines.length; i++) {
   seen.add(id);
   sowItems.push({ id, text: text.replace(/\s+/g, ' ').trim() });
 }
-// The rows the package tracks: 1, 1.1-1.5, 1.5.1-1.5.3, 1.6.1-1.6.10, 1.7.1-1.7.10, 2.1-2.3, 3, 3.1.
-// Left out: the 1.6, 1.7 and 2 headers (their children carry the requirements) and the 1.7.n.1 sub-clauses.
-const SKIP = new Set(['1.6', '1.7', '2']);
+// The rows the package tracks: 1, 1.1-1.5, 1.5.1-1.5.3, 1.6.1-1.6.10, 1.7.1-1.7.10, 2.1-2.3, 3, 3.1,
+// 4.1-4.7, 5, 5.1-5.2, 6, 7.1, 7.1.1-7.1.3, 7.2-7.3, 8, 8.1, 9, 9.1-9.2, 9.2.1-9.2.5.
+// Left out: the 1.6, 1.7, 2, 4 and 7 headers (their children carry the requirements) and the 1.7.n.1 sub-clauses.
+const SKIP = new Set(['1.6', '1.7', '2', '4', '7']);
 const sowRows = sowItems.filter((s) => s.id.split('.').length <= 3 && !SKIP.has(s.id));
-for (const need of ['1', '1.5.3', '1.6.10', '1.7.10', '2.3', '3.1']) {
+for (const need of ['1', '1.5.3', '1.6.10', '1.7.10', '2.3', '3.1', '4.7', '5.2', '6', '7.3', '8.1', '9.2.5']) {
   if (!sowRows.some((s) => s.id === need)) fail(`RFO: SOW item ${need} not found; the SOW parser needs a look`);
 }
 
@@ -321,6 +323,19 @@ const strip = (s) => s.replace(/\*\*/g, '').trim();
 const statusOf = (text) => (/\[PLACEHOLDER/.test(text) ? 'placeholder' : 'addressed');
 
 function locateSow(id) {
+  // SOW 4-9 share their numbers with IRSR items (4.1-4.11, 5.1-5.7), so they are looked up only under
+  // Section 5's own "SOW N – ..." heading: a list item that starts with the number, else that heading when
+  // its text names the item (or a range that covers it).
+  const top = Number(id.split('.')[0]);
+  if (top >= 4) {
+    const h = sec05.headings.find((x) => new RegExp(`^SOW ${top}\\s*[–-]`).test(x.text));
+    if (!h) return null;
+    const re = new RegExp(`^\\**${id.replace(/\./g, '\\.')}(\\s|\\*)`);
+    const b = sec05.bullets.find((x) => x.heading === h.text && re.test(x.text));
+    if (b) return { where: `${sec05.sec.file} › ${h.text} (item ${id})`, text: b.text };
+    if (id === String(top) || mentions(h.full, id)) return { where: `${sec05.sec.file} › ${h.text}`, text: h.full };
+    return null;
+  }
   const order = [sec05, ...index.filter((x) => x !== sec05)];
   for (const f of order) { // most specific first: a table row whose first cell is the item
     const r = f.rows.find((row) => strip(row.cells[0] ?? '') === id);
