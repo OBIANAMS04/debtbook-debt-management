@@ -932,6 +932,43 @@
         "points_awarded": null,
         "outstanding": []
       }
+    },
+    {
+      "id": "STORY-P3",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the blueprint, When I build the draft, Then every required section has a grounded draft or an explicit [PLACEHOLDER].",
+          "passed": true
+        },
+        {
+          "text": "Given a missing fact, When a section needs it, Then it becomes a [PLACEHOLDER] and a typed need, never a guess.",
+          "passed": true
+        },
+        {
+          "text": "Trust: every claim in the draft traces to a cited source; nothing is fabricated to fill a gap.",
+          "passed": true
+        }
+      ],
+      "files_touched": [
+        "docs/proposal/draft-v1/",
+        "docs/proposal/NEEDS.md"
+      ],
+      "tests_added": [],
+      "notes": "Draft v1: 10 documents per RFO s13, Section 5 in SOW order, Section 10 AI points i-xii; 21 placeholders map to typed needs N-01..N-24.",
+      "updated_at": "2026-12-10T01:07:24.649Z",
+      "verification": {
+        "state": "submitted",
+        "criteria_passed": 3,
+        "criteria_total": 3,
+        "verified_at": null,
+        "commit_sha": null,
+        "commit_url": null,
+        "commit_at": null,
+        "points_awarded": null,
+        "outstanding": []
+      }
     }
   ]
 }
