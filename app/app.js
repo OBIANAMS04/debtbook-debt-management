@@ -16,6 +16,7 @@ import {
   generateComplianceReport, verifyComplianceDigest, addDays,
   applyAdvancedAnalytics,
   runForecast, reviewForecast, FORECAST_METHOD, FORECAST_ADVISORY, generateForecastAnalysis,
+  enterObligation, reviseObligation, registerBaseline, verifySystemOfRecord,
   runDisclosureReminders, recordDisclosureEvent, disclosureHistory, reminderStage, MAX_ATTEMPTS,
   generateAccountingSchedules, generateGasbReport, GASB_SCOPE, CLASSES,
   updateDebtRecord, checkRecordAccuracy, prepareAuditPack,
@@ -73,6 +74,7 @@ const endpoint = createSimulatedTxdotEndpoint({ ledger, channel, requireEncrypti
 const today = localDay(new Date());
 const SCREENS = [
   { id: 'debts', label: 'Debt Management Dashboard', story: 'STORY-001' },
+  { id: 'platform', label: 'Debt management platform', story: 'STORY-019' },
   { id: 'records', label: 'Debt records management', story: 'STORY-014' },
   { id: 'accounting', label: 'Accounting dashboard', story: 'STORY-015' },
   { id: 'disclosures', label: 'Disclosure tracking', story: 'STORY-018' },
@@ -155,6 +157,9 @@ const fresh = () => ({
   acAsOf: today,
   acDebt: null,
   dsAsOf: today,
+  pfForm: { name: '', debtType: 'bond', originalAmount: '', outstandingBalance: '', issueDate: '', maturityDate: '', interestRate: '', rateType: 'fixed', coverageRatio: '', status: 'active', owner: 'p101' },
+  pfVerify: null,
+  pfSel: null,
   dsSel: 'df103',
   dsEvent: { kind: 'started', filedOn: today, reference: '', note: '' },
 });
@@ -653,6 +658,53 @@ function bondsScreen() {
         reminders.slice(0, 10).map((r) => h('tr', {}, td(day(r.respondBy)), td(r.recipientName ?? '—'), td(badge(r.status)), td(r.message)))))));
 }
 
+// ---------- STORY-019: Debt management platform (system of record) ----------
+const PF_FIELDS = [['name', 'Name'], ['debtType', 'Type'], ['originalAmount', 'Original amount (USD)'], ['outstandingBalance', 'Outstanding balance (USD)'], ['issueDate', 'Issue date'], ['maturityDate', 'Maturity date'], ['interestRate', 'Interest rate (%)'], ['rateType', 'Rate type'], ['coverageRatio', 'Coverage ratio (x)'], ['status', 'Status'], ['owner', 'Owner']];
+function platformScreen() {
+  const reg = store.read('obligationRegister');
+  const debts = listDebts(ctx);
+  const v = state.pfVerify;
+  const canManage = canDo(ctx, state.actor, 'register.manage');
+  const sel = reg.find((r) => r.debtId === state.pfSel) ?? null;
+  const f = state.pfForm;
+  const pfField = ([k, label]) => {
+    const id = `pf-${k}`;
+    const opts = k === 'debtType' ? DEBT_TYPES : k === 'status' ? DEBT_STATUSES : k === 'rateType' ? RATE_TYPES : k === 'owner' ? null : undefined;
+    const control = k === 'owner'
+      ? h('select', { id, onChange: (e) => { f[k] = e.target.value; } }, people().map((p) => h('option', { value: p.id, selected: f[k] === p.id ? true : null }, `${p.display_name}${p.active ? '' : ' (deactivated)'}`)))
+      : opts ? h('select', { id, onChange: (e) => { f[k] = e.target.value; } }, opts.map((o) => h('option', { value: o, selected: f[k] === o ? true : null }, o)))
+        : h('input', { id, type: k.endsWith('Date') ? 'date' : 'text', inputmode: /Amount|Balance|Rate|Ratio/.test(k) ? 'decimal' : null, value: f[k], 'aria-invalid': state.invalid.pf?.has(k) ? 'true' : null, onInput: (e) => { f[k] = e.target.value; } });
+    return h('div', { class: 'field' }, h('label', { for: id }, label), control);
+  };
+  const row = (d) => { const r = reg.find((x) => x.debtId === d.id); const vr = v?.rows.find((x) => x.debtId === d.id); return h('tr', { 'aria-selected': d.id === state.pfSel ? 'true' : null },
+    td(d.name), td(r ? r.id : '—'), td(String(d.version), 'num'), td(r ? String(r.versions.length) : '0', 'num'), td(r ? h('span', { class: 'mono' }, `${r.latestHash.slice(0, 16)}…`) : 'not registered'),
+    td(vr ? [badge(vr.status, vr.status === 'verified' ? 'ok' : 'failed'), vr.issues.length ? h('ul', { class: 'small' }, vr.issues.map((i) => h('li', {}, i))) : null] : '—'), td(vr ? vr.ledger : '—'),
+    td(r ? h('button', { type: 'button', class: 'link', 'aria-label': `Version history of ${d.name}`, onClick: () => { state.pfSel = d.id; render(); document.getElementById('pf-hist-h')?.focus(); } }, 'History') : '')); };
+  return h('div', {},
+    h('h1', {}, 'Debt management platform'),
+    h('p', { class: 'lede' }, 'The system of record for every debt obligation. Each obligation has one register entry and a version history in which every version carries the SHA-256 of the record and of the version before it, so a change made outside the platform, or a rewritten history, is found by verification. A new obligation is read back and confirmed before it counts as recorded. Working in the demo on sample data.'),
+    h('div', { class: 'kpis' },
+      kpi('Obligations on the book', String(debts.length), `${reg.length} registered`),
+      kpi('Verified', v ? `${v.verified} of ${v.rows.length}` : '—', v ? (v.inconsistent ? `${v.inconsistent} inconsistent` : 'consistent') : 'run verification')),
+    h('section', { class: 'panel' }, h('div', { class: 'actions' },
+      canManage ? h('button', { type: 'button', class: 'secondary', onClick: () => act('platform', async () => { const r = await registerBaseline(ctx, state.actor); flash('platform', 'ok', r.added.length ? `Registered ${r.added.length} obligation(s) already on the book: ${r.added.join(', ')}.` : 'Every obligation is already registered.'); }) }, 'Register existing obligations') : null,
+      h('button', { type: 'button', onClick: () => act('platform', async () => { const r = await verifySystemOfRecord(ctx, state.actor); state.pfVerify = r; flash('platform', r.inconsistent ? 'bad' : 'ok', `System of record verified: ${r.verified} of ${r.rows.length} obligations consistent${r.caughtUp.length ? `; registered audited changes made on other screens for ${r.caughtUp.join(', ')}` : ''}.`, r.rows.filter((x) => x.issues.length).map((x) => `${x.name}: ${x.issues.join('; ')}`)); }) }, 'Verify the system of record'))),
+    flashBox('platform'),
+    h('section', { class: 'panel' }, table('Register of debt obligations', ['Obligation', 'Record id', 'Version', 'Versions', 'Latest SHA-256', 'Verification', 'TxDOT ledger copy', ''], debts.map(row), { numeric: [2, 3] })),
+    sel ? h('section', { class: 'panel', 'aria-labelledby': 'pf-hist-h' }, h('h2', { id: 'pf-hist-h', tabindex: '-1' }, `Version history — ${debts.find((d) => d.id === sel.debtId)?.name ?? sel.debtId}`),
+      table('Versions (each links to the one before)', ['Version', 'When', 'By', 'How', 'SHA-256', 'Previous', 'Audit entry'],
+        [...sel.versions].reverse().map((x) => h('tr', {}, td(String(x.version), 'num'), td(when(x.at)), td(personName(x.by)), td(x.kind), td(h('span', { class: 'mono' }, `${x.hash.slice(0, 16)}…`)), td(x.prevHash ? h('span', { class: 'mono' }, `${x.prevHash.slice(0, 16)}…`) : '—'), td(x.auditId ?? '—'))), { numeric: [0] })) : null,
+    canManage ? h('section', { class: 'panel' }, h('form', { 'aria-labelledby': 'pf-new-h', onSubmit: (e) => { e.preventDefault(); act('platform', async () => {
+      const r = await enterObligation(ctx, state.actor, f);
+      state.pfForm = { ...fresh().pfForm };
+      state.pfSel = r.debt.id;
+      flash('platform', 'ok', `${r.debt.name} recorded as ${r.debt.id} in the system of record (${r.register.id}, version 1), read back and confirmed against SHA-256 ${r.register.latestHash.slice(0, 16)}….`);
+    }, 'pf'); } },
+      h('h2', { id: 'pf-new-h' }, 'Enter a debt obligation'),
+      h('div', { class: 'fields' }, PF_FIELDS.map(pfField)),
+      h('div', { class: 'actions' }, h('button', { type: 'submit' }, 'Record obligation')))) : h('p', { class: 'msg msg--info' }, `Read-only: ${personName(state.actor)} can verify the system of record where the role allows; debt managers and administrators enter and revise obligations (revise on Debt records management).`));
+}
+
 // ---------- STORY-018: Disclosure tracking ----------
 const FILING_TONE = { filed: 'ok', 'in progress': 'info', 'not started': 'medium', overdue: 'failed' };
 function disclosuresScreen() {
@@ -1115,7 +1167,7 @@ function auditScreen() {
 }
 
 // ---------- shell ----------
-const VIEWS = { disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
+const VIEWS = { platform: platformScreen, disclosures: disclosuresScreen, accounting: accountingScreen, records: recordsScreen, training: trainingScreen, lifecycle: lifecycleScreen, debts: debtsScreen, analytics: analyticsScreen, reports: reportsScreen, advanced: advancedScreen, integration: integrationScreen, bonds: bondsScreen, forecasting: forecastingScreen, scoring: scoringScreen, security: securityScreen, compliance: complianceScreen, audit: auditScreen };
 const route = () => (VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'debts');
 
 function render() {

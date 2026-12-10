@@ -26,6 +26,8 @@ Course: **Debt case files and risk reviews** (90 minutes, with a 4-question know
 - generate GASB reports
 - view disclosure history
 - record disclosure events
+- register obligations in the system of record
+- verify the system of record
 - read documentation
 
 ## Your screens
@@ -58,6 +60,14 @@ Every continuing-disclosure filing with its due date, reminders and full audit h
 
 1. Run the reminder job (it also runs as a scheduled job); reminders that cannot be delivered are listed and retried.
 2. Open a filing and record work started, the filing (date and reference) or a note.
+
+### Debt management platform
+
+The system of record: every obligation, its version history (SHA-256 hash chain) and a verification that the book is consistent.
+
+1. Enter a new obligation; it is recorded, read back and confirmed against its hash.
+2. Revise an obligation on its current version; the new version joins its chain.
+3. Verify the system of record; anything changed outside the platform is named.
 
 ### AI Analytics Dashboard
 

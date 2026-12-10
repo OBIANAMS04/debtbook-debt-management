@@ -1018,21 +1018,44 @@
       "criteria": [
         {
           "text": "Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-019.test.mjs \"STORY-019 AC1\": existing obligations are registered once; a new obligation entered on the platform is recorded (do107), registered as version 1 in its system-of-record entry with the SHA-256 of its content, read back and confirmed against that hash; verification finds all 7 obligations consistent. Failure paths: data entry errors record and register nothing; a stored record that does not match what was registered is reported as NOT recorded and audited; unknown, deactivated and under-privileged users are told why and refused (logged). Chrome: Debt management platform, framework/screens/r2-STORY-019.png."
         },
         {
           "text": "Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-019.test.mjs \"STORY-019 AC2\": revising an obligation on its current version saves exactly the changed fields and appends version 2, linked to version 1 by hash; changes made through other screens (lifecycle stage change, a recorded payment) are audited and registered as new versions on verification. Failure paths: revising an unregistered obligation or a stale version is refused; a change made outside the platform, a rewritten version history, a bond that disagrees with its debt and a bond pointing at a missing debt are each named by verification (audited as an alert)."
         },
         {
           "text": "Trust: The system logs all debt obligation entries and updates with user and timestamp.",
-          "passed": false
+          "passed": true,
+          "evidence": "tests/r2-story-019.test.mjs \"STORY-019 Trust\": each entry and update has a Debt audit entry with user and time and a system-of-record audit entry naming the version, hash and source audit entry; each version stores who and when; a version whose audit entry is lost is named by verification; the STORY-007 compliance audit finds the register audited. Chrome: version history shows who, when, how and the audit entry."
         }
       ],
-      "files_touched": [],
-      "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "files_touched": [
+        "app/core/registry.mjs",
+        "app/core/context.mjs",
+        "app/core/compliance.mjs",
+        "app/core/training.mjs",
+        "app/core/index.mjs",
+        "app/app.js",
+        "docs/training/guide-administrator.md",
+        "docs/training/guide-auditor.md",
+        "docs/training/guide-debt-manager.md",
+        "docs/training/guide-disclosure-officer.md",
+        "docs/training/guide-finance-analyst.md",
+        "docs/training/guide-risk-reviewer.md",
+        "docs/training/guide-vendor-staff.md",
+        "tests/r2-story-019.test.mjs",
+        "scripts/verify-r2-sections/019-platform.cjs",
+        "scripts/verify-r2-chrome.cjs",
+        "framework/screens/r2-STORY-019.png"
+      ],
+      "tests_added": [
+        "tests/r2-story-019.test.mjs"
+      ],
+      "notes": "The hash chain makes changes outside the platform and rewritten history detectable in the demo; it is not a certified ledger. The TxDOT ledger copy column compares with the simulated endpoint's last sync. Sample data; working in the demo, not in production.",
+      "updated_at": "2026-12-10T20:59:50.264Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,

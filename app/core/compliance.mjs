@@ -43,6 +43,7 @@ const AUDITED_COLLECTIONS = [
   ['gasbReports', 'GASB report'],
   ['disclosureReminders', 'Disclosure reminder'],
   ['disclosureEvents', 'Disclosure event'],
+  ['obligationRegister', 'System-of-record entry'],
 ];
 
 const day = (iso) => (iso ? iso.slice(0, 10) : null);

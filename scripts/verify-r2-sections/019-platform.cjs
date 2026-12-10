@@ -1,0 +1,41 @@
+// STORY-019 — Debt management platform (system of record), in real Chrome.
+module.exports = ({ section, check }) => section('STORY-019', async ({ page, go, actAs, msg, tableText, shot, reset }) => {
+  await go('platform');
+  await actAs('p108');
+  await page.getByRole('button', { name: 'Verify the system of record' }).click();
+  check('STORY-019 failure: user without platform access told why (refused and logged)', /may not verify the system of record.*refusal is in the audit log/.test(await msg('platform').innerText()));
+  await actAs('p101');
+  await page.getByRole('button', { name: 'Register existing obligations' }).click();
+  check('STORY-019: existing obligations registered', /Registered 6 obligation\(s\)/.test(await msg('platform').innerText()));
+  const fill = async (label, v) => page.getByLabel(label, { exact: true }).fill(v);
+  await fill('Name', 'Sample Toll Revenue Notes, Series 2026');
+  await page.getByLabel('Type', { exact: true }).selectOption('note');
+  await fill('Original amount (USD)', '12000000');
+  await fill('Outstanding balance (USD)', '13000000');
+  await fill('Issue date', '2026-12-01');
+  await fill('Maturity date', '2029-12-01');
+  await fill('Interest rate (%)', '3');
+  await page.getByRole('button', { name: 'Record obligation' }).click();
+  let t = await msg('platform').innerText();
+  check('STORY-019 failure: data entry error, obligation not recorded', /outstanding balance cannot be more than the original amount/.test(t), t);
+  await fill('Outstanding balance (USD)', '12000000');
+  await page.getByRole('button', { name: 'Record obligation' }).click();
+  t = await msg('platform').innerText();
+  check('STORY-019 AC1: obligation recorded as the system of record (read back, hash confirmed)', /recorded as do107 in the system of record \(sor-do107, version 1\), read back and confirmed against SHA-256 [0-9a-f]{16}/.test(t), t);
+  // An update through the platform (Debt records management), then verification registers it as version 2.
+  await go('records');
+  await page.getByRole('button', { name: 'Update Sample Toll Revenue Notes, Series 2026' }).click();
+  await page.getByLabel('Outstanding balance (USD)').fill('11000000');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await go('platform');
+  await page.getByRole('button', { name: 'Verify the system of record' }).click();
+  t = await msg('platform').innerText();
+  const reg = await tableText('Register of debt obligations');
+  check('STORY-019 AC2: update reflected accurately and registered as a new linked version', /7 of 7 obligations consistent; registered audited changes made on other screens for do107/.test(t) && /Sample Toll Revenue Notes, Series 2026\s+sor-do107\s+2\s+2/.test(reg), t);
+  await page.getByRole('button', { name: 'Version history of Sample Toll Revenue Notes, Series 2026' }).click();
+  const hist = await tableText('Versions');
+  check('STORY-019 AC3: entries and updates logged with user and timestamp (version history with audit ids)', /2\s+Dec \d+, 2026, [\d:]+ [AP]M\s+Elena Ruiz\s+catch-up/.test(hist) && /1\s+Dec \d+, 2026, [\d:]+ [AP]M\s+Elena Ruiz\s+enter/.test(hist) && /au-\d+/.test(hist), hist.slice(0, 300));
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await shot('r2-STORY-019.png');
+  await reset();
+});

@@ -20,3 +20,4 @@ export * from './training.mjs';
 export * from './records.mjs';
 export * from './accounting.mjs';
 export * from './disclosure.mjs';
+export * from './registry.mjs';

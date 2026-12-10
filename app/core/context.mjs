@@ -34,6 +34,8 @@ export const PERMISSIONS = {
   'disclosure.view': ['debt manager', 'finance analyst', 'disclosure officer', 'auditor', 'administrator'],
   'disclosure.manage': ['disclosure officer', 'debt manager', 'administrator'],
   'disclosure.remind': ['disclosure officer', 'administrator', 'system job'],
+  'register.manage': ['debt manager', 'administrator'],
+  'register.verify': ['debt manager', 'finance analyst', 'auditor', 'administrator'],
   'docs.read': ['debt manager', 'finance analyst', 'disclosure officer', 'risk reviewer', 'auditor', 'administrator', 'vendor staff'],
 };
 
@@ -57,6 +59,8 @@ export const PERMISSION_LABELS = {
   'disclosure.view': 'view disclosure history',
   'disclosure.manage': 'record disclosure events',
   'disclosure.remind': 'run disclosure reminders',
+  'register.manage': 'register obligations in the system of record',
+  'register.verify': 'verify the system of record',
 };
 
 /** Non-person actors. They act only where a role above names them, and every action is still audited. */

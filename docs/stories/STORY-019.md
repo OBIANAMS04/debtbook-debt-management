@@ -33,8 +33,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.
-- [ ] Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.
-- [ ] Trust: The system logs all debt obligation entries and updates with user and timestamp.
+- [x] Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.
+- [x] Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.
+- [x] Trust: The system logs all debt obligation entries and updates with user and timestamp.
 
 When every box above is ticked, stop and show the demo.
