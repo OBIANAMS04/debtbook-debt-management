@@ -384,7 +384,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     <p class="tour-caption" id="tour-caption" aria-live="polite"><b class="tour-who is-obi" id="tour-who">OBI</b><span id="tour-line"></span></p>
     <ol class="tour-script" id="tour-script" aria-label="What OBI and Oge say here"></ol>
     <p class="tour-keys">Left and right arrows move, Space pauses, Esc closes.</p>
-    <p class="tour-hint" id="tour-hint" hidden>These are your browser's built-in voices. For natural, human-sounding voices, open this page in Microsoft Edge.</p>
+    <p class="tour-hint" id="tour-hint" hidden>No natural voice was found in this browser, so the tour shows captions without speech. Open this page in Microsoft Edge to hear OBI and Oge.</p>
   </div>
   <div class="tour-ctrl" id="tour-ctrl">
     <button type="button" id="tour-back">Back</button>
@@ -417,44 +417,40 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   const canSpeak = !!synth && typeof window.SpeechSynthesisUtterance === 'function';
   // Neural ("Natural"/"Online") voices sound human; Microsoft Edge has them, Chrome on Windows does not. First choice is
   // the Nigerian English pair, Abeo for OBI and Ezinne for Oge; then deep US baritones for OBI.
-  const MALE = ['abeo', 'christopher', 'guy', 'andrew', 'davis', 'brian', 'eric', 'roger', 'steffan', 'ryan', 'thomas'];
-  const OGE_NAMES = ['ezinne', 'ava', 'jenny', 'aria', 'emma'];
-  const FEMALE = /\b(ezinne|zira|susan|hazel|samantha|victoria|karen|aria|jenny|libby|sonia|emma|michelle|catherine|ava|emily|female)\b/i;
-  const NATURAL = /natural|online/i;
+  // Natural voices only (rule 2026-12-09): a speechSynthesis voice whose name says "Online (Natural)". OBI: Andrew or
+  // Guy, else another natural male; Oge: Ava, Emma, Jenny or Aria, else another natural female. Never Microsoft David or
+  // Zira and no robotic fallback: a speaker with no natural voice is shown in captions without speech.
+  const OBI_NAMES = ['andrew', 'guy', 'christopher', 'brian', 'davis', 'eric', 'roger', 'steffan', 'ryan', 'thomas'];
+  const OGE_NAMES = ['ava', 'emma', 'jenny', 'aria', 'michelle', 'libby', 'sonia'];
+  const NATURAL = /online \(natural\)/i;
+  const BANNED = /\b(david|zira)\b/i;
   const named = (v, n) => new RegExp('\\b' + n + '\\b', 'i').test(v.name || '');
-  let cast = { obi: null, oge: null, natural: false, obiPitch: 0.8, ogePitch: 1.15, obiRate: 0.92 };
+  let cast = { obi: null, oge: null, natural: false, obiPitch: 1, ogePitch: 1, obiRate: 0.95 };
   function pickVoices() {
     let all = [];
     try { all = (synth && synth.getVoices()) || []; } catch (e) { all = []; }
-    const en = all.filter((v) => /^en([-_]|$)/i.test(v.lang || ''));
-    const pool = en.length ? en : all;
-    let obi = null, natural = false;
-    for (const n of MALE) { obi = pool.find((v) => NATURAL.test(v.name) && named(v, n)); if (obi) { natural = true; break; } }
-    obi = obi || pool.find((v) => /google uk english male/i.test(v.name)) || pool.find((v) => /microsoft (david|mark)\b/i.test(v.name))
-      || pool.find((v) => !FEMALE.test(v.name)) || pool[0] || null;
-    let oge = null, ogeNatural = false;
-    for (const n of OGE_NAMES) { oge = pool.find((v) => v !== obi && NATURAL.test(v.name) && named(v, n)); if (oge) { ogeNatural = true; break; } }
-    oge = oge || pool.find((v) => v !== obi && /google us english/i.test(v.name)) || pool.find((v) => v !== obi && /zira/i.test(v.name))
-      || pool.find((v) => v !== obi && FEMALE.test(v.name)) || obi;
-    // Oge is always a female voice (standing rule 2026-11-24): with no female voice in the browser she takes OBI's voice
-    // at a raised pitch rather than another male voice.
-    // Deeper for OBI without sounding processed: neural voices take a small drop, built-in ones a larger one.
-    cast = { obi, oge, natural: natural && ogeNatural, obiPitch: natural ? 0.88 : 0.8, ogePitch: oge === obi ? 1.45 : 1.0, obiRate: natural ? 0.93 : 0.92 };
+    const pool = all.filter((v) => NATURAL.test(v.name || '') && !BANNED.test(v.name || '') && /^en([-_]|$)/i.test(v.lang || ''));
+    let obi = null, oge = null;
+    for (const n of OBI_NAMES) { obi = pool.find((v) => named(v, n)); if (obi) break; }
+    for (const n of OGE_NAMES) { oge = pool.find((v) => v !== obi && named(v, n)); if (oge) break; }
+    cast = { obi, oge, natural: !!(obi && oge), obiPitch: 1, ogePitch: 1, obiRate: 0.95 };
     const hint = $('tour-hint');
-    if (hint) hint.hidden = !canSpeak || !all.length || cast.natural;
+    if (hint) hint.hidden = cast.natural || !!window.__tourClips;
   }
   // Say the names as they are said natively: Obi is "OH-bee"; Oge (Igbo, "time") is "OH-geh" with a hard g, which
   // English voices read correctly from "Ogheh". Each swap keeps one word for one word, so word counts stay aligned.
-  const SAY = [[/\bOBI\b/g, 'Obi'], [/\bOGE\b|\bOge\b/g, 'Ogheh'], [/\bTxDOT\b/g, 'Tex-Dot']];
+  const SAY = [[/\bOBI\b/g, 'Obi'], [/\bOGE\b|\bOge\b/g, 'Ogheh'], [/\bTxDOT\b/g, 'Tex-Dot'], [/\bSOW\b/g, 'S.O.W.'], [/\bRFO\b/g, 'R.F.O.'], [/\bESBD\b/g, 'E.S.B.D.'], [/\bN-0?(\d+)\b/g, 'N-$1']];
   const speakable = (s) => SAY.reduce((t, r) => t.replace(r[0], r[1]), String(s || ''));
   if (canSpeak) {
     pickVoices();
     try { if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoices); else synth.onvoiceschanged = pickVoices; } catch (e) {}
   }
+  let clips = null, clipEl = null; // pre-recorded natural voices, loaded below
   let voiceOn = true;
   try { voiceOn = localStorage.getItem('tour-voice') !== 'off'; } catch (e) {}
   const paintVoice = () => {
-    if (!canSpeak) { btnVoice.textContent = 'No voice'; btnVoice.disabled = true; btnVoice.setAttribute('aria-pressed', 'false'); return; }
+    if (!canSpeak && !clips) { btnVoice.textContent = 'No voice'; btnVoice.disabled = true; btnVoice.setAttribute('aria-pressed', 'false'); return; }
+    btnVoice.disabled = false;
     btnVoice.textContent = voiceOn ? 'Voice on' : 'Voice off';
     btnVoice.setAttribute('aria-pressed', String(voiceOn));
   };
@@ -473,6 +469,14 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     return out.filter((l) => l.text);
   }
   const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  // ---- Pre-recorded natural voices: tour-audio/index.json next to the page lists one clip per line, spoken once by
+  // Edge's Andrew (OBI) and Ava (Oge) natural voices, so Chrome, Firefox and Safari hear the same voices as Edge.
+  // A clip is named by FNV-1a of "WHO|line" (tour-audio.mjs uses the same hash): a reworded line has no clip and falls
+  // back to live natural voices, then to captions only.
+  const fnv = (s) => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+  try { fetch('tour-audio/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') { clips = j; window.__tourClips = true; paintVoice(); const h = document.getElementById('tour-hint'); if (h) h.hidden = true; } }).catch(() => {}); } catch (e) {}
+  const clipFor = (line) => { if (!clips) return null; const k = fnv(line.who + '|' + clean(line.text)); return clips[k] ? { url: 'tour-audio/' + k + '.wav', secs: +clips[k] || 1 } : null; };
+  const stopClip = () => { if (clipEl) { try { clipEl.onended = clipEl.onplaying = clipEl.onerror = null; clipEl.pause(); } catch (e) {} } };
   const wordCount = (s) => (String(s || '').match(/\S+/g) || []).length;
   let bringing = false;
   const adapter = mode === 'deck' ? {
@@ -511,7 +515,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   const timers = new Set();
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
   const clearTimers = () => { timers.forEach((id) => clearTimeout(id)); timers.clear(); };
-  const cancelSpeech = () => { keepUtt = null; if (canSpeak) { try { synth.cancel(); } catch (e) {} } };
+  const cancelSpeech = () => { keepUtt = null; stopClip(); if (canSpeak) { try { synth.cancel(); } catch (e) {} } };
 
   // ---- Pacing. One clock per line (L) drives both the gauge and the pointer. Progress p (0..1) follows 'boundary'
   // events when the voice sends them, else a word-timing estimate: wpr words a second per unit of rate (2.6 at 0.95),
@@ -845,7 +849,29 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     // Glide (under 400 ms) to what the line names first; the click comes when the voice starts.
     L.sub = 0; anchor = L.subs[0].el; glide = { x: cx, y: cy, t0: performance.now() };
     if (!isTop() && n > 0) reveal(anchor);
-    if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
+    const clip = voiceOn ? clipFor(line) : null;
+    if (clip) clipLine(t, n, line, clip);
+    else if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
+  }
+  function clipLine(t, n, line, clip) {
+    stopClip();
+    if (canSpeak) { try { synth.cancel(); } catch (e) {} }
+    const a = clipEl || (clipEl = new Audio());
+    let began = false;
+    const fallback = () => { if (t !== tok) return; stopClip(); const t2 = ++tok; if (canSpeak && !speechBroken) speakLine(t2, n, line); else timerLine(t2, n, line); };
+    // Captions, spot-zoom and the progress bar run on the clip's own length, from the moment sound starts.
+    L.mode = 'timer'; L.t0 = performance.now() + 150; L.dur = clip.secs * 1000; L.p = 0; L.bw = -1;
+    a.onplaying = () => {
+      if (t !== tok || began) return;
+      began = true; L.t0 = performance.now();
+      if (isFinite(a.duration) && a.duration > 0) L.dur = a.duration * 1000;
+      click();
+    };
+    a.onended = () => { if (t === tok) lineDone(t, n); };
+    a.onerror = fallback;
+    a.src = clip.url;
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (!e || e.name !== 'AbortError') fallback(); }); } catch (e) { fallback(); }
+    later(() => { if (t === tok && !began) fallback(); }, 5000);
   }
   function timerLine(t, n, line) {
     L.mode = 'timer'; L.t0 = performance.now(); L.dur = Math.max(1200, line.text.length / READ_CPS * 1000); L.p = 0; L.bw = -1;
@@ -975,7 +1001,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   btnPause.addEventListener('click', () => setPaused(!paused));
   btnClose.addEventListener('click', end);
   btnVoice.addEventListener('click', () => {
-    if (!canSpeak) return;
+    if (!canSpeak && !clips) return;
     voiceOn = !voiceOn; speechBroken = false; paintVoice();
     try { localStorage.setItem('tour-voice', voiceOn ? 'on' : 'off'); } catch (e) {}
     if (running && !paused && phase === 'line') { tok++; clearTimers(); cancelSpeech(); playLine(lineIdx); }

@@ -552,7 +552,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     for (const n of OGE_NAMES) { oge = pool.find((v) => v !== obi && named(v, n)); if (oge) break; }
     cast = { obi, oge, natural: !!(obi && oge), obiPitch: 1, ogePitch: 1, obiRate: 0.95 };
     const hint = $('tour-hint');
-    if (hint) hint.hidden = cast.natural;
+    if (hint) hint.hidden = cast.natural || !!window.__tourClips;
   }
   // Say the names as they are said natively: Obi is "OH-bee"; Oge (Igbo, "time") is "OH-geh" with a hard g, which
   // English voices read correctly from "Ogheh". Each swap keeps one word for one word, so word counts stay aligned.
@@ -562,10 +562,12 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     pickVoices();
     try { if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoices); else synth.onvoiceschanged = pickVoices; } catch (e) {}
   }
+  let clips = null, clipEl = null; // pre-recorded natural voices, loaded below
   let voiceOn = true;
   try { voiceOn = localStorage.getItem('tour-voice') !== 'off'; } catch (e) {}
   const paintVoice = () => {
-    if (!canSpeak) { btnVoice.textContent = 'No voice'; btnVoice.disabled = true; btnVoice.setAttribute('aria-pressed', 'false'); return; }
+    if (!canSpeak && !clips) { btnVoice.textContent = 'No voice'; btnVoice.disabled = true; btnVoice.setAttribute('aria-pressed', 'false'); return; }
+    btnVoice.disabled = false;
     btnVoice.textContent = voiceOn ? 'Voice on' : 'Voice off';
     btnVoice.setAttribute('aria-pressed', String(voiceOn));
   };
@@ -584,6 +586,14 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     return out.filter((l) => l.text);
   }
   const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  // ---- Pre-recorded natural voices: tour-audio/index.json next to the page lists one clip per line, spoken once by
+  // Edge's Andrew (OBI) and Ava (Oge) natural voices, so Chrome, Firefox and Safari hear the same voices as Edge.
+  // A clip is named by FNV-1a of "WHO|line" (tour-audio.mjs uses the same hash): a reworded line has no clip and falls
+  // back to live natural voices, then to captions only.
+  const fnv = (s) => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+  try { fetch('tour-audio/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') { clips = j; window.__tourClips = true; paintVoice(); const h = document.getElementById('tour-hint'); if (h) h.hidden = true; } }).catch(() => {}); } catch (e) {}
+  const clipFor = (line) => { if (!clips) return null; const k = fnv(line.who + '|' + clean(line.text)); return clips[k] ? { url: 'tour-audio/' + k + '.wav', secs: +clips[k] || 1 } : null; };
+  const stopClip = () => { if (clipEl) { try { clipEl.onended = clipEl.onplaying = clipEl.onerror = null; clipEl.pause(); } catch (e) {} } };
   const wordCount = (s) => (String(s || '').match(/\S+/g) || []).length;
   let bringing = false;
   const adapter = mode === 'deck' ? {
@@ -622,7 +632,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   const timers = new Set();
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
   const clearTimers = () => { timers.forEach((id) => clearTimeout(id)); timers.clear(); };
-  const cancelSpeech = () => { keepUtt = null; if (canSpeak) { try { synth.cancel(); } catch (e) {} } };
+  const cancelSpeech = () => { keepUtt = null; stopClip(); if (canSpeak) { try { synth.cancel(); } catch (e) {} } };
 
   // ---- Pacing. One clock per line (L) drives both the gauge and the pointer. Progress p (0..1) follows 'boundary'
   // events when the voice sends them, else a word-timing estimate: wpr words a second per unit of rate (2.6 at 0.95),
@@ -956,7 +966,29 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     // Glide (under 400 ms) to what the line names first; the click comes when the voice starts.
     L.sub = 0; anchor = L.subs[0].el; glide = { x: cx, y: cy, t0: performance.now() };
     if (!isTop() && n > 0) reveal(anchor);
-    if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
+    const clip = voiceOn ? clipFor(line) : null;
+    if (clip) clipLine(t, n, line, clip);
+    else if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
+  }
+  function clipLine(t, n, line, clip) {
+    stopClip();
+    if (canSpeak) { try { synth.cancel(); } catch (e) {} }
+    const a = clipEl || (clipEl = new Audio());
+    let began = false;
+    const fallback = () => { if (t !== tok) return; stopClip(); const t2 = ++tok; if (canSpeak && !speechBroken) speakLine(t2, n, line); else timerLine(t2, n, line); };
+    // Captions, spot-zoom and the progress bar run on the clip's own length, from the moment sound starts.
+    L.mode = 'timer'; L.t0 = performance.now() + 150; L.dur = clip.secs * 1000; L.p = 0; L.bw = -1;
+    a.onplaying = () => {
+      if (t !== tok || began) return;
+      began = true; L.t0 = performance.now();
+      if (isFinite(a.duration) && a.duration > 0) L.dur = a.duration * 1000;
+      click();
+    };
+    a.onended = () => { if (t === tok) lineDone(t, n); };
+    a.onerror = fallback;
+    a.src = clip.url;
+    try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (!e || e.name !== 'AbortError') fallback(); }); } catch (e) { fallback(); }
+    later(() => { if (t === tok && !began) fallback(); }, 5000);
   }
   function timerLine(t, n, line) {
     L.mode = 'timer'; L.t0 = performance.now(); L.dur = Math.max(1200, line.text.length / READ_CPS * 1000); L.p = 0; L.bw = -1;
@@ -1087,7 +1119,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   btnPause.addEventListener('click', () => setPaused(!paused));
   btnClose.addEventListener('click', end);
   btnVoice.addEventListener('click', () => {
-    if (!canSpeak) return;
+    if (!canSpeak && !clips) return;
     voiceOn = !voiceOn; speechBroken = false; paintVoice();
     try { localStorage.setItem('tour-voice', voiceOn ? 'on' : 'off'); } catch (e) {}
     if (running && !paused && phase === 'line') { tok++; clearTimers(); cancelSpeech(); playLine(lineIdx); }
