@@ -16,7 +16,7 @@ The TxDOT Debt Management System build: 20 requirements, 19 plan stories in thre
 | Points | **76** | STORY-000 and STORY-900, both verified by the portal on 9 Dec |
 | Stories verified | **2 of 21** | 19 plan stories, plus STORY-000 and STORY-900 |
 | Checks | **26 + walk** | 26 unit tests pass; the demo's 26 screens and the Command Center's 9 tabs walked, none broken |
-| Proposal | **10 of 10** | Documents in draft v1 (P3), 24 typed needs open; P1 to P3 pushed, waiting on the portal to confirm |
+| Proposal | **10 of 10** | Documents revised after two review runs (package 61.5 → 73.4; pass mark 95); PDF package built; open needs are for Ali, Kes and Sharath |
 | Days to due date | **6** | Internal target Tuesday 15 Dec, 3:00 PM CT. ESBD shows 18 Dec after Addendum 1, unconfirmed |
 
 ## 2. Waiting on
@@ -59,7 +59,7 @@ Dates as `plan.json` gives them. Release r1 (Proposal) has no dates and no stori
 | second | **STORY-900** Build your connected demo | After STORY-000 | **Verified** 9 Dec by the portal, 38 points. 6 of 6 criteria. Demo: https://obianams04.github.io/debtbook-debt-management/demo/ |
 | prep | **PREP-1** Record your project introduction | Due 15 Dec | **Handed in** 9 Dec, marked complete by the portal. Practice-room take still to do |
 | r0 | 001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures | 4 to 5 Dec | **Past due**, not started |
-| r1 | Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done) | None in the plan | **Pushed 9 Dec:** P1 orientation, P2 client contact, P3 draft of all 10 documents. Not yet confirmed by the portal (the P stories are worked on the Tab Board) |
+| r1 | Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done) | None in the plan | **Pushed 9 Dec:** P1 orientation, P2 client contact, P3 draft of all 10 documents. **10 Dec:** P4 collection to Sharath drafted, P5 review runs 1 (61.5) and 2 (73.4), P6 QA checklist, P7 package built. Not yet confirmed by the portal (the P stories are worked on the Tab Board) |
 | r2 | 005 to 012 and 014 to 019: advanced analytics, security, compliance audit, AI scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the platform | 7 to 15 Dec | **Not started** |
 
 ## 5. Milestone 0 against its five criteria
@@ -82,7 +82,7 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 |---|---|---|
 | M0 | STORY-000: the Command Center, all nine tabs, verified by the portal | **Done 9 Dec** |
 | M1 | STORY-900, the connected demo (**verified 9 Dec**); the project introduction (**handed in 9 Dec**); P1 orientation, P2 client contact and P3 draft (**pushed 9 Dec**) | 10 Dec |
-| M2 | P4 needs answered, P5 six review checks, P6 human QA, P7 gold gate and hand-off to Sharath | 11 to 13 Dec |
+| M2 | P4 collection drafted; P5 review run 1 (61.5) and run 2 (73.4); P6 human QA checklist; P7 package builder (10 PDFs, compliance matrix, manifest); tours speak natural voices in Chrome. Gold gate and submission wait on Ali's answers | Done 10 Dec |
 | M3 | The Foundation stories (001 to 004, 013) and the demo recordings | 14 Dec |
 | M4 | P8: Ali's final sign-off and submission (only Ali marks it submitted) | 15 Dec |
 
@@ -181,7 +181,7 @@ Two more files are in `framework/screens/`: `outcomes.png` and `users.png`. The 
 - Milestone 0 presentation: https://obianams04.github.io/debtbook-debt-management/framework/presentations/m0/
 - Connected demo (sample data): https://obianams04.github.io/debtbook-debt-management/demo/
 - Introduction recording (1:19, natural voices): https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction ; kit in `framework/recordings/01-project-introduction/`
-- Proposal: P1 orientation `docs/proposal/P1-ORIENTATION.md` · P2 client contact `docs/proposal/P2-CLIENT-CONTACT.md` · P3 draft v1 `docs/proposal/draft-v1/` · open needs `docs/proposal/NEEDS.md` (all at https://github.com/OBIANAMS04/debtbook-debt-management/tree/main/docs/proposal)
+- Proposal: P1 orientation `docs/proposal/P1-ORIENTATION.md` · P2 client contact `docs/proposal/P2-CLIENT-CONTACT.md` · P3 draft v1 `docs/proposal/draft-v1/` · open needs `docs/proposal/NEEDS.md` · P4 collection `docs/proposal/P4-SHARATH-COLLECTION.md` · P5 review `docs/proposal/review/P5-judge-run-2.md` · P6 QA `docs/proposal/P6-HUMAN-QA.md` · P7 package `package/draft-v1/` (all at https://github.com/OBIANAMS04/debtbook-debt-management/tree/main/docs/proposal)
 - Solicitation: ESBD https://www.txsmartbuy.gov/esbd/601440000054425 · RFO text in the repo `docs/solicitation/RFO-601440000054425.md`
 - Portal: STORY-900 https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/STORY-900 · PREP-1 https://enterprise.colaberry.ai/portal/projects/workspace/344e2c49-ef38-4917-9782-13cfc9876236/PREP-1
 - GitHub repo: https://github.com/OBIANAMS04/debtbook-debt-management
