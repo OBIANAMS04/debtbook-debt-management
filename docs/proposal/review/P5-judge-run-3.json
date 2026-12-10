@@ -1,0 +1,393 @@
+{
+  "run": 3,
+  "judged_at": "2026-12-10",
+  "judge": "independent reviewer that did not write or revise the draft; method only taken from run 2, scores not anchored on it",
+  "judged_commit": "229c3c2",
+  "gate": {
+    "weighted_min": 95,
+    "check_min": 85
+  },
+  "weights": {
+    "coverage": 25,
+    "evaluator": 25,
+    "proof": 15,
+    "clarity": 15,
+    "format": 10,
+    "fact": 10
+  },
+  "documents": [
+    {
+      "file": "draft-v1/01-execution-of-response.md",
+      "scores": {
+        "coverage": 60,
+        "evaluator": 65,
+        "proof": 80,
+        "clarity": 86,
+        "format": 60,
+        "fact": 92
+      },
+      "weighted": 71.35,
+      "run2_weighted": 73.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-25"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-15",
+          "instruction": "Tie the form to RFO 12.1 (signed and dated) and III.07(a) (alterations initialed)."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/02-preferences-schedule.md",
+      "scores": {
+        "coverage": 45,
+        "evaluator": 62,
+        "proof": 70,
+        "clarity": 85,
+        "format": 60,
+        "fact": 88
+      },
+      "weighted": 64.8,
+      "run2_weighted": 65.95,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-18"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-07",
+          "instruction": "III.04 quotation altered (the RFO section sign replaced by the word Section inside quotation marks); quote around the citation."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/03-price-schedule.md",
+      "scores": {
+        "coverage": 35,
+        "evaluator": 60,
+        "proof": 80,
+        "clarity": 84,
+        "format": 55,
+        "fact": 92
+      },
+      "weighted": 63.05,
+      "run2_weighted": 63.2,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-19"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-08",
+          "instruction": "SOW 1.5.2 NOTE quotation has a full stop the RFO does not have."
+        },
+        {
+          "id": "submission",
+          "instruction": "Remove the internal pricing note at submission time."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/04-child-support-obligation-schedule.md",
+      "scores": {
+        "coverage": 45,
+        "evaluator": 62,
+        "proof": 70,
+        "clarity": 86,
+        "format": 60,
+        "fact": 92
+      },
+      "weighted": 65.35,
+      "run2_weighted": 65.95,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-16",
+        "N-25"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/05-approach-to-work.md",
+      "scores": {
+        "coverage": 76,
+        "evaluator": 70,
+        "proof": 68,
+        "clarity": 84,
+        "format": 80,
+        "fact": 93
+      },
+      "weighted": 76.6,
+      "run2_weighted": 78.05,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-26",
+        "N-29"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-01",
+          "instruction": "SOW 1.6.6: describe issue resolution and monitoring."
+        },
+        {
+          "id": "A-02",
+          "instruction": "SOW 1.2: describe Go-live and Support phases."
+        },
+        {
+          "id": "A-03",
+          "instruction": "IRSR table: add 4.6, 4.12 and the 4.10 personnel duty."
+        },
+        {
+          "id": "A-04",
+          "instruction": "Opening approach: say how, with SOW references."
+        },
+        {
+          "id": "A-05",
+          "instruction": "N-01 placeholder: cite Solicitation T&Cs II.02 brand identification."
+        },
+        {
+          "id": "A-06",
+          "instruction": "SOW 3 quotation: drop the added full stop."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/06-assumptions-schedule.md",
+      "scores": {
+        "coverage": 86,
+        "evaluator": 80,
+        "proof": 80,
+        "clarity": 90,
+        "format": 80,
+        "fact": 95
+      },
+      "weighted": 84.5,
+      "run2_weighted": 85.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-08",
+        "N-28"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-13",
+          "instruction": "Mark A8 with [PLACEHOLDER: N-28]."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/07-exceptions-schedule.md",
+      "scores": {
+        "coverage": 85,
+        "evaluator": 82,
+        "proof": 80,
+        "clarity": 90,
+        "format": 82,
+        "fact": 94
+      },
+      "weighted": 84.85,
+      "run2_weighted": 85.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-13"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-09",
+          "instruction": "RFO 11.2 quotation: quote it to the end of the sentence."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/08-delivery-method-schedule.md",
+      "scores": {
+        "coverage": 45,
+        "evaluator": 58,
+        "proof": 55,
+        "clarity": 85,
+        "format": 50,
+        "fact": 90
+      },
+      "weighted": 60.75,
+      "run2_weighted": 61.25,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-04",
+        "N-06",
+        "N-20"
+      ],
+      "revise_drafter": []
+    },
+    {
+      "file": "draft-v1/09-addenda.md",
+      "scores": {
+        "coverage": 40,
+        "evaluator": 58,
+        "proof": 75,
+        "clarity": 84,
+        "format": 60,
+        "fact": 88
+      },
+      "weighted": 63.15,
+      "run2_weighted": 64.65,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-21"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-10",
+          "instruction": "State the RFO due date 12/15 and I.03(a); 12/18 governs only once Addendum 1 is read."
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/10-ai-explanation.md",
+      "scores": {
+        "coverage": 84,
+        "evaluator": 80,
+        "proof": 74,
+        "clarity": 85,
+        "format": 80,
+        "fact": 92
+      },
+      "weighted": 82.05,
+      "run2_weighted": 82.6,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-10",
+        "N-11",
+        "N-27"
+      ],
+      "revise_drafter": [
+        {
+          "id": "A-11",
+          "instruction": "Point viii: say plainly where the data sits (SaaS, outside TxDOT systems, contiguous US)."
+        },
+        {
+          "id": "A-12",
+          "instruction": "Tie the IRSR 5.2 policy to the SOW 3.1 attachment Vendor AI policy."
+        }
+      ]
+    }
+  ],
+  "package": {
+    "scores": {
+      "coverage": 66,
+      "evaluator": 67,
+      "proof": 70,
+      "clarity": 85,
+      "format": 66,
+      "fact": 92
+    },
+    "weighted": 72.3,
+    "run2_weighted": 73.4,
+    "pass": false,
+    "fatal": [],
+    "human_input_only": [
+      "N-01",
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-05",
+      "N-06",
+      "N-07",
+      "N-08",
+      "N-09",
+      "N-10",
+      "N-11",
+      "N-13",
+      "N-14",
+      "N-15",
+      "N-16",
+      "N-17",
+      "N-18",
+      "N-19",
+      "N-20",
+      "N-21",
+      "N-22",
+      "N-23",
+      "N-25",
+      "N-26",
+      "N-27",
+      "N-28",
+      "N-29",
+      "N-30",
+      "transfer schedules onto TxDOT original forms (RFO Section 3)",
+      "go/no-go and submission"
+    ],
+    "new_needs": {
+      "N-29": "Experience and references: Colaberry and publisher delivery of debt-management software to public-sector issuers (RFO 14.3.2 line 426; SOW 1.6.7 line 1534)",
+      "N-30": "Confidential or proprietary marking under Solicitation T&Cs III.05 (line 788)"
+    },
+    "drafter_fixable": [
+      {
+        "id": "A-14",
+        "where": "scripts/build-proposal-package.mjs",
+        "instruction": "manifest open_needs: include every open need in NEEDS.md (N-22 pass/fail, N-23, N-27, N-28), not only placeholder needs."
+      }
+    ],
+    "top5_deductions": [
+      {
+        "rank": 1,
+        "need": "N-19",
+        "section": 3,
+        "weighted_points_lost": 27,
+        "rfo_line": 287
+      },
+      {
+        "rank": 2,
+        "need": "N-20",
+        "section": 8,
+        "weighted_points_lost": 25,
+        "rfo_line": 325
+      },
+      {
+        "rank": 3,
+        "need": "N-21",
+        "section": 9,
+        "weighted_points_lost": 24,
+        "rfo_line": 328
+      },
+      {
+        "rank": 4,
+        "need": "N-14, N-15, N-17",
+        "section": 1,
+        "weighted_points_lost": 22,
+        "rfo_line": 718
+      },
+      {
+        "rank": 5,
+        "need": "N-01",
+        "section": 5,
+        "weighted_points_lost": 12,
+        "rfo_line": 1534
+      }
+    ]
+  },
+  "fixes_applied_commit": null
+}
