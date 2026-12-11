@@ -3,13 +3,13 @@
   "project": "Debt Management System for TxDOT",
   "totals": {
     "stories_total": 21,
-    "stories_verified": 2,
+    "stories_verified": 21,
     "stories_submitted": 0,
-    "stories_in_progress": 19,
+    "stories_in_progress": 0,
     "stories_not_started": 0,
     "criteria_total": 68,
-    "criteria_passed": 11,
-    "points_awarded": 76
+    "criteria_passed": 68,
+    "points_awarded": 798
   },
   "stories": [
     {
@@ -117,19 +117,15 @@
       "notes": "Working in the demo with sample data. Domain core app/core/debts.mjs over a storage abstraction (memory for tests, localStorage in the browser). Failure paths: invalid data (ValidationError, audited), database connection failure (StoreUnavailableError, nothing written), unauthorized/deactivated account (refused and audited).",
       "updated_at": "2026-12-10T09:06:30.680Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a new debt record, when I enter the details, then the system saves it correctly.",
-          "Given an existing debt record, when I update the payment schedule, then the system reflects the changes.",
-          "Trust: All changes to debt records are logged for audit purposes."
-        ]
+        "verified_at": "2026-12-10T09:06:59.680Z",
+        "commit_sha": "41e1fb92ef0bba76af3d36edf455eb7ca698a95b",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/41e1fb92ef0bba76af3d36edf455eb7ca698a95b",
+        "commit_at": "2026-12-10T09:06:32Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -166,19 +162,15 @@
       "notes": "Rules-based, deterministic stand-in for the AI model (coverage, rate exposure, maturity concentration, payment history); no external AI service is called. Every result is advisory and awaits a risk reviewer (human in the loop). Model failure reported per debt and audited; unauthorized access refused and audited. Coverage ratio and rate type are invented sample inputs added in app/core/seed.mjs (SAMPLE_RISK_INPUTS).",
       "updated_at": "2026-12-10T09:06:33.246Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given historical debt data, when I run the AI analysis, then the system provides risk assessments.",
-          "Given incomplete data, when I run the AI analysis, then the system alerts me to missing information.",
-          "Trust: AI analysis results are logged with timestamps and user IDs."
-        ]
+        "verified_at": "2026-12-10T09:06:59.734Z",
+        "commit_sha": "ca1ad0f12d26b4e03b14a5b1cea677165d61fa52",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/ca1ad0f12d26b4e03b14a5b1cea677165d61fa52",
+        "commit_at": "2026-12-10T09:06:33Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -214,19 +206,15 @@
       "notes": "Working in the demo. Failure paths: data retrieval error (store unavailable, nothing stored), unauthorized report access (refused and audited).",
       "updated_at": "2026-12-10T09:06:34.041Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given debt data, when I generate a report, then the system displays key metrics.",
-          "Given no data, when I generate a report, then the system indicates no data available.",
-          "Trust: Report generation is logged with user details."
-        ]
+        "verified_at": "2026-12-10T09:06:59.763Z",
+        "commit_sha": "6620ce8a8420ebd6436afd648f5b1d1a8ab33a99",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/6620ce8a8420ebd6436afd648f5b1d1a8ab33a99",
+        "commit_at": "2026-12-10T09:06:34Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -262,19 +250,15 @@
       "notes": "The TxDOT endpoint is SIMULATED, in this repo (createSimulatedTxdotEndpoint); no real TxDOT system is connected. Adapter has an explicit timeout per call and capped retries (0-5); only transient failures are retried.",
       "updated_at": "2026-12-10T09:06:34.900Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given the TxDOT financial systems are available, when I initiate integration, then the system should connect and synchronize debt data.",
-          "Given a failure in integration, when I check the logs, then I should see detailed error messages.",
-          "Trust: The system logs all integration attempts with timestamps and outcomes."
-        ]
+        "verified_at": "2026-12-10T09:06:59.795Z",
+        "commit_sha": "cf25dfe5769cf42d28052f95fb505df3685a8284",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/cf25dfe5769cf42d28052f95fb505df3685a8284",
+        "commit_at": "2026-12-10T09:06:35Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -314,19 +298,15 @@
       "notes": "Plain deterministic arithmetic over the sample debt book; no AI and no external service. The fiscal-year trend counts scheduled lines only (the sample schedules are sparse) and says so; the forecasting dashboard (STORY-009/011) projects the rest. Working in the demo, not in production.",
       "updated_at": "2026-12-10T10:08:54.668Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given debt data, when I apply advanced analytics, then the system provides detailed insights.",
-          "Given incomplete data, when I apply analytics, then the system highlights data gaps.",
-          "Trust: Advanced analytics usage is logged with user actions."
-        ]
+        "verified_at": "2026-12-10T10:09:22.744Z",
+        "commit_sha": "7d8a174c4c40f51e5920595bc165c7b85c69a1fd",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/7d8a174c4c40f51e5920595bc165c7b85c69a1fd",
+        "commit_at": "2026-12-10T10:08:58Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -367,19 +347,15 @@
       "notes": "Working in the demo, not in production, and not certified against any TxDOT or other standard. Encryption is real AES-GCM-256 (WebCrypto) with a random per-session key that is never stored; the far end is the simulated ledger in this repo. Production would add TLS and managed keys; that is not shown here. Runs headless; the Security events screen only monitors it.",
       "updated_at": "2026-12-10T10:02:03.028Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a data access request, when it is unauthorized, then the system denies access.",
-          "Given a data transmission, when it occurs, then it is encrypted.",
-          "Trust: All security events are logged for audit purposes."
-        ]
+        "verified_at": "2026-12-10T10:02:29.700Z",
+        "commit_sha": "4311cf1ea6275d12673be7f5876d147597204f28",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/4311cf1ea6275d12673be7f5876d147597204f28",
+        "commit_at": "2026-12-10T10:02:07Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -417,19 +393,15 @@
       "notes": "Working in the demo, not in production. Auditors and administrators conduct audits (the demo has no separate compliance-officer role). The 'Simulate an unaudited change' button is a labelled test that writes straight to the browser's data store so the missing-audit-data check can be seen catching it.",
       "updated_at": "2026-12-10T10:05:04.926Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given an audit request, when it is initiated, then the system generates a compliance report.",
-          "Given missing audit data, when a report is generated, then the system flags the issue.",
-          "Trust: Audit reports are logged with timestamps and user IDs."
-        ]
+        "verified_at": "2026-12-10T10:05:29.367Z",
+        "commit_sha": "489ccd5a221a1c27b35bf05dae7a5a203dcc51c6",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/489ccd5a221a1c27b35bf05dae7a5a203dcc51c6",
+        "commit_at": "2026-12-10T10:05:07Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -469,19 +441,15 @@
       "notes": "\"AI analysis\" here is a transparent, deterministic rules-based stand-in for the AI model (evidence matching on the response text); no external AI service is called. Every score is advisory and a person resolves ties. The demo has no procurement-officer role: finance analysts and debt managers evaluate, debt managers and administrators resolve ties. Sample firms C, D and E are fictional. Working in the demo, not in production.",
       "updated_at": "2026-12-10T10:12:09.267Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a submission, when it is evaluated, then the system assigns a score based on AI analysis.",
-          "Given a tie in scores, when it occurs, then the system highlights the tie for manual resolution.",
-          "Trust: Scoring activities are logged with user details and timestamps."
-        ]
+        "verified_at": "2026-12-10T10:12:37.378Z",
+        "commit_sha": "d04cb46bcfbd698b7603fed7e3d89f4595aa42d0",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/d04cb46bcfbd698b7603fed7e3d89f4595aa42d0",
+        "commit_at": "2026-12-10T10:12:12Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -519,19 +487,15 @@
       "notes": "\"AI analytics\" here is a transparent, deterministic projection that stands in for the AI forecasting model; no external AI service is called. \"Accurate\" means: scheduled lines reproduced exactly, projected interest correct to the cent on the stated method, and principal reconciling to the balance; it is not a market forecast (variable rates are held at today's rate and the forecast says so). Every forecast is advisory and held for review by a second person. Working in the demo, not in production.",
       "updated_at": "2026-12-10T10:15:15.115Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given historical debt data, when I run forecasting, then the system provides accurate projections.",
-          "Given incomplete data, when forecasting is attempted, then the system alerts to data gaps.",
-          "Trust: Forecasting results are logged with user actions and timestamps."
-        ]
+        "verified_at": "2026-12-10T10:15:41.733Z",
+        "commit_sha": "1db8f029e93f97d5032001f4c2dadcb3d23ec403",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/1db8f029e93f97d5032001f4c2dadcb3d23ec403",
+        "commit_at": "2026-12-10T10:15:18Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -572,19 +536,15 @@
       "notes": "Lifecycle stages draft -> active -> paid off -> closed; issuance goes through recordIssuance so the repayment schedule is generated with it. Debt managers and administrators change lifecycles; finance analysts, disclosure officers, risk reviewers, auditors and administrators can view them. Sample data; working in the demo, not in production.",
       "updated_at": "2026-12-10T20:41:03.910Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a new debt issuance, when it is recorded, then the system tracks its lifecycle.",
-          "Given a debt repayment, when it is scheduled, then the system updates the schedule accurately.",
-          "Trust: All lifecycle events are logged for audit purposes."
-        ]
+        "verified_at": "2026-12-10T20:41:32.150Z",
+        "commit_sha": "9c65d0239b74d6b960d231166bd1f212ab69541e",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/9c65d0239b74d6b960d231166bd1f212ab69541e",
+        "commit_at": "2026-12-10T20:41:14Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -624,19 +584,15 @@
       "notes": "Deterministic arithmetic on the STORY-009 projection method (a stand-in for the AI forecasting model; no external AI service). Variable rates are held at today's rate except in the stated rate-shock sensitivity. Advisory: a person decides. The demo has no financial-planner role: finance analysts, debt managers and administrators generate forecasts. scripts/verify-r2-chrome.cjs is the real-Chrome check for the Release 2 screens. Working in the demo, not in production.",
       "updated_at": "2026-12-10T20:35:05.368Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given debt data, when I generate forecasts, then the system provides detailed analyses.",
-          "Given missing data, when forecasts are generated, then the system flags the issue.",
-          "Trust: Forecast generation is logged with user details and timestamps."
-        ]
+        "verified_at": "2026-12-10T20:35:23.348Z",
+        "commit_sha": "40bbfaf4b9ef3352d6a2fc4567e2193a75abf2f0",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/40bbfaf4b9ef3352d6a2fc4567e2193a75abf2f0",
+        "commit_at": "2026-12-10T20:35:05Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -688,19 +644,15 @@
       "notes": "'Participants understand system usage' is evidenced by the knowledge check (3 of 4), not assumed. The demo has no training-coordinator role: administrators act as trainers. Session dates, attendees and delivery format are proposed for TxDOT to agree (docs/training/README.md). Sample data; working in the demo, not in production.",
       "updated_at": "2026-12-10T20:46:25.129Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a training session, when it is conducted, then participants understand system usage.",
-          "Given a documentation request, when it is made, then the system provides tailored guides.",
-          "Trust: Training sessions and documentation access are logged with user details."
-        ]
+        "verified_at": "2026-12-10T20:46:43.161Z",
+        "commit_sha": "fb7f7d17f493e471efa5e2c99453f7da5fcdf1aa",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/fb7f7d17f493e471efa5e2c99453f7da5fcdf1aa",
+        "commit_at": "2026-12-10T20:46:25Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -738,19 +690,15 @@
       "notes": "Working in the demo. Reminders are in-app only (no email leaves the workspace). If the audit entry cannot be written, the change is not made (single all-or-nothing write).",
       "updated_at": "2026-12-10T09:06:36.055Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a new bond issuance, when I enter the details, then the system should track and schedule payments.",
-          "Given a scheduled payment, when it is due, then the system should automate the financial reporting.",
-          "Trust: The system logs all bond issuance and payment activities with audit history."
-        ]
+        "verified_at": "2026-12-10T09:06:59.852Z",
+        "commit_sha": "0cd2d8b9f0e2476da021492fa6ba55f78035776f",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/0cd2d8b9f0e2476da021492fa6ba55f78035776f",
+        "commit_at": "2026-12-10T09:06:38Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -799,19 +747,15 @@
       "notes": "'Streamline' is shown as one step producing all five audit sections that would otherwise be pulled separately; it is not a timed productivity claim. When the data store is down the failed attempt cannot be written to the audit trail (it lives in the same store); the message says so. Sample data; working in the demo, not in production.",
       "updated_at": "2026-12-10T20:50:20.593Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given existing debt records, when I update them, then the system should reflect changes accurately.",
-          "Given an audit preparation task, when I generate reports, then the system should streamline the process.",
-          "Trust: The system logs all updates to debt records with user and timestamp."
-        ]
+        "verified_at": "2026-12-10T20:50:41.948Z",
+        "commit_sha": "aae7d87db169725d113e386ad48e151408c9c4a4",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/aae7d87db169725d113e386ad48e151408c9c4a4",
+        "commit_at": "2026-12-10T20:50:20Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -860,19 +804,15 @@
       "notes": "'Complies with GASB' is checked against the specific elements named in GASB_SCOPE (GASB 34 changes in long-term debt, GASB 38 requirements to maturity and variable-rate assumption, GASB 88 separate direct borrowings); it is reporting support, not an auditor's opinion or a full set of note disclosures. Classifying loans as direct borrowings is a demo assumption for TxDOT to confirm. Beginning balance is derived from today's balance and in-year activity. Sample data; working in the demo, not in production.",
       "updated_at": "2026-12-10T20:53:56.368Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given debt accounting data, when I initiate schedule automation, then the system should generate schedules automatically.",
-          "Given a GASB reporting requirement, when I generate the report, then it should comply with GASB standards.",
-          "Trust: The system logs all schedule generations and report outputs with compliance checks."
-        ]
+        "verified_at": "2026-12-10T20:54:14.789Z",
+        "commit_sha": "7d429ec6b22876c4babd11df6793ad9fc6f1febc",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/7d429ec6b22876c4babd11df6793ad9fc6f1febc",
+        "commit_at": "2026-12-10T20:53:56Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -923,19 +863,15 @@
       "notes": "Response targets (P1 1 h to P4 72 h) and the update procedure are PROPOSED terms for TxDOT to choose, not commitments; the TxDOT change-approval (CAB) procedure is to be agreed, so the demo only requires a reference. Updates are a sample catalogue of data migrations applied inside the demo store; failure drills simulate downtime and a bad patch. Vendor staff act as the support provider. Working in the demo on sample data, not in production.",
       "updated_at": "2026-12-10T21:05:59.360Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a system update is available, when I apply it, then the system should update without errors.",
-          "Given a system issue, when I request support, then I should receive timely assistance.",
-          "Trust: The system logs all updates and support interactions with timestamps."
-        ]
+        "verified_at": "2026-12-10T21:06:28.902Z",
+        "commit_sha": "7f5bf147b000a161ddae823cf756abe324dba1e3",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/7f5bf147b000a161ddae823cf756abe324dba1e3",
+        "commit_at": "2026-12-10T21:06:09Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -983,19 +919,15 @@
       "notes": "The documents are the four sample documentation items from the demo spec, with sample text; the user guide's sections come from the same screen list the app shows. The 5-day update target is PROPOSED, not a commitment. The demo has no documentation-specialist role: document owners and administrators save versions. The SHA-256 chain makes changes outside version control detectable in the demo; it is not a certified document-management system. Working in the demo on sample data, not in production.",
       "updated_at": "2026-12-10T21:10:27.707Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a new system feature, when I access the documentation, then it should be complete and up-to-date.",
-          "Given outdated documentation, when I report it, then it should be updated promptly.",
-          "Trust: The system logs all documentation updates with version control."
-        ]
+        "verified_at": "2026-12-10T21:10:56.538Z",
+        "commit_sha": "7e44445ed836225b18fec84f036e349f84e6e486",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/7e44445ed836225b18fec84f036e349f84e6e486",
+        "commit_at": "2026-12-10T21:10:37Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -1043,19 +975,15 @@
       "notes": "Reminders are delivered as in-app notices in the demo; no email is sent and there is no EMMA connection (filing references are free text). The reminder stages (30/7/1 days and overdue) are a demo choice for TxDOT to confirm. Sample data; working in the demo, not in production.",
       "updated_at": "2026-12-10T20:56:56.628Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a disclosure requirement, when it is due, then the system should send automated reminders.",
-          "Given a disclosure event, when it is logged, then the system should maintain an audit history.",
-          "Trust: The system logs all disclosure activities with timestamps and user actions."
-        ]
+        "verified_at": "2026-12-10T20:57:15.781Z",
+        "commit_sha": "b2184998b9d74a3e2c9adbe9b1821eb29761c307",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/b2184998b9d74a3e2c9adbe9b1821eb29761c307",
+        "commit_at": "2026-12-10T20:56:56Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
@@ -1104,19 +1032,15 @@
       "notes": "The hash chain makes changes outside the platform and rewritten history detectable in the demo; it is not a certified ledger. The TxDOT ledger copy column compares with the simulated endpoint's last sync. Sample data; working in the demo, not in production.",
       "updated_at": "2026-12-10T20:59:50.264Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "Given a debt obligation, when I enter it into the platform, then it should be recorded as the system of record.",
-          "Given an update to a debt obligation, when I make changes, then the system should reflect them accurately.",
-          "Trust: The system logs all debt obligation entries and updates with user and timestamp."
-        ]
+        "verified_at": "2026-12-10T21:00:11.395Z",
+        "commit_sha": "1feabca25d5121c9337a97a8b0cb3e2c33e0da70",
+        "commit_url": "https://github.com/OBIANAMS04/debtbook-debt-management/commit/1feabca25d5121c9337a97a8b0cb3e2c33e0da70",
+        "commit_at": "2026-12-10T20:59:50Z",
+        "points_awarded": 38,
+        "outstanding": []
       }
     },
     {
