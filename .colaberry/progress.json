@@ -1109,15 +1109,18 @@
       "criteria": [
         {
           "text": "Given the gov project, When R1 opens, Then P1 is unblocked and points to the Command Center and the connected demo already built in R0.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/P1-ORIENTATION.md Section 1 links the Command Center (STORY-000, verified) and the connected demo (STORY-900, verified) built in R0; framework/screens/r0-STORY-000.png."
         },
         {
           "text": "Given the solicitation blueprint, When I read it, Then I can name the scoring rubric, the required forms, and the page limits before any drafting.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/P1-ORIENTATION.md Sections 2-4: rubric (pass/fail, then 80 SOW approach / 20 pricing), the 10 required documents (RFO Section 13), page limits: none stated in the RFO."
         },
         {
           "text": "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit.",
-          "passed": true
+          "passed": true,
+          "evidence": "Every rubric line, form and limit in P1-ORIENTATION.md cites a section of docs/solicitation/RFO-601440000054425.md; open questions are needs (N-21, N-22, N-23), not guesses."
         }
       ],
       "files_touched": [
@@ -1126,7 +1129,7 @@
       ],
       "tests_added": [],
       "notes": "Orientation from the real RFO 601440000054425: rubric = pass/fail then 80 (SOW approach) / 20 (pricing); 10 required documents (RFO s13); no page limits stated. ESBD shows Addendum 1 and a 12/18 due date; internal target stays 12/15.",
-      "updated_at": "2026-12-10T01:01:13.825Z"
+      "updated_at": "2026-12-11T11:54:15.382Z"
     },
     {
       "id": "STORY-P2",
@@ -1135,19 +1138,23 @@
       "criteria": [
         {
           "text": "Given the solicitation, When I identify the client contact, Then I use ONLY the contract-managing contact whose information is included, and never anyone else at the client.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/P2-CLIENT-CONTACT.md Section 1: the only contact used is the Purchasing Contact named in RFO 8.1."
         },
         {
           "text": "Given the pursuit is active, When I engage the client, Then I email the authorized contact at least once, as a DRAFT held for Ali, never auto-sent.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/P2-CLIENT-CONTACT.md Section 2: one email drafted and held for Ali (need N-24); nothing sent."
         },
         {
           "text": "Given the client holds a meeting, When one is scheduled, Then I bring a prepared set of questions to ask.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/P2-CLIENT-CONTACT.md Section 3: prepared questions for a client meeting."
         },
         {
           "text": "Trust: the only external person contacted about this pursuit is the one authorized client contact, and every outreach is a draft Ali approves before it is sent.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/P2-CLIENT-CONTACT.md Section 4: no one else at TxDOT contacted; every outreach waits for Ali (N-24)."
         }
       ],
       "files_touched": [
@@ -1155,7 +1162,7 @@
       ],
       "tests_added": [],
       "notes": "Single contact: the Purchasing Contact named in RFO 8.1. One email drafted and held for Ali (N-24); 11 meeting questions. Nothing sent.",
-      "updated_at": "2026-12-10T01:07:24.203Z"
+      "updated_at": "2026-12-11T11:54:15.382Z"
     },
     {
       "id": "STORY-P3",
@@ -1164,15 +1171,18 @@
       "criteria": [
         {
           "text": "Given the blueprint, When I build the draft, Then every required section has a grounded draft or an explicit [PLACEHOLDER].",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/draft-v1/: all 10 documents required by RFO Section 13 drafted; gaps marked [PLACEHOLDER: N-xx]."
         },
         {
           "text": "Given a missing fact, When a section needs it, Then it becomes a [PLACEHOLDER] and a typed need, never a guess.",
-          "passed": true
+          "passed": true,
+          "evidence": "docs/proposal/NEEDS.md: every [PLACEHOLDER: N-xx] is a typed need (fact, decision, file, signature, approval, confirm_rule, setting)."
         },
         {
           "text": "Trust: every claim in the draft traces to a cited source; nothing is fabricated to fill a gap.",
-          "passed": true
+          "passed": true,
+          "evidence": "Independent reviews docs/proposal/review/P5-judge-run-3.md and run-4.md: fact check 92+ on every document, no fabrication finding."
         }
       ],
       "files_touched": [
@@ -1181,7 +1191,146 @@
       ],
       "tests_added": [],
       "notes": "Draft v1: 10 documents per RFO s13, Section 5 in SOW order, Section 10 AI points i-xii; 21 placeholders map to typed needs N-01..N-24.",
-      "updated_at": "2026-12-10T01:07:24.649Z"
+      "updated_at": "2026-12-11T11:54:15.382Z"
+    },
+    {
+      "id": "STORY-P4",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the draft, When needs are aggregated, Then each open item is typed (fact, decision, file, signature, approval, confirm_rule, setting) and routed to Sharath or Ali.",
+          "passed": true,
+          "evidence": "docs/proposal/NEEDS.md: each N-xx has a Type and a Routed-to column (Sharath, Ali or Kes); the nine Sharath items are drafted as one request in docs/proposal/P4-SHARATH-COLLECTION.md."
+        },
+        {
+          "text": "Given Sharath answers a need, When the answer lands, Then the need resolves and the draft updates from it.",
+          "passed": false,
+          "evidence": "Not yet: the request to Sharath goes out from the SYNAPSE collection form, which opens after P3 verifies. No answer has landed."
+        },
+        {
+          "text": "Trust: a need is never silently closed without a real answer, and a signature or approval is never synthesized.",
+          "passed": true,
+          "evidence": "NEEDS.md: every need is still open except N-12, withdrawn with its reason recorded; signatures N-15/N-21 and approvals N-19/N-24 are left for Ali."
+        }
+      ],
+      "files_touched": [
+        "docs/proposal/NEEDS.md",
+        "docs/proposal/P4-SHARATH-COLLECTION.md"
+      ],
+      "tests_added": [],
+      "notes": "Needs typed and routed; waiting on Sharath and Ali for answers.",
+      "updated_at": "2026-12-11T11:54:15.382Z"
+    },
+    {
+      "id": "STORY-P5",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the assembled draft, When the judge runs, Then each of the six checks reports a score (coverage, evaluator, proof, clarity, format, fact).",
+          "passed": true,
+          "evidence": "docs/proposal/review/P5-judge-run-1..4.json: every document scored on all six checks, weighted 25/25/15/15/10/10."
+        },
+        {
+          "text": "Given a check below gate, When I revise, Then only the failing sections change, up to the iteration cap; pass is weighted >= 95 with no check < 85, no fatal finding, and no open gap.",
+          "passed": false,
+          "evidence": "Not yet: latest independent run 4 = 72.15 package; open gaps are needs only Ali, Kes or Sharath can answer."
+        },
+        {
+          "text": "Trust: the scores are the independent judge's, never self-asserted by the drafter.",
+          "passed": true,
+          "evidence": "Run 4 judged by a reviewer that did not write the draft (P5-judge-run-4.json \"judge\" field)."
+        }
+      ],
+      "files_touched": [
+        "docs/proposal/review/"
+      ],
+      "tests_added": [],
+      "notes": "Gate not passed yet; blocked on open needs.",
+      "updated_at": "2026-12-11T11:54:15.382Z"
+    },
+    {
+      "id": "STORY-P6",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given a passing draft, When QA runs, Then a human QA checklist is completed and recorded against the package.",
+          "passed": false,
+          "evidence": "Checklist written (docs/proposal/P6-HUMAN-QA.md); waits for a passing draft and a person to complete it."
+        },
+        {
+          "text": "Given a QA item fails, When it is raised, Then it returns to P5 revision before the go decision.",
+          "passed": false,
+          "evidence": "Not run yet."
+        },
+        {
+          "text": "Trust: QA is a person's recorded sign-off, not an AI claim of readiness.",
+          "passed": false,
+          "evidence": "No sign-off recorded; none will be written by AI."
+        }
+      ],
+      "files_touched": [
+        "docs/proposal/P6-HUMAN-QA.md"
+      ],
+      "tests_added": [],
+      "notes": "Checklist ready for a person.",
+      "updated_at": "2026-12-11T11:54:15.382Z"
+    },
+    {
+      "id": "STORY-P7",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given QA is complete, When the go decision is made, Then one human go/no-go gates the whole package (separation of duties from the drafter).",
+          "passed": false,
+          "evidence": "package/draft-v1/manifest.json go_decision is null; only a person sets it."
+        },
+        {
+          "text": "Given a go, When the package assembles, Then it produces the PDFs, the sealed price file, the compliance matrix, and the manifest, marked DRAFT / NOT FOR SUBMISSION until a human submits.",
+          "passed": false,
+          "evidence": "The builder already produces all four, marked DRAFT / NOT FOR SUBMISSION (package/draft-v1/), but no go decision has been made."
+        },
+        {
+          "text": "Trust: no package is marked submission-ready without the recorded human go decision.",
+          "passed": true,
+          "evidence": "manifest.json status stays \"DRAFT / NOT FOR SUBMISSION\" while go_decision is null; the script never sets it."
+        }
+      ],
+      "files_touched": [
+        "package/draft-v1/"
+      ],
+      "tests_added": [],
+      "notes": "Waits for the human go decision.",
+      "updated_at": "2026-12-11T11:54:15.382Z"
+    },
+    {
+      "id": "STORY-P8",
+      "release": "r1",
+      "acceptance_total": 3,
+      "criteria": [
+        {
+          "text": "Given the human has submitted to the portal, When I mark the pursuit submitted, Then it is a deliberate, recorded human action with the submission date.",
+          "passed": false,
+          "evidence": "Nothing submitted."
+        },
+        {
+          "text": "Given no human submission yet, When nothing has been filed, Then the pursuit is not marked submitted.",
+          "passed": true,
+          "evidence": "Nothing is marked submitted anywhere in the repo; manifest.json status is DRAFT / NOT FOR SUBMISSION."
+        },
+        {
+          "text": "Trust: the system never claims a submission that a human did not actually make.",
+          "passed": true,
+          "evidence": "No submission claim exists in the repo, framework or Basecamp posts."
+        }
+      ],
+      "files_touched": [],
+      "tests_added": [],
+      "notes": "Not submitted.",
+      "updated_at": "2026-12-11T11:54:15.382Z"
     }
   ]
 }
