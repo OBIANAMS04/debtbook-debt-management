@@ -1,0 +1,387 @@
+{
+  "run": 4,
+  "judged_at": "2026-12-10",
+  "judged_commit": "ec874d4",
+  "judge": "independent reviewer that did not write the draft; method from run 3, documents read fresh, run 3 scores not used as a starting point",
+  "context": "Demo build finished: 21 of 21 build stories verified by the Colaberry portal on 2026-12-10. Working prototype on sample data; not deployed, not the proposed platform, not connected to TxDOT.",
+  "gate": {
+    "weighted_min": 95,
+    "check_min": 85
+  },
+  "weights": {
+    "coverage": 25,
+    "evaluator": 25,
+    "proof": 15,
+    "clarity": 15,
+    "format": 10,
+    "fact": 10
+  },
+  "package_method": "mean of the ten documents on each check, then weighted; not directly comparable with run 3 package figure",
+  "documents": [
+    {
+      "file": "draft-v1/01-execution-of-response.md",
+      "run4": {
+        "scores": {
+          "coverage": 60,
+          "evaluator": 65,
+          "proof": 80,
+          "clarity": 87,
+          "format": 60,
+          "fact": 93
+        },
+        "weighted": 71.6
+      },
+      "run3_weighted": 71.35,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-25"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/02-preferences-schedule.md",
+      "run4": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 62,
+          "proof": 70,
+          "clarity": 86,
+          "format": 60,
+          "fact": 92
+        },
+        "weighted": 65.35
+      },
+      "run3_weighted": 64.8,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-18"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/03-price-schedule.md",
+      "run4": {
+        "scores": {
+          "coverage": 35,
+          "evaluator": 60,
+          "proof": 80,
+          "clarity": 85,
+          "format": 55,
+          "fact": 93
+        },
+        "weighted": 63.3
+      },
+      "run3_weighted": 63.05,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-19"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/04-child-support-obligation-schedule.md",
+      "run4": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 62,
+          "proof": 70,
+          "clarity": 86,
+          "format": 60,
+          "fact": 92
+        },
+        "weighted": 65.35
+      },
+      "run3_weighted": 65.35,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-16",
+        "N-25"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/05-approach-to-work.md",
+      "run4": {
+        "scores": {
+          "coverage": 78,
+          "evaluator": 72,
+          "proof": 66,
+          "clarity": 84,
+          "format": 80,
+          "fact": 92
+        },
+        "weighted": 77.2
+      },
+      "run3_weighted": 76.6,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-26",
+        "N-29"
+      ],
+      "writing_fixes": [
+        {
+          "id": "B-01",
+          "instruction": "Use the finished prototype as evidence of approach, story by story, labelled as a working prototype on sample data"
+        },
+        {
+          "id": "B-02",
+          "instruction": "Tell the clickable demo from the working prototype; update the draft README"
+        },
+        {
+          "id": "B-03",
+          "instruction": "Answer the last sentence of SOW 1"
+        },
+        {
+          "id": "B-04",
+          "instruction": "Address SOW 4.4 FLSA"
+        },
+        {
+          "id": "B-05",
+          "instruction": "IRSR 4.12(b) television equipment"
+        },
+        {
+          "id": "B-06",
+          "instruction": "SOW 1.7: 1.7.6 is checked at go-live, not in the pilot"
+        }
+      ]
+    },
+    {
+      "file": "draft-v1/06-assumptions-schedule.md",
+      "run4": {
+        "scores": {
+          "coverage": 86,
+          "evaluator": 80,
+          "proof": 80,
+          "clarity": 90,
+          "format": 82,
+          "fact": 95
+        },
+        "weighted": 84.7
+      },
+      "run3_weighted": 84.5,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-08",
+        "N-28"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/07-exceptions-schedule.md",
+      "run4": {
+        "scores": {
+          "coverage": 85,
+          "evaluator": 82,
+          "proof": 80,
+          "clarity": 90,
+          "format": 82,
+          "fact": 94
+        },
+        "weighted": 84.85
+      },
+      "run3_weighted": 84.85,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-13"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/08-delivery-method-schedule.md",
+      "run4": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 58,
+          "proof": 55,
+          "clarity": 85,
+          "format": 50,
+          "fact": 90
+        },
+        "weighted": 60.75
+      },
+      "run3_weighted": 60.75,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-04",
+        "N-06",
+        "N-20"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/09-addenda.md",
+      "run4": {
+        "scores": {
+          "coverage": 42,
+          "evaluator": 60,
+          "proof": 75,
+          "clarity": 86,
+          "format": 60,
+          "fact": 90
+        },
+        "weighted": 64.65
+      },
+      "run3_weighted": 63.15,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-21"
+      ],
+      "writing_fixes": []
+    },
+    {
+      "file": "draft-v1/10-ai-explanation.md",
+      "run4": {
+        "scores": {
+          "coverage": 78,
+          "evaluator": 78,
+          "proof": 72,
+          "clarity": 84,
+          "format": 80,
+          "fact": 90
+        },
+        "weighted": 79.4
+      },
+      "run3_weighted": 82.05,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-10",
+        "N-11",
+        "N-27",
+        "N-31",
+        "N-32"
+      ],
+      "writing_fixes": [
+        {
+          "id": "B-07",
+          "instruction": "Cover AI used in delivering the Work; hold the answer as N-31"
+        },
+        {
+          "id": "B-08",
+          "instruction": "Say what the prototype does in place of an AI model (STORY-002) and use it for points v, ix and xi"
+        },
+        {
+          "id": "B-09",
+          "instruction": "Say the prototype also has rules-based stand-ins for forecasting and scoring; hold the offer decision as N-32"
+        },
+        {
+          "id": "B-10",
+          "instruction": "Point x: \"live use after go-live\", not \"production use\""
+        }
+      ]
+    }
+  ],
+  "package": {
+    "run4": {
+      "scores": {
+        "coverage": 60,
+        "evaluator": 68,
+        "proof": 73,
+        "clarity": 86,
+        "format": 67,
+        "fact": 92
+      },
+      "weighted": 71.75
+    },
+    "run3_weighted": 72.3,
+    "pass": false,
+    "fatal": [],
+    "new_needs": {
+      "N-31": "AI used by Colaberry staff or subcontractors in delivering the Work (RFO Section 13, Section 10; IRSR 5.1)",
+      "N-32": "AI scope of the offer: forecasting and scoring stand-ins in the prototype (STORY-008, 009, 011) besides the risk rating"
+    },
+    "human_input_only": [
+      "N-01",
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-05",
+      "N-06",
+      "N-07",
+      "N-08",
+      "N-09",
+      "N-10",
+      "N-11",
+      "N-13",
+      "N-14",
+      "N-15",
+      "N-16",
+      "N-17",
+      "N-18",
+      "N-19",
+      "N-20",
+      "N-21",
+      "N-22",
+      "N-23",
+      "N-25",
+      "N-26",
+      "N-27",
+      "N-28",
+      "N-29",
+      "N-30",
+      "N-31",
+      "N-32",
+      "transfer schedules onto TxDOT original forms (RFO Section 3)",
+      "go/no-go and submission"
+    ],
+    "top5_deductions": [
+      {
+        "rank": 1,
+        "need": "N-19",
+        "section": 3,
+        "weighted_points_lost": 27,
+        "rfo_line": 287
+      },
+      {
+        "rank": 2,
+        "need": "N-20",
+        "section": 8,
+        "weighted_points_lost": 25,
+        "rfo_line": 325
+      },
+      {
+        "rank": 3,
+        "need": "N-21",
+        "section": 9,
+        "weighted_points_lost": 23,
+        "rfo_line": 328
+      },
+      {
+        "rank": 4,
+        "need": "N-14, N-15, N-17",
+        "section": 1,
+        "weighted_points_lost": 22,
+        "rfo_line": 718
+      },
+      {
+        "rank": 5,
+        "need": "N-01",
+        "section": 5,
+        "weighted_points_lost": 12,
+        "rfo_line": 1534
+      }
+    ]
+  }
+}
