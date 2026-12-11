@@ -31,6 +31,17 @@
         },
         "weighted": 71.6
       },
+      "run4b": {
+        "scores": {
+          "coverage": 60,
+          "evaluator": 65,
+          "proof": 80,
+          "clarity": 87,
+          "format": 60,
+          "fact": 93
+        },
+        "weighted": 71.6
+      },
       "run3_weighted": 71.35,
       "pass": false,
       "fatal": [],
@@ -46,6 +57,17 @@
     {
       "file": "draft-v1/02-preferences-schedule.md",
       "run4": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 62,
+          "proof": 70,
+          "clarity": 86,
+          "format": 60,
+          "fact": 92
+        },
+        "weighted": 65.35
+      },
+      "run4b": {
         "scores": {
           "coverage": 45,
           "evaluator": 62,
@@ -77,6 +99,17 @@
         },
         "weighted": 63.3
       },
+      "run4b": {
+        "scores": {
+          "coverage": 35,
+          "evaluator": 60,
+          "proof": 80,
+          "clarity": 85,
+          "format": 55,
+          "fact": 93
+        },
+        "weighted": 63.3
+      },
       "run3_weighted": 63.05,
       "pass": false,
       "fatal": [],
@@ -88,6 +121,17 @@
     {
       "file": "draft-v1/04-child-support-obligation-schedule.md",
       "run4": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 62,
+          "proof": 70,
+          "clarity": 86,
+          "format": 60,
+          "fact": 92
+        },
+        "weighted": 65.35
+      },
+      "run4b": {
         "scores": {
           "coverage": 45,
           "evaluator": 62,
@@ -119,6 +163,17 @@
           "fact": 92
         },
         "weighted": 77.2
+      },
+      "run4b": {
+        "scores": {
+          "coverage": 80,
+          "evaluator": 75,
+          "proof": 72,
+          "clarity": 86,
+          "format": 81,
+          "fact": 94
+        },
+        "weighted": 79.95
       },
       "run3_weighted": 76.6,
       "pass": false,
@@ -176,6 +231,17 @@
         },
         "weighted": 84.7
       },
+      "run4b": {
+        "scores": {
+          "coverage": 86,
+          "evaluator": 80,
+          "proof": 80,
+          "clarity": 90,
+          "format": 82,
+          "fact": 95
+        },
+        "weighted": 84.7
+      },
       "run3_weighted": 84.5,
       "pass": false,
       "fatal": [],
@@ -198,6 +264,17 @@
         },
         "weighted": 84.85
       },
+      "run4b": {
+        "scores": {
+          "coverage": 85,
+          "evaluator": 82,
+          "proof": 80,
+          "clarity": 90,
+          "format": 82,
+          "fact": 94
+        },
+        "weighted": 84.85
+      },
       "run3_weighted": 84.85,
       "pass": false,
       "fatal": [],
@@ -209,6 +286,17 @@
     {
       "file": "draft-v1/08-delivery-method-schedule.md",
       "run4": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 58,
+          "proof": 55,
+          "clarity": 85,
+          "format": 50,
+          "fact": 90
+        },
+        "weighted": 60.75
+      },
+      "run4b": {
         "scores": {
           "coverage": 45,
           "evaluator": 58,
@@ -242,6 +330,17 @@
         },
         "weighted": 64.65
       },
+      "run4b": {
+        "scores": {
+          "coverage": 42,
+          "evaluator": 60,
+          "proof": 75,
+          "clarity": 86,
+          "format": 60,
+          "fact": 90
+        },
+        "weighted": 64.65
+      },
       "run3_weighted": 63.15,
       "pass": false,
       "fatal": [],
@@ -262,6 +361,17 @@
           "fact": 90
         },
         "weighted": 79.4
+      },
+      "run4b": {
+        "scores": {
+          "coverage": 81,
+          "evaluator": 80,
+          "proof": 77,
+          "clarity": 86,
+          "format": 81,
+          "fact": 94
+        },
+        "weighted": 82.2
       },
       "run3_weighted": 82.05,
       "pass": false,
@@ -382,6 +492,25 @@
         "weighted_points_lost": 12,
         "rfo_line": 1534
       }
-    ]
+    ],
+    "run4b": {
+      "scores": {
+        "coverage": 60,
+        "evaluator": 68,
+        "proof": 74,
+        "clarity": 87,
+        "format": 67,
+        "fact": 93
+      },
+      "weighted": 72.15
+    }
+  },
+  "fixes_applied_commit": "00d96b6",
+  "compliance_matrix": {
+    "rows": 83,
+    "addressed": 56,
+    "placeholder": 27,
+    "missing": 0,
+    "package_commit": "abc2442"
   }
 }

@@ -126,3 +126,63 @@ role-tailored training with a knowledge check (STORY-012), approved updates with
 escalation (STORY-016). It cannot show that the **proposed platform** does these things (N-01, N-07), that
 we have done them for a public issuer (N-29), or anything about TxDOT's own systems, which it simulates
 (STORY-004). Proof therefore stays below 85 in Section 5 until N-01, N-09 and N-29 are answered.
+
+## After judging: the (a) fixes applied (commit 00d96b6), then run 4b
+
+The same reviewer applied every (a) item and nothing else. No fact, figure, name, certification, price,
+reference, date or platform was added; anything needing one stays a placeholder. Prototype evidence is
+worded as "demonstrated in a working prototype on sample data" with its story id, and each claim was
+checked against the story's code (app/core/*.mjs) before it was written. One claim was dropped on that
+check: the prototype marks each AI rating "awaiting review" but does not yet record the accept or override
+decision, so Section 10 says only what it does.
+
+| ID | Where | Change |
+|---|---|---|
+| B-01 | Section 5, opening; SOW 1.6.7–1.6.10 | New table mapping SOW 1.1, 1.6.2–1.6.10, 1.7.2, 1.7.5, 1.7.7–1.7.10 and IRSR 4.9 to the story that shows each on sample data, followed by what the prototype does not prove (N-01, N-07, N-29). Prototype evidence added under 1.6.7 (STORY-019, 010), 1.6.8 (STORY-018: 30, 7 and 1 day reminders, overdue, retries, gap-naming history), 1.6.9 (STORY-015, 014: fiscal-year schedules, GASB reporting support, audit pack; "not an auditor's opinion") and 1.6.10 (STORY-009, 011: projections reconcile to the cent; no AI service) |
+| B-02 | Section 5, opening; draft README | The connected demo (STORY-900) and the working prototype are described separately; both sample data only, not deployed, not the proposed platform, not connected to TxDOT. README no longer calls it the "R0 workspace" |
+| B-03 | Section 5, SOW 1 | The last sentence of SOW 1 quoted and answered |
+| B-04 | Section 5, SOW 4 | 4.4 FLSA and 4.7 addressed |
+| B-05 | Section 5, IRSR table | 4.12(b), Chapter 361, Subchapter Z, added |
+| B-06 | Section 5, SOW 1.7 | 1.7.6 is TxDOT's approval at go-live; the others run in the pilot; the RFO's 1.7.n.1 sub-clause numbering noted |
+| B-07 | Section 10 | New paragraph "AI used by our people in delivering the Work" citing RFO Section 13, Section 10 and IRSR 5.1, with [PLACEHOLDER: N-31] |
+| B-08 | Section 10, intro and points v, ix, xi; closing note | What the prototype does in place of an AI model (rules-based stand-in, STORY-002) and how it shows human review, reasons per rule and named alerts for missing data |
+| B-09 | Section 10, intro | Forecasting arithmetic (STORY-009, 011) is deterministic, no AI; the scoring aid (STORY-008) named; [PLACEHOLDER: N-32] for the offer decision |
+| B-10 | Section 10, point x | "live use after go-live" |
+| — | NEEDS.md | N-31 and N-32 added |
+
+Package rebuilt (commit abc2442): "Compliance matrix: 83 rows · 56 addressed · 27 placeholder · 0
+missing". Placeholders: Section 5 23 (unchanged), Section 10 7 (was 5). Open in NEEDS.md with no
+placeholder: N-22, N-23, N-24, N-27, N-30.
+
+### Run 4b scores (after the fixes)
+
+| # | Document | Run 3 | Run 4 | Run 4b | Change | Checks changed (4 → 4b) | Pass |
+|---|---|---|---|---|---|---|---|
+| 1 | Execution of Response | 71.35 | 71.60 | 71.60 | 0 | none | FAIL |
+| 2 | Preferences Schedule | 64.80 | 65.35 | 65.35 | 0 | none | FAIL |
+| 3 | Price Schedule | 63.05 | 63.30 | 63.30 | 0 | none | FAIL |
+| 4 | Child Support Obligation Schedule | 65.35 | 65.35 | 65.35 | 0 | none | FAIL |
+| 5 | Approach to Work | 76.60 | 77.20 | **79.95** | +2.75 | Cov 78→80, Eval 72→75, Proof 66→72, Clar 84→86, Fmt 80→81, Fact 92→94 | FAIL |
+| 6 | Assumptions Schedule | 84.50 | 84.70 | 84.70 | 0 | none | FAIL |
+| 7 | Exceptions Schedule | 84.85 | 84.85 | 84.85 | 0 | none | FAIL |
+| 8 | Delivery Method Schedule | 60.75 | 60.75 | 60.75 | 0 | none | FAIL |
+| 9 | Addenda | 63.15 | 64.65 | 64.65 | 0 | none | FAIL |
+| 10 | AI Explanation | 82.05 | 79.40 | **82.20** | +2.80 | Cov 78→81, Eval 78→80, Proof 72→77, Clar 84→86, Fmt 80→81, Fact 90→94 | FAIL |
+| — | **Package** | 72.30 | 71.75 | **72.15** | +0.40 | Proof 73→74, Clar 86→87, Fact 92→93 | **FAIL** |
+
+Run 3 figures are run 3's own; its package figure used a different method. Section 10 scored lower in run
+4 than in run 3 because run 4 found the "AI used in delivering the Work" gap (B-07, now N-31).
+
+**Why nothing passes.** Every remaining deduction is behind a person. Section 5's proof stays at 72
+because the prototype shows our method, not the proposed platform: only N-01 (platform), N-09 (SOC and
+TX-RAMP) and N-29 (references) lift it above 85. Sections 1–4, 8 and 9 are TxDOT forms that are only
+complete once the forms are read, filled and signed.
+
+### What remains blocked, by owner
+
+| Owner | Needs | What it unblocks |
+|---|---|---|
+| **Ali** | N-01 (**bid-critical**: platform and prime or partner), N-22 (**pass/fail**: CPA rating A, B or C), N-02, N-08, N-11, N-13, N-14, N-15, N-16, N-18, N-21, N-23, N-24, N-27, N-28, N-29, N-30, N-31, N-32 | Section 5 opening, 1.1 and 1.6.7; Sections 1, 2, 4, 6, 7, 9; Section 10 scope; the pass/fail gate |
+| **Ali and Kes** | N-19 (Price Schedule, never in this repository) | Section 3, the 20 price points |
+| **Sharath** (from the publisher once N-01 is decided) | N-03, N-04, N-05, N-06, N-07, N-09, N-10, N-17, N-20, N-25, N-26; N-29 and N-32 for the publisher's part | Section 5 SOW 1.2–1.5, 1.6.9, 1.6.10, IRSR 3.7, 4.5, 4.10; Sections 1, 4, 8, 10 |
+| **A person at submission** | transfer onto TxDOT's original forms "without alteration" (RFO Section 3); P6 human QA; go/no-go | Every TxDOT form; the gold gate |
