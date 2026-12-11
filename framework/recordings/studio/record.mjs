@@ -22,7 +22,10 @@ const require = createRequire(join(tools, 'package.json'));
 const { chromium } = require('playwright');
 const fixWebm = readFileSync(require.resolve('fix-webm-duration'), 'utf8');
 const ORIGIN = 'http://localhost:4400/';
-const work = join(tools, 'out');
+// The voice cache is shared (named by a hash of voice and text); this repo's takes go in their own folder so another
+// project's studio never overwrites them.
+const cache = join(tools, 'out');
+const work = join(tools, 'out', 'debtbook');
 const samples = join(repo, 'framework/recordings/sample-files');
 const videos = join(repo, 'framework/recordings/videos');
 mkdirSync(work, { recursive: true });
@@ -58,7 +61,7 @@ async function record(name) {
   const plan = plans[name];
   if (!plan) throw new Error(`No plan called ${name}`);
   // 1. Voices.
-  const audio = join(work, 'audio');
+  const audio = join(cache, 'audio');
   mkdirSync(audio, { recursive: true });
   const lines = plan.steps.filter((s) => s.say).map((s) => {
     const v = { ...VOICE[s.say], ...(!AZURE && plan.rate ? { rate: plan.rate } : {}) };
@@ -138,7 +141,8 @@ async function record(name) {
     }, text).catch(() => null);
     await page.evaluate((b) => window.studio.ring(b), box);
   };
-  const hideTour = async () => frame().addStyleTag({ content: '.tour-launch,#tour-launch,.tour-panel{display:none!important}' }).catch(() => {});
+  // Decks hide their own tour button; a plan's deckCss (e.g. tighter padding) makes a slide fit the recording frame.
+  const hideTour = async () => frame().addStyleTag({ content: '.tour-launch,#tour-launch,.tour-panel{display:none!important}' + (plan.deckCss || '') }).catch(() => {});
   const target = (t) => {
     const f = frame();
     if (t === 'notice') return f.locator('main .notice[role=status], main .notice[role=alert]').first();
@@ -187,6 +191,8 @@ async function record(name) {
       await settle(1800);
     }
     if (s.act) {
+      // Zoom back out first: Playwright cannot click inside a screen that is scaled past the window edge.
+      if (ringed) { ringed = false; await page.evaluate(() => window.studio.ring(null)); await settle(650); }
       const f = frame();
       if (s.act === 'actor') await f.locator('#actor').selectOption({ label: s.label });
       if (s.act === 'respondent') { const r = f.getByLabel('Respondent'); await r.scrollIntoViewIfNeeded(); await r.fill(''); await r.pressSequentially(s.name, { delay: 55 }); }
@@ -200,6 +206,10 @@ async function record(name) {
         }
       }
       if (s.act === 'click') { const b = f.getByRole('button', { name: s.name }).first(); await b.scrollIntoViewIfNeeded(); await b.click(); }
+      // The DebtBook workspace (app/index.html): fill a field, pick an option, or move to another screen (#id).
+      if (s.act === 'fill') { const el = f.locator(s.sel).first(); await el.scrollIntoViewIfNeeded(); await el.fill(''); if (s.type) await el.pressSequentially(s.value, { delay: 55 }); else await el.fill(s.value); }
+      if (s.act === 'choose') { const el = f.locator(s.sel).first(); await el.scrollIntoViewIfNeeded(); await el.selectOption(s.value); }
+      if (s.act === 'screen') { await page.evaluate(() => window.studio.ring(null)); ringed = false; await f.evaluate((h) => { location.hash = h; }, s.hash); await f.waitForSelector('main h1'); await f.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); }); }
       if (s.act === 'open') { await f.evaluate((h) => { location.hash = '#/' + h; }, s.hash); await f.waitForSelector('main h1'); }
       await settle(900);
     }
