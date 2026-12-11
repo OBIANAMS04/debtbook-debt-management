@@ -18,7 +18,7 @@ function deckSteps(deck) {
   return scripts.flatMap((sc, i) => [
     { deck, slide: i + 1 }, ...(i === 0 ? [{ card: null }] : []),
     ...sc.split('||').map((x) => x.trim()).filter(Boolean).map((x) => { const m = /^(OBI|OGE)\s*:\s*([\s\S]*)$/.exec(x); return { say: m[1], text: m[2] }; }),
-    { pause: 500 },
+    { pause: 2200 },
   ]);
 }
 
@@ -141,7 +141,7 @@ export const plans = {
   'prep-5-final-showcase': {
     title: 'DebtBook · Final showcase',
     steps: [
-      { card: { kicker: 'PREP-5 · Final showcase · DebtBook', title: 'An overdue filing, caught and closed, with a person in charge', body: [SAMPLE, NARR] }, hold: 3500 },
+      { card: { kicker: 'PREP-5 · Final showcase · DebtBook', title: 'An overdue filing, caught and closed, with a person in charge', body: [SAMPLE, NARR] }, hold: 5000 },
       { load: 'app/index.html#debts' },
       { card: null },
       { say: 'OBI', text: "I'm OBI, with Oge. In the next four minutes you will see DebtBook catch an overdue filing, and refuse to let an AI forecast through without a second person." },
@@ -162,6 +162,7 @@ export const plans = {
       { act: 'click', name: 'Run reminder job' },
       { ring: 'main .msg' },
       { say: 'OBI', text: 'First, a check on roles. Elena, the debt manager, tries to run the reminder job. Refused: her role may not, and the refusal is logged.' },
+      { pause: 1000 },
       { act: 'actor', label: 'Priya Nair — disclosure officer' },
       { ring: '#actor' },
       { say: 'OBI', text: 'Now I act as Priya Nair, the disclosure officer, the person whose job this is.' },
@@ -174,6 +175,7 @@ export const plans = {
       { act: 'click', name: 'Open history of df103' },
       { ring: 'section[aria-labelledby="ds-hist-h"] table' },
       { say: 'OBI', text: "Open the notice's history. The reminder is there, with who received it and when." },
+      { pause: 800 },
       { act: 'choose', sel: '#ds-kind', value: 'filed' },
       { act: 'fill', sel: '#ds-filedOn', value: '2026-12-10' },
       { act: 'fill', sel: '#ds-reference', value: 'SAMPLE-2020B-NOTICE-01', type: true },
@@ -210,7 +212,7 @@ export const plans = {
       { say: 'OGE', text: 'So what did we just see?' },
       { say: 'OBI', text: 'Three things. An overdue filing was caught, reminded, and closed, and marked late. An AI forecast waited for a second person. And every step is in the audit log.' },
       { say: 'OBI', text: 'It is working in the demo, on sample data. What it saves TxDOT is not yet measured: the plan is to count late filings and staff hours, before and after. Thank you.' },
-      { card: { kicker: 'PREP-5 · Final showcase', title: 'DebtBook · working in the demo', body: [SAMPLE, NARR, 'Demo day: 15 December 2026.'] }, hold: 2000 },
+      { card: { kicker: 'PREP-5 · Final showcase', title: 'DebtBook · working in the demo', body: [SAMPLE, NARR, 'Demo day: 15 December 2026.'] }, hold: 3500 },
     ],
   },
 };
