@@ -1,8 +1,8 @@
-# Demo prep: hand-in texts for PREP-2, PREP-3 and PREP-5
+# Demo prep: hand-in texts for PREP-2, PREP-3, PREP-4 and PREP-5
 
 What to paste into each portal step, and the link to hand in. PREP-1 was handed in on 9 December (see
-`framework/recordings/01-project-introduction/portal-fields.md`). PREP-4 (the rehearsal with a real person) is OBI's
-own step and has not happened yet.
+`framework/recordings/01-project-introduction/portal-fields.md`). PREP-4 was rehearsed on 11 December with an AI listener, not a
+person (see its section below; OBI chose this because the whole project is a rehearsal on sample data).
 
 **Please read first.** These recordings are not live takes. Two synthetic natural voices narrate them: OBI is
 Microsoft's Andrew (male) and Oge is Microsoft's Ava (female). The screen in PREP-2 and PREP-5 is the real DebtBook
@@ -84,12 +84,50 @@ https://obianams04.github.io/debtbook-debt-management/framework/recordings/studi
 
 ---
 
+## PREP-4 · Record Your Stakeholder Update (rehearsal)
+
+**Honest label: rehearsed with an AI listener, not a real person.** OBI asked for this on 11 December because the
+whole project is a rehearsal on made-up sample data. The listener was a fresh Claude agent with no knowledge of the
+project. It was given only what an audience gets: the full spoken transcript of PREP-2, PREP-3 and PREP-5, and one
+frame from each. No person watched it or gave feedback.
+
+**Text to paste (Write it):**
+
+> Who: an AI listener, not a person. Because this whole project is a rehearsal on sample data, I rehearsed with a
+> fresh Claude agent that knew nothing about DebtBook and saw only what an audience sees: the full spoken transcript of
+> my run-through, my AI slides and my final showcase, plus one frame from each. No person watched it.
+>
+> What it told me, against the three questions:
+> 1. The problem: mostly clear, but only in the showcase ("a filing deadline can slip past"). Earlier parts only
+>    gestured at it.
+> 2. What it did: clear ("an overdue filing was caught, reminded, and closed, and marked late; an AI forecast waited
+>    for a second person; every step is in the audit log").
+> 3. What stops it going wrong: mostly clear (the second-person rule and the append-only log), but it asked who runs
+>    the reminder job if nobody presses the button.
+>
+> Its notes, most important first: (1) who triggers the reminder job; (2) "reconciles to the cent" is unexplained;
+> (3) the slides and run-through repeat each other; (4) "AI" is promised before the rules-based stand-in is explained;
+> (5) four statistics in one breath on a slide; (6) the stakes feel small because the cost is not measured.
+>
+> What I changed in the final showcase (PREP-5, re-recorded the same day): it now says the reminder job is pressed by
+> hand for the demo and is built to run on a schedule as the system scheduler; it opens with "you have seen the pieces,
+> here it is once, end to end"; it says the forecast is a rules-based stand-in for AI before showing it; and it states
+> the stakes without a made-up figure. Notes 2 and 5 concern the PREP-3 slides, already handed in; I will carry them
+> into the demo-day talk.
+>
+> What is not tested: how a real person reacts. That still needs a live run. Working in the demo, on sample data;
+> nothing is connected to TxDOT.
+
+Listener's full notes: `docs/demo-prep/PREP-4-REHEARSAL.md`.
+
+---
+
 ## PREP-5 · Record Your Final Showcase
 
 **Link to hand in:**
 https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-5-final-showcase
 
-**Length:** 4:02 · 30 narrated lines
+**Length:** 4:19 · 31 narrated lines (re-recorded 11 December after the PREP-4 rehearsal)
 
 **Text to paste:**
 
@@ -104,8 +142,10 @@ https://obianams04.github.io/debtbook-debt-management/framework/recordings/studi
 > - It rings the exact refused entries in the audit log.
 > - It ends with a recap and with how the outcome would be measured at TxDOT. That outcome is not yet measured.
 >
-> The PREP-4 rehearsal with a real person has not happened yet, so this version applies only the run-through notes.
-> It will be updated after the rehearsal. The narration uses synthetic natural voices (Andrew and Ava) over the real
+> After the PREP-4 rehearsal (an AI listener, not a person) it also applies four of the listener's notes: it opens
+> with "you have seen the pieces, here it is once, end to end"; it says plainly that the forecast is a rules-based
+> stand-in for AI before showing it; it says the reminder job is pressed by hand for the demo and is built to run on a
+> schedule; and it states the stakes without a made-up figure (a late notice has to be reported as late). The narration uses synthetic natural voices (Andrew and Ava) over the real
 > workspace, not a live take. It is working in the demo, on made-up sample data, and nothing is connected to TxDOT.
 
 ---
