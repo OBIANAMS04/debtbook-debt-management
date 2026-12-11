@@ -126,7 +126,7 @@ async function record(name) {
       const STOP = new Set('a an the and or but of to in on at by for from with as is are was were be been it its this that these those there here we you i our your their they he she his her them me my so do does did not no yes than then too very can will would just also into over what which who how when where why all any each every has have had if let now one two'.split(' '));
       const toks = (s) => (s.toLowerCase().match(/[a-z0-9][a-z0-9-]*/g) || []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/(ies)$/, 'y').replace(/(s)$/, ''));
       const slide = [...document.querySelectorAll('.slide')].find((s) => !s.hidden && s.getClientRects().length) || document.querySelector('main') || document.body;
-      const cand = [...slide.querySelectorAll('.tile, .step, .cell, .card, .box, figure, li, tr, pre, blockquote, .col > div, .two > div, h3')]
+      const cand = [...slide.querySelectorAll('.tile, .step, .cell, .card, .box, figure, li, tr, pre, blockquote, .quote, .charts > p, .col > div, .two > div, h3')]
         .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 20 && r.width * r.height < innerWidth * innerHeight * 0.45; });
       if (!cand.length) return null;
       const docs = cand.map((e) => new Set(toks(e.innerText || '')));
