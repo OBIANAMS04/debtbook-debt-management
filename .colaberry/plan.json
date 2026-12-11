@@ -292,7 +292,11 @@
       "name": "Proposal",
       "week_end": 5,
       "week_start": 5,
-      "story_ids": [],
+      "story_ids": [
+        "STORY-P1",
+        "STORY-P2",
+        "STORY-P3"
+      ],
       "starts_on": null,
       "ends_on": null,
       "is_demo_target": false,
@@ -923,6 +927,65 @@
       "task_guidance": "Develop a centralized platform for debt obligation management. Ensure accurate record-keeping and update mechanisms.",
       "due_on": "2026-12-15",
       "due_baseline_on": "2026-12-15"
+    },
+    {
+      "id": "STORY-P1",
+      "title": "P1 - Orient to the pursuit",
+      "release": "r1",
+      "fulfills": [],
+      "narrative": "",
+      "acceptance": [
+        "Given the gov project, When R1 opens, Then P1 is unblocked and points to the Command Center and the connected demo already built in R0.",
+        "Given the solicitation blueprint, When I read it, Then I can name the scoring rubric, the required forms, and the page limits before any drafting.",
+        "Trust: the orientation cites the real solicitation; it never invents a requirement, a form, or a limit."
+      ],
+      "blocked_by": [],
+      "owner_agent": "Proposal",
+      "failure_paths": [],
+      "task_guidance": "",
+      "due_on": null,
+      "due_baseline_on": null
+    },
+    {
+      "id": "STORY-P2",
+      "title": "P2 - Establish rapport with the client contract manager",
+      "release": "r1",
+      "fulfills": [],
+      "narrative": "",
+      "acceptance": [
+        "Given the solicitation, When I identify the client contact, Then I use ONLY the contract-managing contact whose information is included, and never anyone else at the client.",
+        "Given the pursuit is active, When I engage the client, Then I email the authorized contact at least once, as a DRAFT held for Ali, never auto-sent.",
+        "Given the client holds a meeting, When one is scheduled, Then I bring a prepared set of questions to ask.",
+        "Trust: the only external person contacted about this pursuit is the one authorized client contact, and every outreach is a draft Ali approves before it is sent."
+      ],
+      "blocked_by": [
+        "STORY-P1"
+      ],
+      "owner_agent": "Proposal",
+      "failure_paths": [],
+      "task_guidance": "",
+      "due_on": null,
+      "due_baseline_on": null
+    },
+    {
+      "id": "STORY-P3",
+      "title": "P3 - Draft the proposal",
+      "release": "r1",
+      "fulfills": [],
+      "narrative": "",
+      "acceptance": [
+        "Given the blueprint, When I build the draft, Then every required section has a grounded draft or an explicit [PLACEHOLDER].",
+        "Given a missing fact, When a section needs it, Then it becomes a [PLACEHOLDER] and a typed need, never a guess.",
+        "Trust: every claim in the draft traces to a cited source; nothing is fabricated to fill a gap."
+      ],
+      "blocked_by": [
+        "STORY-P2"
+      ],
+      "owner_agent": "Proposal",
+      "failure_paths": [],
+      "task_guidance": "",
+      "due_on": null,
+      "due_baseline_on": null
     }
   ],
   "agents": [],
