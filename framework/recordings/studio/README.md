@@ -20,6 +20,10 @@ capture leaves the cursor out.
 1. Tools once, outside the repo (already there on OBI's machine): `..\rec-tools` with `npm i playwright fix-webm-duration`.
 2. `node scripts/serve.mjs 4400` in this repo (leave it running).
 3. `node framework/recordings/build-kits.mjs`, then `node framework/recordings/studio/record.mjs prep-1-project-introduction`.
+   The other takes: `prep-2-working-system-demo` and `prep-5-final-showcase` click the real workspace (`app/index.html`;
+   plan steps `act: 'screen' | 'actor' | 'click' | 'fill' | 'choose'`), and `prep-3-ai-visual-presentation` reads its words from
+   the deck `framework/presentations/prep-3/index.html` (render the deck's own tour clips with
+   `node framework/recordings/studio/tour-audio.mjs framework/presentations/prep-3/index.html`). Hand-in texts: `docs/demo-prep/HAND-INS.md`.
 4. Check it: `node framework/recordings/studio/verify.mjs prep-1-project-introduction 5 25 45 62 80`.
 
 ## Voices
