@@ -119,13 +119,14 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid--releases { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.card { display: grid; align-content: start; gap: 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--ink); min-width: 0; }
+.card { container-type: inline-size; display: grid; align-content: start; gap: 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; text-decoration: none; color: var(--ink); min-width: 0; }
 .card:hover { border-color: var(--brand); }
 .card:hover .card__more { text-decoration: underline; }
 .card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card__label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.card__value { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.card--wide .card__value { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+/* Shrinks with the card so a word never splits mid-way ("Foundatio / n"). */
+.card__value { font-size: min(clamp(1.7rem, 3vw, 2.3rem), 12.5cqi); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.card--wide .card__value { font-size: min(clamp(1.25rem, 2.2vw, 1.6rem), 9cqi); }
 .card__title { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
 .card__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.9rem; }
 .card__note { font-size: 0.9rem; color: var(--muted); }
@@ -223,7 +224,7 @@ i.gantt__bar--done { background: var(--ok); } i.gantt__bar--active { background:
 .notes__title { font-weight: 700; margin-bottom: 4px; }
 
 .block > * + * { margin-top: 14px; }
-.card__value, .card__title { overflow-wrap: anywhere; }
+.card__value, .card__title { overflow-wrap: break-word; hyphens: manual; }
 
 /* Overview hero: the owner's own words, quoted. */
 .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0 8px; }
