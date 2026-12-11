@@ -16,16 +16,17 @@ The TxDOT Debt Management System build: 20 requirements, 19 plan stories in thre
 | Points | **798** | 21 stories × 38: STORY-000 and STORY-900 (9 Dec); Foundation and all 14 Release 2 stories (10 Dec), all verified by the portal |
 | Stories verified | **21 of 21** | 19 plan stories, plus STORY-000 and STORY-900 |
 | Checks | **26 + walk** | 26 unit tests pass; the demo's 26 screens and the Command Center's 9 tabs walked, none broken |
-| Proposal | **10 of 10** | Documents revised after two review runs (package 61.5 → 73.4; independent run 3: 72.3; pass mark 95); PDF package built; open needs are for Ali, Kes and Sharath |
+| Proposal | **10 of 10** | Documents revised after four review runs (package 61.5 → 73.4; independent runs: 72.3, then 72.15 on 11 Dec; pass mark 95); PDF package built; open needs are for Ali, Kes and Sharath |
 | Days to due date | **5** | Internal target Tuesday 15 Dec, 3:00 PM CT. ESBD shows 18 Dec after Addendum 1, unconfirmed |
 
 ## 2. Waiting on
 
 1. **Ali: the bid strategy (need N-01, bid-critical).** SOW 1.6.7 requires a "purpose-built" platform from a vendor whose "primary commercial offering" includes municipal debt administration as a core function. Which platform do we propose, and do we bid as prime or with a partner? Section 5 is drafted around this choice.
 2. **Ali: Addendum 1, the due date and the pass/fail rating.** ESBD shows "Addendum Posted" and a due date of 18 Dec. The addendum text is on TxDOT's Procurement Website (Euna) and must be signed and included (RFO Section 13, Section 9). Pass/fail 14.1.2 needs Colaberry's CPA vendor rating to be A, B or C. Our target stays 15 Dec.
-3. **OBI: the Orient step in SYNAPSE.** The portal confirms the proposal stories only from SYNAPSE; its progress file lists the 21 build stories and no P story. In VS Code: Ctrl+Shift+P, "SYNAPSE: Show", click "1 Orient (P1-P2)", then "Record result". P4 (the request to Sharath) opens after P3.
-4. **OBI: record the introduction in a practice room.** Zoom blocks automated joins, so this is done by hand. Share the browser tab playing the take, with "Share tab audio" ticked: https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction
-5. **Ali and Kes: everything only they can give.** Signature, Price Schedule, owner details, preferences and Exceptions (needs N-13 to N-19). These are never posted on Basecamp. The full list is in `docs/proposal/NEEDS.md`.
+3. **Ali or the platform team: add P1 to P8 to this project's plan.** The portal checks only the stories in its own server-side plan, and that plan's Release 1 has no stories (`story_ids: []`). P1 to P3 are written and pushed with every line passed, but the portal shows them "not started, never checked", so SYNAPSE keeps Draft and Package locked. Adding them to our repo plan (commit ec874d4) changed nothing. Raised on Basecamp 11 Dec (comment 10597330646). Note: SYNAPSE's "Record result" records the bid outcome (won, lost or pass), not P1.
+4. **OBI: one real rehearsal (PREP-4).** Give the whole demo, slides and live system, to one real person; ask what the problem was, what it did and what would stop it going wrong; write down who it was and what they said. Slides: https://obianams04.github.io/debtbook-debt-management/framework/presentations/prep-3/
+5. **OBI: record the introduction in a practice room (only if Ali asks).** Zoom blocks automated joins, so this is done by hand. Share the browser tab playing the take, with "Share tab audio" ticked: https://obianams04.github.io/debtbook-debt-management/framework/recordings/studio/player.html?v=prep-1-project-introduction
+6. **Ali and Kes: everything only they can give.** Signature, Price Schedule, owner details, preferences and Exceptions (needs N-13 to N-19). These are never posted on Basecamp. The full list is in `docs/proposal/NEEDS.md`.
 
 ## 2a. The solicitation at a glance
 
@@ -58,6 +59,8 @@ Dates as `plan.json` gives them. Release r1 (Proposal) has no dates and no stori
 | first | **STORY-000** Build your Command Center | Before anything else | **Verified** 9 Dec by the portal, 38 points. Live on GitHub Pages |
 | second | **STORY-900** Build your connected demo | After STORY-000 | **Verified** 9 Dec by the portal, 38 points. 6 of 6 criteria. Demo: https://obianams04.github.io/debtbook-debt-management/demo/ |
 | prep | **PREP-1** Record your project introduction | Due 15 Dec | **Handed in** 9 Dec, marked complete by the portal. Practice-room take still to do |
+| prep | **PREP-2** Working-system demo · **PREP-3** AI visual presentation | Due 15 Dec | **Verified** 11 Dec by the portal. A 3:02 run-through of the real workspace and a seven-slide deck with a 4:30 recording; synthetic natural voices, said on screen |
+| prep | **PREP-4** One real rehearsal · **PREP-5** Final showcase | Due 15 Dec | **PREP-4 is OBI's** one real rehearsal. PREP-5 (4:02) is recorded and held until the rehearsal notes are applied |
 | r0 | 001 Create and manage debt records · 002 AI for predictive analytics · 003 Basic reporting and dashboard · 004 Integrate TxDOT financial systems · 013 Municipal bond issuances and disclosures | 4 to 5 Dec | **Verified 10 Dec** by the portal: 15 of 15 criteria, 60 tests. [R0 workspace](https://obianams04.github.io/debtbook-debt-management/app/) (working in the demo, sample data) | **Past due**, not started |
 | r1 | Proposal: P1 Orient to the pursuit, then P2 to P8 (each unlocks when the one before it is done) | None in the plan | **Pushed 9 Dec:** P1 orientation, P2 client contact, P3 draft of all 10 documents. **10 Dec:** P4 collection to Sharath drafted, P5 review runs 1 (61.5) and 2 (73.4), P6 QA checklist, P7 package built. Not yet confirmed by the portal (the P stories are worked on the Tab Board) |
 | r2 | Full build-out: 005 to 012 and 014 to 019: advanced reporting, security, compliance audit, scoring, forecasting, lifecycle, debt-service forecasts, training, audit preparation, GASB accounting, support, documentation, continuing disclosure, the system of record | 7 to 15 Dec | **Verified** 10 Dec by the portal, 42 of 42 criteria, 134 tests and 133 Chrome checks passing (working in the demo, sample data) |
@@ -85,7 +88,7 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 | M2 | P4 collection drafted; P5 review run 1 (61.5) and run 2 (73.4); P6 human QA checklist; P7 package builder (10 PDFs, compliance matrix, manifest); tours speak natural voices in Chrome. Gold gate and submission wait on Ali's answers | Done 10 Dec |
 | M3 | "Section 1" wording everywhere; Foundation stories 001–004 and 013 **verified 10 Dec** (Release 0 complete); independent P5 review run 3 (72.3) with 15 writing fixes; P1–P3 recommitted for Release 1. Deck: https://obianams04.github.io/debtbook-debt-management/framework/presentations/m3/ | Done 10 Dec |
 | M4 | All 14 Release 2 stories **verified 10 Dec**: Release 2 complete, 21 of 21 build stories, 798 points; spot-zoom rings each story as it is named, in the framework and every deck. Deck: [artifact](https://claude.ai/artifact/NusEVticHw1jMsDGEajPG4) · [GitHub Pages](https://obianams04.github.io/debtbook-debt-management/framework/presentations/m4/) | Done 10 Dec |
-| M5 | P1–P3 confirmed (Orient step in SYNAPSE); P4 request to Sharath; Ali's answers folded in; placeholders filled; fresh independent review; P6 human QA; P7 gold gate | 13 Dec |
+| M5 | Done 11 Dec: **PREP-2 and PREP-3 verified** by the portal (24 of 35 tasks); PREP-5 recorded; fresh independent review run 4 (71.75, then 72.15 after writing fixes, with a SOW-to-story evidence table); plan blocker for P1–P3 found and raised with Ali; Command Center shows real counts, no split words, current data date, and P1–P3 as ticked in the file, not checked. Still open: P1–P3 (platform plan), P4 to Sharath, Ali's answers, P6 QA, P7 gold gate | 13 Dec |
 | M6 | P8: Ali's final sign-off and submission (only Ali marks it submitted) | 15 Dec |
 
 ## 7. Decisions
@@ -114,7 +117,7 @@ Each milestone ends with a summary, links, everything pushed, this framework upd
 | Risk | Action |
 |---|---|
 | SOW 1.6.7: the vendor's primary commercial offering must include municipal debt administration. Colaberry may not qualify as prime on its own | Ali decides the bid strategy (N-01) first; Section 5 holds the platform name as a placeholder until then |
-| The portal has not confirmed P1 to P3: its repo check tracks only the 21 build stories, never the P stories | OBI clicks "1 Orient (P1-P2)" then "Record result" in SYNAPSE; reported to Cory and to Ali with the evidence |
+| The portal cannot confirm P1 to P3: its own server-side plan has no Release 1 stories, so its repo check never runs on them | Raised with Ali and Kes on Basecamp 11 Dec (comment 10597330646): add P1 to P8 to the plan or mark P1 to P3 verified. Adding them to our repo plan (ec874d4) changed nothing |
 | 20 stories and the proposal in 6 days | Retired 10 Dec: all 21 build stories verified five days early. At least ten stories per milestone; never pause for replies, fold answers in when they arrive |
 | The portal's "Your demo link" button is disabled (its request returns "Authentication required") | Worked around 9 Dec: the same request sent with the page's sign-in published a portal demo link (a generic platform demo). Our demo stays on GitHub Pages. Reported to Ali |
 | The demo engine shows a few odd labels (dates without times read "12:00 AM", system jobs show as "AGENT", "oldest has waited" counts from the issue date) | The engine is the platform's kit and is not edited here; noted for the platform team |
