@@ -30,15 +30,40 @@ Whichever platform is chosen, our delivery approach is the same:
 - **Forecasts that a person reviews before anyone relies on them.** Any AI assistance is a proposal that a
   TxDOT debt manager accepts or overrides (SOW 1.6.10; Section 10).
 
-**What our demo proves, and what it does not.** We built a working demo of this approach on sample data:
-https://obianams04.github.io/debtbook-debt-management/demo/ . It shows one sample day in TxDOT's debt book:
-the Series 2020B case file, an overdue disclosure notice, and an AI risk rating held until the debt manager
-accepts or overrides it. Every person and figure in it is sample data, and it is not connected to any TxDOT
-system. The demo is Colaberry's walkthrough of the workflow; it is not the proposed platform. If TxDOT
-invites us to a presentation under RFO Section 14.4, we will show the same four behaviours in the proposed
-platform, on sample or TxDOT-provided data: (1) one obligation's case file, (2) a disclosure that turns
-overdue with its history, (3) an accounting entry traced to its payment schedule, (4) a forecast held until
-a person reviews the AI rating behind it. [PLACEHOLDER: N-01 the platform that provides these behaviours.]
+**What our demo and prototype show, and what they do not.** We built two things to test this approach
+before bidding. Both run on sample data only: every person and figure in them is invented, and neither is
+connected to any TxDOT system. Neither is a deployed product, and neither is the proposed platform
+(see N-01 above).
+- **The connected demo** (STORY-900), https://obianams04.github.io/debtbook-debt-management/demo/ , is a
+  clickable walkthrough of one sample day in a debt book: the Series 2020B case file, an overdue disclosure
+  notice, and an AI risk rating held until the debt manager accepts or overrides it.
+- **The working prototype**, https://obianams04.github.io/debtbook-debt-management/app/ , is a workspace
+  built story by story, each story with acceptance tests. It shows how we mean to configure, test and run
+  each part of the work. The table maps each SOW item to the story that shows it; SOW 1.6.7 to 1.6.10
+  below describe that evidence in more detail.
+
+| SOW | What the working prototype shows on sample data | Story |
+|---|---|---|
+| 1.1, 1.6.7 | Each debt obligation is one record of its type, created and changed only through validated edits; each change is kept with who, when, before and after | STORY-001, STORY-019 |
+| 1.6.2, 1.7.2 | A stale edit is refused, each saved record is read back and compared, and an audit pack reconciles payments to schedule lines and names any change with no audit entry | STORY-014 |
+| 1.6.3, 1.7.7 | An issuance generates its repayment schedule; the schedule can never promise more principal than is owed; each debt moves draft → active → paid off → closed only when the record supports it | STORY-010, STORY-013 |
+| 1.6.4 | Documentation under version control: a reader can report a section as outdated, the owner saves a new version, and a change made outside version control is detected | STORY-017 |
+| 1.6.5, 2.2, 2.3 | Training per role, with a guide built from the permissions each role really has and a knowledge check that records who passed | STORY-012 |
+| 1.6.6, 1.5.2 | An update is applied only with a change-approval reference, in one all-or-nothing write, and is rolled back if its check fails; a support request past its target time is escalated | STORY-016 |
+| 1.6.8, 1.7.8 | Reminders ahead of each filing's due date, the filing turned overdue when the date passes, retries when a reminder cannot be delivered, and a filing history that names any gap | STORY-018 |
+| 1.6.9, 1.7.9 | Amortization schedules by TxDOT fiscal year, and a GASB reporting-support schedule built from them; each element is checked, and a failed check says why | STORY-015 |
+| 1.6.10, 1.7.10 | Debt-service projections that reconcile to the outstanding balance to the cent, portfolio analyses, and an alert naming the missing data instead of a number; every result waits for a person | STORY-009, STORY-011 |
+| 1.7.5 | Role-based access with field masking, refused requests logged as security events, encrypted transmission with no plain-text fallback, and a compliance report over the audit trail | STORY-006, STORY-007 |
+| IRSR 4.9 | An interconnection tried only against a **simulated** TxDOT ledger in our own repository: every call has a timeout and capped retries, and every attempt is logged | STORY-004 |
+
+The prototype shows our method. It does not show that the proposed platform has these functions
+(N-01, N-07), and it is not experience with a public issuer (N-29).
+
+If TxDOT invites us to a presentation under RFO Section 14.4, we will show the same four behaviours in the
+proposed platform, on sample or TxDOT-provided data: (1) one obligation's case file, (2) a disclosure that
+turns overdue with its history, (3) an accounting entry traced to its payment schedule, (4) a forecast held
+until a person reviews the AI rating behind it. [PLACEHOLDER: N-01 the platform that provides these
+behaviours.]
 
 ## Project management and staffing
 
@@ -74,6 +99,9 @@ accordance with industry best practices and all applicable standards throughout 
 - The phases are: Confirm → Configure → Migrate and validate → Pilot → Go-live → Support.
 - Each phase ends at the acceptance checks in SOW 1.7, so TxDOT accepts against its own criteria, not ours.
 - The platform is kept operational, patched and updated for the full Contract Term (SOW 1.5).
+- SOW 1 also requires that "All services must be executed in alignment with the technical, security, and
+  performance requirements outlined in this Statement of Work". Each of those requirements is answered
+  below in SOW order, and each is tested before go-live through the acceptance checks in SOW 1.7.
 
 ## SOW 1.1 – Functional specifications
 
@@ -198,8 +226,10 @@ vendor's "primary commercial offering [must] include municipal debt administrati
 **Our response.**
 - Every obligation type in that list is a record type, with its schedules and documents attached.
 - Refunding transactions link the old series to the new one, so history is never overwritten.
-- **Demonstrated (sample data):** the demo's Series 2020B case file shows the obligation, its payment
-  schedule, its disclosure filings, accounting entries and forecast together. Each row opens one level down.
+- **Demonstrated on sample data:** the connected demo's Series 2020B case file (STORY-900) shows the
+  obligation, its payment schedule, its disclosure filings, accounting entries and forecast together. Each
+  row opens one level down. The working prototype keeps each obligation as the record of its type, with
+  every change audited, and tracks its lifecycle from issuance to close (STORY-019, STORY-010).
 - [PLACEHOLDER: N-01 the vendor-qualification statement for "primary commercial offering".]
 
 ### 1.6.8 – Continuing disclosure compliance management
@@ -213,9 +243,14 @@ filing status monitoring, and audit history".
 - A missed date turns the filing **overdue** and raises it to the responsible manager, rather than going
   quiet.
 - Every status change is kept in the audit history.
-- **Demonstrated (sample data):** in the demo the reminder job sent a second reminder for the Series 2020B
-  event notice the day before it was due, and marked the notice overdue after its Dec 8 due date passed
-  with nothing filed. The notice shows its owner and its history.
+- **Demonstrated on sample data:** in the connected demo (STORY-900) the reminder job sent a second
+  reminder for the Series 2020B event notice the day before it was due, and marked the notice overdue after
+  its Dec 8 due date passed with nothing filed. The notice shows its owner and its history.
+- **Demonstrated in a working prototype on sample data (STORY-018):** reminders go out 30 days, 7 days and
+  1 day before the due date and again when it is overdue, each stage once. A reminder that cannot be
+  delivered is recorded as not sent, with the reason, and retried; after three failed attempts
+  administrators are alerted. The filing's history lists events, reminders and changes in time order and
+  names any gap, such as a filing marked filed with no record of the filing.
 
 ### 1.6.9 – Debt accounting and debt reporting
 
@@ -232,6 +267,13 @@ audit-support documentation required for annual financial reporting."
 - **Audit-support documentation:** for each reporting period, the accounting schedule with each figure
   traced to its source record, the reconciliation to imported records (SOW 1.7.9), and the audit history of
   changes in the period, exportable for TxDOT's auditors.
+- **Demonstrated in a working prototype on sample data (STORY-015, STORY-014):** amortization schedules by
+  TxDOT fiscal year (September 1 to August 31) are generated from the payment schedules, and a GASB
+  reporting-support schedule is built from them: changes in long-term debt, debt service to maturity, and
+  direct borrowings shown apart from other debt. Each element is checked, and a debt with missing or
+  inconsistent data gets no schedule and is listed with the reason. An audit pack gives the change register
+  for the period and a digest that shows any later change to it. This is support for the preparer, not an
+  auditor's opinion; how each debt is classified is for TxDOT to confirm.
 
 ### 1.6.10 – Debt forecasting, refunding analysis, affordability, issuance planning, portfolio optimization
 
@@ -256,13 +298,19 @@ starts from the same figures as the accounting schedules.
 - Where AI assists, for example a risk rating that feeds a forecast, its output is a **proposal**. It is
   released only after a TxDOT debt manager accepts or overrides it, and the override is recorded. See
   Section 10, AI Explanation.
-- **Demonstrated (sample data):** in the demo the 2027 forecast for Series 2020B is held for review until
-  the debt manager accepts or overrides the AI risk rating.
+- **Demonstrated on sample data:** in the connected demo (STORY-900) the 2027 forecast for Series 2020B is
+  held for review until the debt manager accepts or overrides the AI risk rating.
+- **Demonstrated in a working prototype on sample data (STORY-009, STORY-011):** each projection keeps
+  every unpaid scheduled payment as scheduled and must reconcile to the outstanding balance to the cent, or
+  it is not issued. Portfolio analyses give debt service by fiscal year, the peak year, principal retired
+  within five years and the interest effect if variable rates rise. Missing inputs give an alert naming
+  them, never an invented number. The arithmetic is deterministic and calls no AI service.
 
 ## SOW 1.7 – Acceptance criteria
 
-We propose to meet each acceptance check with a written test, run with TxDOT in the pilot and signed off by
-TxDOT:
+We propose to meet each acceptance check with a written test, signed off by TxDOT. Checks 1.7.1–1.7.5 and
+1.7.7–1.7.10 are run with TxDOT in the pilot; 1.7.6 is TxDOT's final approval at go-live. The RFO states
+each check as a sub-clause (1.7.1.1 to 1.7.10.1); the table uses the heading numbers.
 
 | SOW | Check | Our evidence |
 |---|---|---|
@@ -337,7 +385,7 @@ Requirements (IRSR) exhibit to the SOW.
 | 4.9 Interconnection Security Agreement | An executed ISA for each interconnection between the platform and a TxDOT system (for example, identity management), provided to TxDOT before connection |
 | 4.10 SOC reports | SOC 1 Type 2 and SOC 2 Type 2 reports where 4.10 applies, provided within 15 days of receipt, and the people who can discuss them made available to TxDOT on written request. [PLACEHOLDER: N-09 report availability from the publisher.] |
 | 4.11 VDI | If any of our staff are given TxDOT VDI accounts, they use Contractor-managed devices and keep TxDOT data on TxDOT systems |
-| 4.12 Health and Safety Code | The Work is a software service; if it ever includes the purchase or lease of computer equipment, we comply with Health and Safety Code Chapter 361, Subchapter Y and 30 TAC Chapter 328 as 4.12 requires |
+| 4.12 Health and Safety Code | The Work is a software service; if it ever includes the purchase or lease of computer equipment, we comply with Health and Safety Code Chapter 361, Subchapter Y and 30 TAC Chapter 328 (4.12(a)), and of covered television equipment, with Chapter 361, Subchapter Z (4.12(b)) |
 | 5 Artificial Intelligence | No AI beyond what Section 10 lists; TxDOT data is not used to train or improve AI models (5.7). Our full response to 5.1–5.7 is in Section 10. |
 
 ## SOW 4 – Definitions of terms and acronyms
@@ -351,6 +399,8 @@ We accept the definitions in SOW 4.1–4.7. Two of them set work we plan for:
   releases for CAB review when it applies (SOW 1.5.2).
 - **4.3, 4.5, 4.6.** The Contract is the Purchase Order or Blanket Purchase Order. Our PM and POC are named
   in "Project management and staffing" above.
+- **4.4, 4.7.** We comply with the Fair Labor Standards Act (FLSA) for everyone we employ on the Contract,
+  as with the other laws in SOW 5. TxDOT is the Texas Department of Transportation.
 
 ## SOW 5 – Applicable laws and standards
 

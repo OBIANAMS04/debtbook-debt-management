@@ -1,9 +1,9 @@
 # Proposal draft, version 1: DRAFT / NOT FOR SUBMISSION
 
 Response to TxDOT Request for Offer No. 601440000054425, "DebtBook's-Debt Management".
-Version 1, assembled 2026-12-09 (STORY-P3), revised after judge runs 1, 2 and 3 (see ../review/P5-judge-run-1.md, P5-judge-run-2.md and P5-judge-run-3.md; run 3 is by an independent reviewer). Respondent: Colaberry.
+Version 1, assembled 2026-12-09 (STORY-P3), revised after judge runs 1 to 4 (see ../review/P5-judge-run-1.md to P5-judge-run-4.md; runs 3 and 4 are by independent reviewers). Respondent: Colaberry.
 
-Release 1 opened 2026-12-10 (Release 0 verified by the portal). The Section 5 demo references point to work verified in R0: the connected demo and the R0 workspace (https://obianams04.github.io/debtbook-debt-management/app/), both working in the demo on sample data.
+The demonstration build is finished: all 21 build stories were verified by the Colaberry portal on 2026-12-10. Section 5 and Section 10 cite two things by story id: the connected demo (STORY-900, https://obianams04.github.io/debtbook-debt-management/demo/) and the working prototype (https://obianams04.github.io/debtbook-debt-management/app/). Both run on sample data only; neither is a deployed product, the proposed platform, or connected to TxDOT.
 
 The layout follows RFO Section 13: "Respondent must submit a separate document for each section below. Each
 document must contain a header with the section number and title." Each file below is one of those documents.

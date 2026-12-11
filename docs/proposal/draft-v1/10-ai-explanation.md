@@ -13,10 +13,26 @@ DRAFT v1 / NOT FOR SUBMISSION
 forecast (SOW 1.6.10).
 - **Who provides it.** [PLACEHOLDER: N-10 whether the rating is a function of the chosen platform or a
   Colaberry function added to it, and whether the platform has any other AI features. Each one must be
-  listed here.] In our demo the rating is sample data; no AI model runs in the demo.
+  listed here.]
+- **What our prototype does in its place.** No AI model runs in our connected demo or working prototype;
+  both use sample data only. In the prototype the rating is produced by a transparent, rules-based stand-in
+  that calls no AI service (STORY-002): each rule shows its points and its reason, a debt with missing
+  inputs gets an alert naming them instead of a rating, every run is logged with the user and the time,
+  and each rating stays advisory until a person accepts or overrides it. The prototype's forecasting arithmetic
+  (STORY-009, STORY-011) is deterministic and uses no AI. The prototype also has a rules-based scoring aid
+  for evaluators (STORY-008). [PLACEHOLDER: N-32 whether AI-assisted forecasting or a scoring aid is
+  offered as well as the risk rating. Each AI function offered is added to this Explanation, points
+  i–xii.]
 - AI is not used for disclosure filing, accounting entries, payments or access decisions.
 - No AI System in this Response interacts directly with members of the public. Only TxDOT staff see the
   rating.
+
+**AI used by our people in delivering the Work.** RFO Section 13, Section 10 covers all AI "that Respondent
+may use in the delivery of the Work", not only AI in the platform, and IRSR 5.1 applies to all
+Contractor-Related Entities. [PLACEHOLDER: N-31 whether Colaberry staff or subcontractors will use AI tools
+in delivering the Work, for example to draft documentation, training material or configuration scripts.
+Each tool used is named here and explained under points i–xii, with TxDOT data kept out of it unless TxDOT
+approves in writing; or this paragraph states that none is used.]
 
 | RFO point | Explanation |
 |---|---|
@@ -24,13 +40,13 @@ forecast (SOW 1.6.10).
 | **ii. What it recommends, decides, documents, reports or affects** | It **recommends** only. It decides nothing. The rating and the forecast it feeds are not released until a TxDOT debt manager accepts or overrides it, and that decision is recorded. |
 | **iii. How it is used in the solution** | It runs when a forecast is refreshed. The proposed rating appears in the debt manager's review queue ("AI risk ratings to accept or override") beside the obligation's case file. |
 | **iv. Optional or mandatory** | **Proposed as optional**: TxDOT can switch it off, and forecasts then run on the debt manager's own rating. To be confirmed with the platform. [PLACEHOLDER: N-10] |
-| **v. Human-in-the-Loop** | **Always**, in the IRSR's sense: a person reviews, validates or overrides every output "before any final decision or action is taken". In the demo's words, an AI rating "is a proposal. It counts, and the forecast it feeds is released, only after a person reviews it." An override is kept with the reviewer's name and time. |
+| **v. Human-in-the-Loop** | **Always**, in the IRSR's sense: a person reviews, validates or overrides every output "before any final decision or action is taken". In the demo's words, an AI rating "is a proposal. It counts, and the forecast it feeds is released, only after a person reviews it." An override is kept with the reviewer's name and time. Demonstrated in a working prototype on sample data (STORY-002): every rating is marked advisory and "awaiting review", counting only after a person accepts or overrides it, and every run is logged with the user and the time. |
 | **vi. Types of data** | Debt-obligation records: principal, rates, maturity and payment schedules, payment history, and disclosure-filing status. No personal data about members of the public. |
 | **vii. Classification and categorization** | IRSR Section 2 classifies TxDOT data as Public, Sensitive, Confidential or Regulated. Much debt information is published, but internal forecasts and working records may not be. We propose to handle all data the AI uses as at least **Sensitive Data** (IRSR 4.5(1)(B): Low Baseline with Sensitive overlay; encrypted under IRSR 3.5) unless TxDOT classifies it higher. TxDOT's classification governs. [PLACEHOLDER: N-11 TxDOT's classification of debt-portfolio data.] |
 | **viii. Data handling** | **Transfer outside TxDOT.** The platform is delivered as SaaS (SOW 1), so the data the AI uses is held in the platform's hosted environment, outside TxDOT's own systems, and nowhere else. All data the AI uses is stored, processed, accessed and transmitted only within the contiguous United States (IRSR 3.7), encrypted at rest and in transit (IRSR 3.5). **TxDOT data is not used to train or improve any AI model** (IRSR 5.7). Data does not leave the approved environment for any model provider outside it. [PLACEHOLDER: N-10 the model provider, if any, and where its processing happens; it must meet IRSR 3.7, or the function is not offered.] |
-| **ix. Bias and hallucination controls** | The rating must cite the record fields it used, and a rating with no supporting fields is not shown. A person reviews every rating (v). Overrides are tracked, so systematic disagreement is visible and reviewed. |
-| **x. Reliability assessment** | **Go-live gate.** During the pilot, AI ratings are compared with the debt managers' own ratings on migrated data. Before the pilot, TxDOT sets in writing the agreement rate the AI must reach. The function is switched on for production use only if it meets that rate, and every disagreement has been reviewed with TxDOT. After go-live, the agreement rate is reported to TxDOT each quarter, and the function is switched off if it falls below the rate. |
-| **xi. Unexpected inputs and edge cases** | Missing or inconsistent data stops the rating and asks for a person; it never guesses. A failed feed stops the job instead of using stale or unsecured data. The demo shows a cash-management feed failure stopping the job. |
+| **ix. Bias and hallucination controls** | The rating must cite the record fields it used, and a rating with no supporting fields is not shown. A person reviews every rating (v). Overrides are tracked, so systematic disagreement is visible and reviewed. In our working prototype on sample data (STORY-002) each rule behind a rating shows its points and its reason, so the reviewer sees exactly why a level was given. |
+| **x. Reliability assessment** | **Go-live gate.** During the pilot, AI ratings are compared with the debt managers' own ratings on migrated data. Before the pilot, TxDOT sets in writing the agreement rate the AI must reach. The function is switched on for live use after go-live only if it meets that rate, and every disagreement has been reviewed with TxDOT. After go-live, the agreement rate is reported to TxDOT each quarter, and the function is switched off if it falls below the rate. |
+| **xi. Unexpected inputs and edge cases** | Missing or inconsistent data stops the rating and asks for a person; it never guesses. A failed feed stops the job instead of using stale or unsecured data. The connected demo (STORY-900) shows a cash-management feed failure stopping the job. In our working prototype on sample data, a debt with missing inputs gets an alert naming them instead of a rating (STORY-002), and a forecast with missing or contradictory data is flagged and left out of the totals rather than estimated (STORY-009, STORY-011). |
 | **xii. AI Systems used, developed or incorporated** | [PLACEHOLDER: N-10 name and version of each AI System, and who provides it.] |
 
 ## How we meet IRSR Section 5 (Artificial Intelligence)
@@ -45,6 +61,8 @@ forecast (SOW 1.6.10).
 | 5.6 | The rating is used only by TxDOT staff and does not interact with members of the public, so the public-disclosure duty does not arise. If that changes, the plain-language disclosure in 5.6 is shown before the first interaction. |
 | 5.7 | We accept TxDOT's categorization of the AI System, including as a Heightened Scrutiny Artificial Intelligence System under 1 TAC Chapter 219, and assist TxDOT, at our expense, in completing an AI Risk and Impact Assessment. TxDOT data is not used to train or improve any AI model. |
 
-**Demonstrated (sample data):** in the demo, the 2027 forecast for Series 2020B waits for the debt manager.
-"Rating accepted. The 2027 forecast for this debt is now reviewed." Demo:
-https://obianams04.github.io/debtbook-debt-management/demo/ (sample data, no TxDOT system connected).
+**Demonstrated on sample data:** in the connected demo (STORY-900), the 2027 forecast for Series 2020B waits
+for the debt manager. "Rating accepted. The 2027 forecast for this debt is now reviewed." Demo:
+https://obianams04.github.io/debtbook-debt-management/demo/ . Working prototype (STORY-002, STORY-009,
+STORY-011): https://obianams04.github.io/debtbook-debt-management/app/ . Both use sample data only, no AI
+model runs in either, and no TxDOT system is connected.
