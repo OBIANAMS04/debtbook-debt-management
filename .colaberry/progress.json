@@ -1126,18 +1126,7 @@
       ],
       "tests_added": [],
       "notes": "Orientation from the real RFO 601440000054425: rubric = pass/fail then 80 (SOW approach) / 20 (pricing); 10 required documents (RFO s13); no page limits stated. ESBD shows Addendum 1 and a 12/18 due date; internal target stays 12/15.",
-      "updated_at": "2026-12-10T01:01:13.825Z",
-      "verification": {
-        "state": "submitted",
-        "criteria_passed": 3,
-        "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": []
-      }
+      "updated_at": "2026-12-10T01:01:13.825Z"
     },
     {
       "id": "STORY-P2",
@@ -1166,18 +1155,7 @@
       ],
       "tests_added": [],
       "notes": "Single contact: the Purchasing Contact named in RFO 8.1. One email drafted and held for Ali (N-24); 11 meeting questions. Nothing sent.",
-      "updated_at": "2026-12-10T01:07:24.203Z",
-      "verification": {
-        "state": "submitted",
-        "criteria_passed": 4,
-        "criteria_total": 4,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": []
-      }
+      "updated_at": "2026-12-10T01:07:24.203Z"
     },
     {
       "id": "STORY-P3",
@@ -1203,18 +1181,7 @@
       ],
       "tests_added": [],
       "notes": "Draft v1: 10 documents per RFO s13, Section 5 in SOW order, Section 10 AI points i-xii; 21 placeholders map to typed needs N-01..N-24.",
-      "updated_at": "2026-12-10T01:07:24.649Z",
-      "verification": {
-        "state": "submitted",
-        "criteria_passed": 3,
-        "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
-        "commit_at": null,
-        "points_awarded": null,
-        "outstanding": []
-      }
+      "updated_at": "2026-12-10T01:07:24.649Z"
     }
   ]
 }

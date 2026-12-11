@@ -68,7 +68,11 @@ function beyondPlan(m) {
   const extra = m.rows.filter((r) => !r.inPlan).map((r) => (r.id === 'STORY-000' ? 'STORY-000 (this Command Center)' : r.id));
   const planCount = m.plan.stories?.length ?? 0;
   if (!extra.length) return `All ${planCount} stories are in plan.json.`;
-  return `The ${planCount} stories in plan.json plus ${extra.join(' and ')}, which progress.json carries and plan.json does not list.`;
+  const base = `The ${planCount} stories in plan.json plus ${extra.join(' and ')}, which progress.json carries and plan.json does not list.`;
+  const unchecked = m.rows.filter((r) => !r.checked).map((r) => r.id);
+  if (!unchecked.length || !m.totals) return base;
+  const list = unchecked.length > 3 ? `${unchecked.length} stories` : unchecked.join(', ');
+  return `${base} ${list} ${unchecked.length === 1 ? 'has' : 'have'} not been checked by the platform, so the count covers the other ${m.totals.stories_total}.`;
 }
 
 /** First story that is not verified, in the order the files list them (the Command Center first). */
