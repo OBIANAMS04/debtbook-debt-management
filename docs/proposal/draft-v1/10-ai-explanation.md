@@ -9,8 +9,9 @@ DRAFT v1 / NOT FOR SUBMISSION
 > Intelligence", "AI System" and "Human-in-the-Loop" have the meanings in the Information Resources and
 > Security Requirements (IRSR).
 
-**AI we propose to use.** One AI-assisted function: a **debt risk rating** that feeds the debt-service
-forecast (SOW 1.6.10).
+**AI we propose to use.** We offer only the AI functions the chosen platform provides (N-32, decided by Ali,
+13 Dec 2026). At most one AI-assisted function: a **debt risk rating** that feeds the debt-service forecast
+(SOW 1.6.10), offered as AI only if the platform has it (N-10).
 - **Who provides it.** [PLACEHOLDER: N-10 whether the rating is a function of the chosen platform or a
   Colaberry function added to it, and whether the platform has any other AI features. Each one must be
   listed here.]
@@ -20,19 +21,21 @@ forecast (SOW 1.6.10).
   inputs gets an alert naming them instead of a rating, every run is logged with the user and the time,
   and each rating stays advisory until a person accepts or overrides it. The prototype's forecasting arithmetic
   (STORY-009, STORY-011) is deterministic and uses no AI. The prototype also has a rules-based scoring aid
-  for evaluators (STORY-008). [PLACEHOLDER: N-32 whether AI-assisted forecasting or a scoring aid is
-  offered as well as the risk rating. Each AI function offered is added to this Explanation, points
-  i–xii.]
+  for evaluators (STORY-008). The prototype's forecasting and scoring are rules-based, not AI, and are not
+  offered to TxDOT as AI functions.
 - AI is not used for disclosure filing, accounting entries, payments or access decisions.
 - No AI System in this Response interacts directly with members of the public. Only TxDOT staff see the
   rating.
 
 **AI used by our people in delivering the Work.** RFO Section 13, Section 10 covers all AI "that Respondent
 may use in the delivery of the Work", not only AI in the platform, and IRSR 5.1 applies to all
-Contractor-Related Entities. [PLACEHOLDER: N-31 whether Colaberry staff or subcontractors will use AI tools
-in delivering the Work, for example to draft documentation, training material or configuration scripts.
-Each tool used is named here and explained under points i–xii, with TxDOT data kept out of it unless TxDOT
-approves in writing; or this paragraph states that none is used.]
+Contractor-Related Entities. Colaberry discloses that its staff may use AI writing assistants to draft
+documentation, training material and configuration notes for the Work (N-31, decided by Ali, 13 Dec 2026).
+- Every draft an AI writing assistant produces is reviewed and approved by a named person before it is used.
+- No TxDOT confidential data is entered into these assistants.
+- They make no decision and take no action in the platform; they only help a person write.
+- [PLACEHOLDER: N-31 tool names: the AI writing assistants Colaberry actually uses, each named here with its
+  provider. Not guessed.]
 
 | RFO point | Explanation |
 |---|---|

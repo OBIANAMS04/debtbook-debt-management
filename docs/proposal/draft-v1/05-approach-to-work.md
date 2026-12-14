@@ -9,11 +9,12 @@ DRAFT v1 / NOT FOR SUBMISSION
 
 ## Our approach in one paragraph
 
-[PLACEHOLDER: N-01 bid strategy. This paragraph names the debt-management platform we propose, and
-whether Colaberry delivers it as prime with its own platform or with a partner whose primary commercial
-offering is municipal debt administration (SOW 1.6.7). Naming it is required, not optional: Solicitation
-T&Cs II.02, "Respondent must include the manufacturer, brand or trade name, product number, and other
-identifying information for any product offered in the Response."]
+Colaberry delivers the work with **a qualifying debt-administration SaaS partner (placeholder)**: a partner whose
+primary commercial offering is municipal debt administration (SOW 1.6.7) and whose platform is the system of
+record. [PLACEHOLDER: N-01 a qualifying debt-administration SaaS partner (placeholder). No partner is named in
+this practice run. A real Response must name the platform: Solicitation T&Cs II.02, "Respondent must include
+the manufacturer, brand or trade name, product number, and other identifying information for any product
+offered in the Response."]
 
 [PLACEHOLDER: N-29 experience and references. Where Colaberry and the platform publisher have delivered
 debt-management software to public-sector issuers, and references TxDOT may check (RFO Section 14.3.2).
@@ -62,8 +63,8 @@ The prototype shows our method. It does not show that the proposed platform has 
 If TxDOT invites us to a presentation under RFO Section 14.4, we will show the same four behaviours in the
 proposed platform, on sample or TxDOT-provided data: (1) one obligation's case file, (2) a disclosure that
 turns overdue with its history, (3) an accounting entry traced to its payment schedule, (4) a forecast held
-until a person reviews the AI rating behind it. [PLACEHOLDER: N-01 the platform that provides these
-behaviours.]
+until a person reviews the AI rating behind it. [PLACEHOLDER: N-01 a qualifying debt-administration SaaS
+partner (placeholder) provides these behaviours.]
 
 ## Project management and staffing
 
@@ -111,8 +112,10 @@ centralize all outstanding debt obligations, manage municipal bond issuances, tr
 automate financial reporting and support required disclosures.
 
 **Our response.**
-- **Purpose-built and cloud-based.** [PLACEHOLDER: N-01 platform name, and a statement from its publisher
-  that it is purpose-built for municipal debt administration and delivered as SaaS.] It is not an ERP or a
+- **Purpose-built and cloud-based.** The platform is that of a qualifying debt-administration SaaS partner
+  (placeholder). [PLACEHOLDER: N-01 a qualifying debt-administration SaaS partner (placeholder), with a
+  statement from its publisher that it is purpose-built for municipal debt administration and delivered as
+  SaaS.] It is not an ERP or a
   general financial system.
 - **The obligation is the centre of the data model.** Each debt obligation links its bond issue, payment
   schedule, disclosure agreements, accounting entries and forecasts. We have modelled this as 16 linked
@@ -230,7 +233,10 @@ vendor's "primary commercial offering [must] include municipal debt administrati
   obligation, its payment schedule, its disclosure filings, accounting entries and forecast together. Each
   row opens one level down. The working prototype keeps each obligation as the record of its type, with
   every change audited, and tracks its lifecycle from issuance to close (STORY-019, STORY-010).
-- [PLACEHOLDER: N-01 the vendor-qualification statement for "primary commercial offering".]
+- The vendor qualification rests on a qualifying debt-administration SaaS partner (placeholder).
+  [PLACEHOLDER: N-01 a qualifying debt-administration SaaS partner (placeholder), and its statement that its
+  "primary commercial offering" includes municipal debt administration as a core function. Colaberry's own
+  primary commercial offering does not, which is why this pursuit is a practice run.]
 
 ### 1.6.8 – Continuing disclosure compliance management
 
@@ -383,7 +389,7 @@ Requirements (IRSR) exhibit to the SOW.
 | 4.7 Prohibited technologies | No Prohibited Technology is provided |
 | 4.8 Background checks | A background check covering every item in 4.8(c) before anyone receives access to a TxDOT system or to TxDOT data at a Moderate or High baseline; no one with an unfavorable result is given access; documentation on request; any change in status reported immediately |
 | 4.9 Interconnection Security Agreement | An executed ISA for each interconnection between the platform and a TxDOT system (for example, identity management), provided to TxDOT before connection |
-| 4.10 SOC reports | SOC 1 Type 2 and SOC 2 Type 2 reports where 4.10 applies, provided within 15 days of receipt, and the people who can discuss them made available to TxDOT on written request. [PLACEHOLDER: N-09 report availability from the publisher.] |
+| 4.10 SOC reports | SOC 1 Type 2 and SOC 2 Type 2 reports where 4.10 applies, provided within 15 days of receipt, and the people who can discuss them made available to TxDOT on written request. Any SOC report details the publisher supplies are marked confidential or proprietary in the Response (Solicitation T&Cs III.05); nothing else is marked. [PLACEHOLDER: N-09 report availability from the publisher.] |
 | 4.11 VDI | If any of our staff are given TxDOT VDI accounts, they use Contractor-managed devices and keep TxDOT data on TxDOT systems |
 | 4.12 Health and Safety Code | The Work is a software service; if it ever includes the purchase or lease of computer equipment, we comply with Health and Safety Code Chapter 361, Subchapter Y and 30 TAC Chapter 328 (4.12(a)), and of covered television equipment, with Chapter 361, Subchapter Z (4.12(b)) |
 | 5 Artificial Intelligence | No AI beyond what Section 10 lists; TxDOT data is not used to train or improve AI models (5.7). Our full response to 5.1–5.7 is in Section 10. |
