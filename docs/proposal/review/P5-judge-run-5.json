@@ -1,0 +1,532 @@
+{
+  "run": 5,
+  "judged_at": "2026-12-13",
+  "judged_commit": "44a4b02",
+  "judge": "independent reviewer that did not write the draft; method from run 4, documents read fresh, run 4 scores not used as a starting point; draft not edited",
+  "context": "Practice run (Ali, Basecamp, 13 Dec 2026): nothing is submitted; SOW 1.6.7 rules Colaberry out as prime. Six decisions answered \"agree to all\" (N-13, N-23, N-28, N-30, N-31, N-32); N-24 answered (do not send); N-01 practice placeholder; N-22 practice placeholder; due date 22 Dec 2026 3:00 PM CT from ESBD. Scored as a proposal on its merits: open placeholders are open gaps.",
+  "gate": {
+    "weighted_min": 95,
+    "check_min": 85
+  },
+  "weights": {
+    "coverage": 25,
+    "evaluator": 25,
+    "proof": 15,
+    "clarity": 15,
+    "format": 10,
+    "fact": 10
+  },
+  "package_method": "mean of the ten documents on each check, then weighted (same as run 4)",
+  "fact_checks": {
+    "quotes_matched_by_script": true,
+    "misses": "page-break artifacts in the RFO text copy only; four demo quotations found in demo/demo-spec.json",
+    "citations_checked": [
+      "VII.02(f),(n),(z),(aa),(bb)",
+      "III.02(c)-(e)",
+      "III.07(a)",
+      "Contract T&Cs III.10, III.11",
+      "RFO 5, 14.1.2, 14.2.3 Table 1, 14.3.2, 14.3.3, 14.4",
+      "IRSR 4.3, 4.5(2), 4.6, 4.10, 4.12(a)(b)",
+      "1 TAC 219.11",
+      "data model 16 entities"
+    ],
+    "not_verifiable_in_repo": [
+      "ESBD due date 22 Dec 2026 and addendum posting dates (sourced to the ESBD listing)",
+      "form file numbers (from the solicitation file list in P1-ORIENTATION.md)"
+    ]
+  },
+  "documents": [
+    {
+      "file": "draft-v1/01-execution-of-response.md",
+      "run5": {
+        "scores": {
+          "coverage": 60,
+          "evaluator": 65,
+          "proof": 80,
+          "clarity": 87,
+          "format": 60,
+          "fact": 93
+        },
+        "weighted": 71.6
+      },
+      "run4b_weighted": 71.6,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-14",
+        "N-15",
+        "N-16",
+        "N-17",
+        "N-25"
+      ],
+      "writing_fixes": [],
+      "main_reason": "Form 3-02 unread (N-17); EIN, name, address (N-14); signature (N-15)"
+    },
+    {
+      "file": "draft-v1/02-preferences-schedule.md",
+      "run5": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 62,
+          "proof": 70,
+          "clarity": 86,
+          "format": 60,
+          "fact": 92
+        },
+        "weighted": 65.35
+      },
+      "run4b_weighted": 65.35,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-18"
+      ],
+      "writing_fixes": [],
+      "main_reason": "Preference facts (N-18)"
+    },
+    {
+      "file": "draft-v1/03-price-schedule.md",
+      "run5": {
+        "scores": {
+          "coverage": 35,
+          "evaluator": 60,
+          "proof": 80,
+          "clarity": 85,
+          "format": 55,
+          "fact": 93
+        },
+        "weighted": 63.3
+      },
+      "run4b_weighted": 63.3,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-19"
+      ],
+      "writing_fixes": [],
+      "main_reason": "No prices on form 5-04 (N-19)"
+    },
+    {
+      "file": "draft-v1/04-child-support-obligation-schedule.md",
+      "run5": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 62,
+          "proof": 70,
+          "clarity": 86,
+          "format": 60,
+          "fact": 92
+        },
+        "weighted": 65.35
+      },
+      "run4b_weighted": 65.35,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-16",
+        "N-25"
+      ],
+      "writing_fixes": [],
+      "main_reason": "Form 4-05 unread (N-25); owner details (N-16)"
+    },
+    {
+      "file": "draft-v1/05-approach-to-work.md",
+      "run5": {
+        "scores": {
+          "coverage": 80,
+          "evaluator": 72,
+          "proof": 72,
+          "clarity": 85,
+          "format": 81,
+          "fact": 94
+        },
+        "weighted": 79.05
+      },
+      "run4b_weighted": 79.95,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-01",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-26",
+        "N-29"
+      ],
+      "writing_fixes": [
+        "W-04",
+        "W-05"
+      ],
+      "main_reason": "Platform is a practice placeholder (N-01, bid-critical); references (N-29); staff (N-02); 23 placeholders; SOW 1.6.7 placeholder tells the evaluator Colaberry does not qualify"
+    },
+    {
+      "file": "draft-v1/06-assumptions-schedule.md",
+      "run5": {
+        "scores": {
+          "coverage": 90,
+          "evaluator": 86,
+          "proof": 82,
+          "clarity": 91,
+          "format": 84,
+          "fact": 95
+        },
+        "weighted": 87.85
+      },
+      "run4b_weighted": 84.7,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-08"
+      ],
+      "writing_fixes": [
+        "W-07"
+      ],
+      "main_reason": "A5 training mode (N-08); not yet on form 6-06"
+    },
+    {
+      "file": "draft-v1/07-exceptions-schedule.md",
+      "run5": {
+        "scores": {
+          "coverage": 92,
+          "evaluator": 88,
+          "proof": 84,
+          "clarity": 92,
+          "format": 85,
+          "fact": 95
+        },
+        "weighted": 89.4
+      },
+      "run4b_weighted": 84.85,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-05"
+      ],
+      "writing_fixes": [
+        "W-07"
+      ],
+      "main_reason": "No Exceptions rests on publisher terms not yet read (N-05); internal notes on the page"
+    },
+    {
+      "file": "draft-v1/08-delivery-method-schedule.md",
+      "run5": {
+        "scores": {
+          "coverage": 45,
+          "evaluator": 58,
+          "proof": 55,
+          "clarity": 85,
+          "format": 50,
+          "fact": 90
+        },
+        "weighted": 60.75
+      },
+      "run4b_weighted": 60.75,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-04",
+        "N-06",
+        "N-20"
+      ],
+      "writing_fixes": [],
+      "main_reason": "Line items are a working guess, not form 8-08 (N-20)"
+    },
+    {
+      "file": "draft-v1/09-addenda.md",
+      "run5": {
+        "scores": {
+          "coverage": 48,
+          "evaluator": 62,
+          "proof": 75,
+          "clarity": 87,
+          "format": 60,
+          "fact": 91
+        },
+        "weighted": 66.9
+      },
+      "run4b_weighted": 64.65,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-21"
+      ],
+      "writing_fixes": [
+        "W-06"
+      ],
+      "main_reason": "Addenda 1 and 2 unread and unsigned (N-21); due date now sourced from ESBD"
+    },
+    {
+      "file": "draft-v1/10-ai-explanation.md",
+      "run5": {
+        "scores": {
+          "coverage": 83,
+          "evaluator": 82,
+          "proof": 77,
+          "clarity": 85,
+          "format": 82,
+          "fact": 93
+        },
+        "weighted": 83.05
+      },
+      "run4b_weighted": 82.2,
+      "pass": false,
+      "fatal": [],
+      "gaps": [
+        "N-10",
+        "N-11",
+        "N-27",
+        "N-31 (tool names)"
+      ],
+      "writing_fixes": [
+        "W-01",
+        "W-02",
+        "W-03"
+      ],
+      "main_reason": "Points i-xii answered for the risk rating only, not for the disclosed AI writing assistants; N-10, N-11, N-31 tool names, N-27 open"
+    }
+  ],
+  "package": {
+    "run5": {
+      "scores": {
+        "coverage": 62.3,
+        "evaluator": 69.7,
+        "proof": 74.5,
+        "clarity": 86.9,
+        "format": 67.7,
+        "fact": 92.8
+      },
+      "weighted": 73.26
+    },
+    "run4b_weighted": 72.15,
+    "run4_weighted": 71.75,
+    "pass": false,
+    "fatal": [],
+    "pass_fail_gate": {
+      "need": "N-22",
+      "status": "practice placeholder; no rating assumed",
+      "rfo_line": 383
+    },
+    "structural_note": "In the practice run the package cannot reach the gate: Section 5 (80 points) cannot pass while N-01 is a placeholder, and N-01 cannot be filled truthfully without a real debt-administration publisher as prime or partner (SOW 1.6.7).",
+    "recommended_new_need": {
+      "topic": "AI writing assistants: data rule",
+      "detail": "N-31 answer says \"no TxDOT confidential data\"; IRSR Section 2 has four categories (Public, Sensitive, Confidential, Regulated). Decide whether the rule is \"no TxDOT data other than Public data\". Ali.",
+      "rfo_line": "IRSR 2, 5.7"
+    },
+    "open_needs": [
+      "N-01",
+      "N-02",
+      "N-03",
+      "N-04",
+      "N-05",
+      "N-06",
+      "N-07",
+      "N-08",
+      "N-09",
+      "N-10",
+      "N-11",
+      "N-14",
+      "N-15",
+      "N-16",
+      "N-17",
+      "N-18",
+      "N-19",
+      "N-20",
+      "N-21",
+      "N-22",
+      "N-25",
+      "N-26",
+      "N-27",
+      "N-29",
+      "N-31 (tool names only)"
+    ],
+    "resolved_since_run4": [
+      "N-13",
+      "N-23",
+      "N-24",
+      "N-28",
+      "N-30",
+      "N-31 (decision)",
+      "N-32"
+    ],
+    "writing_fixes": [
+      {
+        "id": "W-01",
+        "section": 10,
+        "instruction": "Add points i-xii for the AI writing assistants disclosed under N-31; only xii (tool names) stays a placeholder",
+        "rfo_line": "331-358",
+        "expected_effect": {
+          "checks": {
+            "coverage": 3,
+            "evaluator": 1
+          },
+          "section_weighted": 1
+        }
+      },
+      {
+        "id": "W-02",
+        "section": 10,
+        "instruction": "Say \"at most one AI function in the platform\" and make IRSR 5.1-5.7 rows cover both the platform function and the writing assistants",
+        "rfo_line": "2210-2255",
+        "expected_effect": {
+          "checks": {
+            "clarity": 1,
+            "coverage": 1
+          },
+          "section_weighted": 0.4
+        }
+      },
+      {
+        "id": "W-03",
+        "section": 10,
+        "instruction": "Point v and intro: the prototype labels each rating advisory and \"awaiting review\" but does not yet record the accept or override step",
+        "rfo_line": null,
+        "expected_effect": {
+          "checks": {
+            "fact": 1
+          },
+          "section_weighted": 0.1
+        }
+      },
+      {
+        "id": "W-04",
+        "section": 5,
+        "instruction": "Make the AI rating conditional on N-10/N-32 in the 14.4 presentation item (4), the training outcome, the 1.6.10 bullet and the opening Forecasts bullet",
+        "rfo_line": "331, 442",
+        "expected_effect": {
+          "checks": {
+            "clarity": 1,
+            "evaluator": 1
+          },
+          "section_weighted": 0.4
+        }
+      },
+      {
+        "id": "W-05",
+        "section": 5,
+        "instruction": "Move \"Colaberry's own primary commercial offering does not, which is why this pursuit is a practice run\" out of the SOW 1.6.7 response body into the README practice-run note; keep [PLACEHOLDER: N-01] visible",
+        "rfo_line": "1543-1545",
+        "expected_effect": {
+          "checks": {
+            "evaluator": 3
+          },
+          "section_weighted": 0.75
+        }
+      },
+      {
+        "id": "W-06",
+        "section": 9,
+        "instruction": "State the RFO Calendar of Events due date (12/15/2026, 3:00 p.m. CT) beside the ESBD date (22 Dec 2026)",
+        "rfo_line": "527",
+        "expected_effect": {
+          "checks": {
+            "clarity": 1,
+            "fact": 1
+          },
+          "section_weighted": 0.25
+        }
+      },
+      {
+        "id": "W-07",
+        "section": "6, 7",
+        "instruction": "Mark the approval and decision lines as \"Internal note, removed before submission\", as Section 3 does",
+        "rfo_line": "71",
+        "expected_effect": {
+          "checks": {
+            "format": 2
+          },
+          "section_weighted": 0.2,
+          "note": "0.2 in each of Sections 6 and 7"
+        }
+      }
+    ],
+    "writing_fixes_total_effect": {
+      "sections_weighted": 3.3,
+      "package_weighted": 0.33,
+      "changes_pass": false
+    },
+    "what_it_takes_to_pass": {
+      "10": [
+        "N-10",
+        "N-11",
+        "N-31 tool names",
+        "N-27",
+        "W-01",
+        "W-02",
+        "W-03"
+      ],
+      "01": [
+        "N-17",
+        "N-14",
+        "N-15",
+        "N-25",
+        "N-16",
+        "completed on form 3-02"
+      ],
+      "02": [
+        "N-18",
+        "completed on form 2-03"
+      ],
+      "03": [
+        "N-19",
+        "completed on form 5-04"
+      ],
+      "04": [
+        "N-25",
+        "N-16",
+        "completed on form 4-05"
+      ],
+      "05": [
+        "N-01",
+        "N-29",
+        "N-02",
+        "N-03",
+        "N-04",
+        "N-05",
+        "N-06",
+        "N-07",
+        "N-08",
+        "N-09",
+        "N-26",
+        "W-04",
+        "W-05"
+      ],
+      "06": [
+        "N-08",
+        "rows on form 6-06",
+        "W-07"
+      ],
+      "07": [
+        "N-05",
+        "entered on form 1-07",
+        "W-07"
+      ],
+      "08": [
+        "N-20",
+        "N-04",
+        "N-06",
+        "completed on form 8-08"
+      ],
+      "09": [
+        "N-21",
+        "W-06"
+      ],
+      "package": [
+        "N-22",
+        "human go/no-go",
+        "P6 human QA"
+      ]
+    }
+  },
+  "compliance_matrix": {
+    "rows": 83,
+    "addressed": 57,
+    "placeholder": 26,
+    "missing": 0,
+    "source": "package/draft-v1/manifest.json (built 2026-12-14T05:36Z)"
+  }
+}
