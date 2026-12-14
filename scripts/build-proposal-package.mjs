@@ -504,7 +504,9 @@ try { gitCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encodi
   console.warn(`warning: git rev-parse failed (${e.message.split('\n')[0]}); git_commit is null`);
 }
 
-const needIds = [...new Set(sections.flatMap((s) => s.md.match(/\bN-\d{2}\b/g) ?? []))].sort();
+// Needs named inside a [PLACEHOLDER ...] marker. A plain mention (for example "N-13, decided by Ali") is not a gap.
+const needIds = [...new Set(sections.flatMap((s) => [...s.md.matchAll(/\[(?:PRACTICE )?PLACEHOLDER[^\]]*\]/g)]
+  .flatMap((m) => m[0].match(/\bN-\d{2}\b/g) ?? [])))].sort();
 // Every need NEEDS.md lists as open, including those with no placeholder in a section (for example the
 // pass/fail N-22), so the manifest never reads as if a gate were clear when it is not (judge run 3, A-14).
 const needsFile = path.join(path.dirname(draftDir), 'NEEDS.md');
