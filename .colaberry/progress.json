@@ -1206,21 +1206,25 @@
         {
           "text": "Given Sharath answers a need, When the answer lands, Then the need resolves and the draft updates from it.",
           "passed": false,
-          "evidence": "Not yet: the request to Sharath goes out from the SYNAPSE Tab Board (Enterprise tab); no answer has landed. Ali answered 7 needs on Basecamp 13 Dec (resolved in NEEDS.md)."
+          "evidence": "Repo side built: scripts/apply-need-answer.mjs resolves the need in NEEDS.md and fills every [PLACEHOLDER: N-xx] in draft-v1 from the answer, citing who, when and the source (tests/p4-needs-loop.test.mjs, 6 tests). Still false: the collection form to Sharath has to be sent from the Tab Board and no answer from him has landed yet."
         },
         {
           "text": "Trust: a need is never silently closed without a real answer, and a signature or approval is never synthesized.",
           "passed": true,
-          "evidence": "NEEDS.md: every need is still open except N-12, withdrawn with its reason recorded; signatures N-15/N-21 and approvals N-19/N-24 are left for Ali."
+          "evidence": "NEEDS.md: every need is still open except N-12, withdrawn with its reason recorded; signatures N-15/N-21 and approvals N-19/N-24 are left for Ali. scripts/apply-need-answer.mjs refuses an answer with no answerer, date, source or text, an answerer the need is not routed to, and any signature need (tested)."
         }
       ],
       "files_touched": [
         "docs/proposal/NEEDS.md",
-        "docs/proposal/P4-SHARATH-COLLECTION.md"
+        "docs/proposal/P4-SHARATH-COLLECTION.md",
+        "scripts/apply-need-answer.mjs",
+        "tests/p4-needs-loop.test.mjs"
       ],
-      "tests_added": [],
-      "notes": "Needs typed and routed; waiting on Sharath and Ali for answers.",
-      "updated_at": "2026-12-14T05:45:14.114Z"
+      "tests_added": [
+        "tests/p4-needs-loop.test.mjs"
+      ],
+      "notes": "Needs typed and routed; the answer-to-draft loop is built and tested. Waiting on the Tab Board collection form to Sharath and his answers.",
+      "updated_at": "2026-12-14T08:54:31.732Z"
     },
     {
       "id": "STORY-P5",

@@ -32,6 +32,15 @@ and Ali's decisions. Those stay with Ali and Kes.
 
 ## After answers arrive
 
-1. Put each answer into the draft where its `[PLACEHOLDER: N-xx]` sits, citing the source document.
-2. Mark the need `answered` in NEEDS.md, naming who answered and when.
-3. Rerun the package builder (`node scripts/build-proposal-package.mjs`) and the independent judge (P5).
+Sharath's answers come back into the Tab Board under **Needs you**. For each one:
+
+1. Save it as `docs/proposal/answers/N-xx.json` with who answered, the date, the source and the text:
+   `{ "need": "N-06", "answeredBy": "Sharath", "answeredOn": "2026-12-15", "source": "Publisher SLA, page 2", "text": "..." }`.
+   Add `"replacements": [...]` (one text per placeholder, in file order) when the placeholders ask different things.
+2. Dry run: `node scripts/apply-need-answer.mjs docs/proposal/answers/N-06.json`. It lists the placeholders it will fill.
+3. Apply: add `--write`. Each `[PLACEHOLDER: N-xx]` becomes the answer with its source cited, and the need is
+   marked **resolved** in NEEDS.md with who, when and the source. Running it twice changes nothing.
+4. Rerun the package builder (`node scripts/build-proposal-package.mjs`) and the independent judge (P5).
+
+The script refuses an answer with no answerer, date, source or text; an answerer the need is not routed to; and
+any signature need (signatures go on the form itself). Tests: `tests/p4-needs-loop.test.mjs`.
