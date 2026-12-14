@@ -28,8 +28,9 @@ Whichever platform is chosen, our delivery approach is the same:
   and a missed date turns it overdue and raises it to the manager (SOW 1.6.8, 1.7.8).
 - **Accounting schedules generated, not retyped.** Entries come from the payment schedules and trace back to
   them, so audit support is produced, not assembled (SOW 1.6.9, 1.7.9).
-- **Forecasts that a person reviews before anyone relies on them.** Any AI assistance is a proposal that a
-  TxDOT debt manager accepts or overrides (SOW 1.6.10; Section 10).
+- **Forecasts that a person reviews before anyone relies on them.** If the chosen platform has an AI risk
+  rating (N-10, N-32), it is only a proposal that a TxDOT debt manager accepts or overrides (SOW 1.6.10;
+  Section 10).
 
 **What our demo and prototype show, and what they do not.** We built two things to test this approach
 before bidding. Both run on sample data only: every person and figure in them is invented, and neither is
@@ -63,7 +64,7 @@ The prototype shows our method. It does not show that the proposed platform has 
 If TxDOT invites us to a presentation under RFO Section 14.4, we will show the same four behaviours in the
 proposed platform, on sample or TxDOT-provided data: (1) one obligation's case file, (2) a disclosure that
 turns overdue with its history, (3) an accounting entry traced to its payment schedule, (4) a forecast held
-until a person reviews the AI rating behind it. [PLACEHOLDER: N-01 a qualifying debt-administration SaaS
+until a person reviews it, including the AI rating behind it if the platform has one (N-10, N-32). [PLACEHOLDER: N-01 a qualifying debt-administration SaaS
 partner (placeholder) provides these behaviours.]
 
 ## Project management and staffing
@@ -235,8 +236,7 @@ vendor's "primary commercial offering [must] include municipal debt administrati
   every change audited, and tracks its lifecycle from issuance to close (STORY-019, STORY-010).
 - The vendor qualification rests on a qualifying debt-administration SaaS partner (placeholder).
   [PLACEHOLDER: N-01 a qualifying debt-administration SaaS partner (placeholder), and its statement that its
-  "primary commercial offering" includes municipal debt administration as a core function. Colaberry's own
-  primary commercial offering does not, which is why this pursuit is a practice run.]
+  "primary commercial offering" includes municipal debt administration as a core function.]
 
 ### 1.6.8 – Continuing disclosure compliance management
 
@@ -301,7 +301,7 @@ starts from the same figures as the accounting schedules.
 | Portfolio optimization | Scenarios compared side by side across the portfolio |
 
 - [PLACEHOLDER: N-07 the platform's name for each of these functions, from the publisher's documentation.]
-- Where AI assists, for example a risk rating that feeds a forecast, its output is a **proposal**. It is
+- If the chosen platform has an AI risk rating that feeds a forecast (N-10, N-32; Section 10), its output is a **proposal**. It is
   released only after a TxDOT debt manager accepts or overrides it, and the override is recorded. See
   Section 10, AI Explanation.
 - **Demonstrated on sample data:** in the connected demo (STORY-900) the 2027 forecast for Series 2020B is
@@ -352,7 +352,7 @@ Outcomes of training, checked at the end of each session:
 
 | Audience | Can do afterwards, unaided |
 |---|---|
-| End users (debt managers, approvers) | Record a payment, file and close a disclosure, produce a period's accounting schedule, run and review a forecast, accept or override an AI rating |
+| End users (debt managers, approvers) | Record a payment, file and close a disclosure, produce a period's accounting schedule, run and review a forecast, accept or override an AI rating if the platform has one (N-10, N-32) |
 | Administrators | Manage users and roles, change a reminder rule or report template, read the audit history |
 | Support staff and TxDOT trainers | Answer first-line questions from the guides and job aids, log a support case, and run the end-user course |
 

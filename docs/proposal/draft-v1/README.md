@@ -3,8 +3,10 @@
 > **PRACTICE RUN: this Response is not submitted.** Ali (Managing Director) decided on Basecamp, 13 Dec 2026, that
 > this pursuit is a practice run that ends at his final sign-off. Nothing is submitted to TxDOT and nothing is
 > filed on the Procurement Website (Bonfire). The reason: SOW 1.6.7 requires a vendor whose "primary commercial
-> offering [includes] municipal debt administration", and Colaberry is not one. The platform is therefore written
-> as "a qualifying debt-administration SaaS partner (placeholder)" (N-01), so the gap stays visible.
+> offering [includes] municipal debt administration", and Colaberry is not one: Colaberry's own primary commercial
+> offering does not include municipal debt administration, which is why this pursuit is a practice run. The platform
+> is therefore written as "a qualifying debt-administration SaaS partner (placeholder)" (N-01), so the gap stays
+> visible. This note is kept here, outside the Response body (judge run 5, W-05).
 > - Pass/fail gate RFO Section 14.1.2: [PRACTICE PLACEHOLDER: N-22 CPA vendor performance rating]. No rating is assumed.
 > - Confidential or proprietary marking (Solicitation T&Cs III.05, N-30): only the platform publisher's SOC report
 >   details, if supplied, are marked. Nothing else in the Response is marked.
@@ -12,7 +14,7 @@
 >   the practice timeline only.
 
 Response to TxDOT Request for Offer No. 601440000054425, "DebtBook's-Debt Management".
-Version 1, assembled 2026-12-09 (STORY-P3), revised after judge runs 1 to 4 (see ../review/P5-judge-run-1.md to P5-judge-run-4.md; runs 3 and 4 are by independent reviewers). Respondent: Colaberry.
+Version 1, assembled 2026-12-09 (STORY-P3), revised after judge runs 1 to 5 (see ../review/P5-judge-run-1.md to P5-judge-run-5.md; runs 3, 4 and 5 are by independent reviewers; run 5's writing-only fixes W-01 to W-07 applied 13 Dec 2026). Respondent: Colaberry.
 
 The demonstration build is finished: all 21 build stories were verified by the Colaberry portal on 2026-12-10. Section 5 and Section 10 cite two things by story id: the connected demo (STORY-900, https://obianams04.github.io/debtbook-debt-management/demo/) and the working prototype (https://obianams04.github.io/debtbook-debt-management/app/). Both run on sample data only; neither is a deployed product, the proposed platform, or connected to TxDOT.
 
@@ -30,7 +32,7 @@ document must contain a header with the section number and title." Each file bel
 | 7 | Exceptions Schedule | [07-exceptions-schedule.md](07-exceptions-schedule.md) | "No Exceptions" (N-13, Ali 13 Dec) | Ali decided |
 | 8 | Delivery Method Schedule | [08-delivery-method-schedule.md](08-delivery-method-schedule.md) | Needs the line items from 8-08 | Sharath |
 | 9 | Addenda | [09-addenda.md](09-addenda.md) | Addenda 1 and 2 listed on ESBD; text unread, not signed | Ali |
-| 10 | Artificial Intelligence Explanation | [10-ai-explanation.md](10-ai-explanation.md) | **Drafted in full, points i–xii and IRSR Section 5** | Ali approves |
+| 10 | Artificial Intelligence Explanation | [10-ai-explanation.md](10-ai-explanation.md) | **Drafted in full: points i–xii for the platform's AI function and for the AI writing assistants, and IRSR Section 5** | Ali approves |
 
 Open needs: [../NEEDS.md](../NEEDS.md). Each [PLACEHOLDER: N-xx …] in the drafts names its need.
 
