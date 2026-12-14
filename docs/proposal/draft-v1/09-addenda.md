@@ -6,8 +6,8 @@ Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · D
 > is "A written amendment to the Solicitation issued by TxDOT through publication on the Procurement Website."
 
 **Response Due Date.** The ESBD listing (https://www.txsmartbuy.gov/esbd/601440000054425) now shows a Response Due
-Date of **22 Dec 2026, 3:00 PM CT**, after Addendum 1 and Addendum 2. The RFO's own Calendar of Events date is
-superseded according to that listing. Under Solicitation T&Cs I.03(a), a change "not included in an Addendum will have
+Date of **22 Dec 2026, 3:00 PM CT**, after Addendum 1 and Addendum 2. The RFO's own Calendar of Events date was **12/15/2026, 3:00 p.m. Central
+Time** (RFO, Solicitation Calendar of Events); according to the ESBD listing it is superseded. Under Solicitation T&Cs I.03(a), a change "not included in an Addendum will have
 no legal effect", so the date is confirmed only when the addenda themselves are read (N-21).
 
 | Addendum | Posted | What it changes | Signed copy |

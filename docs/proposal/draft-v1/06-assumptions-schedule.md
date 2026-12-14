@@ -20,7 +20,7 @@ Response to TxDOT Solicitation No. 601440000054425 · Respondent: Colaberry · D
 | A8 | Statement of Work | 4.1, ATO, and 4.2, CAB | The plan schedules TxDOT ITD InfoSec's ATO review and any CAB review before go-live. If either takes longer than planned, both parties agree a revised go-live date. |
 | A9 | Statement of Work | 2.1, Training (training plan) | The user groups for training are end users (debt managers and approvers), administrators, support staff, and auditors with read-only access. TxDOT confirms or changes them when it approves the training plan. |
 
-Rows A1 to A9 approved by Ali, 13 Dec 2026 (N-28), with A8 softened to a schedule dependency so that it asks for
+**Internal note, removed before submission:** rows A1 to A9 approved by Ali, 13 Dec 2026 (N-28), with A8 softened to a schedule dependency so that it asks for
 no exemption from SOW 8 remedies (RFO Section 10.3).
 
 If all rows are removed, the form must say "No Assumptions" (RFO Section 13, Section 6).
