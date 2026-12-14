@@ -2,7 +2,11 @@
 
 Story: STORY-P2 (Release 1, Proposal). Written 2026-12-09. Builds on [P1-ORIENTATION.md](P1-ORIENTATION.md).
 
-Release 1 opened 2026-12-10 when the portal verified Release 0. The client email (section 2) is still held for Ali's approval (N-24); no one at TxDOT has been contacted.
+Release 1 opened 2026-12-10 when the portal verified Release 0.
+
+**Decision (Ali, Basecamp, 13 Dec 2026): do NOT send the email.** This pursuit is a practice run that ends at Ali's
+final sign-off; nothing goes to TxDOT. The email in Section 2 stays in this repository as the practice artifact
+only. N-24 is closed as "answered: do not send (practice run)". No one at TxDOT has been contacted.
 
 ## 1. The one authorized contact
 
@@ -30,23 +34,24 @@ Timing limits we respect:
 
 ## 2. The email: a DRAFT held for Ali, never auto-sent
 
-Status: **DRAFT, held for Ali.** It is not sent and not scheduled; Ali sends it from his own account if he
-approves. It is kept here and in the Tab Board need, not in anyone's mailbox.
+Status: **PRACTICE ARTIFACT, NOT SENT (N-24 answered 13 Dec 2026: do not send).** It is not sent and not
+scheduled, and it will not be. It is kept here and in the Tab Board need, not in anyone's mailbox.
 
 > **To:** Vanessa Spurlock (Purchasing Contact, RFO Section 8.1)
 > **From:** [PLACEHOLDER: Ali's name and title, Colaberry]
-> **Subject:** Solicitation 601440000054425, DebtBook's-Debt Management: Addendum 1 and Response Due Date
+> **Subject:** Solicitation 601440000054425, DebtBook's-Debt Management: Addenda 1 and 2 and Response Due Date
 >
 > Dear Ms. Spurlock,
 >
 > Colaberry intends to submit a Response to Solicitation No. 601440000054425, DebtBook's-Debt Management.
 >
-> One minor question, under RFO Section 8.5. The ESBD posting now shows "Addendum Posted" and a Response Due Date
-> of 12/18/2026 at 3:00 p.m., while the Calendar of Events in the RFO shows 12/15/2026. Could you confirm
-> that Addendum 1 sets the Response Due Date at 12/18/2026, 3:00 p.m. Central Time, and that Responses are
-> to be submitted through the TxDOT Procurement Website (Euna)?
+> Two minor questions, under RFO Section 8.5. First, the ESBD listing now shows Addendum 1 and Addendum 2 and a
+> Response Due Date of 22 Dec 2026, 3:00 PM CT, which differs from the Calendar of Events in the RFO. Could you
+> confirm that the addenda set the Response Due Date at 22 Dec 2026, 3:00 PM Central Time, and that Responses
+> are to be submitted through the TxDOT Procurement Website (Euna)? Second, the RFO does not ask for a HUB
+> Subcontracting Plan. Could you confirm that none is required with the Response?
 >
-> We will include a signed copy of Addendum 1 with our Response, as RFO Section 13, Section 9 requires.
+> We will include a signed copy of each Addendum with our Response, as RFO Section 13, Section 9 requires.
 >
 > Thank you,
 > [PLACEHOLDER: Ali's name, title, phone]
@@ -54,7 +59,8 @@ approves. It is kept here and in the Tab Board need, not in anyone's mailbox.
 
 Why this email, and only this one:
 - It builds the relationship with a single courteous touch.
-- It settles the one fact P1 left open (12/15 or 12/18).
+- It settles the due date the ESBD listing shows (22 Dec 2026, 3:00 PM CT) against the addenda, and the HUB
+  Subcontracting Plan question (N-23, Ali agreed 13 Dec 2026 to ask it here).
 - It stays inside Section 8.5.
 - It does not ask anything that would change the Response.
 
@@ -98,7 +104,8 @@ What we will not do in the meeting:
 
 ## 4. What Ali approves
 
-- [ ] Send the Section 2 email to Vanessa Spurlock from his account (or tell us to hold it).
+- [x] Send the Section 2 email to Vanessa Spurlock from his account (or tell us to hold it). **Answered 13 Dec
+  2026: do not send (practice run).**
 - [ ] Confirm that Sara Marquez is not contacted.
 - [ ] Accept the Section 3 question list for any TxDOT presentation or discussion.
 

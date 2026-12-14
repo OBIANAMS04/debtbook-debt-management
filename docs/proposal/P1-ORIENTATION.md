@@ -32,15 +32,18 @@ originals are on TxDOT's Procurement Website.
 | Solicitation posted | 11/18/2026 | S1 Calendar of Events (line 523) |
 | Deadline for questions | 12/02/2026 (**closed**) | S1 Calendar; S4 kickoff ("the question window is already closed") |
 | TxDOT answers posted | 12/07/2026 | S1 Calendar |
-| **Response due (RFO as issued)** | **12/15/2026, 3:00 p.m. Central** | S1 Calendar (line 527) |
-| **Response due (ESBD today)** | **12/18/2026, 3:00 p.m.**, status "Addendum Posted", last modified 12/8/2026 9:01 am | S2 |
+| **Response due (ESBD listing, after Addendum 1 and Addendum 2)** | **22 Dec 2026, 3:00 PM CT**. The RFO Calendar of Events date (S1 line 527) is superseded according to the listing. Addendum 2 was posted 11 Dec 2026. | S2 (updated 13 Dec 2026) |
 | Tentative award | 1/8/2027 | S1 Calendar |
 | Offer validity | Irrevocable for 120 calendar days following the Response Due Date | S1 Solicitation T&Cs III.01(b) (line 701) |
 
-**Open point, for Ali:** ESBD shows **Addendum 1** and a due date of **12/18**. The addendum's text is
-on TxDOT's Procurement Website (Euna, formerly Bonfire), which we have not read. RFO Section 13, Section 9 says
-"Respondent must submit a signed copy of each Addendum". **Our internal target stays 12/15**, Ali's date,
-so the 12/18 date is only a buffer. Do not rely on it until the addendum itself is read.
+**Open point, for Ali:** ESBD lists **Addendum 1** and **Addendum 2** and a Response Due Date of **22 Dec 2026,
+3:00 PM CT**. The addenda text is on TxDOT's Procurement Website (Euna, formerly Bonfire), which blocks automated
+reads, so it is still unread. RFO Section 13, Section 9 says "Respondent must submit a signed copy of each Addendum"
+(N-21, open).
+
+**Practice run (Ali, Basecamp, 13 Dec 2026).** This pursuit ends at Ali's final sign-off. Nothing is submitted to
+TxDOT and nothing is filed on Bonfire, because SOW 1.6.7 requires a vendor whose "primary commercial offering
+[includes] municipal debt administration", and Colaberry is not one.
 
 ## 2. Scoring rubric
 
@@ -48,7 +51,7 @@ so the 12/18 date is only a buffer. Do not rely on it until the addendum itself 
 - 14.1.1 *Documentation Review*: "pass" only if it includes **all Required Documentation** (the 10
   sections in Section 3 below).
 - 14.1.2 *Vendor Performance*: "pass" if the Respondent's CPA Vendor Performance Tracking System rating
-  is **A, B, or C**.
+  is **A, B, or C**. [PRACTICE PLACEHOLDER: N-22 CPA vendor performance rating]
 
 **Stage 2, weighted best value (RFO Section 14.2, lines 389–414).** "Submissions will be evaluated and scored
 on a weighted system to determine the Response offering the best value", using Gov't Code Section 2156.125.
@@ -94,7 +97,8 @@ Representations and certifications: the Israel non-boycott, energy-company non-b
 non-discrimination and E-Verify (RP-80) commitments are **representations in the Solicitation T&Cs,
 Section VII.02** (lines 975–1160). The Respondent makes them by submitting a Response. The Solicitation
 does not list them as separate forms in Section 13. The portal shows them as separate documents (S3
-`form_no_boycott_*`), so we will confirm with Ali whether he wants stand-alone copies.
+`form_no_boycott_*`). **Decided by Ali, 13 Dec 2026 (N-23):** include every certification the ESBD posting
+lists as a stand-alone document.
 
 **Required later, not with the Response:**
 - Form 1295 (Certificate of Interested Parties): only "if selected for award… prior to Contract
@@ -106,7 +110,8 @@ does not list them as separate forms in Section 13. The portal shows them as sep
 
 **Not required by this solicitation:**
 - The portal flags a HUB Subcontracting Plan as "needs input". The RFO text does not mention a HUB
-  Subcontracting Plan, so we ask Ali rather than add one.
+  Subcontracting Plan. **Decided by Ali, 13 Dec 2026 (N-23):** none is added; the question is put to TxDOT in
+  the Purchasing Contact email (P2). That email is not sent in this practice run (N-24), so no plan is included.
 - The Conflict of Interest Questionnaire (CIQ) applies to local government only (S3).
 
 ## 4. Page limits
@@ -183,14 +188,15 @@ decision for Ali, and P3 will raise it as a need.
    function". Colaberry's eligibility depends on Ali's bid strategy (prime with our own platform, or partner
    or resell a vendor whose core offering is debt administration). Decide this first, because it shapes
    Section 5.
-1. Addendum 1: read it on the Procurement Website and confirm whether the due date is 12/15 or 12/18
-   (Ali; only a registered vendor can open it).
+1. Addenda 1 and 2: read and sign them on the Procurement Website (Ali; only a registered vendor can open
+   them). The ESBD listing shows the Response Due Date as 22 Dec 2026, 3:00 PM CT.
 2. Bid strategy against a solicitation titled "DebtBook": our own platform, or reseller or partner (Ali).
 3. Section 3 Price Schedule, Section 1 signature, Section 4 child-support details, and the Section 2
    preferences facts (Ali and Kes; never posted on Basecamp).
 4. CPA Vendor Performance rating (pass/fail 14.1.2) and CMBL registration (Ali).
 5. Whether to include stand-alone certification documents, as the portal shows, and whether a HUB
-   Subcontracting Plan is wanted even though the RFO does not mention one (Ali).
+   Subcontracting Plan is wanted even though the RFO does not mention one (Ali). Answered 13 Dec 2026 (N-23):
+   include the listed certifications; ask TxDOT about the HUB plan.
 
 ## P1 acceptance, checked
 

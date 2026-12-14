@@ -11,7 +11,7 @@ and Kes are on Basecamp ([comment 10593222875](https://app.basecamp.com/3945211/
 
 **Subject:** [Gov Proposal] DebtBook / TxDOT RFO 601440000054425: nine facts and files for the Response
 
-Sharath, the Response is due 15 December, 3 PM CT (18 December if Addendum 1 moves it). These nine items come from
+Sharath, the ESBD listing shows the Response due 22 Dec 2026, 3:00 PM CT (after Addenda 1 and 2). These nine items come from
 the software publisher or our own records. Please answer each one in the form; a file upload is fine. Several
 depend on N-01, Ali's choice of platform, so answer for that platform once Ali names it.
 

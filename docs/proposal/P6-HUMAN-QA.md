@@ -13,10 +13,10 @@ Reviewer: ____________________  Package version: ____________  Date: ___________
 | A1 | All ten documents are present, each a **separate file**, with its section number and title in the header | RFO Section 13 | ☐ | |
 | A2 | 1 Execution of Response is TxDOT's own form 3-02, every field filled and signed by an authorized signer | Section 13, N-15 | ☐ | |
 | A3 | 4 Child Support Obligation Schedule: owners at or above 25% are listed. SSNs are on the form only, never in the repo or on Basecamp | Section 13, N-16 | ☐ | |
-| A4 | 9 Addenda: every addendum issued (Addendum 1 at least) is signed and attached | ESBD, N-21 | ☐ | |
-| A5 | The CPA vendor performance rating is A, B or C, and the CMBL registration is current | Section 14.1.2, N-22 | ☐ | |
+| A4 | 9 Addenda: every addendum issued (Addenda 1 and 2 at least) is signed and attached | ESBD, N-21 | ☐ | |
+| A5 | The CPA vendor performance rating is A, B or C, and the CMBL registration is current. Practice run: [PRACTICE PLACEHOLDER: N-22 CPA vendor performance rating] | Section 14.1.2, N-22 | ☐ | |
 | A6 | The Response goes in through the **Procurement Website** (Bonfire). Email submissions are invalid | Section 12 | ☐ | |
-| A7 | It is submitted before the deadline confirmed by Ali (15 Dec 3 PM CT, or 18 Dec if Addendum 1 moved it) | Section 8.5, N-21 | ☐ | |
+| A7 | It is submitted before the deadline: 22 Dec 2026, 3:00 PM CT on the ESBD listing (after Addenda 1 and 2), confirmed from the addenda text. Practice run: not submitted (Ali, 13 Dec 2026) | Section 8.5, N-21 | ☐ | |
 
 ## B. Content
 
