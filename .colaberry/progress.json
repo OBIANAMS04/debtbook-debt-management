@@ -1206,7 +1206,7 @@
         {
           "text": "Given Sharath answers a need, When the answer lands, Then the need resolves and the draft updates from it.",
           "passed": false,
-          "evidence": "Not yet: the request to Sharath goes out from the SYNAPSE collection form, which opens after P3 verifies. No answer has landed."
+          "evidence": "Not yet: the request to Sharath goes out from the SYNAPSE Tab Board (Enterprise tab); no answer has landed. Ali answered 7 needs on Basecamp 13 Dec (resolved in NEEDS.md)."
         },
         {
           "text": "Trust: a need is never silently closed without a real answer, and a signature or approval is never synthesized.",
@@ -1220,7 +1220,7 @@
       ],
       "tests_added": [],
       "notes": "Needs typed and routed; waiting on Sharath and Ali for answers.",
-      "updated_at": "2026-12-11T11:54:15.382Z"
+      "updated_at": "2026-12-14T05:45:14.114Z"
     },
     {
       "id": "STORY-P5",
@@ -1230,25 +1230,25 @@
         {
           "text": "Given the assembled draft, When the judge runs, Then each of the six checks reports a score (coverage, evaluator, proof, clarity, format, fact).",
           "passed": true,
-          "evidence": "docs/proposal/review/P5-judge-run-1..4.json: every document scored on all six checks, weighted 25/25/15/15/10/10."
+          "evidence": "docs/proposal/review/P5-judge-run-1..5.json: every document scored on all six checks (coverage, evaluator, proof, clarity, format, fact), weighted 25/25/15/15/10/10."
         },
         {
           "text": "Given a check below gate, When I revise, Then only the failing sections change, up to the iteration cap; pass is weighted >= 95 with no check < 85, no fatal finding, and no open gap.",
           "passed": false,
-          "evidence": "Not yet: latest independent run 4 = 72.15 package; open gaps are needs only Ali, Kes or Sharath can answer."
+          "evidence": "Not yet: independent run 5 = 73.26 package (no fatal finding); writing-only fixes W-01..W-07 applied to the failing sections only (commits 8c68c32, 16d91a0, 0518625). Open gaps are needs only Ali, Kes or Sharath can answer; practice run per Ali 13 Dec."
         },
         {
           "text": "Trust: the scores are the independent judge's, never self-asserted by the drafter.",
           "passed": true,
-          "evidence": "Run 4 judged by a reviewer that did not write the draft (P5-judge-run-4.json \"judge\" field)."
+          "evidence": "Run 5 judged by a reviewer that did not write the draft (P5-judge-run-5.json); fixes applied by a separate drafter afterwards."
         }
       ],
       "files_touched": [
         "docs/proposal/review/"
       ],
       "tests_added": [],
-      "notes": "Gate not passed yet; blocked on open needs.",
-      "updated_at": "2026-12-11T11:54:15.382Z"
+      "notes": "Gate not passed; run 5 = 73.26. Practice run (Ali, 13 Dec).",
+      "updated_at": "2026-12-14T05:45:14.114Z"
     },
     {
       "id": "STORY-P6",
