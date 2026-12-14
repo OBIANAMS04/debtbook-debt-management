@@ -23,9 +23,9 @@ municipal debt administration", and Colaberry is not one.
 **Partly answered (1):** N-01. Ali set the practice wording "a qualifying debt-administration SaaS partner
 (placeholder)". The gap stays visible in Section 5 and the need stays open; no real vendor is named.
 
-**Still open (24):** N-01, N-02, N-03, N-04, N-05, N-06, N-07, N-08, N-09, N-10, N-11, N-14, N-15, N-16, N-17,
-N-18, N-19, N-20, N-21, N-22, N-25, N-26, N-27, N-29. These are facts, files, signatures and pricing that only Ali,
-Kes or Sharath can give. N-21's due-date part is settled from the ESBD listing (22 Dec 2026, 3:00 PM CT); reading
+**Still open (25):** N-01, N-02, N-03, N-04, N-05, N-06, N-07, N-08, N-09, N-10, N-11, N-14, N-15, N-16, N-17,
+N-18, N-19, N-20, N-21, N-22, N-25, N-26, N-27, N-29, N-33. These are facts, files, signatures and pricing that only Ali,
+Kes or Sharath can give, and one new decision for Ali (N-33, raised by judge run 5). N-21's due-date part is settled from the ESBD listing (22 Dec 2026, 3:00 PM CT); reading
 and signing Addenda 1 and 2 stays open. N-22 stays a practice placeholder. N-12 stays withdrawn.
 
 The scores in the tables below are from run 4, before these answers; no new independent review has been run.
@@ -38,7 +38,7 @@ When an answer comes in, it is filled into the draft the same day, the package i
 
 Pricing (N-19) is never written here or on Basecamp; Ali and Kes fill it on the form. Owner details (N-16) go on the form only.
 
-## Ali (11 still open)
+## Ali (12 still open)
 
 | Need | Type | What we need | Documents it holds down (run 4 score) |
 |---|---|---|---|
@@ -53,6 +53,7 @@ Pricing (N-19) is never written here or on Basecamp; Ali and Kes fill it on the 
 | N-21 | signature | Addenda 1 and 2 downloaded, read and signed (ESBD listing: due 22 Dec 2026, 3:00 PM CT; addenda text unread) | 09-addenda (64.65) |
 | N-22 | fact | CPA Vendor Performance rating (pass/fail 14.1.2: must be A, B or C) and CMBL registration. Practice placeholder kept | not a scored document gap (pass/fail or outreach) |
 | N-27 | file | Colaberry Contractor Artificial Intelligence policy (IRSR 5.2) and NIST AI risk-management practice (5.4): confirm it exists, or who writes it before  | 10-ai-explanation (82.2) |
+| N-33 | decision | AI writing assistants: is the data rule "no TxDOT data other than Public data" (IRSR Section 2 has four categories), rather than "no TxDOT confidential data"? | 10-ai-explanation (run 5: 83.05) |
 
 ## Sharath (via the SYNAPSE collection form) (12 still open)
 
