@@ -26,6 +26,15 @@ const rfoFile = path.join(repo, 'docs/solicitation/RFO-601440000054425.md');
 const RFO_NO = '601440000054425';
 const SOLICITATION_LINE = `TxDOT Solicitation No. ${RFO_NO} · DebtBook's-Debt Management · Respondent: Colaberry`;
 const DRAFT = 'DRAFT / NOT FOR SUBMISSION';
+// Ali's decision on Basecamp, 13 Dec 2026: the pursuit is a practice run that ends at his final sign-off.
+const PRACTICE = {
+  decided_by: 'Ali (Managing Director), Basecamp',
+  date: '2026-12-13',
+  submitted: false,
+  note: 'PRACTICE RUN: nothing is submitted to TxDOT and nothing is filed on Bonfire. SOW 1.6.7 requires a vendor whose "primary commercial offering [includes] municipal debt administration", and Colaberry is not one.',
+};
+// N-30 (Ali, 13 Dec 2026): mark only the publisher's SOC report details, if supplied, and say so on the cover.
+const CONFIDENTIAL_NOTE = 'Confidential or proprietary information (Solicitation T&Cs III.05): only the platform publisher\'s SOC report details, if supplied, are marked. Nothing else in this Response is marked.';
 
 function fail(msg) {
   console.error(`build-proposal-package: ${msg}`);
@@ -133,7 +142,7 @@ function inline(src) {
   const codes = [];
   let s = src.replace(/`([^`]+)`/g, (_, c) => { codes.push(`<code>${esc(c)}</code>`); return `\u0000${codes.length - 1}\u0000`; });
   s = esc(s);
-  s = s.replace(/\[PLACEHOLDER[^\]]*\]/g, (m) => `<mark class="ph">${m}</mark>`);
+  s = s.replace(/\[(?:PRACTICE )?PLACEHOLDER[^\]]*\]/g, (m) => `<mark class="ph">${m}</mark>`);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`);
   s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+?)(?=[.,;]?(?:\s|$|\)))/g, (_, pre, u) => `${pre}<a href="${u}">${u}</a>`);
   s = s.replace(/\*\*(?=\S)(.+?)\*\*/g, '<strong>$1</strong>');
@@ -221,6 +230,9 @@ const CSS = `
     pointer-events: none; z-index: 1000; letter-spacing: 2pt; }
   .banner { background: #b00020; color: #fff; text-align: center; font-weight: 700; letter-spacing: 1.5pt;
     padding: 6pt 8pt; margin-bottom: 10pt; border-radius: 3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .practice { border: 1.5pt solid #b00020; background: #fff4f4; color: #5a0010; padding: 5pt 8pt; margin-bottom: 10pt;
+    font-size: 9pt; border-radius: 3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .practice p { margin: 2pt 0; }
   .rfo-header { border-bottom: 2pt solid #1f3a5f; padding-bottom: 6pt; margin-bottom: 12pt; }
   .rfo-header .sec { font-size: 17pt; font-weight: 700; color: #1f3a5f; margin: 0; }
   .rfo-header .sol { font-size: 9.5pt; color: #444; margin: 3pt 0 0; }
@@ -247,6 +259,7 @@ function page({ title, headerTitle, body }) {
 <body>
 <div class="watermark" aria-hidden="true">${DRAFT}</div>
 <div class="banner">${DRAFT}</div>
+<div class="practice"><p><strong>${esc(PRACTICE.note)}</strong> (${esc(PRACTICE.decided_by)}, ${PRACTICE.date})</p><p>${esc(CONFIDENTIAL_NOTE)}</p></div>
 <header class="rfo-header"><p class="sec">${esc(headerTitle)}</p><p class="sol">${esc(SOLICITATION_LINE)}</p></header>
 <main>
 ${body}
@@ -320,7 +333,7 @@ function mentions(text, id) {
   return false;
 }
 const strip = (s) => s.replace(/\*\*/g, '').trim();
-const statusOf = (text) => (/\[PLACEHOLDER/.test(text) ? 'placeholder' : 'addressed');
+const statusOf = (text) => (/\[(?:PRACTICE )?PLACEHOLDER/.test(text) ? 'placeholder' : 'addressed');
 
 function locateSow(id) {
   // SOW 4-9 share their numbers with IRSR items (4.1-4.11, 5.1-5.7), so they are looked up only under
@@ -520,12 +533,14 @@ const manifest = {
   draft_dir: path.relative(repo, draftDir).replace(/\\/g, '/'),
   git_commit: gitCommit,
   status: DRAFT,
+  practice_run: PRACTICE,
+  cover_note: CONFIDENTIAL_NOTE,
   go_decision: null,
   go_decision_note: 'A human go/no-go is required (the gold gate). This script never sets it. Exporting is not submitting.',
   pdf_engine: engine,
   price_file: { name: 'price/PRICE-FILE-SEALED.txt', sha256: sha256(path.join(outDir, 'price', 'PRICE-FILE-SEALED.txt')), note: 'Placeholder. The Price Schedule (5-04) is completed and sealed by Ali and Kes and is not in this repository.' },
   compliance_counts: { rows: matrix.length, ...counts },
-  placeholders_per_section: Object.fromEntries(sections.map((s) => [`Section ${s.n} – ${s.title}`, (s.md.match(/\[PLACEHOLDER/g) ?? []).length])),
+  placeholders_per_section: Object.fromEntries(sections.map((s) => [`Section ${s.n} – ${s.title}`, (s.md.match(/\[(?:PRACTICE )?PLACEHOLDER/g) ?? []).length])),
   open_needs: needIds,
   open_needs_all: openNeedsAll,
   open_needs_without_placeholder: openNeedsNoPlaceholder,
@@ -534,6 +549,7 @@ const manifest = {
 writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + '\n');
 
 console.log(`\nPackage: ${path.relative(repo, outDir)}  (${DRAFT})`);
+console.log(PRACTICE.note);
 console.log(`Compliance matrix: ${matrix.length} rows · ${counts.addressed} addressed · ${counts.placeholder} placeholder · ${counts.missing} missing`);
 console.log(`Open needs: ${needIds.join(', ')}`);
 console.log(`Open in NEEDS.md, no placeholder: ${openNeedsNoPlaceholder.join(', ') || 'none'}`);
