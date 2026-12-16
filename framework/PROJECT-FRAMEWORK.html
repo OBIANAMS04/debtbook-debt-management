@@ -608,7 +608,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   let clipWords = null;
   try { fetch('tour-audio/words.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') clipWords = j; }).catch(() => {}); } catch (e) {}
   const clipFor = (line) => { if (!clips) return null; const k = fnv(line.who + '|' + clean(line.text)); const tw = clipWords && clipWords[k]; return clips[k] ? { url: 'tour-audio/' + k + '.wav', secs: +clips[k] || 1, times: Array.isArray(tw) && tw.length === wordCount(line.text) ? tw : null } : null; };
-  const stopClip = () => { if (clipEl) { try { clipEl.onended = clipEl.onplaying = clipEl.onerror = null; clipEl.pause(); } catch (e) {} } };
+  const stopClip = () => { if (clipEl) { try { clipEl.onended = clipEl.onplaying = clipEl.onerror = clipEl.onpause = null; clipEl.pause(); } catch (e) {} } };
   const wordCount = (s) => (String(s || '').match(/\S+/g) || []).length;
   let bringing = false;
   const adapter = mode === 'deck' ? {
@@ -1064,6 +1064,9 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
       click();
     };
     a.onended = () => { if (t === tok) lineDone(t, n); };
+    // If something else pauses the clip (a media key, another tab taking the audio), show the tour as paused, so it
+    // does not sit silent with the ring frozen; Resume says the line again.
+    a.onpause = () => { if (t === tok && began && !a.ended && !paused) setPaused(true); };
     a.onerror = fallback;
     a.src = clip.url;
     try { const pr = a.play(); if (pr && pr.catch) pr.catch((e) => { if (!e || e.name !== 'AbortError') fallback(); }); } catch (e) { fallback(); }

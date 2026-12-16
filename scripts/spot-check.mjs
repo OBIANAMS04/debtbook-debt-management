@@ -298,7 +298,7 @@ async function tour(browser, file) {
   const t0 = Date.now(); let lastSig = '', still = 0;
   for (;;) {
     await page.waitForTimeout(3000);
-    const st = await page.evaluate(() => { const s = window.__tour.state(), a = window.__aud; return { running: s.running, idx: s.idx, line: s.lineIdx, phase: s.phase, p: Math.round(s.p * 100), ct: a ? Math.round(a.currentTime * 10) : -1, src: a ? a.src.split('/').pop() : '', paused: a ? a.paused : null, n: window.__spotLog.length }; });
+    const st = await page.evaluate(() => { const s = window.__tour.state(), a = window.__aud; return { running: s.running, tourPaused: s.paused, idx: s.idx, line: s.lineIdx, phase: s.phase, p: Math.round(s.p * 100), ct: a ? Math.round(a.currentTime * 10) : -1, src: a ? a.src.split('/').pop() : '', paused: a ? a.paused : null, n: window.__spotLog.length }; });
     if (!st.running) break;
     const sig = JSON.stringify([st.idx, st.line, st.phase, st.p, st.ct]);
     still = sig === lastSig ? still + 3 : 0; lastSig = sig;
@@ -434,10 +434,13 @@ async function pool(items, n, fn) { const out = new Array(items.length); let i =
 const results = [];
 if (VIDEOS) results.push(...await videos(args));
 else {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+  const ARGS = ['--autoplay-policy=no-user-gesture-required', '--mute-audio', '--disable-features=AudioFocusEnforcement,HardwareMediaKeyHandling,MediaSessionService'];
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ARGS });
+  // Each tour plays in its own browser: tours sharing one can take the audio from each other and pause a clip.
+  const own = async (p) => { const b = await chromium.launch({ channel: 'chrome', headless: true, args: ARGS }); try { return await tour(b, p); } finally { await b.close(); } };
   const pages = args.length ? args.map((p) => relative(repo, resolve(p)).replace(/\\/g, '/')) : DEFAULT_PAGES;
   // All tours at once (each plays in real time), then overflow.
-  const runs = OVERFLOW_ONLY ? pages.map((p) => ({ page: p, findings: [], perLine: [], lines: 0 })) : await pool(pages, PARALLEL, (p) => tour(browser, p).catch((e) => ({ page: p, findings: [{ page: p, kind: 'ERROR', detail: e.message.split('\n')[0] }], perLine: [], lines: 0 })));
+  const runs = OVERFLOW_ONLY ? pages.map((p) => ({ page: p, findings: [], perLine: [], lines: 0 })) : await pool(pages, PARALLEL, (p) => own(p).catch((e) => ({ page: p, findings: [{ page: p, kind: 'ERROR', detail: e.message.split('\n')[0] }], perLine: [], lines: 0 })));
   for (const r of runs) {
     if (!NO_OVERFLOW) {
       const deck = /data-mode="deck"/.test(readFileSync(join(repo, r.page), 'utf8'));
