@@ -1,7 +1,8 @@
 // Pre-render every guided-tour line in natural voices, so the tour speaks the same in Chrome, Edge, Firefox and Safari.
 // Chrome on Windows has no Microsoft natural voices in speechSynthesis; Edge does. So each line is spoken once by Edge's
 // "Andrew Online (Natural)" (OBI) or "Ava Online (Natural)" (Oge), captured by the loopback recorder, and saved next to
-// the page as tour-audio/<key>.wav with tour-audio/index.json ({ key: seconds }). The tour engine plays a clip when one
+// the page as tour-audio/<key>.wav with tour-audio/index.json ({ key: seconds }). tour-audio/words.json ({ key: [seconds
+// at which each word of the line starts] }, from Edge's word boundaries) lets the spot-zoom land as each box is named. The tour engine plays a clip when one
 // exists for the line and falls back to live natural voices, then to captions only.
 //   node framework/recordings/studio/tour-audio.mjs <page.html> [<page.html> ...]
 // Clip name = FNV-1a 32-bit hex of "WHO|line text" (whitespace collapsed), the same hash the tour engine computes, so a
@@ -10,7 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlink
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { edgeSpeak, NATURAL } from './tts-edge.mjs';
+import { edgeSpeak, edgeTimes, timesFile, onsetSeconds, wordTimes, NATURAL } from './tts-edge.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TOOLS = process.env.REC_TOOLS || resolve(here, '../../../../rec-tools');
@@ -51,17 +52,26 @@ const perPage = pages.map((p) => {
     const key = cacheOf(l.who, l.text);
     if (!jobs.has(key)) jobs.set(key, { key, file: join(CACHE, key + '.wav'), text: speakable(l.text), voice: NATURAL[l.who], rate: l.who === 'OBI' ? 0.95 : 1.0 });
   }
-  return { page: p, keys: [...new Map(lines.map((l) => [keyOf(l.who, l.text), cacheOf(l.who, l.text)])).entries()] };
+  return { page: p, keys: [...new Map(lines.map((l) => [keyOf(l.who, l.text), cacheOf(l.who, l.text)])).entries()], texts: new Map(lines.map((l) => [keyOf(l.who, l.text), l.text])) };
 });
 console.log(await edgeSpeak([...jobs.values()], TOOLS));
+console.log(await edgeTimes([...jobs.values()], TOOLS));
 
-for (const { page, keys } of perPage) {
+for (const { page, keys, texts } of perPage) {
   const dir = join(dirname(page), 'tour-audio');
   mkdirSync(dir, { recursive: true });
   const index = {};
   for (const [k, c] of keys) { copyFileSync(join(CACHE, c + '.wav'), join(dir, k + '.wav')); index[k] = Math.round(wavSeconds(join(dir, k + '.wav')) * 100) / 100; }
   for (const f of readdirSync(dir)) if (f.endsWith('.wav') && !(f.slice(0, -4) in index)) unlinkSync(join(dir, f)); // drop clips no line uses
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index, null, 1) + '\n');
+  const words = {};
+  for (const [k, c] of keys) {
+    const wav = join(CACHE, c + '.wav'), tf = timesFile(wav);
+    if (!existsSync(tf)) continue;
+    const t = wordTimes(texts.get(k), SAY, JSON.parse(readFileSync(tf, 'utf8')), onsetSeconds(wav));
+    if (t) words[k] = t; else console.warn(`  timings do not fit the spoken text: ${texts.get(k).slice(0, 60)}`);
+  }
+  writeFileSync(join(dir, 'words.json'), JSON.stringify(words) + '\n');
   const secs = Object.values(index).reduce((a, b) => a + b, 0);
   console.log(`${page}: ${keys.length} clips, ${Math.round(secs)} s of speech -> ${dir}`);
 }
