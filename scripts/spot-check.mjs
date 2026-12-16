@@ -75,6 +75,10 @@ function tokens(text) {
     w.toLowerCase().split(/[^a-z0-9'’]+/).forEach((p) => {
       p = p.replace(/^['’]+|['’]+$/g, '');
       if (!p) return;
+      // A lone 'first' is not the number 1 ('my first question', 'the first build story') unless a date follows: 'first of'.
+      if (p === 'first' && !num && !/^of$/i.test(all[pos + 1] || '')) return;
+      // A lone 'one' that ends a phrase or follows each/this/no is a pronoun ('invent one.', 'each one'), not the number 1.
+      if (p === 'one' && !num && (/[.,;:!?]$/.test(w) || /^(each|this|that|which|no|any|every|the|a)$/i.test(all[pos - 1] || ''))) return;
       if (p in ONES || p in TENS || p === 'hundred' || p === 'thousand') {
         if (!num) { num = { total: 0, cur: 0 }; numPos = pos; }
         if (p === 'hundred') num.cur = (num.cur || 1) * 100;
@@ -116,6 +120,7 @@ function named(text, df, stopToks) {
     const word = words[t.pos] || '';
     if (toks[i + 1] && toks[i + 1].pos === t.pos) return; // "M4" -> milestone, 4; "STORY-000" -> story, story-0: the last is the name
     if (weakNum(t.tok)) return;
+    if (t.num && /^(minutes?|seconds?|hours?)\b/i.test(words[t.pos + 1] || '')) return; // a length of time ('in four minutes'), not a box
     const id = /^[A-Z]{1,6}-\d+/.test(word) || /^[A-Z]\d{1,3}\b/.test(word);
     const cap = t.pos > 0 && /^[A-Z][a-z]/.test(word) && !/[.!?:]$/.test(words[t.pos - 1] || '');
     const kind = id ? 'id' : t.num && !weakNum(t.tok) ? 'num' : cap ? 'name' : (df.get(t.tok) || 99) <= 2 ? 'rare' : null;
@@ -125,11 +130,13 @@ function named(text, df, stopToks) {
 }
 // The clause (between punctuation marks) holding word w: a plain word ("proposal") only needs the ring on a box
 // the clause is about; an ID, number or name needs the ring on the box that shows it.
-function clauseToks(text, w) {
-  const words = String(text).match(/\S+/g) || [];
+// The words of the clause (or, for videos, the sentence) a word is said in: a plain word is covered when the ring is
+// on a box the same clause names ('Elena Ruiz, the debt manager, reviews it': the ring on 'accepted by Elena Ruiz').
+function clauseToks(text, w, sentence) {
+  const words = String(text).match(/\S+/g) || [], end = sentence ? /[.?!]$/ : /[,.;:?!]$/;
   let a = w, b = w;
-  while (a > 0 && !/[,.;:?!]$/.test(words[a - 1])) a--;
-  while (b < words.length - 1 && !/[,.;:?!]$/.test(words[b])) b++;
+  while (a > 0 && !end.test(words[a - 1])) a--;
+  while (b < words.length - 1 && !end.test(words[b])) b++;
   return new Set(tokens(words.slice(a, b + 1).join(' ')).map((t) => t.tok).filter((t) => !SPEAKERS.has(t)));
 }
 // IDs and numbers a line says that the stop does not show at all.
@@ -400,14 +407,17 @@ async function videos(names) {
       const df = new Map(); (L.units || []).forEach((u) => tokSet(u).forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
       const stopToks = tokSet((L.units || []).join(' ') + ' ' + (L.screen || ''));
       const terms = named(L.text, df, stopToks);
-      const tl = L.moves.map((m) => ({ t: m.t, text: m.text || '', toks: tokSet(m.text || '') }));
+      const tl = L.moves.map((m) => ({ t: m.t, text: m.text || '', carried: !!m.carried, toks: tokSet(m.text || '') }));
       perLine.push({ ...base, moves: tl.map((m) => ({ t: m.t, box: `"${m.text.slice(0, 60)}"` })), terms: terms.map((x) => `${x.word}@${(T ? T[x.w] : 0).toFixed(2)}s`), timed: !!T });
       if (!T) { findings.push({ ...base, kind: 'NO TIMINGS' }); continue; }
       for (const x of terms) {
         const t0 = T[x.w];
         const inWin = tl.filter((m, i) => { const end = i + 1 < tl.length ? tl[i + 1].t : 1e9; return m.t <= t0 + 0.8 && end >= t0 - TOL; });
         if (inWin.some((m) => m.toks.has(x.tok))) continue;
-        if (x.kind === 'rare') { const cl = clauseToks(L.text, x.w); if (inWin.some((m) => [...cl].some((t) => m.toks.has(t)))) continue; }
+        // No ring at all while the word is said (a ring: null step, the narrator is not pointing): only an ID or a number
+        // the screen shows counts as a miss; plain words and names do not.
+        if (!inWin.some((m) => m.text) && (x.kind === 'rare' || x.kind === 'name')) continue;
+        if (x.kind === 'rare') { const cl = clauseToks(L.text, x.w, true); if (inWin.some((m) => [...cl].some((t) => m.toks.has(t)))) continue; }
         const holder = (L.units || []).filter((u) => tokSet(u).has(x.tok)).sort((a, b) => a.length - b.length)[0];
         if (!holder) continue;
         findings.push({ ...base, kind: 'MISS', named: x.word, at: t0, ring: inWin.map((m) => `"${m.text.slice(0, 60)}"`).join(' then ') || '(no ring)', shouldBe: `"${holder.slice(0, 60)}"` });
@@ -416,7 +426,7 @@ async function videos(names) {
       let fromW = 0;
       tl.forEach((m, i) => {
         if (!m.text) return; // zoom out
-        if (m.t < 0.2 && i === 0 && m.carried) return;
+        if (m.t < 0.2 && i === 0) return; // the box the line opens on (carried over, or the first on a new screen)
         const hit = lineToks.filter((t) => t.pos >= Math.max(0, fromW - 2) && m.toks.has(t.tok)).sort((a, b) => Math.abs(T[a.pos] - (m.t + ARRIVE)) - Math.abs(T[b.pos] - (m.t + ARRIVE)))[0];
         if (!hit) { if (terms.length) findings.push({ ...base, kind: 'STRAY', at: m.t, ring: `"${m.text.slice(0, 60)}"`, detail: 'ringed during a line that does not name it' }); return; }
         fromW = hit.pos;

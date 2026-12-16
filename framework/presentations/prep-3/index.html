@@ -297,7 +297,7 @@ html.tour-on body { overflow-x: clip; }
     var labelW = 200, w = 560, rowH = 34, h = rows.length * rowH + 10, plot = w - labelW - 70;
     var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': host.getAttribute('aria-label') });
     rows.forEach(function (r, k) {
-      var y = 6 + k * rowH, g = el('g', {});
+      var y = 6 + k * rowH, g = el('g', r.spot ? { 'data-spot': r.spot } : {});
       g.appendChild(el('text', { x: 3, y: y + 15 }, r.label));
       if (r.total != null) g.appendChild(el('rect', { class: 'track', x: labelW, y: y + 3, width: plot * r.total / max, height: 16, rx: 4 }));
       if (r.value > 0) g.appendChild(el('rect', { class: 'fill' + (r.cls ? ' ' + r.cls : ''), x: labelW, y: y + 3, width: plot * r.value / max, height: 16, rx: 4 }));
@@ -350,7 +350,7 @@ html.tour-on body { overflow-x: clip; }
     host.appendChild(svg);
   }
   var charts = {
-    proof: function (h) { hbars(h, [{ label: 'Stories verified', value: 21, total: 21, cls: 'ok' }, { label: 'Criteria passed', value: 68, total: 68, cls: 'ok' }, { label: 'Unit tests pass', value: 134, total: 134, cls: 'ok' }, { label: 'Chrome checks', value: 133, total: 133, cls: 'ok' }], 165, function (r) { return r.label === 'Unit tests pass' ? r.value + ' pass' : r.value + ' of ' + r.total; }); }
+    proof: function (h) { hbars(h, [{ label: 'Stories verified', value: 21, total: 21, cls: 'ok', spot: '21 features' }, { label: 'Criteria passed', value: 68, total: 68, cls: 'ok' }, { label: 'Unit tests pass', value: 134, total: 134, cls: 'ok' }, { label: 'Chrome checks', value: 133, total: 133, cls: 'ok' }], 165, function (r) { return r.label === 'Unit tests pass' ? r.value + ' pass' : r.value + ' of ' + r.total; }); }
   };
   function show(n) {
     i = Math.max(0, Math.min(slides.length - 1, n));
@@ -806,6 +806,10 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
       w.toLowerCase().split(/[^a-z0-9'’]+/).forEach((p) => {
         p = p.replace(/^['’]+|['’]+$/g, '');
         if (!p) return;
+        // A lone 'first' is not the number 1 ('my first question', 'the first build story') unless a date follows: 'first of'.
+        if (p === 'first' && !num && !/^of$/i.test(all[pos + 1] || '')) return;
+        // A lone 'one' that ends a phrase or follows each/this/no is a pronoun ('invent one.', 'each one'), not the number 1.
+        if (p === 'one' && !num && (/[.,;:!?]$/.test(w) || /^(each|this|that|which|no|any|every|the|a)$/i.test(all[pos - 1] || ''))) return;
         if (p in ONES || p in TENS || p === 'hundred' || p === 'thousand') {
           if (!num) { num = { total: 0, cur: 0 }; numPos = pos; }
           if (p === 'hundred') num.cur = (num.cur || 1) * 100;
@@ -918,6 +922,9 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     hits.forEach((h) => {
       const last = plan[plan.length - 1];
       if (last && last.el === h.el) return;
+      // A plain word that names the box around the current one ('the demo's own tests' while on the tests bar) keeps
+      // the ring where it is: that box is already in view, and zooming out and back in reads as jitter.
+      if (last && h.el.contains(last.el) && !h.strong) return;
       if (last && gap(last.at, h.pos)) {
         if (last.el.contains(h.el)) { last.el = h.el; last.s = h.s; }
         else if (!h.el.contains(last.el) && ((h.strong && !last.strong) || (h.strong === !!last.strong && h.s > last.s))) { last.el = h.el; last.s = h.s; last.strong = h.strong; }
@@ -929,7 +936,8 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     for (let i = plan.length - 1; i > 0; i--) if (plan[i].el === plan[i - 1].el) plan.splice(i, 1);
     if (!plan.length) return [{ at: 0, el: start }];
     // Hold the last box only when the line takes more than three words to name a new one.
-    if (plan[0].at > 3 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    // With no start box (the recording studio, whose ring is already somewhere), the first box waits for its word.
+    if (plan[0].at > 3 && plan[0].el !== start) { if (start) plan.unshift({ at: 0, el: start }); } else if (start) plan[0].at = 0;
     window.__tourPlan = { line: text, moves: plan.map((p) => ({ at: p.at, box: clean(p.el.textContent).slice(0, 40) })) };
     return plan;
   }
@@ -1198,7 +1206,8 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     units: (root) => unitsOf(root || (mode === 'deck' && window.__deck ? window.__deck.stage : document.body)).map((u) => ({ el: u.el, toks: Array.from(u.set) })),
     planAll: () => { const keep = anchor; const out = lines.map((l, n) => { const p = planFor(n); anchor = p[p.length - 1].el; return p.map((x) => ({ at: x.at, el: x.el })); }); anchor = keep; return out; },
     // For the recording studio: where the ring goes for a line said over root (default: the current slide or page).
-    planText: (text, root, times) => { root = root || (mode === 'deck' && window.__deck ? window.__deck.stage : document.body); return planLine(text, unitsOf(root), headOf(root), times).map((p) => ({ at: p.at, el: p.el })); } };
+    // hold: false = the ring is already on something, so do not open the line on the page's heading.
+    planText: (text, root, times, hold) => { root = root || (mode === 'deck' && window.__deck ? window.__deck.stage : document.body); return planLine(text, unitsOf(root), hold === false ? null : headOf(root), times).filter((p) => p.el).map((p) => ({ at: p.at, el: p.el })); } };
 })();
 </script>
 <!-- deck-tour end -->
