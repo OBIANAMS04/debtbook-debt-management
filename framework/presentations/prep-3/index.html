@@ -505,7 +505,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   const launch = $('tour-launch'), cursor = $('tour-cursor'), gauge = $('tour-gauge'), fill = $('tour-fill');
   const capWho = $('tour-who'), capLine = $('tour-line'), scriptList = $('tour-script'), dialog = $('tour-dialog');
   const btnBack = $('tour-back'), btnPause = $('tour-pause'), btnNext = $('tour-next'), btnClose = $('tour-close'), btnVoice = $('tour-voice');
-  const PAUSE_AFTER = 600, READ_CPS = 15, START_DELAY = 350, GLIDE = 380;
+  const PAUSE_AFTER = 600, READ_CPS = 15, START_DELAY = 350, GLIDE = 380, SPOT_LEAD = 0.3;
   const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
   const reduce = () => mq('(prefers-reduced-motion: reduce)');
   const isTop = () => mq('(max-width: 699.98px)');
@@ -573,7 +573,11 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   // back to live natural voices, then to captions only.
   const fnv = (s) => { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
   try { fetch('tour-audio/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') { clips = j; window.__tourClips = true; paintVoice(); const h = document.getElementById('tour-hint'); if (h) h.hidden = true; } }).catch(() => {}); } catch (e) {}
-  const clipFor = (line) => { if (!clips) return null; const k = fnv(line.who + '|' + clean(line.text)); return clips[k] ? { url: 'tour-audio/' + k + '.wav', secs: +clips[k] || 1 } : null; };
+  // tour-audio/words.json (2026-12-15): when each word of a clip starts, in seconds, from Edge's own word boundaries.
+  // With it the spot-zoom runs on the clip's clock and lands as the box's name is said, not on a words-per-second guess.
+  let clipWords = null;
+  try { fetch('tour-audio/words.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') clipWords = j; }).catch(() => {}); } catch (e) {}
+  const clipFor = (line) => { if (!clips) return null; const k = fnv(line.who + '|' + clean(line.text)); const tw = clipWords && clipWords[k]; return clips[k] ? { url: 'tour-audio/' + k + '.wav', secs: +clips[k] || 1, times: Array.isArray(tw) && tw.length === wordCount(line.text) ? tw : null } : null; };
   const stopClip = () => { if (clipEl) { try { clipEl.onended = clipEl.onplaying = clipEl.onerror = null; clipEl.pause(); } catch (e) {} } };
   const wordCount = (s) => (String(s || '').match(/\S+/g) || []).length;
   let bringing = false;
@@ -628,6 +632,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     gauge.dataset.progress = String(p);
   }
   function lineProgress(now) {
+    if (L.mode === 'clip') return clipEl && isFinite(clipEl.duration) && clipEl.duration > 0 ? Math.min(0.97, clipEl.currentTime / clipEl.duration) : 0;
     if (L.mode === 'timer') return Math.min(1, (now - L.t0) / L.dur);
     if (L.mode !== 'speech' || now < L.t0) return 0;
     const wps = wpr * L.rate;
@@ -685,6 +690,14 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     const rr = root.getBoundingClientRect(), s = rr.width / Math.max(1, root.offsetWidth) || 1, L0 = lay(root), er = el.getBoundingClientRect();
     const p = { x: L0.x + (er.left - rr.left) / s, y: L0.y + (er.top - rr.top) / s, w: er.width / s, h: er.height / s };
     const a = area(), aw = a.r - a.l, ah = a.b - a.t;
+    // 2026-12-15: bring the box into view here, from its layout position, before zooming. The old reveal() scrolled
+    // by the zoomed (transformed) position, and the zoom then moved the box again, so on long pages the ring could
+    // land far from its box or off screen. The scroll is instant; the zoom's own easing makes the move smooth.
+    if (p.y < a.t + 8 || p.y + Math.min(p.h, ah - 16) > a.b - 8) {
+      const want = p.h > ah - 16 ? a.t + 8 : a.t + (ah - p.h) / 2, before = scrollY;
+      window.scrollTo(scrollX, Math.max(0, before + p.y - want));
+      p.y -= scrollY - before;
+    }
     const k = reduce() ? 1 : Math.max(1, Math.min(1.35, (aw * 0.8) / Math.max(1, p.w), (ah * 0.72) / Math.max(1, p.h)));
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     const T = { x: clamp((a.l + a.r) / 2 - k * (p.x + p.w / 2), a.r - k * a.r, a.l - k * a.l), y: clamp((a.t + a.b) / 2 - k * (p.y + p.h / 2), a.b - k * a.b, a.t - k * a.t) };
@@ -711,10 +724,15 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     if (live) {
       const wi = L.p * L.words, lead = 0.45 * wpr * L.rate;
       let j = 0;
-      for (let k = 1; k < L.subs.length; k++) if (L.subs[k].at <= wi + lead) j = k;
+      if (L.times) {
+        // Clip with word timings: move SPOT_LEAD s before the box's word starts, so the ring (0.6 s ease, 80 % there
+        // after 0.3 s) lands as the word is said.
+        const ct = clipEl ? clipEl.currentTime : 0;
+        for (let k = 1; k < L.subs.length; k++) if (L.times[Math.min(L.subs[k].at, L.times.length - 1)] - SPOT_LEAD <= ct) j = k;
+      } else for (let k = 1; k < L.subs.length; k++) if (L.subs[k].at <= wi + lead) j = k;
       const at = L.subs[j].at, nx = j + 1 < L.subs.length ? L.subs[j + 1].at : L.words;
       u = Math.max(0, Math.min(1, (wi - at) / Math.max(1, nx - at)));
-      if (j !== L.sub) { L.sub = j; anchor = L.subs[j].el; glide = { x: cx, y: cy, t0: now, click: true }; if (!isTop()) reveal(anchor); }
+      if (j !== L.sub) { L.sub = j; anchor = L.subs[j].el; glide = { x: cx, y: cy, t0: now, click: true }; }
       lastU = u;
     }
     if (!anchor || !anchor.isConnected) return;
@@ -748,14 +766,15 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   // counting more ("sixteen of sixteen" -> the 16 / 16 tile; "Riley passes the check" -> the row about Riley). The plan
   // is a list of {at: word index, el}: the pointer moves to el just before the voice reaches word `at`. A line that
   // names nothing on the page, such as a question, keeps the pointer where it is.
-  const UNIT = 'li, tbody tr, figure, .tile, .step, .cell, .card, [class*="card"], article, dl > div, p, h1, h2, h3, h4, h5, td, th, dt, dd, figcaption, blockquote, label, button';
+  const UNIT = 'svg g, li, tbody tr, figure, .tile, .step, .cell, .card, [class*="card"], article, dl > div, p, h1, h2, h3, h4, h5, td, th, dt, dd, figcaption, blockquote, label, button';
   const STOP = new Set(('a an the and or but of to in on at by for from with as is are was were be been being it its this that these those there here ' +
     'we you i our your their they he she his her them me my so do does did not no yes than then too very can will would just also into over under about ' +
     'what which who whom how when where why all any each every has have had if hi am let now get gets got say says said tell okay oh well right really ' +
     'thing things way much more most some only even still yet ok sure exactly so lot').split(' '));
   const ONES = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13,
     fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, first: 1, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7,
-    eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, fifteenth: 15, sixteenth: 16, twentieth: 20 };
+    eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16,
+    seventeenth: 17, eighteenth: 18, nineteenth: 19, twentieth: 20, thirtieth: 30 };
   const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
   const MONTHS = { january: 'jan', february: 'feb', march: 'mar', april: 'apr', june: 'jun', july: 'jul', august: 'aug', september: 'sep', october: 'oct', november: 'nov', december: 'dec' };
   function stem(w) {
@@ -776,7 +795,14 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     const out = [];
     let num = null, numPos = 0;
     const flush = () => { if (num) { out.push({ pos: numPos, tok: String(num.total + num.cur) }); num = null; } };
+    const all = String(text || '').match(/\S+/g) || [];
     (String(text || '').match(/\S+/g) || []).forEach((w, pos) => {
+      // An ID is one name (2026-12-15): "STORY-000" -> story, story-0; its digits are not the number zero ("Milestone zero").
+      const id = /^([a-z]{1,8})-(\d{1,4})[a-z]?$/.exec(w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '').replace(/['’]s$/, ''));
+      if (id) { flush(); out.push({ pos, tok: id[1] }, { pos, tok: 'id-' + parseInt(id[2], 10) }, { pos, tok: id[1] + '-' + parseInt(id[2], 10) }); return; }
+      // A zero-padded number ("001", "013") is an ID said or shown short: it also matches STORY-001 and STORY-013.
+      const zp = /^0\d{1,3}$/.exec(w.replace(/^[^0-9]+|[^0-9]+$/g, ''));
+      if (zp && /^[^a-z]*0\d{1,3}[^a-z]*$/i.test(w)) { flush(); out.push({ pos, tok: String(parseInt(zp[0], 10)) }, { pos, tok: 'id-' + parseInt(zp[0], 10) }); return; }
       w.toLowerCase().split(/[^a-z0-9'’]+/).forEach((p) => {
         p = p.replace(/^['’]+|['’]+$/g, '');
         if (!p) return;
@@ -785,9 +811,11 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
           if (p === 'hundred') num.cur = (num.cur || 1) * 100;
           else if (p === 'thousand') { num.total += (num.cur || 1) * 1000; num.cur = 0; }
           else num.cur += p in ONES ? ONES[p] : TENS[p];
+          if (/(st|nd|rd|th)$/.test(p) && !/^(thousand)$/.test(p)) flush(); // an ordinal ends its number: "ninth and tenth" is 9 then 10
           return;
         }
         if (p === 'and' && num) return;
+        if (p === 'second' && num && num.cur % 10 === 0 && num.cur >= 20 && /^of$/i.test(all[pos + 1] || '')) { num.cur += 2; return; } // "twenty-second of December", not "ninety-second"
         flush();
         const mr = /^([mr])(\d{1,2})$/.exec(p);
         if (mr) { out.push({ pos, tok: mr[1] === 'm' ? 'milestone' : 'release' }, { pos, tok: String(+mr[2]) }); return; }
@@ -795,9 +823,23 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
         const t = stem(p);
         if (t.length > 1 || /\d/.test(t)) out.push({ pos, tok: t });
       });
+      if (/[.,;:!?]$/.test(w)) flush();
     });
     flush();
     return out;
+  }
+  // A box's words: every text node, space-separated (2026-12-15: innerText runs grid and flex children together, so
+  // the tile <b>38</b><span>points awarded</span> read as "38points" and "thirty eight points" never found it), plus what
+  // a box is called for the ear: aria-label, image alt text, and data-spot="other names" (an explicit target: put
+  // data-spot on the box a line should ring when its words are not printed in it, such as a chart).
+  function textOf(el) {
+    const p = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) { const pe = n.parentElement; if (pe && pe.closest('script, style, template, [hidden], [aria-hidden="true"]') && !pe.closest('svg')) continue; p.push(n.nodeValue); }
+    p.push(el.getAttribute('aria-label') || '', el.getAttribute('data-spot') || '');
+    el.querySelectorAll('img[alt]').forEach((i) => p.push(i.alt));
+    el.querySelectorAll('[data-spot], [aria-label]').forEach((d) => { if (d !== el) p.push(d.getAttribute('data-spot') || '', d.getAttribute('aria-label') || ''); });
+    return clean(p.join(' '));
   }
   function headOf(el) { const h = el.querySelector('h1, h2, h3'); return h && h.getClientRects().length ? h : el; }
   // The boxes worth pointing at inside a stop, with their words. Never a box that fills most of the stop.
@@ -815,11 +857,11 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
       els = els.filter((e) => { const r = e.getBoundingClientRect(); return r.top >= a.t && r.top < a.b - 40; });
     }
     const units = els.map((el) => {
-      const alts = Array.prototype.map.call(el.querySelectorAll('img[alt]'), (i) => i.alt).join(' ');
-      // innerText keeps the space between "800" and "points" when they are separate elements; textContent runs them together.
-      const toks = tokens(clean(el.innerText || el.textContent) + ' ' + alts + ' ' + (el.getAttribute('aria-label') || ''));
+      const toks = tokens(textOf(el));
       const set = new Set(toks.map((t) => t.tok));
-      return { el, set, norm: 1 / (1 + 0.15 * Math.log2(1 + toks.length / 12)) };
+      // The words a box opens with (its label or title): "Ali: go or no-go" leads with Ali.
+      const lead = new Set(toks.filter((t) => t.pos <= 1).map((t) => t.tok));
+      return { el, set, lead, norm: 1 / (1 + 0.15 * Math.log2(1 + toks.length / 12)) };
     }).filter((u) => u.set.size);
     const df = new Map();
     units.forEach((u) => u.set.forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
@@ -830,43 +872,65 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     const head = headOf(target);
     const start = n === 0 || !anchor || !anchor.isConnected || !target.contains(anchor) ? head : anchor;
     if (!items) items = unitsOf(target);
-    const toks = tokens(lines[n].text), N = items.length;
+    const c = clipFor(lines[n]);
+    return planLine(lines[n].text, items, start, c && c.times);
+  }
+  // The plan for one line against a set of boxes (also used by the recording studio through __tour.planText).
+  // 2026-12-15: word by word. The old plan scored whole boxes against the whole line and showed at most four, so in
+  // "Prices, N-19. Form 8-08, N-20. Addendum 1, N-21" the ring stopped early and stayed on the wrong row while the rest
+  // was said. Now each word that names something (an ID, a number, or a word few boxes on the stop carry) picks the box
+  // that best fits it and the words said around it (three either side), the tighter box winning a tie; the ring moves
+  // there as that word is said, and stays at least two words on each box.
+  function planLine(text, items, start, times) {
+    const said = String(text).match(/\S+/g) || [], toks = tokens(text), N = items.length, words = said.length;
     if (!N || !toks.length) return [{ at: 0, el: start }];
-    const idf = (t) => Math.log(1 + N / items.df.get(t));
-    let scored = items.map((u) => {
-      let s = 0, pos = Infinity, any = Infinity;
-      const seen = new Set();
-      toks.forEach((x) => {
+    const df = (t) => items.df.get(t) || 0;
+    const idf = (t) => Math.log(1 + N / Math.max(1, df(t)));
+    const naming = (x) => df(x.tok) > 0 && (/^id-|^[a-z]+-\d+$|^[a-z]\d{1,3}$|^\d/.test(x.tok) || df(x.tok) <= Math.max(3, N * 0.25));
+    const hits = [];
+    toks.forEach((x) => {
+      if (!naming(x)) return;
+      const near = toks.filter((y) => Math.abs(y.pos - x.pos) <= 3);
+      let best = null;
+      items.forEach((u) => {
         if (!u.set.has(x.tok)) return;
-        const w = idf(x.tok);
-        any = Math.min(any, x.pos);
-        if (w >= 1) pos = Math.min(pos, x.pos);
-        if (!seen.has(x.tok)) { seen.add(x.tok); s += w; }
+        const seen = new Set(); let sc = 0;
+        near.forEach((y) => { if (u.set.has(y.tok) && !seen.has(y.tok)) { seen.add(y.tok); sc += idf(y.tok) * (y.pos === x.pos ? 1.5 : 1); } });
+        if (u.lead.has(x.tok)) sc += 0.5 * idf(x.tok);
+        sc *= u.norm;
+        if (!best || sc > best.s + 1e-6 || (Math.abs(sc - best.s) <= 1e-6 && best.el.contains(u.el))) best = { el: u.el, s: sc };
       });
-      return { el: u.el, s: s * u.norm, pos: pos < Infinity ? pos : any, hit: seen };
-    }).filter((x) => x.s > 0);
-    if (!scored.length) return [{ at: 0, el: start }];
-    const best = Math.max.apply(null, scored.map((x) => x.s));
-    let q = scored.filter((x) => x.s >= Math.max(1.5, best * 0.45));
-    // Prefer the tighter box when it carries most of the match; otherwise the box that holds all of it.
-    q = q.filter((x) => !q.some((y) => y !== x && x.el.contains(y.el) && y.s >= 0.7 * x.s));
-    q = q.filter((x) => !q.some((y) => y !== x && y.el.contains(x.el)));
-    // A box that matches only words a stronger box also matches ("verified", "Dec") is not what the line names.
-    q = q.filter((x) => !scored.some((y) => !x.el.contains(y.el) && !y.el.contains(x.el) && y.s > x.s && Array.from(x.hit).every((t) => y.hit.has(t))));
-    q.sort((a, b) => a.pos - b.pos || b.s - a.s);
-    // At most four moves a line, never back to a box already shown. Boxes named close together ("STORY-000, STORY-900")
-    // are each shown, in the order they are said, for at least three words: none is dropped for a stronger neighbour.
-    const plan = [], words = (String(lines[n].text).match(/\S+/g) || []).length;
-    q.forEach((x) => {
-      if (plan.length >= 4 || plan.some((p) => p.el === x.el)) return;
-      const last = plan[plan.length - 1];
-      const at = last ? Math.max(x.pos, last.at + 3) : x.pos;
-      if (last && at > words - 2) return;
-      plan.push({ at, el: x.el, s: x.s });
+      // A name said mid-sentence, an ID or a number is a strong name: it beats a plain word said just before or after.
+      const w = said[x.pos] || '', strong = /^id-|^[a-z]+-\d+$|^[a-z]\d{1,3}$|^\d/.test(x.tok) || (x.pos > 0 && /^[A-Z][a-z]/.test(w) && !/[.!?:]$/.test(said[x.pos - 1] || ''));
+      if (best && best.s >= 1) hits.push({ pos: x.pos, el: best.el, s: best.s, strong });
     });
+    if (!hits.length) {
+      // Nothing on the stop is named outright ("And Ali?"): the box that shares the most telling words (the first in
+      // reading order on a tie); with none, the ring stays where it is.
+      const sc = items.map((u) => { const seen = new Set(); let v = 0, pos = Infinity; toks.forEach((y) => { if (u.set.has(y.tok)) { pos = Math.min(pos, y.pos); if (!seen.has(y.tok)) { seen.add(y.tok); v += idf(y.tok) * (u.lead.has(y.tok) ? 1.5 : 1); } } }); return { el: u.el, s: v * u.norm, pos }; }).sort((a, b) => b.s - a.s);
+      if (sc[0] && sc[0].s >= 1) hits.push({ pos: sc[0].pos, el: sc[0].el, s: sc[0].s });
+    }
+    // Each box stays at least 0.45 s (with the clip's word timings; else two words). Two boxes named closer than that:
+    // a box inside the other wins (the row, then its cell: show the cell), else the stronger match; nothing is pushed
+    // later than its word.
+    const gap = (a, b) => (times ? times[Math.min(b, times.length - 1)] - times[Math.min(a, times.length - 1)] < 0.45 : b - a < 2);
+    const plan = [];
+    hits.forEach((h) => {
+      const last = plan[plan.length - 1];
+      if (last && last.el === h.el) return;
+      if (last && gap(last.at, h.pos)) {
+        if (last.el.contains(h.el)) { last.el = h.el; last.s = h.s; }
+        else if (!h.el.contains(last.el) && ((h.strong && !last.strong) || (h.strong === !!last.strong && h.s > last.s))) { last.el = h.el; last.s = h.s; last.strong = h.strong; }
+        return;
+      }
+      if (plan.length >= 16) return;
+      plan.push({ at: h.pos, el: h.el, s: h.s, strong: h.strong });
+    });
+    for (let i = plan.length - 1; i > 0; i--) if (plan[i].el === plan[i - 1].el) plan.splice(i, 1);
     if (!plan.length) return [{ at: 0, el: start }];
     // Hold the last box only when the line takes more than three words to name a new one.
     if (plan[0].at > 3 && plan[0].el !== start) plan.unshift({ at: 0, el: start }); else plan[0].at = 0;
+    window.__tourPlan = { line: text, moves: plan.map((p) => ({ at: p.at, box: clean(p.el.textContent).slice(0, 40) })) };
     return plan;
   }
   function reveal(el) {
@@ -951,7 +1015,6 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     lastU = 0; g.final = false;
     // Glide (under 400 ms) to what the line names first; the click comes when the voice starts.
     L.sub = 0; anchor = L.subs[0].el; glide = { x: cx, y: cy, t0: performance.now() };
-    if (!isTop() && n > 0) reveal(anchor);
     const clip = voiceOn ? clipFor(line) : null;
     if (clip) clipLine(t, n, line, clip);
     else if (voiceOn && canSpeak && !speechBroken) speakLine(t, n, line); else timerLine(t, n, line);
@@ -961,9 +1024,9 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     if (canSpeak) { try { synth.cancel(); } catch (e) {} }
     const a = clipEl || (clipEl = new Audio());
     let began = false;
-    const fallback = () => { if (t !== tok) return; stopClip(); const t2 = ++tok; if (canSpeak && !speechBroken) speakLine(t2, n, line); else timerLine(t2, n, line); };
+    const fallback = () => { if (t !== tok) return; stopClip(); L.times = null; const t2 = ++tok; if (canSpeak && !speechBroken) speakLine(t2, n, line); else timerLine(t2, n, line); };
     // Captions, spot-zoom and the progress bar run on the clip's own length, from the moment sound starts.
-    L.mode = 'timer'; L.t0 = performance.now() + 150; L.dur = clip.secs * 1000; L.p = 0; L.bw = -1;
+    L.mode = clip.times ? 'clip' : 'timer'; L.times = clip.times; L.t0 = performance.now() + 150; L.dur = clip.secs * 1000; L.p = 0; L.bw = -1;
     a.onplaying = () => {
       if (t !== tok || began) return;
       began = true; L.t0 = performance.now();
@@ -987,7 +1050,7 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
     try { u = new SpeechSynthesisUtterance(said); } catch (e) { timerLine(t, n, line); return; }
     pickVoices();
     const oge = line.who === 'OGE', v = oge ? cast.oge : cast.obi;
-    if (!v) { timerLine(t, n, line); return; }
+    if (!v) { timerLine(t, n, line); return; } // no natural voice for this speaker: captions only, never David or Zira
     u.voice = v; u.lang = v.lang;
     u.pitch = oge ? cast.ogePitch : cast.obiPitch;
     u.rate = oge ? 1.0 : cast.obiRate;
@@ -1126,7 +1189,13 @@ html.tour-on { padding-bottom: var(--tour-foot, 0px) !important; scroll-padding-
   if (mode === 'deck') window.__deckOnShow = (n) => { if (running && !bringing && n !== idx) startStop(n); };
   window.__tour = { start, end, go: (k) => { if (running) go(k); }, state: () => ({ running, paused, idx, lineIdx, phase, count: list.length, lines: lines.length, p: L.p, sub: L.sub, subs: L.subs.length, wps: wpr * 0.95, voice: cast.obi && cast.obi.name, oge: cast.oge && cast.oge.name, obiPitch: cast.obiPitch, ogePitch: cast.ogePitch, natural: cast.natural, anchor: anchor ? clean(anchor.textContent).slice(0, 80) : '' }),
     // For checks: what each line of the current stop points at, and when.
-    plan: () => lines.map((l, n) => ({ who: l.who, text: l.text, said: speakable(l.text), plan: planFor(n).map((p) => ({ at: p.at, el: clean(p.el.textContent).slice(0, 70) || p.el.tagName })) })) };
+    plan: () => lines.map((l, n) => ({ who: l.who, text: l.text, said: speakable(l.text), plan: planFor(n).map((p) => ({ at: p.at, el: clean(p.el.textContent).slice(0, 70) || p.el.tagName })) })),
+    // For checks (scripts/spot-check.mjs): the box the ring is on now, the stop's box, and the footnote.
+    spotted: () => spotted, target: () => target, foot: () => foot, ring: () => ring,
+    units: (root) => unitsOf(root || (mode === 'deck' && window.__deck ? window.__deck.stage : document.body)).map((u) => ({ el: u.el, toks: Array.from(u.set) })),
+    planAll: () => { const keep = anchor; const out = lines.map((l, n) => { const p = planFor(n); anchor = p[p.length - 1].el; return p.map((x) => ({ at: x.at, el: x.el })); }); anchor = keep; return out; },
+    // For the recording studio: where the ring goes for a line said over root (default: the current slide or page).
+    planText: (text, root, times) => { root = root || (mode === 'deck' && window.__deck ? window.__deck.stage : document.body); return planLine(text, unitsOf(root), headOf(root), times).map((p) => ({ at: p.at, el: p.el })); } };
 })();
 </script>
 <!-- deck-tour end -->

@@ -8,7 +8,7 @@
     <div class="tile ok"><b>Verified</b><span>STORY-000, by the portal</span></div>
     <div class="tile ok"><b>38</b><span>points awarded</span></div>
     <div class="tile"><b>1 / 21</b><span>stories verified</span></div>
-    <div class="tile warn"><b>6 days</b><span>to demo day and the proposal</span></div>
+    <div class="tile warn" data-spot="due 15 December"><b>6 days</b><span>to demo day and the proposal</span></div>
   </div>
 </section>
 
@@ -26,7 +26,7 @@
     <ul class="beats">
       <li>One segment per release, filled by verified stories.</li>
       <li><span class="pill warn">Next</span> STORY-900, the connected demo.</li>
-      <li>"Release by today's date" says plainly that the work is behind.</li>
+      <li data-spot="Foundation due 4 and 5 December">"Release by today's date" says plainly that the work is behind.</li>
       <li>A "Data as of" stamp on every tab, a warning past seven days.</li>
     </ul>
     <figure class="shot"><img src="screens/overview-real.png" alt="The Command Center Overview: release track, 1 of 21 stories verified, 38 points" width="1280" height="1960"><figcaption>Real mode, 9 December</figcaption></figure>
@@ -46,7 +46,7 @@
   <p class="kicker">Project management</p>
   <h2>The calendar is ahead of the build</h2>
   <div class="two">
-    <div class="chart" data-chart="load" aria-label="Stories due by date range"></div>
+    <div class="chart" data-chart="load" aria-label="Stories due by date range: 11 due on or before today, 8 more by 15 December"></div>
     <figure class="shot"><img src="screens/project.png" alt="Project management tab: the Gantt chart and the task table" width="1280" height="1600"><figcaption>Gantt and tasks, from the plan's own dates</figcaption></figure>
   </div>
 </section>
@@ -68,7 +68,7 @@
     <tbody>
       <tr><td>Every tab reachable, every card drills down</td><td><span class="pill ok">Pass</span> 9 tabs, 267 drill-downs</td></tr>
       <tr><td>Sample data labelled as sample</td><td><span class="pill ok">Pass</span> walk in Sample mode</td></tr>
-      <tr><td>Read from plan and progress at runtime</td><td><span class="pill ok">Pass</span> data layer and unit tests</td></tr>
+      <tr data-spot="13 unit tests"><td>Read from plan and progress at runtime</td><td><span class="pill ok">Pass</span> data layer and unit tests</td></tr>
       <tr><td>Data age shown, warning past a week</td><td><span class="pill ok">Pass</span> unit test</td></tr>
       <tr><td>Trust: nothing the project has not produced</td><td><span class="pill ok">Pass</span> Real mode shows zeros and empty states</td></tr>
     </tbody>

@@ -368,15 +368,17 @@ async function tour(browser, file) {
         if (Math.abs(d) > TOL) findings.push({ ...base, kind: d < 0 ? 'EARLY' : 'LATE', named: (line.text.match(/\S+/g) || [])[hit.pos], at: +wt(hit.pos).toFixed(2), ring: short(m.sid), by: +d.toFixed(2) });
       });
       // OFF: once settled (0.8 s after a move), the ring must sit on its box, inside the content area, above the footnote.
-      for (const m of tl) {
-        if (m.sid < 0) continue;
-        const e = myEv.find((x) => x.sid === m.sid && x.playing && x.ct >= m.t + 0.8) || null;
-        if (!e || !e.el || e.op < 0.5) continue;
+      tl.forEach((m, i) => {
+        if (m.sid < 0) return;
+        // Only samples from this visit: a line can leave a box and come back to it ("a practice run ... six decisions").
+        const until = i + 1 < tl.length ? tl[i + 1].t : 1e9;
+        const e = myEv.find((x) => x.sid === m.sid && x.playing && x.ct >= m.t + 0.8 && x.ct < until) || null;
+        if (!e || !e.el || e.op < 0.5) return;
         const [l, t, r, b] = e.ring, [el, et, er, eb] = e.el;
         const off = Math.max(Math.abs(l + 6 - el), Math.abs(t + 6 - et), Math.abs(r - 6 - er), Math.abs(b - 6 - eb));
         const outside = l < e.panelR - 8 || t < -8 || r > e.vw + 8 || b > e.footTop + 8;
         if (off > 12 || outside) findings.push({ ...base, kind: 'OFF', ring: short(m.sid), detail: off > 12 ? `ring ${Math.round(off)} px away from its box` : `ring outside the content area or under the footnote (ring bottom ${Math.round(b)}, footnote top ${Math.round(e.footTop)})` });
-      }
+      });
       for (const w of notShown(line.text, stopToks)) findings.push({ ...base, kind: 'NAMED-NOT-SHOWN', named: w, at: '-', detail: 'said, but nowhere on this stop' });
     }
   }
