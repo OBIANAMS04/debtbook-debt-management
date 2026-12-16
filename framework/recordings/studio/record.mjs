@@ -12,8 +12,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync, copyFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { plans, say as spoken } from './plans.mjs';
-import { edgeSpeak, NATURAL } from './tts-edge.mjs';
+import { plans, say as spoken, SAY_RULES } from './plans.mjs';
+import { edgeSpeak, edgeTimes, timesFile, onsetSeconds, wordTimes, NATURAL } from './tts-edge.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const repo = resolve(here, '../../..');
@@ -55,6 +55,8 @@ async function azureSpeak(lines) {
   }
   return `made ${made} of ${lines.length} lines (Azure neural voices)`;
 }
+// The tour engine's clip name: FNV-1a 32-bit hex of WHO|text (as in tour-audio.mjs and tour-snippet.html).
+const keyOf = (who, text) => { let h = 0x811c9dc5; for (const ch of who + '|' + String(text || '').replace(/\s+/g, ' ').trim()) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
 const wavSeconds = (f) => { const b = readFileSync(f); const d = b.indexOf('data', 12); return b.readUInt32LE(d + 4) / b.readUInt32LE(28); };
 
 async function record(name) {
@@ -63,17 +65,36 @@ async function record(name) {
   // 1. Voices.
   const audio = join(cache, 'audio');
   mkdirSync(audio, { recursive: true });
-  const lines = plan.steps.filter((s) => s.say).map((s) => {
+  // A deck narrated with its own guided-tour lines (plan.tourAudio: the deck's tour-audio folder) uses the deck's clips
+  // and word timings, so the video says each line exactly as the tour does (same natural voice, same pace).
+  const tourDir = plan.tourAudio && join(repo, plan.tourAudio);
+  const tourWords = tourDir && existsSync(join(tourDir, 'words.json')) ? JSON.parse(readFileSync(join(tourDir, 'words.json'), 'utf8')) : {};
+  const lines = plan.steps.filter((s) => s.say).flatMap((s) => {
+    const k = tourDir && keyOf(s.say, s.text);
+    if (k && existsSync(join(tourDir, k + '.wav')) && tourWords[k]) { s.wav = 'tour-' + k + '.wav'; copyFileSync(join(tourDir, k + '.wav'), join(audio, s.wav)); s.tourTimes = tourWords[k]; return []; }
+    return [(() => {
     const v = { ...VOICE[s.say], ...(!AZURE && plan.rate ? { rate: plan.rate } : {}) };
     const text = spoken(s.text);
     const id = createHash('sha1').update(`${v.voice}|${v.rate}|${text}`).digest('hex').slice(0, 16);
     s.wav = `${id}.wav`;
     return { file: join(audio, s.wav), voice: v.voice, rate: v.rate, text };
+    })()];
   });
+  const fromTour = plan.steps.filter((s) => s.tourTimes).length;
+  if (fromTour) console.log(`${fromTour} lines from the deck's own tour clips (${plan.tourAudio})`);
   writeFileSync(join(work, `${name}.lines.json`), JSON.stringify(lines));
   console.log(AZURE ? await azureSpeak(lines) : await edgeSpeak(lines, tools));
-  const talk = lines.reduce((t, l) => t + wavSeconds(l.file), 0);
-  console.log(`${name}: ${lines.length} lines, ${Math.round(talk)} s of speech`);
+  // Word timings (Edge word boundaries), so each ring lands as its box is named. Azure lines have none: rings then
+  // go at the start of the line.
+  if (!AZURE) console.log(await edgeTimes(lines, tools));
+  plan.steps.filter((s) => s.say).forEach((s) => {
+    if (s.tourTimes) { s.times = s.tourTimes; return; }
+    const f = join(audio, s.wav), tf = timesFile(f);
+    s.times = existsSync(tf) ? wordTimes(s.text, SAY_RULES, JSON.parse(readFileSync(tf, 'utf8')), onsetSeconds(f)) : null;
+    if (!s.times) console.warn(`  no word timings: ${s.text.slice(0, 60)}`);
+  });
+  const said = plan.steps.filter((s) => s.say), talk = said.reduce((t, s) => t + wavSeconds(join(audio, s.wav)), 0);
+  console.log(`${name}: ${said.length} lines, ${Math.round(talk)} s of speech`);
 
   // 2. Stage.
   // A real window (no emulated viewport) at scale 1, sized so the page area is exactly 1280 x 720: tab capture
@@ -118,29 +139,42 @@ async function record(name) {
   // 3. The plan.
   const frame = () => page.frame({ name: 'screen' });
   let deckUrl = null, ringed = false;
-  // Spot-zoom on deck slides (standing rule 2026-11-24): before each line, find the box on the current slide that the
-  // line names (shared words, rarer words weigh more, numbers count), and zoom in on it; a line that names nothing
-  // specific zooms back out. Workspace steps keep their explicit rings.
-  const autoSpot = async (text) => {
-    const box = await frame().evaluate((line) => {
-      const STOP = new Set('a an the and or but of to in on at by for from with as is are was were be been it its this that these those there here we you i our your their they he she his her them me my so do does did not no yes than then too very can will would just also into over what which who how when where why all any each every has have had if let now one two'.split(' '));
-      const toks = (s) => (s.toLowerCase().match(/[a-z0-9][a-z0-9-]*/g) || []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/(ies)$/, 'y').replace(/(s)$/, ''));
-      const slide = [...document.querySelectorAll('.slide')].find((s) => !s.hidden && s.getClientRects().length) || document.querySelector('main') || document.body;
-      const cand = [...slide.querySelectorAll('.tile, .step, .cell, .card, .box, figure, li, tr, pre, blockquote, .quote, .charts > p, .col > div, .two > div, h3')]
-        .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && r.height > 20 && r.width * r.height < innerWidth * innerHeight * 0.45; });
-      if (!cand.length) return null;
-      const docs = cand.map((e) => new Set(toks(e.innerText || '')));
-      const df = new Map(); docs.forEach((d) => d.forEach((w) => df.set(w, (df.get(w) || 0) + 1)));
-      const want = new Set(toks(line));
-      let best = null, bestS = 0;
-      docs.forEach((d, i) => { let s = 0; want.forEach((w) => { if (d.has(w)) s += Math.log(1 + cand.length / df.get(w)); }); s /= 1 + 0.1 * Math.log2(1 + d.size); if (s > bestS) { bestS = s; best = cand[i]; } });
-      if (!best || bestS < 1.2) return null;
-      // prefer the smallest box that carries the match
-      const r = best.getBoundingClientRect();
-      return { x: Math.max(4, r.x), y: Math.max(4, r.y), width: Math.min(r.width, 1270 - Math.max(4, r.x)), height: Math.min(r.height, innerHeight - 10 - Math.max(4, r.y)) };
-    }, text).catch(() => null);
-    await page.evaluate((b) => window.studio.ring(b), box);
+  // Spot-zoom on deck slides (standing rule 2026-11-24; 2026-12-15 timed to the words): the deck's own tour engine
+  // (framework/tour-snippet.html, injected into a deck that has none) plans which boxes each line names and at which
+  // word, exactly as the deck's guided tour does; each ring is then timed to that word in this line's clip.
+  const snippet = readFileSync(join(repo, 'framework/tour-snippet.html'), 'utf8');
+  const box = (r) => r && { x: Math.max(4, r.x), y: Math.max(4, r.y), width: Math.min(r.width, 1270 - Math.max(4, r.x)), height: Math.min(r.height, r.vh - 10 - Math.max(4, r.y)) };
+  const deckMoves = async (s, hold) => {
+    const f = frame();
+    await f.evaluate((html) => {
+      if (window.__tour && window.__tour.planText) return;
+      const d = document.createElement('div'); d.innerHTML = html;
+      Array.from(d.childNodes).forEach((n) => { if (n.tagName === 'SCRIPT') { const x = document.createElement('script'); x.textContent = n.textContent; document.body.append(x); } else document.body.append(n); });
+    }, snippet);
+    await hideTour();
+    const plan = await f.evaluate(([text, times, hold]) => {
+      const root = (window.__deck && window.__deck.stage) || [...document.querySelectorAll('.slide')].find((x) => !x.hidden && x.getClientRects().length) || document.querySelector('main') || document.body;
+      return window.__tour.planText(text, root, times, hold).map((p) => { const r = p.el.getBoundingClientRect(); return { at: p.at, r: { x: r.x, y: r.y, width: r.width, height: r.height, vh: innerHeight }, text: (function t(n) { return n.nodeType === 3 ? n.textContent : n.nodeType === 1 ? Array.from(n.childNodes).map(t).join(' ') : ''; })(p.el).replace(/\s+/g, ' ').trim(), head: p.el === root || /^H[1-3]$/.test(p.el.tagName) }; });
+    }, [s.text, s.times, hold]).catch((e) => { console.warn('  planner:', e.message.split('\n')[0]); return []; });
+    return plan.map((p) => ({ t: p.at === 0 || !s.times ? 0 : Math.max(0, s.times[Math.min(p.at, s.times.length - 1)] - LEAD), box: box(p.r), text: p.text }));
   };
+  // A ring step waits for the next line and lands on the word that names its box: the step's at: 'phrase' if it has
+  // one, else the first word of the line that the box shows; else at the start of the line.
+  const LEAD = 0.3;
+  const wordAt = (s, ringText, at) => {
+    const words = s.text.split(/\s+/);
+    if (at) { const want = at.toLowerCase().split(/\s+/); for (let i = 0; i + want.length <= words.length; i++) if (want.every((w, j) => words[i + j].toLowerCase().replace(/[^a-z0-9'-]/g, '') === w.replace(/[^a-z0-9'-]/g, ''))) return i; console.warn(`  at "${at}" not in: ${s.text.slice(0, 60)}`); return 0; }
+    const norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, '');
+    const have = new Set(String(ringText || '').split(/\s+/).map(norm).filter((w) => w.length > 2));
+    const skip = new Set(['the', 'and', 'for', 'with', 'who', 'what', 'this', 'that', 'its', 'now', 'here', 'then', 'there', 'are', 'was', 'has', 'have', 'one', 'two', 'all', 'not', 'obi', 'oge', 'into', 'from', 'when', 'where', 'but', 'each', 'every', 'which', 'she', 'his', 'her', 'him', 'they', 'can', 'just', 'run']);
+    const i = words.findIndex((w) => { const n = norm(w); return n.length > 2 && !skip.has(n) && have.has(n); });
+    return i < 0 ? 0 : i;
+  };
+  // Several ring steps in a row each wait for their own word in the next line ("the filings list ... the Series 2020B
+  // notice": the table, then the row).
+  let pendingRings = [], current = { text: '' };
+  const spotLog = [];
+  const applyPending = async () => { const p = pendingRings.pop(); pendingRings = []; if (!p) return; await page.evaluate((b) => window.studio.ring(b), p.box); current = { text: p.text }; };
   // Decks hide their own tour button; a plan's deckCss (e.g. tighter padding) makes a slide fit the recording frame.
   const hideTour = async () => frame().addStyleTag({ content: '.tour-launch,#tour-launch,.tour-panel{display:none!important}' + (plan.deckCss || '') }).catch(() => {});
   const target = (t) => {
@@ -163,6 +197,7 @@ async function record(name) {
     } catch {} finally { fitting = false; }
   }, 250);
   for (const s of plan.steps) {
+    if (pendingRings.length && !s.say && !s.pause && s.ring === undefined) await applyPending();
     // Keep the page area at exactly 1280 x 720 all the way through: if Edge resizes it (a bar appears, the window
     // is nudged), the capture would shrink the picture into black borders.
     const [vw, vh] = await page.evaluate(() => [innerWidth, innerHeight]);
@@ -171,28 +206,28 @@ async function record(name) {
     if (s.deck) {
       if (deckUrl !== s.deck) { await page.evaluate((u) => window.studio.load(u), ORIGIN + s.deck); deckUrl = s.deck; await hideTour(); await settle(600); }
       await frame().evaluate((n) => { location.hash = '#s' + n; }, s.slide);
-      ringed = false; await page.evaluate(() => window.studio.ring(null));
+      ringed = false; current = { text: '' }; await page.evaluate(() => window.studio.ring(null));
       await settle(600);
     } else if (s.slide) {
-      ringed = false; await page.evaluate(() => window.studio.ring(null));
+      ringed = false; current = { text: '' }; await page.evaluate(() => window.studio.ring(null));
       await frame().evaluate((n) => { location.hash = '#s' + n; }, s.slide);
       await settle(700);
     }
     if (s.ws) {
-      deckUrl = null; ringed = false;
+      deckUrl = null; ringed = false; current = { text: "" };
       await page.evaluate((u) => window.studio.load(u), `${ORIGIN}workspace/#/${s.ws}`);
       await frame().waitForSelector('main h1');
       await settle(900);
     }
     if (s.load) {
-      deckUrl = null; ringed = false;
+      deckUrl = null; ringed = false; current = { text: "" };
       await page.evaluate(() => window.studio.ring(null));
       await page.evaluate((u) => window.studio.load(u), ORIGIN + s.load);
       await settle(1800);
     }
     if (s.act) {
       // Zoom back out first: Playwright cannot click inside a screen that is scaled past the window edge.
-      if (ringed) { ringed = false; await page.evaluate(() => window.studio.ring(null)); await settle(650); }
+      if (ringed || current.text) { ringed = false; current = { text: "" }; await page.evaluate(() => window.studio.ring(null)); await settle(650); }
       const f = frame();
       if (s.act === 'actor') await f.locator('#actor').selectOption({ label: s.label });
       if (s.act === 'respondent') { const r = f.getByLabel('Respondent'); await r.scrollIntoViewIfNeeded(); await r.fill(''); await r.pressSequentially(s.name, { delay: 55 }); }
@@ -209,28 +244,36 @@ async function record(name) {
       // The DebtBook workspace (app/index.html): fill a field, pick an option, or move to another screen (#id).
       if (s.act === 'fill') { const el = f.locator(s.sel).first(); await el.scrollIntoViewIfNeeded(); await el.fill(''); if (s.type) await el.pressSequentially(s.value, { delay: 55 }); else await el.fill(s.value); }
       if (s.act === 'choose') { const el = f.locator(s.sel).first(); await el.scrollIntoViewIfNeeded(); await el.selectOption(s.value); }
-      if (s.act === 'screen') { await page.evaluate(() => window.studio.ring(null)); ringed = false; await f.evaluate((h) => { location.hash = h; }, s.hash); await f.waitForSelector('main h1'); await f.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); }); }
+      if (s.act === 'screen') { await page.evaluate(() => window.studio.ring(null)); ringed = false; current = { text: '' }; await f.evaluate((h) => { location.hash = h; }, s.hash); await f.waitForSelector('main h1'); await f.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); }); }
       if (s.act === 'open') { await f.evaluate((h) => { location.hash = '#/' + h; }, s.hash); await f.waitForSelector('main h1'); }
       await settle(900);
     }
     if (s.ring !== undefined) {
       ringed = s.ring !== null;
-      if (s.ring === null) await page.evaluate(() => window.studio.ring(null));
+      if (s.ring === null) { pendingRings = []; current = { text: '' }; await page.evaluate(() => window.studio.ring(null)); }
       else {
         const el = target(s.ring);
         await el.scrollIntoViewIfNeeded().catch(() => {});
         await settle(300);
         // measured inside the screen frame (its own coordinates), so a zoom already on screen does not skew it
-        const box = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, vh: innerHeight }; }).catch(() => null);
-        if (!box) console.warn(`  (nothing to highlight for "${s.ring}")`);
-        const clip = box && { x: Math.max(4, box.x), y: Math.max(4, box.y), width: Math.min(box.width, 1270 - Math.max(4, box.x)), height: Math.min(box.height, box.vh - 10 - Math.max(4, box.y)) };
-        await page.evaluate((b) => window.studio.ring(b), clip);
+        const got = await el.evaluate((e) => { const r = e.getBoundingClientRect(); return { r: { x: r.x, y: r.y, width: r.width, height: r.height, vh: innerHeight }, text: (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() + ' ' + (e.tagName === 'SELECT' ? e.selectedOptions[0]?.text || '' : '') }; }).catch(() => null);
+        if (!got) console.warn(`  (nothing to highlight for "${s.ring}")`);
+        else pendingRings.push({ box: box(got.r), text: got.text + (s.spot ? ' ' + s.spot : ''), at: s.at }); // spot: what the narrator calls the box, as data-spot in a page
       }
     }
     if (s.say) {
-      if (deckUrl && !ringed) await autoSpot(s.text);
-      const ok = await page.evaluate(([w, t, src]) => window.studio.say(w, t, src), [s.say, s.text, `${ORIGIN}__studio_audio/${s.wav}`]);
-      if (!ok) throw new Error(`Line did not play: ${s.text.slice(0, 50)}`);
+      let moves = [];
+      if (pendingRings.length) {
+        moves = pendingRings.map((p) => { const w = wordAt(s, p.text, p.at); return { t: w === 0 || !s.times ? 0 : Math.max(0, s.times[w] - LEAD), box: p.box, text: p.text }; });
+        pendingRings = [];
+      } else if (deckUrl && !ringed) moves = await deckMoves(s, current.text ? false : undefined); // a ring already up stays until the line names another box
+      // What is on screen for this line (the checker's "which box shows that word").
+      const units = await frame().evaluate(() => Array.from(document.querySelectorAll('li, tr, figure, .tile, .card, article, p, h1, h2, h3, td, th, label, button, .kpi, .msg, select, dd, dt')).filter((e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && !e.closest('[hidden], .tour-panel'); }).map((e) => (function t(n) { return n.nodeType === 3 ? n.textContent : n.nodeType === 1 ? Array.from(n.childNodes).map(t).join(' ') : ''; })(e).replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
+      const carried = current.text;
+      const log = await page.evaluate(([w, t, src, mv]) => window.studio.say(w, t, src, mv), [s.say, s.text, `${ORIGIN}__studio_audio/${s.wav}`, moves]);
+      if (!log) throw new Error(`Line did not play: ${s.text.slice(0, 50)}`);
+      if (log.moves.length) { current = { text: log.moves[log.moves.length - 1].text }; ringed = ringed || false; }
+      spotLog.push({ n: spotLog.length + 1, who: s.say, text: s.text, video: log.video, words: s.times, moves: [...(carried ? [{ t: 0, text: carried, carried: true }] : []), ...log.moves], units });
       await settle(350);
     }
     if (s.pause) await settle(s.pause);
@@ -262,6 +305,7 @@ async function record(name) {
   await browser.close();
   const dest = join(videos, `${name}.webm`);
   copyFileSync(out, dest);
+  writeFileSync(join(videos, `${name}.spots.json`), JSON.stringify({ plan: name, lead: LEAD, lines: spotLog }, null, 1));
   console.log(`${name}: ${Math.floor(secs / 60)}:${String(Math.round(secs % 60)).padStart(2, '0')} long, ${(statSync(dest).size / 1e6).toFixed(1)} MB -> ${dest}`);
 }
 

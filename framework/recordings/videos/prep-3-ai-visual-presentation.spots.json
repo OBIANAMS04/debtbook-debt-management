@@ -1,0 +1,2096 @@
+{
+ "plan": "prep-3-ai-visual-presentation",
+ "lead": 0.3,
+ "lines": [
+  {
+   "n": 1,
+   "who": "OBI",
+   "text": "Hi, I am OBI, with Oge. These few slides frame the DebtBook demo. They do not replace it.",
+   "video": 6.192,
+   "words": [
+    0.12,
+    0.84,
+    0.99,
+    1.11,
+    1.58,
+    1.74,
+    2.41,
+    2.71,
+    2.92,
+    3.33,
+    3.58,
+    3.69,
+    4.06,
+    4.79,
+    4.98,
+    5.14,
+    5.35,
+    5.81
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "DebtBook: TxDOT's debt book in one place"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "AI visual presentation · demo day 15 December 2026",
+    "DebtBook: TxDOT's debt book in one place",
+    "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it.",
+    "21 of 21 build stories verified on the portal",
+    "7 roles each sees only what it may do",
+    "Sample data working in the demo; nothing is connected to TxDOT"
+   ]
+  },
+  {
+   "n": 2,
+   "who": "OGE",
+   "text": "What does it do, in one line?",
+   "video": 13.235,
+   "words": [
+    0.12,
+    0.35,
+    0.5,
+    0.6,
+    0.88,
+    1.05,
+    1.26
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "DebtBook: TxDOT's debt book in one place",
+     "carried": true
+    },
+    {
+     "t": 0.77,
+     "text": "DebtBook: TxDOT's debt book in one place"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "AI visual presentation · demo day 15 December 2026",
+    "DebtBook: TxDOT's debt book in one place",
+    "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it.",
+    "21 of 21 build stories verified on the portal",
+    "7 roles each sees only what it may do",
+    "Sample data working in the demo; nothing is connected to TxDOT"
+   ]
+  },
+  {
+   "n": 3,
+   "who": "OBI",
+   "text": "DebtBook keeps every TxDOT bond, its payment schedule and its disclosure filings in one system of record. It reminds people before a filing is due, and it holds every AI draft until a person accepts it.",
+   "video": 15.351,
+   "words": [
+    0.12,
+    0.61,
+    0.96,
+    1.21,
+    1.72,
+    2.32,
+    2.45,
+    2.85,
+    3.39,
+    3.47,
+    3.63,
+    4.24,
+    4.74,
+    4.86,
+    5.04,
+    5.41,
+    5.5,
+    6.29,
+    6.46,
+    6.92,
+    7.26,
+    7.59,
+    7.65,
+    8.05,
+    8.18,
+    8.82,
+    8.95,
+    9.05,
+    9.53,
+    9.81,
+    10.14,
+    10.7,
+    10.98,
+    11.03,
+    11.43,
+    11.88
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "DebtBook: TxDOT's debt book in one place",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "DebtBook: TxDOT's debt book in one place"
+    },
+    {
+     "t": 1.43,
+     "text": "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "AI visual presentation · demo day 15 December 2026",
+    "DebtBook: TxDOT's debt book in one place",
+    "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it.",
+    "21 of 21 build stories verified on the portal",
+    "7 roles each sees only what it may do",
+    "Sample data working in the demo; nothing is connected to TxDOT"
+   ]
+  },
+  {
+   "n": 4,
+   "who": "OGE",
+   "text": "Is it live at TxDOT?",
+   "video": 28.116,
+   "words": [
+    0.12,
+    0.32,
+    0.43,
+    0.65,
+    0.73
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it.",
+     "carried": true
+    },
+    {
+     "t": 0.43,
+     "text": "DebtBook: TxDOT's debt book in one place"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "AI visual presentation · demo day 15 December 2026",
+    "DebtBook: TxDOT's debt book in one place",
+    "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it.",
+    "21 of 21 build stories verified on the portal",
+    "7 roles each sees only what it may do",
+    "Sample data working in the demo; nothing is connected to TxDOT"
+   ]
+  },
+  {
+   "n": 5,
+   "who": "OBI",
+   "text": "No. It is working in the demo, on made-up sample data. Nothing is connected to TxDOT.",
+   "video": 29.847,
+   "words": [
+    0.12,
+    0.93,
+    1.12,
+    1.24,
+    1.67,
+    1.75,
+    1.87,
+    2.47,
+    2.65,
+    3.08,
+    3.48,
+    4.21,
+    4.72,
+    4.84,
+    5.35,
+    5.42
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "DebtBook: TxDOT's debt book in one place",
+     "carried": true
+    },
+    {
+     "t": 0.95,
+     "text": "Sample data working in the demo; nothing is connected to TxDOT"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "AI visual presentation · demo day 15 December 2026",
+    "DebtBook: TxDOT's debt book in one place",
+    "Every bond, its payment schedule and its disclosure filings in one system of record; reminders before a filing is due; every AI draft held until a person accepts it.",
+    "21 of 21 build stories verified on the portal",
+    "7 roles each sees only what it may do",
+    "Sample data working in the demo; nothing is connected to TxDOT"
+   ]
+  },
+  {
+   "n": 6,
+   "who": "OGE",
+   "text": "Break that line down for me.",
+   "video": 39.136,
+   "words": [
+    0.12,
+    0.43,
+    0.66,
+    0.88,
+    1.12,
+    1.25
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Keep the book, remind and record, draft and hold"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 7,
+   "who": "OBI",
+   "text": "Three jobs. First, keep the book: every debt, its payment schedule, and a version history for each record.",
+   "video": 41.2,
+   "words": [
+    0.12,
+    0.17,
+    1.17,
+    1.87,
+    2.11,
+    2.2,
+    3,
+    3.24,
+    3.91,
+    4.03,
+    4.43,
+    5.2,
+    5.27,
+    5.34,
+    5.72,
+    6.19,
+    6.41,
+    6.58
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Keep the book, remind and record, draft and hold",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "What it does · three jobs"
+    },
+    {
+     "t": 1.58,
+     "text": "1 · Keep the book Every debt, its payment schedule and a version history for each record."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 8,
+   "who": "OGE",
+   "text": "Second?",
+   "video": 48.946,
+   "words": [
+    0.12
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "1 · Keep the book Every debt, its payment schedule and a version history for each record.",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 9,
+   "who": "OBI",
+   "text": "Remind and record filings. Each continuing disclosure filing, the notices owed to bondholders, gets a reminder at thirty days, seven days, one day, and when it is overdue.",
+   "video": 50.209,
+   "words": [
+    0.12,
+    0.78,
+    0.96,
+    1.31,
+    2.35,
+    2.63,
+    3.2,
+    3.79,
+    4.47,
+    4.58,
+    5.12,
+    5.35,
+    5.44,
+    6.56,
+    6.76,
+    6.83,
+    7.4,
+    7.52,
+    7.89,
+    8.62,
+    8.94,
+    9.58,
+    9.83,
+    10.4,
+    10.54,
+    10.67,
+    10.76,
+    10.9
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it.",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "2 · Remind and record filings Continuing disclosure filings (the notices owed to bondholders): reminders at 30, 7 and 1 days, and when overdue."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 10,
+   "who": "OGE",
+   "text": "And third?",
+   "video": 62.051,
+   "words": [
+    0.12,
+    0.43
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "2 · Remind and record filings Continuing disclosure filings (the notices owed to bondholders): reminders at 30, 7 and 1 days, and when overdue.",
+     "carried": true
+    },
+    {
+     "t": 0.14,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 11,
+   "who": "OBI",
+   "text": "Draft and hold. A forecast or a risk rating is drafted, then held until a second person accepts or rejects it.",
+   "video": 63.526,
+   "words": [
+    0.12,
+    0.76,
+    0.87,
+    1.59,
+    1.76,
+    2.5,
+    2.64,
+    2.72,
+    2.98,
+    3.3,
+    3.41,
+    4.31,
+    4.46,
+    4.74,
+    5.01,
+    5.08,
+    5.53,
+    5.9,
+    6.44,
+    6.6,
+    7.07
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it.",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "Keep the book, remind and record, draft and hold"
+    },
+    {
+     "t": 0.57,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 12,
+   "who": "OGE",
+   "text": "Where does that come from?",
+   "video": 71.483,
+   "words": [
+    0.12,
+    0.34,
+    0.49,
+    0.66,
+    0.87
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it.",
+     "carried": true
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 13,
+   "who": "OBI",
+   "text": "The solicitation asks for native continuing disclosure tracking, with automated reminders and an audit history.",
+   "video": 73.208,
+   "words": [
+    0.12,
+    0.34,
+    1.21,
+    1.62,
+    1.77,
+    2.18,
+    2.8,
+    3.37,
+    4.15,
+    4.32,
+    4.87,
+    5.66,
+    5.86,
+    5.93,
+    6.21
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "3 · Draft and hold A forecast or risk rating is drafted, then held until a second person accepts or rejects it.",
+     "carried": true
+    },
+    {
+     "t": 0.04,
+     "text": "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it does · three jobs",
+    "Keep the book, remind and record, draft and hold",
+    "\"The system must provide native continuing disclosure tracking, including automated reminders and audit history.\" (the solicitation, requirement REQ-014)"
+   ]
+  },
+  {
+   "n": 14,
+   "who": "OGE",
+   "text": "Who is it for?",
+   "video": 83.211,
+   "words": [
+    0.12,
+    0.34,
+    0.45,
+    0.56
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Seven roles, each with its own job"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 15,
+   "who": "OBI",
+   "text": "Seven roles. The debt manager owns the debts and their schedules. The disclosure officer gets the reminders and logs each filing.",
+   "video": 84.704,
+   "words": [
+    0.12,
+    0.57,
+    1.41,
+    1.63,
+    1.83,
+    2.32,
+    2.55,
+    2.66,
+    2.99,
+    3.18,
+    3.34,
+    4.4,
+    4.61,
+    5.23,
+    5.72,
+    5.98,
+    6.08,
+    6.77,
+    6.91,
+    7.39,
+    7.59
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Seven roles, each with its own job",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "Seven roles, each with its own job"
+    },
+    {
+     "t": 1.35,
+     "text": "Debt manager Owns the debts and their schedules; reviews forecasts."
+    },
+    {
+     "t": 4.32,
+     "text": "Disclosure officer Gets the reminders and logs each filing."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 16,
+   "who": "OGE",
+   "text": "And the numbers people?",
+   "video": 93.258,
+   "words": [
+    0.12,
+    0.32,
+    0.41,
+    0.74
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Disclosure officer Gets the reminders and logs each filing.",
+     "carried": true
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 17,
+   "who": "OBI",
+   "text": "The finance analyst runs forecasts and analyses. The risk reviewer runs risk analysis and reviews forecasts.",
+   "video": 94.99,
+   "words": [
+    0.12,
+    0.31,
+    0.86,
+    1.32,
+    1.56,
+    2.24,
+    2.34,
+    3.44,
+    3.63,
+    3.91,
+    4.37,
+    4.66,
+    4.94,
+    5.64,
+    5.81,
+    6.29
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Disclosure officer Gets the reminders and logs each filing.",
+     "carried": true
+    },
+    {
+     "t": 0.01,
+     "text": "Finance analyst Runs forecasts and analyses."
+    },
+    {
+     "t": 3.34,
+     "text": "Risk reviewer Runs risk analysis and reviews forecasts."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 18,
+   "who": "OGE",
+   "text": "Who checks the work?",
+   "video": 102.547,
+   "words": [
+    0.12,
+    0.36,
+    0.62,
+    0.74
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Risk reviewer Runs risk analysis and reviews forecasts.",
+     "carried": true
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 19,
+   "who": "OBI",
+   "text": "The auditor reads the audit log and runs the compliance audit. The administrator manages access, and gets any reminder that could not be delivered.",
+   "video": 104.215,
+   "words": [
+    0.12,
+    0.34,
+    0.77,
+    1,
+    1.13,
+    1.5,
+    1.83,
+    2,
+    2.27,
+    2.38,
+    2.96,
+    3.71,
+    3.92,
+    4.64,
+    5.11,
+    5.99,
+    6.13,
+    6.48,
+    6.72,
+    7.29,
+    7.41,
+    7.58,
+    7.88,
+    8
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Risk reviewer Runs risk analysis and reviews forecasts.",
+     "carried": true
+    },
+    {
+     "t": 0.04,
+     "text": "Auditor Reads the audit log; runs the compliance audit."
+    },
+    {
+     "t": 3.63,
+     "text": "Administrator Manages access; gets reminders that could not be delivered."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 20,
+   "who": "OGE",
+   "text": "And vendor staff?",
+   "video": 113.178,
+   "words": [
+    0.12,
+    0.34,
+    0.62
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Administrator Manages access; gets reminders that could not be delivered.",
+     "carried": true
+    },
+    {
+     "t": 0.05,
+     "text": "Vendor staff Answer support requests and read the documentation, nothing more."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 21,
+   "who": "OBI",
+   "text": "Vendor staff answer support requests and read the documentation, nothing more. A deactivated account is refused, and the refusal is logged.",
+   "video": 114.762,
+   "words": [
+    0.12,
+    0.52,
+    0.92,
+    1.24,
+    1.67,
+    2.22,
+    2.42,
+    2.67,
+    2.76,
+    4.07,
+    4.35,
+    5.08,
+    5.27,
+    6.01,
+    6.39,
+    6.5,
+    7.33,
+    7.44,
+    7.54,
+    8.11,
+    8.27
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Vendor staff Answer support requests and read the documentation, nothing more.",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "Vendor staff Answer support requests and read the documentation, nothing more."
+    },
+    {
+     "t": 4.98,
+     "text": "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "Who it is for · by role",
+    "Seven roles, each with its own job",
+    "Roles as built in the demo (app/core/context.mjs). A deactivated account is refused, and the refusal is logged."
+   ]
+  },
+  {
+   "n": 22,
+   "who": "OGE",
+   "text": "What is the one moment you will show live?",
+   "video": 126.762,
+   "words": [
+    0.12,
+    0.35,
+    0.45,
+    0.55,
+    0.74,
+    1.06,
+    1.14,
+    1.25,
+    1.45
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "An overdue filing, caught and closed"
+    },
+    {
+     "t": 0.46,
+     "text": "The one moment · shown live in the demo"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The one moment · shown live in the demo",
+    "An overdue filing, caught and closed",
+    "Overdue Series 2020B event notice, due 8 December, not filed.",
+    "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+    "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+    "Disclosure tracking after the reminder job (sample data)"
+   ]
+  },
+  {
+   "n": 23,
+   "who": "OBI",
+   "text": "The Series 2020B event notice. It was due on the eighth of December, and it has not been filed.",
+   "video": 129.164,
+   "words": [
+    0.12,
+    0.32,
+    0.75,
+    1.59,
+    1.87,
+    2.77,
+    2.95,
+    3.1,
+    3.33,
+    3.43,
+    3.57,
+    3.82,
+    3.89,
+    4.74,
+    4.82,
+    4.93,
+    5.13,
+    5.41,
+    5.55
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "The one moment · shown live in the demo",
+     "carried": true
+    },
+    {
+     "t": 0.03,
+     "text": "Overdue Series 2020B event notice, due 8 December, not filed."
+    },
+    {
+     "t": 5.25,
+     "text": "Filed late She logs the filing; the system marks it filed late, with every step in its history."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The one moment · shown live in the demo",
+    "An overdue filing, caught and closed",
+    "Overdue Series 2020B event notice, due 8 December, not filed.",
+    "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+    "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+    "Disclosure tracking after the reminder job (sample data)"
+   ]
+  },
+  {
+   "n": 24,
+   "who": "OGE",
+   "text": "What does the system do?",
+   "video": 135.633,
+   "words": [
+    0.12,
+    0.33,
+    0.47,
+    0.58,
+    0.97
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+     "carried": true
+    },
+    {
+     "t": 0.28,
+     "text": "Filed late She logs the filing; the system marks it filed late, with every step in its history."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The one moment · shown live in the demo",
+    "An overdue filing, caught and closed",
+    "Overdue Series 2020B event notice, due 8 December, not filed.",
+    "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+    "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+    "Disclosure tracking after the reminder job (sample data)"
+   ]
+  },
+  {
+   "n": 25,
+   "who": "OBI",
+   "text": "The reminder job flags it overdue by two days, and sends the reminder to the disclosure officer, Priya Nair.",
+   "video": 137.442,
+   "words": [
+    0.12,
+    0.32,
+    0.75,
+    1.12,
+    1.52,
+    1.68,
+    2.12,
+    2.3,
+    2.57,
+    3.3,
+    3.43,
+    3.73,
+    3.82,
+    4.35,
+    4.48,
+    4.59,
+    5.22,
+    5.97,
+    6.31
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+     "carried": true
+    },
+    {
+     "t": 0.04,
+     "text": "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The one moment · shown live in the demo",
+    "An overdue filing, caught and closed",
+    "Overdue Series 2020B event notice, due 8 December, not filed.",
+    "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+    "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+    "Disclosure tracking after the reminder job (sample data)"
+   ]
+  },
+  {
+   "n": 26,
+   "who": "OGE",
+   "text": "Then what?",
+   "video": 144.577,
+   "words": [
+    0.12,
+    0.41
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+     "carried": true
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The one moment · shown live in the demo",
+    "An overdue filing, caught and closed",
+    "Overdue Series 2020B event notice, due 8 December, not filed.",
+    "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+    "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+    "Disclosure tracking after the reminder job (sample data)"
+   ]
+  },
+  {
+   "n": 27,
+   "who": "OBI",
+   "text": "She logs the filing. The system marks it filed late, and the history keeps every reminder and every step.",
+   "video": 145.967,
+   "words": [
+    0.12,
+    0.38,
+    0.76,
+    0.86,
+    1.71,
+    1.92,
+    2.32,
+    2.64,
+    2.75,
+    3.18,
+    3.89,
+    3.95,
+    4.02,
+    4.51,
+    4.91,
+    5.22,
+    5.92,
+    6.04,
+    6.28
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+     "carried": true
+    },
+    {
+     "t": 0.08,
+     "text": "Filed late She logs the filing; the system marks it filed late, with every step in its history."
+    },
+    {
+     "t": 4.94,
+     "text": "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer."
+    },
+    {
+     "t": 5.99,
+     "text": "Filed late She logs the filing; the system marks it filed late, with every step in its history."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The one moment · shown live in the demo",
+    "An overdue filing, caught and closed",
+    "Overdue Series 2020B event notice, due 8 December, not filed.",
+    "Reminder The reminder job flags it overdue by 2 days and sends it to the disclosure officer.",
+    "Filed late She logs the filing; the system marks it filed late, with every step in its history.",
+    "Disclosure tracking after the reminder job (sample data)"
+   ]
+  },
+  {
+   "n": 28,
+   "who": "OGE",
+   "text": "And the guardrail?",
+   "video": 155.944,
+   "words": [
+    0.12,
+    0.35,
+    0.41
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "The guardrail · a person decides"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 29,
+   "who": "OBI",
+   "text": "Every AI-drafted forecast or rating is advisory. It is held for review until a person accepts or overrides it.",
+   "video": 157.4,
+   "words": [
+    0.12,
+    0.49,
+    1.27,
+    1.99,
+    2.17,
+    2.51,
+    2.64,
+    3.61,
+    3.79,
+    3.89,
+    4.14,
+    4.3,
+    4.73,
+    5.04,
+    5.1,
+    5.52,
+    6.07,
+    6.21,
+    6.76
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "The guardrail · a person decides",
+     "carried": true
+    },
+    {
+     "t": 0.2,
+     "text": "Held Every AI-drafted forecast or rating is advisory, held for review."
+    },
+    {
+     "t": 4.44,
+     "text": "Advisory until a second person accepts it"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 30,
+   "who": "OGE",
+   "text": "Can the analyst who ran it just approve it?",
+   "video": 165.036,
+   "words": [
+    0.12,
+    0.31,
+    0.39,
+    0.78,
+    0.92,
+    1.09,
+    1.19,
+    1.43,
+    1.68
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Advisory until a second person accepts it",
+     "carried": true
+    },
+    {
+     "t": 0.63,
+     "text": "Refused The person who ran a forecast cannot review it; a second person has to."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 31,
+   "who": "OBI",
+   "text": "No. The system refuses: the person who ran a forecast cannot review it. A second person has to.",
+   "video": 167.603,
+   "words": [
+    0.12,
+    0.92,
+    1.1,
+    1.49,
+    2.34,
+    2.45,
+    2.85,
+    3,
+    3.19,
+    3.25,
+    3.91,
+    4.31,
+    4.7,
+    5.22,
+    5.42,
+    5.77,
+    6.12,
+    6.4
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Refused The person who ran a forecast cannot review it; a second person has to.",
+     "carried": true
+    },
+    {
+     "t": 1.2,
+     "text": "Refused The person who ran a forecast cannot review it; a second person has to."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 32,
+   "who": "OGE",
+   "text": "Is that refusal recorded?",
+   "video": 174.903,
+   "words": [
+    0.12,
+    0.33,
+    0.54,
+    0.96
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Refused The person who ran a forecast cannot review it; a second person has to.",
+     "carried": true
+    },
+    {
+     "t": 0.25,
+     "text": "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 33,
+   "who": "OBI",
+   "text": "Yes. Every change, refusal and review goes into an append-only audit log, with who, when, and the before and after.",
+   "video": 176.942,
+   "words": [
+    0.12,
+    1.02,
+    1.35,
+    2.08,
+    2.69,
+    2.8,
+    3.17,
+    3.49,
+    3.74,
+    3.85,
+    4.48,
+    4.78,
+    5.4,
+    5.55,
+    6.2,
+    6.94,
+    7.02,
+    7.11,
+    7.64,
+    7.75
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+     "carried": true
+    },
+    {
+     "t": 1.06,
+     "text": "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 34,
+   "who": "OGE",
+   "text": "Is the forecast real AI?",
+   "video": 185.574,
+   "words": [
+    0.12,
+    0.32,
+    0.42,
+    0.94,
+    1.13
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+     "carried": true
+    },
+    {
+     "t": 0.84,
+     "text": "Held Every AI-drafted forecast or rating is advisory, held for review."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 35,
+   "who": "OBI",
+   "text": "In this demo it is a transparent, rules-based stand-in for the AI model. No outside AI service is called.",
+   "video": 187.66,
+   "words": [
+    0.12,
+    0.32,
+    0.51,
+    0.91,
+    1.03,
+    1.15,
+    1.21,
+    2.41,
+    3,
+    3.48,
+    3.63,
+    3.72,
+    4.11,
+    4.91,
+    5.24,
+    5.76,
+    6.08,
+    6.49,
+    6.64
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Held Every AI-drafted forecast or rating is advisory, held for review.",
+     "carried": true
+    },
+    {
+     "t": 0.23,
+     "text": "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The guardrail · a person decides",
+    "Advisory until a second person accepts it",
+    "Held Every AI-drafted forecast or rating is advisory, held for review.",
+    "Refused The person who ran a forecast cannot review it; a second person has to.",
+    "Audited Every change, refusal and review is in an append-only audit log: who, when, before and after.",
+    "Stand-in In the demo, a transparent rules-based stand-in for the AI model; no outside AI service is called.",
+    "Forecasting Dashboard: a self-review refused (sample data)"
+   ]
+  },
+  {
+   "n": 36,
+   "who": "OGE",
+   "text": "Now the number. What does it move?",
+   "video": 197.968,
+   "words": [
+    0.12,
+    0.47,
+    0.56,
+    1.39,
+    1.59,
+    1.73,
+    1.82
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "The number it moves · and how you know"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 37,
+   "who": "OBI",
+   "text": "The risk of a late or missed filing. Every filing gets four staged reminders, and nothing counts as filed without a dated record.",
+   "video": 200.808,
+   "words": [
+    0.12,
+    0.33,
+    0.64,
+    0.72,
+    0.79,
+    1.24,
+    1.35,
+    1.64,
+    2.45,
+    2.78,
+    3.22,
+    3.41,
+    3.76,
+    4.17,
+    5.12,
+    5.28,
+    5.58,
+    5.92,
+    6.05,
+    6.56,
+    6.88,
+    6.97,
+    7.26
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "The number it moves · and how you know",
+     "carried": true
+    },
+    {
+     "t": 0.04,
+     "text": "The risk of a late filing: measured honestly"
+    },
+    {
+     "t": 1.06,
+     "text": "Not yet measured Late or missed filings per year."
+    },
+    {
+     "t": 3.12,
+     "text": "4 reminders per filing: 30, 7, 1 days and overdue"
+    },
+    {
+     "t": 5.29,
+     "text": "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 38,
+   "who": "OGE",
+   "text": "How big is that risk at TxDOT today?",
+   "video": 208.971,
+   "words": [
+    0.12,
+    0.4,
+    0.67,
+    0.75,
+    1,
+    1.3,
+    1.37,
+    1.82
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live.",
+     "carried": true
+    },
+    {
+     "t": 0.71,
+     "text": "At TxDOT, today:"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 39,
+   "who": "OBI",
+   "text": "Not yet measured. The solicitation gives no cost for a missed filing, so I will not invent one.",
+   "video": 211.767,
+   "words": [
+    0.12,
+    0.44,
+    0.64,
+    1.43,
+    1.64,
+    2.47,
+    2.7,
+    2.93,
+    3.31,
+    3.49,
+    3.51,
+    3.78,
+    4.53,
+    4.67,
+    4.72,
+    4.87,
+    5.08,
+    5.39
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "At TxDOT, today:",
+     "carried": true
+    },
+    {
+     "t": 1.34,
+     "text": "Not yet measured Cost of a missed filing: the solicitation gives no figure."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 40,
+   "who": "OGE",
+   "text": "Then what can you prove?",
+   "video": 218.033,
+   "words": [
+    0.12,
+    0.4,
+    0.54,
+    0.69,
+    0.78
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+     "carried": true
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 41,
+   "who": "OBI",
+   "text": "What the demo measures. Everything we set out to build was checked: 21 features, each one tested, and all pass. These are the demo's own tests, not TxDOT results.",
+   "video": 219.941,
+   "words": [
+    0.12,
+    0.34,
+    0.46,
+    0.77,
+    1.71,
+    2.24,
+    2.34,
+    2.59,
+    2.74,
+    2.82,
+    3.12,
+    3.29,
+    4,
+    4.45,
+    5.37,
+    5.53,
+    5.71,
+    6.43,
+    6.57,
+    6.74,
+    7.62,
+    7.91,
+    7.99,
+    8.11,
+    8.51,
+    8.73,
+    9.31,
+    9.55,
+    10.07
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+     "carried": true
+    },
+    {
+     "t": 0.17,
+     "text": "Measured in the demo"
+    },
+    {
+     "t": 3,
+     "text": "Stories verified 21 of 21 Criteria passed 68 of 68 Unit tests pass 134 pass Chrome checks 133 of 133"
+    },
+    {
+     "t": 5.43,
+     "text": "Unit tests pass 134 pass"
+    },
+    {
+     "t": 9.26,
+     "text": "At TxDOT, today:"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 42,
+   "who": "OBI",
+   "text": "And every forecast reconciles to the cent: the yearly amounts add up exactly to what is still owed, with no rounding gap.",
+   "video": 231.052,
+   "words": [
+    0.12,
+    0.35,
+    0.57,
+    1.21,
+    1.86,
+    1.98,
+    2.07,
+    2.71,
+    2.81,
+    3.19,
+    3.6,
+    3.87,
+    4,
+    4.61,
+    4.71,
+    4.91,
+    5.01,
+    5.31,
+    6.02,
+    6.2,
+    6.43,
+    6.77
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "At TxDOT, today:",
+     "carried": true
+    },
+    {
+     "t": 0.28,
+     "text": "To the cent every forecast reconciles to the balance"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 43,
+   "who": "OGE",
+   "text": "How would you know it worked at TxDOT?",
+   "video": 238.648,
+   "words": [
+    0.12,
+    0.37,
+    0.51,
+    0.61,
+    0.76,
+    0.85,
+    1.1,
+    1.18
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "To the cent every forecast reconciles to the balance",
+     "carried": true
+    },
+    {
+     "t": 0.32,
+     "text": "The number it moves · and how you know"
+    },
+    {
+     "t": 0.89,
+     "text": "At TxDOT, today:"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 44,
+   "who": "OBI",
+   "text": "Take last year's filings as the baseline: how many were late, and the staff hours per filing. Then count the same two numbers after go-live.",
+   "video": 240.836,
+   "words": [
+    0.12,
+    0.42,
+    0.72,
+    0.93,
+    1.45,
+    1.56,
+    1.67,
+    2.78,
+    2.88,
+    3.07,
+    3.21,
+    3.88,
+    3.95,
+    4.03,
+    4.46,
+    4.74,
+    4.92,
+    5.76,
+    6.05,
+    6.26,
+    6.37,
+    6.72,
+    6.93,
+    7.35,
+    7.65
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "At TxDOT, today:",
+     "carried": true
+    },
+    {
+     "t": 0.13,
+     "text": "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+    },
+    {
+     "t": 2.93,
+     "text": "The risk of a late filing: measured honestly"
+    },
+    {
+     "t": 3.74,
+     "text": "Not yet measured Staff hours per filing."
+    },
+    {
+     "t": 5.76,
+     "text": "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "The number it moves · and how you know",
+    "The risk of a late filing: measured honestly",
+    "Measured in the demo",
+    "At TxDOT, today:",
+    "Not yet measured Late or missed filings per year.",
+    "Not yet measured Staff hours per filing.",
+    "Not yet measured Cost of a missed filing: the solicitation gives no figure.",
+    "How we would know: last year's filings are the baseline (late filings, hours per filing); count the same two numbers after go-live."
+   ]
+  },
+  {
+   "n": 45,
+   "who": "OGE",
+   "text": "Anything you are not claiming?",
+   "video": 252.295,
+   "words": [
+    0.12,
+    0.58,
+    0.68,
+    0.79,
+    1.03
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Honest limits, then the live demo"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it is not · and what is next",
+    "Honest limits, then the live demo",
+    "Demo working in the demo, on made-up sample data",
+    "Not connected no link to any TxDOT system; the ledger is simulated",
+    "Draft the proposal waits on decisions from Ali",
+    "15 Dec demo day: the moment, shown live",
+    "Facts from the repository: docs/REQUIREMENTS.md, app/core, .colaberry/progress.json. No pricing is shown."
+   ]
+  },
+  {
+   "n": 46,
+   "who": "OBI",
+   "text": "Plenty. It is working in the demo, on sample data, and nothing is connected to TxDOT. The proposal is still a draft, waiting on decisions from Ali.",
+   "video": 254.504,
+   "words": [
+    0.12,
+    1.01,
+    1.19,
+    1.31,
+    1.73,
+    1.81,
+    1.92,
+    2.56,
+    2.71,
+    3.11,
+    3.78,
+    3.93,
+    4.27,
+    4.38,
+    4.85,
+    4.91,
+    5.89,
+    6.1,
+    6.65,
+    6.79,
+    7.03,
+    7.11,
+    7.92,
+    8.23,
+    8.34,
+    8.84,
+    9.01
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Honest limits, then the live demo",
+     "carried": true
+    },
+    {
+     "t": 1.02,
+     "text": "Demo working in the demo, on made-up sample data"
+    },
+    {
+     "t": 4.1,
+     "text": "Not connected no link to any TxDOT system; the ledger is simulated"
+    },
+    {
+     "t": 5.82,
+     "text": "Draft the proposal waits on decisions from Ali"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it is not · and what is next",
+    "Honest limits, then the live demo",
+    "Demo working in the demo, on made-up sample data",
+    "Not connected no link to any TxDOT system; the ledger is simulated",
+    "Draft the proposal waits on decisions from Ali",
+    "15 Dec demo day: the moment, shown live",
+    "Facts from the repository: docs/REQUIREMENTS.md, app/core, .colaberry/progress.json. No pricing is shown."
+   ]
+  },
+  {
+   "n": 47,
+   "who": "OGE",
+   "text": "What happens next?",
+   "video": 264.37,
+   "words": [
+    0.12,
+    0.36,
+    0.73
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "Draft the proposal waits on decisions from Ali",
+     "carried": true
+    },
+    {
+     "t": 0.45,
+     "text": "What it is not · and what is next"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it is not · and what is next",
+    "Honest limits, then the live demo",
+    "Demo working in the demo, on made-up sample data",
+    "Not connected no link to any TxDOT system; the ledger is simulated",
+    "Draft the proposal waits on decisions from Ali",
+    "15 Dec demo day: the moment, shown live",
+    "Facts from the repository: docs/REQUIREMENTS.md, app/core, .colaberry/progress.json. No pricing is shown."
+   ]
+  },
+  {
+   "n": 48,
+   "who": "OBI",
+   "text": "Demo day, on the fifteenth of December. Now let me show you the moment live.",
+   "video": 266.165,
+   "words": [
+    0.12,
+    0.49,
+    0.87,
+    0.99,
+    1.07,
+    1.7,
+    1.78,
+    2.68,
+    2.97,
+    3.14,
+    3.23,
+    3.48,
+    3.59,
+    3.67,
+    4.01
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "What it is not · and what is next",
+     "carried": true
+    },
+    {
+     "t": 0,
+     "text": "15 Dec demo day: the moment, shown live"
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it is not · and what is next",
+    "Honest limits, then the live demo",
+    "Demo working in the demo, on made-up sample data",
+    "Not connected no link to any TxDOT system; the ledger is simulated",
+    "Draft the proposal waits on decisions from Ali",
+    "15 Dec demo day: the moment, shown live",
+    "Facts from the repository: docs/REQUIREMENTS.md, app/core, .colaberry/progress.json. No pricing is shown."
+   ]
+  },
+  {
+   "n": 49,
+   "who": "OGE",
+   "text": "This was OBI and Oge.",
+   "video": 270.988,
+   "words": [
+    0.12,
+    0.37,
+    0.6,
+    1,
+    1.15
+   ],
+   "moves": [
+    {
+     "t": 0,
+     "text": "15 Dec demo day: the moment, shown live",
+     "carried": true
+    }
+   ],
+   "units": [
+    "← Back",
+    "Next →",
+    "What it is not · and what is next",
+    "Honest limits, then the live demo",
+    "Demo working in the demo, on made-up sample data",
+    "Not connected no link to any TxDOT system; the ledger is simulated",
+    "Draft the proposal waits on decisions from Ali",
+    "15 Dec demo day: the moment, shown live",
+    "Facts from the repository: docs/REQUIREMENTS.md, app/core, .colaberry/progress.json. No pricing is shown."
+   ]
+  }
+ ]
+}
